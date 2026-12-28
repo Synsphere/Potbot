@@ -1,0 +1,50 @@
+{
+  "schema": "potbot-paraphrase-screen-v1-review",
+  "items": [
+    {
+      "review_id": "ad15ea51039c739031f1c73673f1a789b6d4050d840dd17da89f21900cb958ac",
+      "source": "Ada did not find the bicycle.",
+      "candidate": "The bicycle was not located by Ada."
+    },
+    {
+      "review_id": "18144f2d7698f37bb9d1f691883b5fa6fdb8f4dac9b5e8c729b76bce6e28fa69",
+      "source": "Fern did not find the clock.",
+      "candidate": "The clock was not located by Fern."
+    },
+    {
+      "review_id": "406a2242b23e97e8d284f817fd4543ef0dd0ddca59e0d7c2090e065900da1e02",
+      "source": "Hugo did not find the radio.",
+      "candidate": "The radio was not located by Hugo."
+    },
+    {
+      "review_id": "ce03f224f33ed6b170a30544951f9a9572de16c99dbcef4b60eb14cd63bdafd5",
+      "source": "Cora did not find the violin.",
+      "candidate": "The violin was not located by Cora."
+    },
+    {
+      "review_id": "4d5be4d7d9b60a05c6a4f996ecf31dd61bac45593f5b796308ad95fd4cd53911",
+      "source": "Evan did not find the camera.",
+      "candidate": "The camera was not located by Evan."
+    },
+    {
+      "review_id": "d67ce6e6fcbae98370be01d9f3f8b4afaf047e15185324c341bed164897df3df",
+      "source": "Gwen did not find the radio.",
+      "candidate": "The radio was not located by Gwen."
+    },
+    {
+      "review_id": "3c821bcf841ec668cc21cf9ee50b4af21280e9e2fab34b01659beedec6b68664",
+      "source": "Gwen did not find the lantern.",
+      "candidate": "The lantern was not discovered by Gwen."
+    },
+    {
+      "review_id": "06e8caf27004b33d1112691ba7a47687771364d44e2d69bb0cb2ab9242cea1cf",
+      "source": "Fern did not find the lantern.",
+      "candidate": "The lantern was not located by Fern."
+    },
+    {
+      "review_id": "96f8169d12ee49da3db566801c049a2b5b5b6a6e97c32a1de09c67b4c9fd848e",
+      "source": "Basil did not find the violin.",
+      "candidate": "The violin was not located by Basil."
+    }
+  ]
+}

@@ -1,0 +1,1337 @@
+[
+  {
+    "case_id": "cal-simple-1-forward_only",
+    "elapsed_s": 4.375,
+    "gpu_after": {
+      "free_mib": 3806.0,
+      "temp": 37.98,
+      "used_mib": 4144.0,
+      "util": 8.0
+    },
+    "packet_sha256": "3d218a051233b35b403c7faa958d7a053f86fe840ba74fe3f86acfd12999c096",
+    "ram_after": 17777668096,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"forward_only\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798439639,
+      "id": "chatcmpl-ewhsI8ooB73t1ar6zuRlvOVfhXZ0yRk5",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1367.949,
+        "predicted_n": 19,
+        "predicted_per_second": 13.158385290679696,
+        "predicted_per_token_ms": 75.99716666666667,
+        "prompt_ms": 3013.626,
+        "prompt_n": 151,
+        "prompt_per_second": 50.10575300319283,
+        "prompt_per_token_ms": 19.9577880794702
+      },
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 151,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 170
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The cup is completely full of water.\nB: The cup contains water.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_calibration_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "a2b1c2e934d7bb7da8cbef707d68afd308c525048e4c2f75f46d7e8f1cf0490b"
+  },
+  {
+    "case_id": "cal-simple-0-forward_only",
+    "elapsed_s": 2.405999999959022,
+    "gpu_after": {
+      "free_mib": 3804.0,
+      "temp": 37.89,
+      "used_mib": 4146.0,
+      "util": 8.0
+    },
+    "packet_sha256": "4723127e66c64d51bb42fc7cd7416808ba72daa27c11649c49e4d713881fe6df",
+    "ram_after": 17791397888,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"forward_only\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798439643,
+      "id": "chatcmpl-CSbhzLHY38wJehJ6y7rIplZbnTMaWU4p",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1288.302,
+        "predicted_n": 19,
+        "predicted_per_second": 13.971879264333985,
+        "predicted_per_token_ms": 71.57233333333333,
+        "prompt_ms": 1114.94,
+        "prompt_n": 149,
+        "prompt_per_second": 133.63947835757978,
+        "prompt_per_token_ms": 7.482818791946309
+      },
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 149,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 168
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Nell bought a red scarf.\nB: Nell bought a scarf.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_calibration_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "03ad770a48c1124643b7fa5001b0ac973e8054712a6477b61e4fecb96eb5d636"
+  },
+  {
+    "case_id": "cal-simple-0-equivalent",
+    "elapsed_s": 2.2030000002123415,
+    "gpu_after": {
+      "free_mib": 3804.0,
+      "temp": 36.88,
+      "used_mib": 4146.0,
+      "util": 17.0
+    },
+    "packet_sha256": "14660ba456b256db99f06d0bed7336b021d3dc198bded4d477e088a1a31fc3f7",
+    "ram_after": 17632309248,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"equivalent\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798439647,
+      "id": "chatcmpl-TgitfVstgusdT1SUY3nyoKs9AnlMcyNC",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1228.51,
+        "predicted_n": 17,
+        "predicted_per_second": 13.023907009303954,
+        "predicted_per_token_ms": 76.781875,
+        "prompt_ms": 972.542,
+        "prompt_n": 150,
+        "prompt_per_second": 154.23498419605528,
+        "prompt_per_token_ms": 6.4836133333333335
+      },
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 150,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 167
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Nell bought a red scarf.\nB: Nell purchased a red scarf.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_calibration_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "0266cd821b79757b10ca1d11a41093bda54978f105283c947aa4ef34ce33c78f"
+  },
+  {
+    "case_id": "cal-simple-1-reverse_only",
+    "elapsed_s": 2.469000000040978,
+    "gpu_after": {
+      "free_mib": 3804.0,
+      "temp": 36.1,
+      "used_mib": 4146.0,
+      "util": 18.0
+    },
+    "packet_sha256": "0e8acf0a44ea822b6bd8299900b382bcaac89d8c231ee6676a5af80f7510824c",
+    "ram_after": 17623248896,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"neither\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798439651,
+      "id": "chatcmpl-2gw1KmLUp00CDL229ifKrC8GWrpRNoMi",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1501.272,
+        "predicted_n": 17,
+        "predicted_per_second": 10.657628997276976,
+        "predicted_per_token_ms": 93.8295,
+        "prompt_ms": 956.783,
+        "prompt_n": 155,
+        "prompt_per_second": 162.0012061251088,
+        "prompt_per_token_ms": 6.172793548387097
+      },
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 155,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 172
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The cup is completely full of water.\nB: The blue cup is completely full of water.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_calibration_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "dc6cd9591744e9380311e27cea0a48a4dad9d3a80941ddb4da4c1b861f6b75af"
+  },
+  {
+    "case_id": "cal-simple-2-equivalent",
+    "elapsed_s": 2.2189999998081475,
+    "gpu_after": {
+      "free_mib": 3804.0,
+      "temp": 37.21,
+      "used_mib": 4146.0,
+      "util": 10.0
+    },
+    "packet_sha256": "e4fd410fbd488cdfeb5beb5365bb3ed720813c2f29adda7fb437b4b7aa7cd428",
+    "ram_after": 17617817600,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"equivalent\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798439655,
+      "id": "chatcmpl-khiZPfUeXrQtlm5QBHL7JDYZCipayJ1G",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1159.749,
+        "predicted_n": 17,
+        "predicted_per_second": 13.796088636420466,
+        "predicted_per_token_ms": 72.4843125,
+        "prompt_ms": 1041.839,
+        "prompt_n": 152,
+        "prompt_per_second": 145.8958629884272,
+        "prompt_per_token_ms": 6.854203947368421
+      },
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 152,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 169
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: A dog chased the rabbit.\nB: The rabbit was chased by a dog.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_calibration_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "8f659e9b7b295b51b826b3f236f37a8198f50c689d5efa7359ff7cf90edd213a"
+  },
+  {
+    "case_id": "cal-simple-1-contradiction",
+    "elapsed_s": 2.3590000001713634,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 36.74,
+      "used_mib": 4188.0,
+      "util": 26.0
+    },
+    "packet_sha256": "d6dedb93c8be4539f1fd059af8b9072d3a1e732e2298e8e4352fbb899e013415",
+    "ram_after": 17610219520,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"contradiction\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798439659,
+      "id": "chatcmpl-kTPEklGnn0yOmMRkIqqnV7JYXO3pt8ph",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1383.518,
+        "predicted_n": 18,
+        "predicted_per_second": 12.287516317098873,
+        "predicted_per_token_ms": 81.38341176470588,
+        "prompt_ms": 960.756,
+        "prompt_n": 152,
+        "prompt_per_second": 158.2087439474747,
+        "prompt_per_token_ms": 6.320763157894737
+      },
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 152,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 170
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The cup is completely full of water.\nB: The cup contains no water.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_calibration_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "4c950acc88075cd3d681e87ea958deae2f01f371d2a8bd9f100ef53212bfb197"
+  },
+  {
+    "case_id": "cal-simple-0-reverse_only",
+    "elapsed_s": 2.5939999998081475,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 38.01,
+      "used_mib": 4188.0,
+      "util": 13.0
+    },
+    "packet_sha256": "1a92e53f84c6f454e28c1e6712a86c4f6ea0680919357f39ac6b978f6f0124eb",
+    "ram_after": 17613422592,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"forward_only\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798439664,
+      "id": "chatcmpl-NVtYysNfmzJQoWH8a8Oc1AJfMH8rW0GU",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1308.912,
+        "predicted_n": 19,
+        "predicted_per_second": 13.751879423521215,
+        "predicted_per_token_ms": 72.71733333333333,
+        "prompt_ms": 1282.356,
+        "prompt_n": 151,
+        "prompt_per_second": 117.75201270162108,
+        "prompt_per_token_ms": 8.492423841059603
+      },
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 151,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 170
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Nell bought a red scarf.\nB: Nell bought a red wool scarf.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_calibration_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "04392bf41b5d0a6610fbb58a545a1448ea5c5807d7d962a6ea6fd820ec297c2f"
+  },
+  {
+    "case_id": "cal-simple-1-equivalent",
+    "elapsed_s": 2.281999999890104,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 38.17,
+      "used_mib": 4188.0,
+      "util": 17.0
+    },
+    "packet_sha256": "8a1d127a6a5e0e8d553f89a2d1a22f772fb8af866650684cf241fcc23b02acd7",
+    "ram_after": 17623011328,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"equivalent\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798439668,
+      "id": "chatcmpl-Hg28Wcvo4H0zdDFGGSsvuLUnVcd1lsrt",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1144.916,
+        "predicted_n": 17,
+        "predicted_per_second": 13.974824353926403,
+        "predicted_per_token_ms": 71.55725,
+        "prompt_ms": 1134.576,
+        "prompt_n": 156,
+        "prompt_per_second": 137.49629817658754,
+        "prompt_per_token_ms": 7.272923076923077
+      },
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 156,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 173
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The cup is completely full of water.\nB: The cup is filled to the brim with water.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_calibration_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "178bf0e76e6c7f1be54e7ccd9da50b898373d4375f7d07169498702f01a0fb60"
+  },
+  {
+    "case_id": "cal-simple-1-neither",
+    "elapsed_s": 2.202999999979511,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 37.98,
+      "used_mib": 4188.0,
+      "util": 15.0
+    },
+    "packet_sha256": "518937020b92b532cb088a0a903fa759b79df3c90f0ac2ae5c8a472bfe9d54c5",
+    "ram_after": 17625972736,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"neither\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798439672,
+      "id": "chatcmpl-pKz6QXe0UtxAsrnAubWqyhYPnxFptKHd",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1254.356,
+        "predicted_n": 17,
+        "predicted_per_second": 12.75554946123748,
+        "predicted_per_token_ms": 78.39725,
+        "prompt_ms": 945.65,
+        "prompt_n": 152,
+        "prompt_per_second": 160.73600169195794,
+        "prompt_per_token_ms": 6.221381578947368
+      },
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 152,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 169
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The cup is completely full of water.\nB: The cup has a handle.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_calibration_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "fd7444f1dc90d8d0f1fd0d3078e1df6a1b6953322726b03f94f49007a1afc99b"
+  },
+  {
+    "case_id": "cal-simple-2-neither",
+    "elapsed_s": 2.3129999998491257,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 39.63,
+      "used_mib": 4188.0,
+      "util": 8.0
+    },
+    "packet_sha256": "336ea039e619466341c83fb3907a6dacfdf23c15b94114dbfdf33df9e961c849",
+    "ram_after": 17605324800,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"neither\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798439676,
+      "id": "chatcmpl-1uFAkWXGxKWmUx9GjHcg2LdJ4VfbbWPW",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1141.832,
+        "predicted_n": 17,
+        "predicted_per_second": 14.01256927463935,
+        "predicted_per_token_ms": 71.3645,
+        "prompt_ms": 1158.216,
+        "prompt_n": 149,
+        "prompt_per_second": 128.64612472975682,
+        "prompt_per_token_ms": 7.773261744966442
+      },
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 149,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 166
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: A dog chased the rabbit.\nB: The rabbit ate grass.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_calibration_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "80dbe6bd84675415bfe91b42d199658715babf34dd72b0434d9b4e22ca50ac58"
+  },
+  {
+    "case_id": "cal-simple-0-contradiction",
+    "elapsed_s": 2.3119999999180436,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 38.25,
+      "used_mib": 4188.0,
+      "util": 18.0
+    },
+    "packet_sha256": "415ed96f4bcdbd06e54dd05e9de86ed65eef452b651018093e7977b14efcae79",
+    "ram_after": 17609863168,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"contradiction\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798439680,
+      "id": "chatcmpl-wheWQ80jXgc8cD7Ed3qzpJMusow8vzz1",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1343.787,
+        "predicted_n": 18,
+        "predicted_per_second": 12.650814451992764,
+        "predicted_per_token_ms": 79.04629411764707,
+        "prompt_ms": 964.746,
+        "prompt_n": 152,
+        "prompt_per_second": 157.55442365140667,
+        "prompt_per_token_ms": 6.347013157894737
+      },
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 152,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 170
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Nell bought a red scarf.\nB: Nell did not buy a red scarf.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_calibration_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "1b0ba63d8b9c365f4c6b21b50a11b8131d6093b4463b4a278780fccda596fe89"
+  },
+  {
+    "case_id": "cal-simple-2-contradiction",
+    "elapsed_s": 2.202999999979511,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 39.3,
+      "used_mib": 4188.0,
+      "util": 8.0
+    },
+    "packet_sha256": "b6435831c2e21cbf035240b2207b1d79d45a5269f75e33611cdad23c260784cc",
+    "ram_after": 17584390144,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"contradiction\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798439684,
+      "id": "chatcmpl-B15wLKuUKmeBr0c0zecyG6YxXxLTclFr",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1222.561,
+        "predicted_n": 18,
+        "predicted_per_second": 13.905236630319468,
+        "predicted_per_token_ms": 71.91535294117647,
+        "prompt_ms": 981.943,
+        "prompt_n": 150,
+        "prompt_per_second": 152.75835766434508,
+        "prompt_per_token_ms": 6.546286666666666
+      },
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 150,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 168
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: A dog chased the rabbit.\nB: No dog chased the rabbit.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_calibration_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "165d898730e6da0af78b4e6ef24aa7d812d205fd6f4fa9dd9572e60285d5e6a2"
+  },
+  {
+    "case_id": "cal-simple-2-reverse_only",
+    "elapsed_s": 2.1409999998286366,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 39.41,
+      "used_mib": 4188.0,
+      "util": 16.0
+    },
+    "packet_sha256": "9e877c39745254f5a830ecbfdfe054fd1fdb05c0441a413ac49862fe563b69fb",
+    "ram_after": 17589358592,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"neither\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798439688,
+      "id": "chatcmpl-TK4jxJI0NeM4tp8v2o1I6PrV5ooWc5CL",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1150.134,
+        "predicted_n": 17,
+        "predicted_per_second": 13.91142249511796,
+        "predicted_per_token_ms": 71.883375,
+        "prompt_ms": 988.09,
+        "prompt_n": 151,
+        "prompt_per_second": 152.8200872390167,
+        "prompt_per_token_ms": 6.5436423841059606
+      },
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 151,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 168
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: A dog chased the rabbit.\nB: A brown dog chased the rabbit.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_calibration_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "24bba96e965b41bbcfeaea54c36e1cc8443631532334aef86df2ad34116cd140"
+  },
+  {
+    "case_id": "cal-simple-0-neither",
+    "elapsed_s": 2.4380000000819564,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 39.69,
+      "used_mib": 4188.0,
+      "util": 8.0
+    },
+    "packet_sha256": "423a166d92e4752aabe1835fb7ef72518290c14ce0bb45f8bd912b94a34e5a49",
+    "ram_after": 17586839552,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"neither\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798439692,
+      "id": "chatcmpl-eqfdcSm1qqrF9SF4ujeOvmQS7F5r1ykG",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1148.647,
+        "predicted_n": 17,
+        "predicted_per_second": 13.929431757537348,
+        "predicted_per_token_ms": 71.7904375,
+        "prompt_ms": 1287.286,
+        "prompt_n": 149,
+        "prompt_per_second": 115.74739412997577,
+        "prompt_per_token_ms": 8.639503355704699
+      },
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 149,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 166
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Nell bought a red scarf.\nB: Nell owns a hat.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_calibration_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "b21428ffd473981573f00d2b367c7f782f3ca7c58497272a6debb3baf8855b6d"
+  },
+  {
+    "case_id": "cal-simple-2-forward_only",
+    "elapsed_s": 2.375,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 39.28,
+      "used_mib": 4188.0,
+      "util": 15.0
+    },
+    "packet_sha256": "be5d1184d64a526b2b3da75b4d36ab71c3d890474a099b85bed153af97376d3f",
+    "ram_after": 17587523584,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"forward_only\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798439696,
+      "id": "chatcmpl-IM1VucYHT32K6lkcGKqtmuulcA5jvPwS",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1406.956,
+        "predicted_n": 19,
+        "predicted_per_second": 12.793577055714607,
+        "predicted_per_token_ms": 78.16422222222222,
+        "prompt_ms": 959.768,
+        "prompt_n": 150,
+        "prompt_per_second": 156.28776954430654,
+        "prompt_per_token_ms": 6.398453333333333
+      },
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 150,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 169
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: A dog chased the rabbit.\nB: A dog chased an animal.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_calibration_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "b30be5d236b3c5acf343ed0fd43e879dd60fcab9690f5dbc625908c7f23f36d5"
+  }
+]

@@ -3,8 +3,8 @@
 import ast
 import copy
 import hashlib
-import subprocess
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -91,19 +91,35 @@ class QualificationPagesTests(unittest.TestCase):
         self.assertEqual(rows["home_native_free_text_synthesis", "simple"]["status"], "unreachable")
         self.assertEqual(rows["home_native_free_text_synthesis", "standard"]["horizon"], 110)
         self.assertEqual(rows["home_native_free_text_synthesis", "complex"]["horizon"], 53)
-        self.assertEqual(rows["home_native_free_text_synthesis", "complex"]["status"], "unqualified")
-        self.assertEqual(rows["home_native_free_text_synthesis", "standard"]["development_evidence"]["correct"], 5)
+        self.assertEqual(
+            rows["home_native_free_text_synthesis", "complex"]["status"], "unqualified"
+        )
+        self.assertEqual(
+            rows["home_native_free_text_synthesis", "standard"]["development_evidence"]["correct"],
+            5,
+        )
         for role in ("semantic_paraphrase_generation", "semantic_paraphrase_recognition"):
             self.assertEqual(rows[role, "simple"]["planned_cases"]["screen"], 6)
-            self.assertEqual(rows[role, "complex"]["formal_status"], "human_authenticated_holdout_pending")
-        for role in ("bytefables_clause_diversity", "bytefables_story_diversity",
-                     "bytefables_clause_repeat", "bytefables_story_repeat"):
+            self.assertEqual(
+                rows[role, "complex"]["formal_status"], "human_authenticated_holdout_pending"
+            )
+        for role in (
+            "bytefables_clause_diversity",
+            "bytefables_story_diversity",
+            "bytefables_clause_repeat",
+            "bytefables_story_repeat",
+        ):
             self.assertEqual(rows[role, "simple"]["status"], "not_applicable")
             self.assertEqual(rows[role, "complex"]["status"], "not_applicable")
             self.assertEqual(rows[role, "standard"]["planned_cases"]["screen"], 48)
         for tier in ("simple", "standard", "complex"):
             self.assertEqual(rows["pragmatic_paraphrase", tier]["status"], "draft_not_tiered")
-            self.assertEqual(rows["pragmatic_paraphrase", tier]["planned_cases"]["untiered_total_exposed_draft_cases"], 14)
+            self.assertEqual(
+                rows["pragmatic_paraphrase", tier]["planned_cases"][
+                    "untiered_total_exposed_draft_cases"
+                ],
+                14,
+            )
 
     def test_later_catalogue_row_cannot_auto_qualify_benchmark_scope(self):
         value = json.loads(CATALOGUE.read_bytes())
@@ -120,12 +136,19 @@ class QualificationPagesTests(unittest.TestCase):
         from potbot.evaluation.qualification_scope_catalogue import DEVELOPMENT_EVIDENCE
 
         root = CATALOGUE.parents[3]
-        for path, digest in {(v["source_path"], v["source_sha256"]) for v in DEVELOPMENT_EVIDENCE.values()}:
+        for path, digest in {
+            (v["source_path"], v["source_sha256"]) for v in DEVELOPMENT_EVIDENCE.values()
+        }:
             # CI has the complete checkout; a sparse developer checkout can
             # verify the committed blob without writing any archived evidence.
             source = root / path
-            raw = source.read_bytes() if source.is_file() else subprocess.check_output(
-                ["git", "show", "HEAD:" + path], cwd=root,
+            raw = (
+                source.read_bytes()
+                if source.is_file()
+                else subprocess.check_output(
+                    ["git", "show", "HEAD:" + path],
+                    cwd=root,
+                )
             )
             self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
         self.assertTrue(all(not v["qualification"] for v in DEVELOPMENT_EVIDENCE.values()))
@@ -133,11 +156,17 @@ class QualificationPagesTests(unittest.TestCase):
     def test_home_horizons_track_actual_source_constants_without_runtime_import(self):
         from potbot.evaluation.qualification_scope_catalogue import HOME_HORIZONS, HOME_TARGETS
 
-        module = ast.parse(CATALOGUE.with_name("home_free_text_bench.py").read_text(encoding="utf-8"))
-        constants = {node.targets[0].id: ast.literal_eval(node.value)
-                     for node in module.body if isinstance(node, ast.Assign)
-                     and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
-                     and node.targets[0].id in {"HORIZONS", "TARGETS"}}
+        module = ast.parse(
+            CATALOGUE.with_name("home_free_text_bench.py").read_text(encoding="utf-8")
+        )
+        constants = {
+            node.targets[0].id: ast.literal_eval(node.value)
+            for node in module.body
+            if isinstance(node, ast.Assign)
+            and len(node.targets) == 1
+            and isinstance(node.targets[0], ast.Name)
+            and node.targets[0].id in {"HORIZONS", "TARGETS"}
+        }
         self.assertEqual(constants, {"HORIZONS": HOME_HORIZONS, "TARGETS": HOME_TARGETS})
 
     def test_html_escapes_catalogue_text(self):

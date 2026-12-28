@@ -4,6 +4,7 @@ import asyncio
 from types import SimpleNamespace
 
 import pytest
+
 from potbot.tools.xpra_browser_worker import (
     HOST_PRIVATE_INPUT,
     BrowserWorker,

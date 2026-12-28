@@ -1,0 +1,147 @@
+{
+  "scope": "Distinct E2B exact model configuration native authored narrative order development negative; no formal qualification. No E4B replay or ambiguous previous result count.",
+  "candidate_manifest": {
+    "repo": "unsloth/gemma-4-E2B-it-GGUF",
+    "revision": "0314792d7f1f7e229411f620751375812bb9faf2",
+    "artifact": "gemma-4-E2B-it-Q4_K_M.gguf",
+    "sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
+    "size_bytes": 3106738272,
+    "license": "Apache-2.0",
+    "declared_base": "google/gemma-4-E2B-it",
+    "actual_architecture_metadata": [
+      "Gemma4ForConditionalGeneration"
+    ],
+    "runner": "b11600 ace20f679",
+    "boot_id": "075049a7-e71b-4230-be20-6f01c7198f1a",
+    "cold_available_kib": 9501856,
+    "disk_free_bytes": 19768573952,
+    "template_verification": "Publisher nonthinking instructions verified; actual embedded native GGUF chat template and tokenizer must be verified before any inference."
+  },
+  "profile": {
+    "model_repo": "https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF",
+    "revision": "0314792d7f1f7e229411f620751375812bb9faf2",
+    "artifact": "gemma-4-E2B-it-Q4_K_M.gguf",
+    "artifact_sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
+    "license": "Apache-2.0",
+    "quantization_provenance": "Unsloth third-party quantization with declared google/gemma-4-E2B-it base and Apache-2.0. Exact published quant revision/hash pinned; actual pinned publisher config confirms gemma4 architecture; declared official base, no claimed conversion source commit. Pinned publisher E2B card explicitly says remove <|think|> token to disable thinking; actual embedded template is checked before any request. Verify actual native template no thought triggers; raw reasoning-format none prevents hidden extraction. Text-only; no mmproj.",
+    "runner_repo": "https://github.com/ggml-org/llama.cpp",
+    "runner_tag": "b11600",
+    "runner_commit": "ace20f679e30a39c09a7b17bec14199855469633",
+    "runner_archive_sha256": "a5ce0dfd864e2acad5922e0d508fe56aaa18298e79327f511efa93b16dcbfbcc",
+    "runner_binary_sha256": "cb761b179283207cab29b6f5f2b13b52098d06085dbe44abc9f3a17207e7a87e",
+    "runner_version": "version: 0.6.0-dev (build 11600, commit ace20f679)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
+    "source_repo": "https://github.com/Synsphere/Potbot",
+    "source_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+    "args": [
+      "/workspace/scratch/e39a03e8d077/potbot-cloud-gemma4-e2b/runtime/llama-b11600/llama-server",
+      "-m",
+      "/workspace/scratch/e39a03e8d077/potbot-cloud-gemma4-e2b/model/model.gguf",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "18983",
+      "--no-webui",
+      "--no-ui-mcp-proxy",
+      "-ngl",
+      "0",
+      "-t",
+      "2",
+      "-tb",
+      "2",
+      "-np",
+      "1",
+      "-c",
+      "1024",
+      "--batch-size",
+      "128",
+      "--ubatch-size",
+      "64",
+      "--load-mode",
+      "none",
+      "--lazy-mode",
+      "off",
+      "--reasoning",
+      "off",
+      "--chat-template-kwargs",
+      "{\"enable_thinking\":false}",
+      "--reasoning-format",
+      "none"
+    ],
+    "decoding": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "seed": 1228,
+      "max_tokens": 128,
+      "stream": false,
+      "response_format": {
+        "type": "json_object"
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "suite": "narrative_order",
+    "tier": "all",
+    "split": "screen",
+    "scope": "Actual v4 authored narrative order across all tiers; exact complete label permutation and explicit precedence checker, no gold order in prompt; JSON object grammar only; development, no qualification."
+  },
+  "planned": 9,
+  "scored": 9,
+  "correct": 7,
+  "wrong": 2,
+  "per_tier": {
+    "simple": {
+      "correct": 3
+    },
+    "standard": {
+      "meaning_changed": 1,
+      "correct": 2
+    },
+    "complex": {
+      "correct": 2,
+      "meaning_changed": 1
+    }
+  },
+  "finish_reasons": {
+    "stop": 9
+  },
+  "predispatch_first_attempt": {
+    "server_launched": false,
+    "intent_count": 0,
+    "terminal_count": 0,
+    "available_kib": 9320680,
+    "required_kib": 9332326
+  },
+  "fresh_start_cold_kib": 9455172,
+  "fresh_start_resident": {
+    "pid": 12,
+    "VmRSS_kib": 3391916,
+    "RssAnon_kib": 3376920,
+    "RssFile_kib": 14996,
+    "VmSwap_kib": 0,
+    "available_kib": 6053572,
+    "required_reserve_kib": 3145728,
+    "minimum_rss_kib": 2882227,
+    "minimum_anon_kib": 2730531
+  },
+  "token_guard": {
+    "min": 102,
+    "max": 139,
+    "passed": 9,
+    "context": 1024,
+    "output": 128,
+    "reserve": 32
+  },
+  "archives": [
+    {
+      "file": "narrative-order-screen-evidence.zip",
+      "sha256": "780cb67b4417e2dc5f91b43274c38788224c292d9288b9c4e422d148650429e1",
+      "bytes": 46017
+    },
+    {
+      "file": "gemma4-e2b-narrative-predispatch-cold-guard.zip",
+      "sha256": "1ae24c59a457b54236f11633fbfef088205bd8af81238c74ac92800d477c92e8",
+      "bytes": 20642
+    }
+  ]
+}

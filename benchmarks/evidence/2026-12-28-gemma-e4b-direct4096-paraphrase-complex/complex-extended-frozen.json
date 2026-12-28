@@ -1,0 +1,2666 @@
+[
+  {
+    "packet": {
+      "identity": "da54cc75d2ab88e615c24afe4f41c5dffe83b2a8b75713a6cfd1855de2c425b4",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada will open the cabinet only if Fern returns the kettle."
+    },
+    "reference": {
+      "case_id": "complex-06-gen",
+      "category": "conditional",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "If Fern returns the kettle, Ada will open the cabinet.",
+        "Ada will open the cabinet whether or not Fern returns the kettle.",
+        "Fern will open the cabinet only if Ada returns the kettle."
+      ],
+      "positives": [
+        "Fern returning the kettle is necessary for Ada to open the cabinet.",
+        "Unless Fern returns the kettle, Ada will not open the cabinet.",
+        "Ada will not open the cabinet without Fern returning the kettle."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada will open the cabinet only if Fern returns the kettle.",
+      "source": "Ada will open the cabinet only if Fern returns the kettle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "0c393cfc77654b26c3b385da40c07a8acccce71326c0599461723bc4e0c831f0",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada will open the cabinet only if Fern returns the kettle.\nA: Ada will open the cabinet whether or not Fern returns the kettle.\nB: Fern will open the cabinet only if Ada returns the kettle.\nC: Fern returning the kettle is necessary for Ada to open the cabinet.\nD: If Fern returns the kettle, Ada will open the cabinet."
+    },
+    "reference": {
+      "case_id": "complex-06-rec",
+      "category": "conditional",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "If Fern returns the kettle, Ada will open the cabinet.",
+        "Ada will open the cabinet whether or not Fern returns the kettle.",
+        "Fern will open the cabinet only if Ada returns the kettle."
+      ],
+      "positives": [
+        "Fern returning the kettle is necessary for Ada to open the cabinet.",
+        "Unless Fern returns the kettle, Ada will not open the cabinet.",
+        "Ada will not open the cabinet without Fern returning the kettle."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada will open the cabinet only if Fern returns the kettle.\nA: Ada will open the cabinet whether or not Fern returns the kettle.\nB: Fern will open the cabinet only if Ada returns the kettle.\nC: Fern returning the kettle is necessary for Ada to open the cabinet.\nD: If Fern returns the kettle, Ada will open the cabinet.",
+      "source": "Ada will open the cabinet only if Fern returns the kettle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "97f753e63d493747529e3c9760dd1794aaff4ab1c0a9fa244c94866cefc5b5fc",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan reported that Gwen might have lost the compass."
+    },
+    "reference": {
+      "case_id": "complex-07-gen",
+      "category": "attribution",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Gwen definitely lost the compass.",
+        "Gwen reported that Evan might have lost the compass.",
+        "Evan reported that Gwen had definitely lost the compass."
+      ],
+      "positives": [
+        "According to Evan, Gwen may have lost the compass.",
+        "Evan said it was possible that Gwen had lost the compass.",
+        "Evan stated that Gwen could have lost the compass."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan reported that Gwen might have lost the compass.",
+      "source": "Evan reported that Gwen might have lost the compass."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "5f1c911485018a45f1699b32290545d9ebe2c6ce733895c6b9342dfd9788e02a",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan reported that Gwen might have lost the compass.\nA: Evan reported that Gwen had definitely lost the compass.\nB: Evan said it was possible that Gwen had lost the compass.\nC: Gwen definitely lost the compass.\nD: Gwen reported that Evan might have lost the compass."
+    },
+    "reference": {
+      "case_id": "complex-07-rec",
+      "category": "attribution",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Gwen definitely lost the compass.",
+        "Gwen reported that Evan might have lost the compass.",
+        "Evan reported that Gwen had definitely lost the compass."
+      ],
+      "positives": [
+        "According to Evan, Gwen may have lost the compass.",
+        "Evan said it was possible that Gwen had lost the compass.",
+        "Evan stated that Gwen could have lost the compass."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan reported that Gwen might have lost the compass.\nA: Evan reported that Gwen had definitely lost the compass.\nB: Evan said it was possible that Gwen had lost the compass.\nC: Gwen definitely lost the compass.\nD: Gwen reported that Evan might have lost the compass.",
+      "source": "Evan reported that Gwen might have lost the compass."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "80a9ea6e86fc136ac7450e80b3d339ec0d50ff78574198387b3dd4620df17e8d",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 2 crates except the blue one were inspected by Gwen."
+    },
+    "reference": {
+      "case_id": "complex-08-gen",
+      "category": "scope_exception",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Gwen inspected all 2 crates.",
+        "Gwen inspected only the blue crate.",
+        "Dara inspected all 2 crates except the blue one."
+      ],
+      "positives": [
+        "Gwen inspected every one of the 2 crates other than the blue crate.",
+        "Of the 2 crates, Gwen inspected all but the blue one.",
+        "The blue crate was the only one of the 2 crates not inspected by Gwen."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 2 crates except the blue one were inspected by Gwen.",
+      "source": "All 2 crates except the blue one were inspected by Gwen."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "b4ee3a856c7967d386382628022db9c3a141e35ad9418e93041fdd1fdf73b472",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 2 crates except the blue one were inspected by Gwen.\nA: The blue crate was the only one of the 2 crates not inspected by Gwen.\nB: Gwen inspected all 2 crates.\nC: Gwen inspected only the blue crate.\nD: Dara inspected all 2 crates except the blue one."
+    },
+    "reference": {
+      "case_id": "complex-08-rec",
+      "category": "scope_exception",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Gwen inspected all 2 crates.",
+        "Gwen inspected only the blue crate.",
+        "Dara inspected all 2 crates except the blue one."
+      ],
+      "positives": [
+        "Gwen inspected every one of the 2 crates other than the blue crate.",
+        "Of the 2 crates, Gwen inspected all but the blue one.",
+        "The blue crate was the only one of the 2 crates not inspected by Gwen."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 2 crates except the blue one were inspected by Gwen.\nA: The blue crate was the only one of the 2 crates not inspected by Gwen.\nB: Gwen inspected all 2 crates.\nC: Gwen inspected only the blue crate.\nD: Dara inspected all 2 crates except the blue one.",
+      "source": "All 2 crates except the blue one were inspected by Gwen."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "2823bac57e84f080ea046dbdd3e0002936d8dbed703d745611cc234f4340c222",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora will open the cabinet only if Fern returns the bicycle."
+    },
+    "reference": {
+      "case_id": "complex-09-gen",
+      "category": "conditional",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "If Fern returns the bicycle, Cora will open the cabinet.",
+        "Cora will open the cabinet whether or not Fern returns the bicycle.",
+        "Fern will open the cabinet only if Cora returns the bicycle."
+      ],
+      "positives": [
+        "Fern returning the bicycle is necessary for Cora to open the cabinet.",
+        "Unless Fern returns the bicycle, Cora will not open the cabinet.",
+        "Cora will not open the cabinet without Fern returning the bicycle."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora will open the cabinet only if Fern returns the bicycle.",
+      "source": "Cora will open the cabinet only if Fern returns the bicycle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "dc54fa778401e532aff8ea11c3f7fcc66d8d7b0587a92cee15df1d7f2b9507d2",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora will open the cabinet only if Fern returns the bicycle.\nA: If Fern returns the bicycle, Cora will open the cabinet.\nB: Cora will open the cabinet whether or not Fern returns the bicycle.\nC: Fern will open the cabinet only if Cora returns the bicycle.\nD: Fern returning the bicycle is necessary for Cora to open the cabinet."
+    },
+    "reference": {
+      "case_id": "complex-09-rec",
+      "category": "conditional",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "If Fern returns the bicycle, Cora will open the cabinet.",
+        "Cora will open the cabinet whether or not Fern returns the bicycle.",
+        "Fern will open the cabinet only if Cora returns the bicycle."
+      ],
+      "positives": [
+        "Fern returning the bicycle is necessary for Cora to open the cabinet.",
+        "Unless Fern returns the bicycle, Cora will not open the cabinet.",
+        "Cora will not open the cabinet without Fern returning the bicycle."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora will open the cabinet only if Fern returns the bicycle.\nA: If Fern returns the bicycle, Cora will open the cabinet.\nB: Cora will open the cabinet whether or not Fern returns the bicycle.\nC: Fern will open the cabinet only if Cora returns the bicycle.\nD: Fern returning the bicycle is necessary for Cora to open the cabinet.",
+      "source": "Cora will open the cabinet only if Fern returns the bicycle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "b66050ebf73f29a9dfac6f51b51900565ea76e23b01a98252e00adf012edac93",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara reported that Basil might have lost the violin."
+    },
+    "reference": {
+      "case_id": "complex-10-gen",
+      "category": "attribution",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Basil definitely lost the violin.",
+        "Basil reported that Dara might have lost the violin.",
+        "Dara reported that Basil had definitely lost the violin."
+      ],
+      "positives": [
+        "According to Dara, Basil may have lost the violin.",
+        "Dara said it was possible that Basil had lost the violin.",
+        "Dara stated that Basil could have lost the violin."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara reported that Basil might have lost the violin.",
+      "source": "Dara reported that Basil might have lost the violin."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "9bcaa991833b2f72ca0b3d4e9f4c9ddccca8e2745351ee8472d7624a01b38fbc",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara reported that Basil might have lost the violin.\nA: Basil reported that Dara might have lost the violin.\nB: Dara reported that Basil had definitely lost the violin.\nC: Dara said it was possible that Basil had lost the violin.\nD: Basil definitely lost the violin."
+    },
+    "reference": {
+      "case_id": "complex-10-rec",
+      "category": "attribution",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Basil definitely lost the violin.",
+        "Basil reported that Dara might have lost the violin.",
+        "Dara reported that Basil had definitely lost the violin."
+      ],
+      "positives": [
+        "According to Dara, Basil may have lost the violin.",
+        "Dara said it was possible that Basil had lost the violin.",
+        "Dara stated that Basil could have lost the violin."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara reported that Basil might have lost the violin.\nA: Basil reported that Dara might have lost the violin.\nB: Dara reported that Basil had definitely lost the violin.\nC: Dara said it was possible that Basil had lost the violin.\nD: Basil definitely lost the violin.",
+      "source": "Dara reported that Basil might have lost the violin."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "cd0c3bbf83ec22717eabd47a91397dcf306b04dfde50fdd0cfa190f353ba86f0",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 4 crates except the blue one were inspected by Basil."
+    },
+    "reference": {
+      "case_id": "complex-11-gen",
+      "category": "scope_exception",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Basil inspected all 4 crates.",
+        "Basil inspected only the blue crate.",
+        "Gwen inspected all 4 crates except the blue one."
+      ],
+      "positives": [
+        "Basil inspected every one of the 4 crates other than the blue crate.",
+        "Of the 4 crates, Basil inspected all but the blue one.",
+        "The blue crate was the only one of the 4 crates not inspected by Basil."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 4 crates except the blue one were inspected by Basil.",
+      "source": "All 4 crates except the blue one were inspected by Basil."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "247a2bf682ccd8674977456b886bd8847c4c33b614a36715f67506f1c0aa5d8b",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 4 crates except the blue one were inspected by Basil.\nA: Gwen inspected all 4 crates except the blue one.\nB: The blue crate was the only one of the 4 crates not inspected by Basil.\nC: Basil inspected all 4 crates.\nD: Basil inspected only the blue crate."
+    },
+    "reference": {
+      "case_id": "complex-11-rec",
+      "category": "scope_exception",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Basil inspected all 4 crates.",
+        "Basil inspected only the blue crate.",
+        "Gwen inspected all 4 crates except the blue one."
+      ],
+      "positives": [
+        "Basil inspected every one of the 4 crates other than the blue crate.",
+        "Of the 4 crates, Basil inspected all but the blue one.",
+        "The blue crate was the only one of the 4 crates not inspected by Basil."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 4 crates except the blue one were inspected by Basil.\nA: Gwen inspected all 4 crates except the blue one.\nB: The blue crate was the only one of the 4 crates not inspected by Basil.\nC: Basil inspected all 4 crates.\nD: Basil inspected only the blue crate.",
+      "source": "All 4 crates except the blue one were inspected by Basil."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "d4f7f17ddb6dee063d66aeee730b1d2b40725657baa06e624b48387c32efbd91",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora will open the cabinet only if Dara returns the clock."
+    },
+    "reference": {
+      "case_id": "complex-12-gen",
+      "category": "conditional",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "If Dara returns the clock, Cora will open the cabinet.",
+        "Cora will open the cabinet whether or not Dara returns the clock.",
+        "Dara will open the cabinet only if Cora returns the clock."
+      ],
+      "positives": [
+        "Dara returning the clock is necessary for Cora to open the cabinet.",
+        "Unless Dara returns the clock, Cora will not open the cabinet.",
+        "Cora will not open the cabinet without Dara returning the clock."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora will open the cabinet only if Dara returns the clock.",
+      "source": "Cora will open the cabinet only if Dara returns the clock."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "f7a6fe3ddc80ed81f6c2694e9a3cbdb6b0a486428d52b12d7999b730d3bcbb57",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora will open the cabinet only if Dara returns the clock.\nA: Dara returning the clock is necessary for Cora to open the cabinet.\nB: If Dara returns the clock, Cora will open the cabinet.\nC: Cora will open the cabinet whether or not Dara returns the clock.\nD: Dara will open the cabinet only if Cora returns the clock."
+    },
+    "reference": {
+      "case_id": "complex-12-rec",
+      "category": "conditional",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "If Dara returns the clock, Cora will open the cabinet.",
+        "Cora will open the cabinet whether or not Dara returns the clock.",
+        "Dara will open the cabinet only if Cora returns the clock."
+      ],
+      "positives": [
+        "Dara returning the clock is necessary for Cora to open the cabinet.",
+        "Unless Dara returns the clock, Cora will not open the cabinet.",
+        "Cora will not open the cabinet without Dara returning the clock."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora will open the cabinet only if Dara returns the clock.\nA: Dara returning the clock is necessary for Cora to open the cabinet.\nB: If Dara returns the clock, Cora will open the cabinet.\nC: Cora will open the cabinet whether or not Dara returns the clock.\nD: Dara will open the cabinet only if Cora returns the clock.",
+      "source": "Cora will open the cabinet only if Dara returns the clock."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "d5663017c669c6b8e7511dc2ba9e322589d4b7c2ad012cec4ed5d99f3ecd95ae",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara reported that Ada might have lost the compass."
+    },
+    "reference": {
+      "case_id": "complex-13-gen",
+      "category": "attribution",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Ada definitely lost the compass.",
+        "Ada reported that Dara might have lost the compass.",
+        "Dara reported that Ada had definitely lost the compass."
+      ],
+      "positives": [
+        "According to Dara, Ada may have lost the compass.",
+        "Dara said it was possible that Ada had lost the compass.",
+        "Dara stated that Ada could have lost the compass."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara reported that Ada might have lost the compass.",
+      "source": "Dara reported that Ada might have lost the compass."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "c8879d13dd0307d9a9bf0169e086fda23e26a89e1fb7b8c271ca14d6f8af9af3",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara reported that Ada might have lost the compass.\nA: Ada definitely lost the compass.\nB: Ada reported that Dara might have lost the compass.\nC: Dara reported that Ada had definitely lost the compass.\nD: Dara said it was possible that Ada had lost the compass."
+    },
+    "reference": {
+      "case_id": "complex-13-rec",
+      "category": "attribution",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Ada definitely lost the compass.",
+        "Ada reported that Dara might have lost the compass.",
+        "Dara reported that Ada had definitely lost the compass."
+      ],
+      "positives": [
+        "According to Dara, Ada may have lost the compass.",
+        "Dara said it was possible that Ada had lost the compass.",
+        "Dara stated that Ada could have lost the compass."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara reported that Ada might have lost the compass.\nA: Ada definitely lost the compass.\nB: Ada reported that Dara might have lost the compass.\nC: Dara reported that Ada had definitely lost the compass.\nD: Dara said it was possible that Ada had lost the compass.",
+      "source": "Dara reported that Ada might have lost the compass."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "726aa6ed36cbf88ec13802cb21ecda766322693f5b6179a4ed7c070b5e6ed3ad",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 9 crates except the blue one were inspected by Hugo."
+    },
+    "reference": {
+      "case_id": "complex-14-gen",
+      "category": "scope_exception",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Hugo inspected all 9 crates.",
+        "Hugo inspected only the blue crate.",
+        "Cora inspected all 9 crates except the blue one."
+      ],
+      "positives": [
+        "Hugo inspected every one of the 9 crates other than the blue crate.",
+        "Of the 9 crates, Hugo inspected all but the blue one.",
+        "The blue crate was the only one of the 9 crates not inspected by Hugo."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 9 crates except the blue one were inspected by Hugo.",
+      "source": "All 9 crates except the blue one were inspected by Hugo."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "c943307f0af790e2b24fc03db08c07560f78937ca566860a1fdc55e937a98bfc",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 9 crates except the blue one were inspected by Hugo.\nA: Hugo inspected only the blue crate.\nB: Cora inspected all 9 crates except the blue one.\nC: The blue crate was the only one of the 9 crates not inspected by Hugo.\nD: Hugo inspected all 9 crates."
+    },
+    "reference": {
+      "case_id": "complex-14-rec",
+      "category": "scope_exception",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Hugo inspected all 9 crates.",
+        "Hugo inspected only the blue crate.",
+        "Cora inspected all 9 crates except the blue one."
+      ],
+      "positives": [
+        "Hugo inspected every one of the 9 crates other than the blue crate.",
+        "Of the 9 crates, Hugo inspected all but the blue one.",
+        "The blue crate was the only one of the 9 crates not inspected by Hugo."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 9 crates except the blue one were inspected by Hugo.\nA: Hugo inspected only the blue crate.\nB: Cora inspected all 9 crates except the blue one.\nC: The blue crate was the only one of the 9 crates not inspected by Hugo.\nD: Hugo inspected all 9 crates.",
+      "source": "All 9 crates except the blue one were inspected by Hugo."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "a09af704b95b710bbeb496db0b9c44bc84ef854b1ed8883962f1b7121e351be8",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo will open the cabinet only if Ada returns the lantern."
+    },
+    "reference": {
+      "case_id": "complex-15-gen",
+      "category": "conditional",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "If Ada returns the lantern, Hugo will open the cabinet.",
+        "Hugo will open the cabinet whether or not Ada returns the lantern.",
+        "Ada will open the cabinet only if Hugo returns the lantern."
+      ],
+      "positives": [
+        "Ada returning the lantern is necessary for Hugo to open the cabinet.",
+        "Unless Ada returns the lantern, Hugo will not open the cabinet.",
+        "Hugo will not open the cabinet without Ada returning the lantern."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo will open the cabinet only if Ada returns the lantern.",
+      "source": "Hugo will open the cabinet only if Ada returns the lantern."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "d566ea69350901476eb9dfa960f22bdf58fbea1d077ca000ceb2bc9e4808b86a",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo will open the cabinet only if Ada returns the lantern.\nA: Ada will open the cabinet only if Hugo returns the lantern.\nB: Ada returning the lantern is necessary for Hugo to open the cabinet.\nC: If Ada returns the lantern, Hugo will open the cabinet.\nD: Hugo will open the cabinet whether or not Ada returns the lantern."
+    },
+    "reference": {
+      "case_id": "complex-15-rec",
+      "category": "conditional",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "If Ada returns the lantern, Hugo will open the cabinet.",
+        "Hugo will open the cabinet whether or not Ada returns the lantern.",
+        "Ada will open the cabinet only if Hugo returns the lantern."
+      ],
+      "positives": [
+        "Ada returning the lantern is necessary for Hugo to open the cabinet.",
+        "Unless Ada returns the lantern, Hugo will not open the cabinet.",
+        "Hugo will not open the cabinet without Ada returning the lantern."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo will open the cabinet only if Ada returns the lantern.\nA: Ada will open the cabinet only if Hugo returns the lantern.\nB: Ada returning the lantern is necessary for Hugo to open the cabinet.\nC: If Ada returns the lantern, Hugo will open the cabinet.\nD: Hugo will open the cabinet whether or not Ada returns the lantern.",
+      "source": "Hugo will open the cabinet only if Ada returns the lantern."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "1842aeba6f02e1b92c4d260765891cc43249c2b5eb3b3795da15e1aaa67ac37f",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan reported that Dara might have lost the compass."
+    },
+    "reference": {
+      "case_id": "complex-16-gen",
+      "category": "attribution",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Dara definitely lost the compass.",
+        "Dara reported that Evan might have lost the compass.",
+        "Evan reported that Dara had definitely lost the compass."
+      ],
+      "positives": [
+        "According to Evan, Dara may have lost the compass.",
+        "Evan said it was possible that Dara had lost the compass.",
+        "Evan stated that Dara could have lost the compass."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan reported that Dara might have lost the compass.",
+      "source": "Evan reported that Dara might have lost the compass."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "ad659bb15d7cbbeb3dc90b7bcc843114b6c1eba586bf73ad1393b5e00c79ad00",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan reported that Dara might have lost the compass.\nA: Evan said it was possible that Dara had lost the compass.\nB: Dara definitely lost the compass.\nC: Dara reported that Evan might have lost the compass.\nD: Evan reported that Dara had definitely lost the compass."
+    },
+    "reference": {
+      "case_id": "complex-16-rec",
+      "category": "attribution",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Dara definitely lost the compass.",
+        "Dara reported that Evan might have lost the compass.",
+        "Evan reported that Dara had definitely lost the compass."
+      ],
+      "positives": [
+        "According to Evan, Dara may have lost the compass.",
+        "Evan said it was possible that Dara had lost the compass.",
+        "Evan stated that Dara could have lost the compass."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan reported that Dara might have lost the compass.\nA: Evan said it was possible that Dara had lost the compass.\nB: Dara definitely lost the compass.\nC: Dara reported that Evan might have lost the compass.\nD: Evan reported that Dara had definitely lost the compass.",
+      "source": "Evan reported that Dara might have lost the compass."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "2f5f8627449f952281b627b424c5ac2c53fc7c23034e6f02c253dc6d048f64fa",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 3 crates except the blue one were inspected by Hugo."
+    },
+    "reference": {
+      "case_id": "complex-17-gen",
+      "category": "scope_exception",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Hugo inspected all 3 crates.",
+        "Hugo inspected only the blue crate.",
+        "Fern inspected all 3 crates except the blue one."
+      ],
+      "positives": [
+        "Hugo inspected every one of the 3 crates other than the blue crate.",
+        "Of the 3 crates, Hugo inspected all but the blue one.",
+        "The blue crate was the only one of the 3 crates not inspected by Hugo."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 3 crates except the blue one were inspected by Hugo.",
+      "source": "All 3 crates except the blue one were inspected by Hugo."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "d2bd60d4e698e39269f494b230e9dfbf686fce5d6add3cb435454cca12a26ac3",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 3 crates except the blue one were inspected by Hugo.\nA: Hugo inspected all 3 crates.\nB: Hugo inspected only the blue crate.\nC: Fern inspected all 3 crates except the blue one.\nD: The blue crate was the only one of the 3 crates not inspected by Hugo."
+    },
+    "reference": {
+      "case_id": "complex-17-rec",
+      "category": "scope_exception",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Hugo inspected all 3 crates.",
+        "Hugo inspected only the blue crate.",
+        "Fern inspected all 3 crates except the blue one."
+      ],
+      "positives": [
+        "Hugo inspected every one of the 3 crates other than the blue crate.",
+        "Of the 3 crates, Hugo inspected all but the blue one.",
+        "The blue crate was the only one of the 3 crates not inspected by Hugo."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 3 crates except the blue one were inspected by Hugo.\nA: Hugo inspected all 3 crates.\nB: Hugo inspected only the blue crate.\nC: Fern inspected all 3 crates except the blue one.\nD: The blue crate was the only one of the 3 crates not inspected by Hugo.",
+      "source": "All 3 crates except the blue one were inspected by Hugo."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "1bb25c568a5e0ca57e7d74c5fd34c4ac08dd0a8fe3c1b2506e74f2ac161500fb",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo will open the cabinet only if Cora returns the lantern."
+    },
+    "reference": {
+      "case_id": "complex-18-gen",
+      "category": "conditional",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "If Cora returns the lantern, Hugo will open the cabinet.",
+        "Hugo will open the cabinet whether or not Cora returns the lantern.",
+        "Cora will open the cabinet only if Hugo returns the lantern."
+      ],
+      "positives": [
+        "Cora returning the lantern is necessary for Hugo to open the cabinet.",
+        "Unless Cora returns the lantern, Hugo will not open the cabinet.",
+        "Hugo will not open the cabinet without Cora returning the lantern."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo will open the cabinet only if Cora returns the lantern.",
+      "source": "Hugo will open the cabinet only if Cora returns the lantern."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "d6074daf3599335d6bd9fe857b22f662f125a670841378df9fba57b0f243fcc7",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo will open the cabinet only if Cora returns the lantern.\nA: Hugo will open the cabinet whether or not Cora returns the lantern.\nB: Cora will open the cabinet only if Hugo returns the lantern.\nC: Cora returning the lantern is necessary for Hugo to open the cabinet.\nD: If Cora returns the lantern, Hugo will open the cabinet."
+    },
+    "reference": {
+      "case_id": "complex-18-rec",
+      "category": "conditional",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "If Cora returns the lantern, Hugo will open the cabinet.",
+        "Hugo will open the cabinet whether or not Cora returns the lantern.",
+        "Cora will open the cabinet only if Hugo returns the lantern."
+      ],
+      "positives": [
+        "Cora returning the lantern is necessary for Hugo to open the cabinet.",
+        "Unless Cora returns the lantern, Hugo will not open the cabinet.",
+        "Hugo will not open the cabinet without Cora returning the lantern."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo will open the cabinet only if Cora returns the lantern.\nA: Hugo will open the cabinet whether or not Cora returns the lantern.\nB: Cora will open the cabinet only if Hugo returns the lantern.\nC: Cora returning the lantern is necessary for Hugo to open the cabinet.\nD: If Cora returns the lantern, Hugo will open the cabinet.",
+      "source": "Hugo will open the cabinet only if Cora returns the lantern."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "4226d4172928882f236d95763027a634b173660df3c6ba427b3dd59f75fc5c5e",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora reported that Dara might have lost the bicycle."
+    },
+    "reference": {
+      "case_id": "complex-19-gen",
+      "category": "attribution",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Dara definitely lost the bicycle.",
+        "Dara reported that Cora might have lost the bicycle.",
+        "Cora reported that Dara had definitely lost the bicycle."
+      ],
+      "positives": [
+        "According to Cora, Dara may have lost the bicycle.",
+        "Cora said it was possible that Dara had lost the bicycle.",
+        "Cora stated that Dara could have lost the bicycle."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora reported that Dara might have lost the bicycle.",
+      "source": "Cora reported that Dara might have lost the bicycle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "457d87539f2c2ae24d93a2108bb17c4664b5025913f0df64473dd3c23b7acab4",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora reported that Dara might have lost the bicycle.\nA: Cora reported that Dara had definitely lost the bicycle.\nB: Cora said it was possible that Dara had lost the bicycle.\nC: Dara definitely lost the bicycle.\nD: Dara reported that Cora might have lost the bicycle."
+    },
+    "reference": {
+      "case_id": "complex-19-rec",
+      "category": "attribution",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Dara definitely lost the bicycle.",
+        "Dara reported that Cora might have lost the bicycle.",
+        "Cora reported that Dara had definitely lost the bicycle."
+      ],
+      "positives": [
+        "According to Cora, Dara may have lost the bicycle.",
+        "Cora said it was possible that Dara had lost the bicycle.",
+        "Cora stated that Dara could have lost the bicycle."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora reported that Dara might have lost the bicycle.\nA: Cora reported that Dara had definitely lost the bicycle.\nB: Cora said it was possible that Dara had lost the bicycle.\nC: Dara definitely lost the bicycle.\nD: Dara reported that Cora might have lost the bicycle.",
+      "source": "Cora reported that Dara might have lost the bicycle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "fab1c29be4617beacc472bf51ffdd05550cc66d30ce5edd8ce309a570f9e3950",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 9 crates except the blue one were inspected by Basil."
+    },
+    "reference": {
+      "case_id": "complex-20-gen",
+      "category": "scope_exception",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Basil inspected all 9 crates.",
+        "Basil inspected only the blue crate.",
+        "Cora inspected all 9 crates except the blue one."
+      ],
+      "positives": [
+        "Basil inspected every one of the 9 crates other than the blue crate.",
+        "Of the 9 crates, Basil inspected all but the blue one.",
+        "The blue crate was the only one of the 9 crates not inspected by Basil."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 9 crates except the blue one were inspected by Basil.",
+      "source": "All 9 crates except the blue one were inspected by Basil."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "2f7ecdee38c6cfb52ca355392b313f5b3a7ca49c497a4c8475166e21dd16645b",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 9 crates except the blue one were inspected by Basil.\nA: The blue crate was the only one of the 9 crates not inspected by Basil.\nB: Basil inspected all 9 crates.\nC: Basil inspected only the blue crate.\nD: Cora inspected all 9 crates except the blue one."
+    },
+    "reference": {
+      "case_id": "complex-20-rec",
+      "category": "scope_exception",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Basil inspected all 9 crates.",
+        "Basil inspected only the blue crate.",
+        "Cora inspected all 9 crates except the blue one."
+      ],
+      "positives": [
+        "Basil inspected every one of the 9 crates other than the blue crate.",
+        "Of the 9 crates, Basil inspected all but the blue one.",
+        "The blue crate was the only one of the 9 crates not inspected by Basil."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 9 crates except the blue one were inspected by Basil.\nA: The blue crate was the only one of the 9 crates not inspected by Basil.\nB: Basil inspected all 9 crates.\nC: Basil inspected only the blue crate.\nD: Cora inspected all 9 crates except the blue one.",
+      "source": "All 9 crates except the blue one were inspected by Basil."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "bf1c15d451a3d28f3883dfba45ea3042e49fa242027c2b1e9bc09c8d6db4f1ae",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada will open the cabinet only if Basil returns the violin."
+    },
+    "reference": {
+      "case_id": "complex-21-gen",
+      "category": "conditional",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "If Basil returns the violin, Ada will open the cabinet.",
+        "Ada will open the cabinet whether or not Basil returns the violin.",
+        "Basil will open the cabinet only if Ada returns the violin."
+      ],
+      "positives": [
+        "Basil returning the violin is necessary for Ada to open the cabinet.",
+        "Unless Basil returns the violin, Ada will not open the cabinet.",
+        "Ada will not open the cabinet without Basil returning the violin."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada will open the cabinet only if Basil returns the violin.",
+      "source": "Ada will open the cabinet only if Basil returns the violin."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "0b189f53f42188054026af8ab3cdc098b1d22f1c09fd47e6d993baf64c120996",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada will open the cabinet only if Basil returns the violin.\nA: If Basil returns the violin, Ada will open the cabinet.\nB: Ada will open the cabinet whether or not Basil returns the violin.\nC: Basil will open the cabinet only if Ada returns the violin.\nD: Basil returning the violin is necessary for Ada to open the cabinet."
+    },
+    "reference": {
+      "case_id": "complex-21-rec",
+      "category": "conditional",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "If Basil returns the violin, Ada will open the cabinet.",
+        "Ada will open the cabinet whether or not Basil returns the violin.",
+        "Basil will open the cabinet only if Ada returns the violin."
+      ],
+      "positives": [
+        "Basil returning the violin is necessary for Ada to open the cabinet.",
+        "Unless Basil returns the violin, Ada will not open the cabinet.",
+        "Ada will not open the cabinet without Basil returning the violin."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada will open the cabinet only if Basil returns the violin.\nA: If Basil returns the violin, Ada will open the cabinet.\nB: Ada will open the cabinet whether or not Basil returns the violin.\nC: Basil will open the cabinet only if Ada returns the violin.\nD: Basil returning the violin is necessary for Ada to open the cabinet.",
+      "source": "Ada will open the cabinet only if Basil returns the violin."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "507f1b257c93060b225b0ccf71630253cfd5763df21f42297cf622dc646780e9",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan reported that Fern might have lost the clock."
+    },
+    "reference": {
+      "case_id": "complex-22-gen",
+      "category": "attribution",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Fern definitely lost the clock.",
+        "Fern reported that Evan might have lost the clock.",
+        "Evan reported that Fern had definitely lost the clock."
+      ],
+      "positives": [
+        "According to Evan, Fern may have lost the clock.",
+        "Evan said it was possible that Fern had lost the clock.",
+        "Evan stated that Fern could have lost the clock."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan reported that Fern might have lost the clock.",
+      "source": "Evan reported that Fern might have lost the clock."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "59efead0ef6ab8912fcb6533bf3f9d610f661287f0a95726801a580d21215db6",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan reported that Fern might have lost the clock.\nA: Fern reported that Evan might have lost the clock.\nB: Evan reported that Fern had definitely lost the clock.\nC: Evan said it was possible that Fern had lost the clock.\nD: Fern definitely lost the clock."
+    },
+    "reference": {
+      "case_id": "complex-22-rec",
+      "category": "attribution",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Fern definitely lost the clock.",
+        "Fern reported that Evan might have lost the clock.",
+        "Evan reported that Fern had definitely lost the clock."
+      ],
+      "positives": [
+        "According to Evan, Fern may have lost the clock.",
+        "Evan said it was possible that Fern had lost the clock.",
+        "Evan stated that Fern could have lost the clock."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan reported that Fern might have lost the clock.\nA: Fern reported that Evan might have lost the clock.\nB: Evan reported that Fern had definitely lost the clock.\nC: Evan said it was possible that Fern had lost the clock.\nD: Fern definitely lost the clock.",
+      "source": "Evan reported that Fern might have lost the clock."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "c0ac8d620ed1af0cd0f390fc8d5db767752937bce8ae67f67d394946939781ea",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 2 crates except the blue one were inspected by Hugo."
+    },
+    "reference": {
+      "case_id": "complex-23-gen",
+      "category": "scope_exception",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Hugo inspected all 2 crates.",
+        "Hugo inspected only the blue crate.",
+        "Dara inspected all 2 crates except the blue one."
+      ],
+      "positives": [
+        "Hugo inspected every one of the 2 crates other than the blue crate.",
+        "Of the 2 crates, Hugo inspected all but the blue one.",
+        "The blue crate was the only one of the 2 crates not inspected by Hugo."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 2 crates except the blue one were inspected by Hugo.",
+      "source": "All 2 crates except the blue one were inspected by Hugo."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "a48477d61968bd2522482078fb3d37a6167bfaa2c85c06fc4e425b62b16ce06b",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 2 crates except the blue one were inspected by Hugo.\nA: Dara inspected all 2 crates except the blue one.\nB: The blue crate was the only one of the 2 crates not inspected by Hugo.\nC: Hugo inspected all 2 crates.\nD: Hugo inspected only the blue crate."
+    },
+    "reference": {
+      "case_id": "complex-23-rec",
+      "category": "scope_exception",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Hugo inspected all 2 crates.",
+        "Hugo inspected only the blue crate.",
+        "Dara inspected all 2 crates except the blue one."
+      ],
+      "positives": [
+        "Hugo inspected every one of the 2 crates other than the blue crate.",
+        "Of the 2 crates, Hugo inspected all but the blue one.",
+        "The blue crate was the only one of the 2 crates not inspected by Hugo."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 2 crates except the blue one were inspected by Hugo.\nA: Dara inspected all 2 crates except the blue one.\nB: The blue crate was the only one of the 2 crates not inspected by Hugo.\nC: Hugo inspected all 2 crates.\nD: Hugo inspected only the blue crate.",
+      "source": "All 2 crates except the blue one were inspected by Hugo."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "d3097c0616f345eb89610741f10a945244ac3e8b8991c3af4251b60218bc7a8d",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara will open the cabinet only if Evan returns the radio."
+    },
+    "reference": {
+      "case_id": "complex-24-gen",
+      "category": "conditional",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "If Evan returns the radio, Dara will open the cabinet.",
+        "Dara will open the cabinet whether or not Evan returns the radio.",
+        "Evan will open the cabinet only if Dara returns the radio."
+      ],
+      "positives": [
+        "Evan returning the radio is necessary for Dara to open the cabinet.",
+        "Unless Evan returns the radio, Dara will not open the cabinet.",
+        "Dara will not open the cabinet without Evan returning the radio."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara will open the cabinet only if Evan returns the radio.",
+      "source": "Dara will open the cabinet only if Evan returns the radio."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "c2df774c369ec71adfffec3fcff8ed8419ac7b2cac21f620eb1b544a5cf71861",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara will open the cabinet only if Evan returns the radio.\nA: Evan returning the radio is necessary for Dara to open the cabinet.\nB: If Evan returns the radio, Dara will open the cabinet.\nC: Dara will open the cabinet whether or not Evan returns the radio.\nD: Evan will open the cabinet only if Dara returns the radio."
+    },
+    "reference": {
+      "case_id": "complex-24-rec",
+      "category": "conditional",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "If Evan returns the radio, Dara will open the cabinet.",
+        "Dara will open the cabinet whether or not Evan returns the radio.",
+        "Evan will open the cabinet only if Dara returns the radio."
+      ],
+      "positives": [
+        "Evan returning the radio is necessary for Dara to open the cabinet.",
+        "Unless Evan returns the radio, Dara will not open the cabinet.",
+        "Dara will not open the cabinet without Evan returning the radio."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara will open the cabinet only if Evan returns the radio.\nA: Evan returning the radio is necessary for Dara to open the cabinet.\nB: If Evan returns the radio, Dara will open the cabinet.\nC: Dara will open the cabinet whether or not Evan returns the radio.\nD: Evan will open the cabinet only if Dara returns the radio.",
+      "source": "Dara will open the cabinet only if Evan returns the radio."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "333dafd8094db6ccf675269ef32af5c01fab0d2211339215022fc9d8860ca1b2",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara reported that Fern might have lost the radio."
+    },
+    "reference": {
+      "case_id": "complex-25-gen",
+      "category": "attribution",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Fern definitely lost the radio.",
+        "Fern reported that Dara might have lost the radio.",
+        "Dara reported that Fern had definitely lost the radio."
+      ],
+      "positives": [
+        "According to Dara, Fern may have lost the radio.",
+        "Dara said it was possible that Fern had lost the radio.",
+        "Dara stated that Fern could have lost the radio."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara reported that Fern might have lost the radio.",
+      "source": "Dara reported that Fern might have lost the radio."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "526ee190dea7a5a18360550bab1a4796ecb6febae31eb9f1fe65d7e8c7a86cf0",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara reported that Fern might have lost the radio.\nA: Fern definitely lost the radio.\nB: Fern reported that Dara might have lost the radio.\nC: Dara reported that Fern had definitely lost the radio.\nD: Dara said it was possible that Fern had lost the radio."
+    },
+    "reference": {
+      "case_id": "complex-25-rec",
+      "category": "attribution",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Fern definitely lost the radio.",
+        "Fern reported that Dara might have lost the radio.",
+        "Dara reported that Fern had definitely lost the radio."
+      ],
+      "positives": [
+        "According to Dara, Fern may have lost the radio.",
+        "Dara said it was possible that Fern had lost the radio.",
+        "Dara stated that Fern could have lost the radio."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara reported that Fern might have lost the radio.\nA: Fern definitely lost the radio.\nB: Fern reported that Dara might have lost the radio.\nC: Dara reported that Fern had definitely lost the radio.\nD: Dara said it was possible that Fern had lost the radio.",
+      "source": "Dara reported that Fern might have lost the radio."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "a85f278f690804f1b917067ead3e7533001822ed83c169b80ff844d75e094d19",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 8 crates except the blue one were inspected by Dara."
+    },
+    "reference": {
+      "case_id": "complex-26-gen",
+      "category": "scope_exception",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Dara inspected all 8 crates.",
+        "Dara inspected only the blue crate.",
+        "Evan inspected all 8 crates except the blue one."
+      ],
+      "positives": [
+        "Dara inspected every one of the 8 crates other than the blue crate.",
+        "Of the 8 crates, Dara inspected all but the blue one.",
+        "The blue crate was the only one of the 8 crates not inspected by Dara."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 8 crates except the blue one were inspected by Dara.",
+      "source": "All 8 crates except the blue one were inspected by Dara."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "e6a12f3ba673d32d3f6911754f0cee973b2c0ee1665d97adc9fc36aceee85beb",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 8 crates except the blue one were inspected by Dara.\nA: Dara inspected only the blue crate.\nB: Evan inspected all 8 crates except the blue one.\nC: The blue crate was the only one of the 8 crates not inspected by Dara.\nD: Dara inspected all 8 crates."
+    },
+    "reference": {
+      "case_id": "complex-26-rec",
+      "category": "scope_exception",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Dara inspected all 8 crates.",
+        "Dara inspected only the blue crate.",
+        "Evan inspected all 8 crates except the blue one."
+      ],
+      "positives": [
+        "Dara inspected every one of the 8 crates other than the blue crate.",
+        "Of the 8 crates, Dara inspected all but the blue one.",
+        "The blue crate was the only one of the 8 crates not inspected by Dara."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 8 crates except the blue one were inspected by Dara.\nA: Dara inspected only the blue crate.\nB: Evan inspected all 8 crates except the blue one.\nC: The blue crate was the only one of the 8 crates not inspected by Dara.\nD: Dara inspected all 8 crates.",
+      "source": "All 8 crates except the blue one were inspected by Dara."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "7377867189bda726386d827ac71c0fa94d2236d925c5ce47e4666d2b29668448",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen will open the cabinet only if Fern returns the violin."
+    },
+    "reference": {
+      "case_id": "complex-27-gen",
+      "category": "conditional",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "If Fern returns the violin, Gwen will open the cabinet.",
+        "Gwen will open the cabinet whether or not Fern returns the violin.",
+        "Fern will open the cabinet only if Gwen returns the violin."
+      ],
+      "positives": [
+        "Fern returning the violin is necessary for Gwen to open the cabinet.",
+        "Unless Fern returns the violin, Gwen will not open the cabinet.",
+        "Gwen will not open the cabinet without Fern returning the violin."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen will open the cabinet only if Fern returns the violin.",
+      "source": "Gwen will open the cabinet only if Fern returns the violin."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "471e5621f93c062371cdc9c9ac303ac22883b193042f1a7b6aa34733a46ca8fa",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen will open the cabinet only if Fern returns the violin.\nA: Fern will open the cabinet only if Gwen returns the violin.\nB: Fern returning the violin is necessary for Gwen to open the cabinet.\nC: If Fern returns the violin, Gwen will open the cabinet.\nD: Gwen will open the cabinet whether or not Fern returns the violin."
+    },
+    "reference": {
+      "case_id": "complex-27-rec",
+      "category": "conditional",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "If Fern returns the violin, Gwen will open the cabinet.",
+        "Gwen will open the cabinet whether or not Fern returns the violin.",
+        "Fern will open the cabinet only if Gwen returns the violin."
+      ],
+      "positives": [
+        "Fern returning the violin is necessary for Gwen to open the cabinet.",
+        "Unless Fern returns the violin, Gwen will not open the cabinet.",
+        "Gwen will not open the cabinet without Fern returning the violin."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen will open the cabinet only if Fern returns the violin.\nA: Fern will open the cabinet only if Gwen returns the violin.\nB: Fern returning the violin is necessary for Gwen to open the cabinet.\nC: If Fern returns the violin, Gwen will open the cabinet.\nD: Gwen will open the cabinet whether or not Fern returns the violin.",
+      "source": "Gwen will open the cabinet only if Fern returns the violin."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "e7a9718607ceb4de799dc514cab8634ebb9f455ef81f665e9dc03345ff7bdf88",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora reported that Dara might have lost the lantern."
+    },
+    "reference": {
+      "case_id": "complex-28-gen",
+      "category": "attribution",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Dara definitely lost the lantern.",
+        "Dara reported that Cora might have lost the lantern.",
+        "Cora reported that Dara had definitely lost the lantern."
+      ],
+      "positives": [
+        "According to Cora, Dara may have lost the lantern.",
+        "Cora said it was possible that Dara had lost the lantern.",
+        "Cora stated that Dara could have lost the lantern."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora reported that Dara might have lost the lantern.",
+      "source": "Cora reported that Dara might have lost the lantern."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "9a867fdd65f48d6a9cab68c031ed3220466ce3408a7d7add3cab4063577e60b1",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora reported that Dara might have lost the lantern.\nA: Cora said it was possible that Dara had lost the lantern.\nB: Dara definitely lost the lantern.\nC: Dara reported that Cora might have lost the lantern.\nD: Cora reported that Dara had definitely lost the lantern."
+    },
+    "reference": {
+      "case_id": "complex-28-rec",
+      "category": "attribution",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Dara definitely lost the lantern.",
+        "Dara reported that Cora might have lost the lantern.",
+        "Cora reported that Dara had definitely lost the lantern."
+      ],
+      "positives": [
+        "According to Cora, Dara may have lost the lantern.",
+        "Cora said it was possible that Dara had lost the lantern.",
+        "Cora stated that Dara could have lost the lantern."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora reported that Dara might have lost the lantern.\nA: Cora said it was possible that Dara had lost the lantern.\nB: Dara definitely lost the lantern.\nC: Dara reported that Cora might have lost the lantern.\nD: Cora reported that Dara had definitely lost the lantern.",
+      "source": "Cora reported that Dara might have lost the lantern."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "8f4d324f68b16d6647ceb10ec67d4ce00fafd295319ab913cad822c5011a5d93",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 7 crates except the blue one were inspected by Gwen."
+    },
+    "reference": {
+      "case_id": "complex-29-gen",
+      "category": "scope_exception",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Gwen inspected all 7 crates.",
+        "Gwen inspected only the blue crate.",
+        "Ada inspected all 7 crates except the blue one."
+      ],
+      "positives": [
+        "Gwen inspected every one of the 7 crates other than the blue crate.",
+        "Of the 7 crates, Gwen inspected all but the blue one.",
+        "The blue crate was the only one of the 7 crates not inspected by Gwen."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 7 crates except the blue one were inspected by Gwen.",
+      "source": "All 7 crates except the blue one were inspected by Gwen."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "b1bb0a1e50d2d5dadab42199b69374e943df289960a30f2422182460ac4e3506",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 7 crates except the blue one were inspected by Gwen.\nA: Gwen inspected all 7 crates.\nB: Gwen inspected only the blue crate.\nC: Ada inspected all 7 crates except the blue one.\nD: The blue crate was the only one of the 7 crates not inspected by Gwen."
+    },
+    "reference": {
+      "case_id": "complex-29-rec",
+      "category": "scope_exception",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Gwen inspected all 7 crates.",
+        "Gwen inspected only the blue crate.",
+        "Ada inspected all 7 crates except the blue one."
+      ],
+      "positives": [
+        "Gwen inspected every one of the 7 crates other than the blue crate.",
+        "Of the 7 crates, Gwen inspected all but the blue one.",
+        "The blue crate was the only one of the 7 crates not inspected by Gwen."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 7 crates except the blue one were inspected by Gwen.\nA: Gwen inspected all 7 crates.\nB: Gwen inspected only the blue crate.\nC: Ada inspected all 7 crates except the blue one.\nD: The blue crate was the only one of the 7 crates not inspected by Gwen.",
+      "source": "All 7 crates except the blue one were inspected by Gwen."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "d9f7899ce0869cadda160d576f360e7d1e28b31295ed10738bb7b844324ecb33",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern will open the cabinet only if Basil returns the clock."
+    },
+    "reference": {
+      "case_id": "complex-30-gen",
+      "category": "conditional",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "If Basil returns the clock, Fern will open the cabinet.",
+        "Fern will open the cabinet whether or not Basil returns the clock.",
+        "Basil will open the cabinet only if Fern returns the clock."
+      ],
+      "positives": [
+        "Basil returning the clock is necessary for Fern to open the cabinet.",
+        "Unless Basil returns the clock, Fern will not open the cabinet.",
+        "Fern will not open the cabinet without Basil returning the clock."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern will open the cabinet only if Basil returns the clock.",
+      "source": "Fern will open the cabinet only if Basil returns the clock."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "46aa2921bdd48b6105f07c99a849d01b690973f07d85214be4bccb6e17d91a4e",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern will open the cabinet only if Basil returns the clock.\nA: Fern will open the cabinet whether or not Basil returns the clock.\nB: Basil will open the cabinet only if Fern returns the clock.\nC: Basil returning the clock is necessary for Fern to open the cabinet.\nD: If Basil returns the clock, Fern will open the cabinet."
+    },
+    "reference": {
+      "case_id": "complex-30-rec",
+      "category": "conditional",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "If Basil returns the clock, Fern will open the cabinet.",
+        "Fern will open the cabinet whether or not Basil returns the clock.",
+        "Basil will open the cabinet only if Fern returns the clock."
+      ],
+      "positives": [
+        "Basil returning the clock is necessary for Fern to open the cabinet.",
+        "Unless Basil returns the clock, Fern will not open the cabinet.",
+        "Fern will not open the cabinet without Basil returning the clock."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern will open the cabinet only if Basil returns the clock.\nA: Fern will open the cabinet whether or not Basil returns the clock.\nB: Basil will open the cabinet only if Fern returns the clock.\nC: Basil returning the clock is necessary for Fern to open the cabinet.\nD: If Basil returns the clock, Fern will open the cabinet.",
+      "source": "Fern will open the cabinet only if Basil returns the clock."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "bd1b94e83448c84378fe598b4e8158a90da5e3af7c6b0b3ae2b81e64b8910d9b",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora reported that Evan might have lost the bicycle."
+    },
+    "reference": {
+      "case_id": "complex-31-gen",
+      "category": "attribution",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Evan definitely lost the bicycle.",
+        "Evan reported that Cora might have lost the bicycle.",
+        "Cora reported that Evan had definitely lost the bicycle."
+      ],
+      "positives": [
+        "According to Cora, Evan may have lost the bicycle.",
+        "Cora said it was possible that Evan had lost the bicycle.",
+        "Cora stated that Evan could have lost the bicycle."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora reported that Evan might have lost the bicycle.",
+      "source": "Cora reported that Evan might have lost the bicycle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "0351b7f61c90c521e17abb1fbd48a5868d298d961891a36305ed1977e4e3ba07",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora reported that Evan might have lost the bicycle.\nA: Cora reported that Evan had definitely lost the bicycle.\nB: Cora said it was possible that Evan had lost the bicycle.\nC: Evan definitely lost the bicycle.\nD: Evan reported that Cora might have lost the bicycle."
+    },
+    "reference": {
+      "case_id": "complex-31-rec",
+      "category": "attribution",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Evan definitely lost the bicycle.",
+        "Evan reported that Cora might have lost the bicycle.",
+        "Cora reported that Evan had definitely lost the bicycle."
+      ],
+      "positives": [
+        "According to Cora, Evan may have lost the bicycle.",
+        "Cora said it was possible that Evan had lost the bicycle.",
+        "Cora stated that Evan could have lost the bicycle."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora reported that Evan might have lost the bicycle.\nA: Cora reported that Evan had definitely lost the bicycle.\nB: Cora said it was possible that Evan had lost the bicycle.\nC: Evan definitely lost the bicycle.\nD: Evan reported that Cora might have lost the bicycle.",
+      "source": "Cora reported that Evan might have lost the bicycle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "0f6f4464628bec75bba8758eb05b3f73cdaeca4435c7ca4ba13990376b3871f4",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 5 crates except the blue one were inspected by Hugo."
+    },
+    "reference": {
+      "case_id": "complex-32-gen",
+      "category": "scope_exception",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Hugo inspected all 5 crates.",
+        "Hugo inspected only the blue crate.",
+        "Gwen inspected all 5 crates except the blue one."
+      ],
+      "positives": [
+        "Hugo inspected every one of the 5 crates other than the blue crate.",
+        "Of the 5 crates, Hugo inspected all but the blue one.",
+        "The blue crate was the only one of the 5 crates not inspected by Hugo."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 5 crates except the blue one were inspected by Hugo.",
+      "source": "All 5 crates except the blue one were inspected by Hugo."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "6388dd7a296be0ddff934755dbd7859940f3b868563b42cd73d8c76ce20cc141",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 5 crates except the blue one were inspected by Hugo.\nA: The blue crate was the only one of the 5 crates not inspected by Hugo.\nB: Hugo inspected all 5 crates.\nC: Hugo inspected only the blue crate.\nD: Gwen inspected all 5 crates except the blue one."
+    },
+    "reference": {
+      "case_id": "complex-32-rec",
+      "category": "scope_exception",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Hugo inspected all 5 crates.",
+        "Hugo inspected only the blue crate.",
+        "Gwen inspected all 5 crates except the blue one."
+      ],
+      "positives": [
+        "Hugo inspected every one of the 5 crates other than the blue crate.",
+        "Of the 5 crates, Hugo inspected all but the blue one.",
+        "The blue crate was the only one of the 5 crates not inspected by Hugo."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 5 crates except the blue one were inspected by Hugo.\nA: The blue crate was the only one of the 5 crates not inspected by Hugo.\nB: Hugo inspected all 5 crates.\nC: Hugo inspected only the blue crate.\nD: Gwen inspected all 5 crates except the blue one.",
+      "source": "All 5 crates except the blue one were inspected by Hugo."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "8f8deb835f581aa40da13035219c6c1b95606555221380e3d63f765987b38ea3",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil will open the cabinet only if Gwen returns the camera."
+    },
+    "reference": {
+      "case_id": "complex-33-gen",
+      "category": "conditional",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "If Gwen returns the camera, Basil will open the cabinet.",
+        "Basil will open the cabinet whether or not Gwen returns the camera.",
+        "Gwen will open the cabinet only if Basil returns the camera."
+      ],
+      "positives": [
+        "Gwen returning the camera is necessary for Basil to open the cabinet.",
+        "Unless Gwen returns the camera, Basil will not open the cabinet.",
+        "Basil will not open the cabinet without Gwen returning the camera."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil will open the cabinet only if Gwen returns the camera.",
+      "source": "Basil will open the cabinet only if Gwen returns the camera."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "344af0a2535453a09dac98f88538c1aff8690886918c9caca559186fc4df67b2",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil will open the cabinet only if Gwen returns the camera.\nA: If Gwen returns the camera, Basil will open the cabinet.\nB: Basil will open the cabinet whether or not Gwen returns the camera.\nC: Gwen will open the cabinet only if Basil returns the camera.\nD: Gwen returning the camera is necessary for Basil to open the cabinet."
+    },
+    "reference": {
+      "case_id": "complex-33-rec",
+      "category": "conditional",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "If Gwen returns the camera, Basil will open the cabinet.",
+        "Basil will open the cabinet whether or not Gwen returns the camera.",
+        "Gwen will open the cabinet only if Basil returns the camera."
+      ],
+      "positives": [
+        "Gwen returning the camera is necessary for Basil to open the cabinet.",
+        "Unless Gwen returns the camera, Basil will not open the cabinet.",
+        "Basil will not open the cabinet without Gwen returning the camera."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil will open the cabinet only if Gwen returns the camera.\nA: If Gwen returns the camera, Basil will open the cabinet.\nB: Basil will open the cabinet whether or not Gwen returns the camera.\nC: Gwen will open the cabinet only if Basil returns the camera.\nD: Gwen returning the camera is necessary for Basil to open the cabinet.",
+      "source": "Basil will open the cabinet only if Gwen returns the camera."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "34869d4ab6469e523dc19c54ddce01ac442f6555a2e5d421b24724c9fa9a1dc6",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada reported that Basil might have lost the violin."
+    },
+    "reference": {
+      "case_id": "complex-34-gen",
+      "category": "attribution",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Basil definitely lost the violin.",
+        "Basil reported that Ada might have lost the violin.",
+        "Ada reported that Basil had definitely lost the violin."
+      ],
+      "positives": [
+        "According to Ada, Basil may have lost the violin.",
+        "Ada said it was possible that Basil had lost the violin.",
+        "Ada stated that Basil could have lost the violin."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada reported that Basil might have lost the violin.",
+      "source": "Ada reported that Basil might have lost the violin."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "aa376bb548f5cb0f3fe86d65eb0e7180635cd24262ad3458f67a649c520cfb1f",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada reported that Basil might have lost the violin.\nA: Basil reported that Ada might have lost the violin.\nB: Ada reported that Basil had definitely lost the violin.\nC: Ada said it was possible that Basil had lost the violin.\nD: Basil definitely lost the violin."
+    },
+    "reference": {
+      "case_id": "complex-34-rec",
+      "category": "attribution",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Basil definitely lost the violin.",
+        "Basil reported that Ada might have lost the violin.",
+        "Ada reported that Basil had definitely lost the violin."
+      ],
+      "positives": [
+        "According to Ada, Basil may have lost the violin.",
+        "Ada said it was possible that Basil had lost the violin.",
+        "Ada stated that Basil could have lost the violin."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada reported that Basil might have lost the violin.\nA: Basil reported that Ada might have lost the violin.\nB: Ada reported that Basil had definitely lost the violin.\nC: Ada said it was possible that Basil had lost the violin.\nD: Basil definitely lost the violin.",
+      "source": "Ada reported that Basil might have lost the violin."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "103e957204600b43e9e96975d3e31c7d37e6243be53b6676b064cdc9ef71969a",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 8 crates except the blue one were inspected by Evan."
+    },
+    "reference": {
+      "case_id": "complex-35-gen",
+      "category": "scope_exception",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Evan inspected all 8 crates.",
+        "Evan inspected only the blue crate.",
+        "Ada inspected all 8 crates except the blue one."
+      ],
+      "positives": [
+        "Evan inspected every one of the 8 crates other than the blue crate.",
+        "Of the 8 crates, Evan inspected all but the blue one.",
+        "The blue crate was the only one of the 8 crates not inspected by Evan."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 8 crates except the blue one were inspected by Evan.",
+      "source": "All 8 crates except the blue one were inspected by Evan."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "a200eb842c3c482390fe64fcdbd3f75a973a8ab16074dc571e326b8df6dc211d",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 8 crates except the blue one were inspected by Evan.\nA: Ada inspected all 8 crates except the blue one.\nB: The blue crate was the only one of the 8 crates not inspected by Evan.\nC: Evan inspected all 8 crates.\nD: Evan inspected only the blue crate."
+    },
+    "reference": {
+      "case_id": "complex-35-rec",
+      "category": "scope_exception",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Evan inspected all 8 crates.",
+        "Evan inspected only the blue crate.",
+        "Ada inspected all 8 crates except the blue one."
+      ],
+      "positives": [
+        "Evan inspected every one of the 8 crates other than the blue crate.",
+        "Of the 8 crates, Evan inspected all but the blue one.",
+        "The blue crate was the only one of the 8 crates not inspected by Evan."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 8 crates except the blue one were inspected by Evan.\nA: Ada inspected all 8 crates except the blue one.\nB: The blue crate was the only one of the 8 crates not inspected by Evan.\nC: Evan inspected all 8 crates.\nD: Evan inspected only the blue crate.",
+      "source": "All 8 crates except the blue one were inspected by Evan."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "9917714fd82a85c9fe60bd1cd639dedef4124ef9ec413f47188ebcd834d7344b",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo will open the cabinet only if Dara returns the clock."
+    },
+    "reference": {
+      "case_id": "complex-36-gen",
+      "category": "conditional",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "If Dara returns the clock, Hugo will open the cabinet.",
+        "Hugo will open the cabinet whether or not Dara returns the clock.",
+        "Dara will open the cabinet only if Hugo returns the clock."
+      ],
+      "positives": [
+        "Dara returning the clock is necessary for Hugo to open the cabinet.",
+        "Unless Dara returns the clock, Hugo will not open the cabinet.",
+        "Hugo will not open the cabinet without Dara returning the clock."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo will open the cabinet only if Dara returns the clock.",
+      "source": "Hugo will open the cabinet only if Dara returns the clock."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "7215133225d5411205cb45415d5ed97305c0dc566008ce31b24858070b27084a",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo will open the cabinet only if Dara returns the clock.\nA: Dara returning the clock is necessary for Hugo to open the cabinet.\nB: If Dara returns the clock, Hugo will open the cabinet.\nC: Hugo will open the cabinet whether or not Dara returns the clock.\nD: Dara will open the cabinet only if Hugo returns the clock."
+    },
+    "reference": {
+      "case_id": "complex-36-rec",
+      "category": "conditional",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "If Dara returns the clock, Hugo will open the cabinet.",
+        "Hugo will open the cabinet whether or not Dara returns the clock.",
+        "Dara will open the cabinet only if Hugo returns the clock."
+      ],
+      "positives": [
+        "Dara returning the clock is necessary for Hugo to open the cabinet.",
+        "Unless Dara returns the clock, Hugo will not open the cabinet.",
+        "Hugo will not open the cabinet without Dara returning the clock."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo will open the cabinet only if Dara returns the clock.\nA: Dara returning the clock is necessary for Hugo to open the cabinet.\nB: If Dara returns the clock, Hugo will open the cabinet.\nC: Hugo will open the cabinet whether or not Dara returns the clock.\nD: Dara will open the cabinet only if Hugo returns the clock.",
+      "source": "Hugo will open the cabinet only if Dara returns the clock."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "47f623866e61c7a60265e774e482bdef6fbde95bce84a799118c875497d37b22",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo reported that Ada might have lost the radio."
+    },
+    "reference": {
+      "case_id": "complex-37-gen",
+      "category": "attribution",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Ada definitely lost the radio.",
+        "Ada reported that Hugo might have lost the radio.",
+        "Hugo reported that Ada had definitely lost the radio."
+      ],
+      "positives": [
+        "According to Hugo, Ada may have lost the radio.",
+        "Hugo said it was possible that Ada had lost the radio.",
+        "Hugo stated that Ada could have lost the radio."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo reported that Ada might have lost the radio.",
+      "source": "Hugo reported that Ada might have lost the radio."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "b3e08df9409e00b287c8219acfd3bbe594c68ecf746aec9fb5521692e9d3abb9",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo reported that Ada might have lost the radio.\nA: Ada definitely lost the radio.\nB: Ada reported that Hugo might have lost the radio.\nC: Hugo reported that Ada had definitely lost the radio.\nD: Hugo said it was possible that Ada had lost the radio."
+    },
+    "reference": {
+      "case_id": "complex-37-rec",
+      "category": "attribution",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Ada definitely lost the radio.",
+        "Ada reported that Hugo might have lost the radio.",
+        "Hugo reported that Ada had definitely lost the radio."
+      ],
+      "positives": [
+        "According to Hugo, Ada may have lost the radio.",
+        "Hugo said it was possible that Ada had lost the radio.",
+        "Hugo stated that Ada could have lost the radio."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo reported that Ada might have lost the radio.\nA: Ada definitely lost the radio.\nB: Ada reported that Hugo might have lost the radio.\nC: Hugo reported that Ada had definitely lost the radio.\nD: Hugo said it was possible that Ada had lost the radio.",
+      "source": "Hugo reported that Ada might have lost the radio."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "97363bdfa22962eac8b126dbd0c76cd69ba024158ed477b07e94144f34bad37a",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 8 crates except the blue one were inspected by Cora."
+    },
+    "reference": {
+      "case_id": "complex-38-gen",
+      "category": "scope_exception",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Cora inspected all 8 crates.",
+        "Cora inspected only the blue crate.",
+        "Hugo inspected all 8 crates except the blue one."
+      ],
+      "positives": [
+        "Cora inspected every one of the 8 crates other than the blue crate.",
+        "Of the 8 crates, Cora inspected all but the blue one.",
+        "The blue crate was the only one of the 8 crates not inspected by Cora."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 8 crates except the blue one were inspected by Cora.",
+      "source": "All 8 crates except the blue one were inspected by Cora."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "2f0efbf96db0627dc31c5b9d800cb8949f12522cd06577a28aa615eb00903b24",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 8 crates except the blue one were inspected by Cora.\nA: Cora inspected only the blue crate.\nB: Hugo inspected all 8 crates except the blue one.\nC: The blue crate was the only one of the 8 crates not inspected by Cora.\nD: Cora inspected all 8 crates."
+    },
+    "reference": {
+      "case_id": "complex-38-rec",
+      "category": "scope_exception",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Cora inspected all 8 crates.",
+        "Cora inspected only the blue crate.",
+        "Hugo inspected all 8 crates except the blue one."
+      ],
+      "positives": [
+        "Cora inspected every one of the 8 crates other than the blue crate.",
+        "Of the 8 crates, Cora inspected all but the blue one.",
+        "The blue crate was the only one of the 8 crates not inspected by Cora."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 8 crates except the blue one were inspected by Cora.\nA: Cora inspected only the blue crate.\nB: Hugo inspected all 8 crates except the blue one.\nC: The blue crate was the only one of the 8 crates not inspected by Cora.\nD: Cora inspected all 8 crates.",
+      "source": "All 8 crates except the blue one were inspected by Cora."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "3aa76233002dd604b8f0324e5930e402a5c53e744a6b3abe1b3d7c45ca701895",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern will open the cabinet only if Gwen returns the radio."
+    },
+    "reference": {
+      "case_id": "complex-39-gen",
+      "category": "conditional",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "If Gwen returns the radio, Fern will open the cabinet.",
+        "Fern will open the cabinet whether or not Gwen returns the radio.",
+        "Gwen will open the cabinet only if Fern returns the radio."
+      ],
+      "positives": [
+        "Gwen returning the radio is necessary for Fern to open the cabinet.",
+        "Unless Gwen returns the radio, Fern will not open the cabinet.",
+        "Fern will not open the cabinet without Gwen returning the radio."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern will open the cabinet only if Gwen returns the radio.",
+      "source": "Fern will open the cabinet only if Gwen returns the radio."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "02ba72b9ca1cfb7f8ba0785cc416d438fb53c7e17d733571cb1b9bb0db51337e",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern will open the cabinet only if Gwen returns the radio.\nA: Gwen will open the cabinet only if Fern returns the radio.\nB: Gwen returning the radio is necessary for Fern to open the cabinet.\nC: If Gwen returns the radio, Fern will open the cabinet.\nD: Fern will open the cabinet whether or not Gwen returns the radio."
+    },
+    "reference": {
+      "case_id": "complex-39-rec",
+      "category": "conditional",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "If Gwen returns the radio, Fern will open the cabinet.",
+        "Fern will open the cabinet whether or not Gwen returns the radio.",
+        "Gwen will open the cabinet only if Fern returns the radio."
+      ],
+      "positives": [
+        "Gwen returning the radio is necessary for Fern to open the cabinet.",
+        "Unless Gwen returns the radio, Fern will not open the cabinet.",
+        "Fern will not open the cabinet without Gwen returning the radio."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern will open the cabinet only if Gwen returns the radio.\nA: Gwen will open the cabinet only if Fern returns the radio.\nB: Gwen returning the radio is necessary for Fern to open the cabinet.\nC: If Gwen returns the radio, Fern will open the cabinet.\nD: Fern will open the cabinet whether or not Gwen returns the radio.",
+      "source": "Fern will open the cabinet only if Gwen returns the radio."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "6f99bbc9884e0fbb547f005381b8d2a621f8af6d5b1ded4c8dd9acf557f3574d",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern reported that Evan might have lost the violin."
+    },
+    "reference": {
+      "case_id": "complex-40-gen",
+      "category": "attribution",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Evan definitely lost the violin.",
+        "Evan reported that Fern might have lost the violin.",
+        "Fern reported that Evan had definitely lost the violin."
+      ],
+      "positives": [
+        "According to Fern, Evan may have lost the violin.",
+        "Fern said it was possible that Evan had lost the violin.",
+        "Fern stated that Evan could have lost the violin."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern reported that Evan might have lost the violin.",
+      "source": "Fern reported that Evan might have lost the violin."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "c3850c5a768257c8e69f76dafd77252cb1e75c01bcaf82ce5295a432766e35a4",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern reported that Evan might have lost the violin.\nA: Fern said it was possible that Evan had lost the violin.\nB: Evan definitely lost the violin.\nC: Evan reported that Fern might have lost the violin.\nD: Fern reported that Evan had definitely lost the violin."
+    },
+    "reference": {
+      "case_id": "complex-40-rec",
+      "category": "attribution",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Evan definitely lost the violin.",
+        "Evan reported that Fern might have lost the violin.",
+        "Fern reported that Evan had definitely lost the violin."
+      ],
+      "positives": [
+        "According to Fern, Evan may have lost the violin.",
+        "Fern said it was possible that Evan had lost the violin.",
+        "Fern stated that Evan could have lost the violin."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern reported that Evan might have lost the violin.\nA: Fern said it was possible that Evan had lost the violin.\nB: Evan definitely lost the violin.\nC: Evan reported that Fern might have lost the violin.\nD: Fern reported that Evan had definitely lost the violin.",
+      "source": "Fern reported that Evan might have lost the violin."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "743ba61031048e617411d5b5cb02fe913d17a09d102d69570ba30fb2f66c1497",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 3 crates except the blue one were inspected by Evan."
+    },
+    "reference": {
+      "case_id": "complex-41-gen",
+      "category": "scope_exception",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Evan inspected all 3 crates.",
+        "Evan inspected only the blue crate.",
+        "Dara inspected all 3 crates except the blue one."
+      ],
+      "positives": [
+        "Evan inspected every one of the 3 crates other than the blue crate.",
+        "Of the 3 crates, Evan inspected all but the blue one.",
+        "The blue crate was the only one of the 3 crates not inspected by Evan."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 3 crates except the blue one were inspected by Evan.",
+      "source": "All 3 crates except the blue one were inspected by Evan."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "12fd99bde68c5926e8f5291cd986f26d972a7d6ab39f7f081920cc76a8b0101c",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 3 crates except the blue one were inspected by Evan.\nA: Evan inspected all 3 crates.\nB: Evan inspected only the blue crate.\nC: Dara inspected all 3 crates except the blue one.\nD: The blue crate was the only one of the 3 crates not inspected by Evan."
+    },
+    "reference": {
+      "case_id": "complex-41-rec",
+      "category": "scope_exception",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Evan inspected all 3 crates.",
+        "Evan inspected only the blue crate.",
+        "Dara inspected all 3 crates except the blue one."
+      ],
+      "positives": [
+        "Evan inspected every one of the 3 crates other than the blue crate.",
+        "Of the 3 crates, Evan inspected all but the blue one.",
+        "The blue crate was the only one of the 3 crates not inspected by Evan."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 3 crates except the blue one were inspected by Evan.\nA: Evan inspected all 3 crates.\nB: Evan inspected only the blue crate.\nC: Dara inspected all 3 crates except the blue one.\nD: The blue crate was the only one of the 3 crates not inspected by Evan.",
+      "source": "All 3 crates except the blue one were inspected by Evan."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  }
+]

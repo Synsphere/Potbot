@@ -1,0 +1,34 @@
+{
+  "cooldown_delays_seconds": [
+    0,
+    2,
+    4,
+    8,
+    8
+  ],
+  "execution_pin": "538e41af6edb2dafd425f5ed00e31c4c98dc9de9fdf95c4cf9f763341a004c1f",
+  "next12": [
+    "standard-18-gen",
+    "standard-18-rec",
+    "standard-19-gen",
+    "standard-19-rec",
+    "standard-20-gen",
+    "standard-20-rec",
+    "standard-21-gen",
+    "standard-21-rec",
+    "standard-22-gen",
+    "standard-22-rec",
+    "standard-23-gen",
+    "standard-23-rec"
+  ],
+  "normal_guard": {
+    "cold_gpu_mib": 5000,
+    "cold_ram_gib": 19.5,
+    "resident_gpu_mib": 1500,
+    "resident_ram_gib": 12
+  },
+  "prior_journal_sha256": "5ec567f1ffd36a6dbc1f73feb92445932db03b6f0db8befcf7c56c91f2fd22eb",
+  "prior_manifest_sha256": "77f3fb612b4f16c12eea7a8a551281864e8a19b2300edb3e0aa3dcbacd6e1412",
+  "remaining_after": 36,
+  "supervision_controller_sha256": "4349760281fe0c0ec29a22e6c5216bf2921909380d372d37b9b595034be6a474"
+}

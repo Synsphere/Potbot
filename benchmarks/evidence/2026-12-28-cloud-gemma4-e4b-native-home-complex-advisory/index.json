@@ -1,0 +1,250 @@
+{
+  "scope": "Development only. Actual native Home complex free-text screen, direct CPU llama.cpp backend, strict source v1 independent of separate v2.1 assay and blind judgments. No qualification or human-validation claim.",
+  "source_commit": "d99b7a655cb4e21df6b2846f6dcc0058d2fb103d",
+  "profile": {
+    "scope": "Actual Potbot native Home synthesizer complex free-text screen through distinct direct llama.cpp advisory backend. Not Ollama manifest qualification, not receipt catalogue JSON or typed synthesis. No real tools, no external service, no answer-aware adapter.",
+    "suite": "home-free-text-bounded-synthesis-v1",
+    "source_commit": "d99b7a655cb4e21df6b2846f6dcc0058d2fb103d",
+    "source_hashes": {
+      "evaluation/home_free_text_bench.py": "20ae21aa4b2db7b516620a217f0874ac402f309c09d887827a1e0261c8e6679f",
+      "evaluation/home_free_text_dev.py": "446cd7c8b7010c59245c6798aefc66b430533dffc89c5d5708de2ebfd030edf1",
+      "evaluation/home_free_text_dev_v21.py": "b41f4b7aa4fcab4d6999c1feed172127537b960736d3d6cc142a7d10db16282e",
+      "api/openai_compat.py": "21a8f4d35984927b3bb4d343f0c37bee2b5de82570b143060605b6ae205b8fa5",
+      "api/automatic_routing.py": "c3e79013a5efba9d4c020760c67393db31dacf480cf17eaf0b89a0f59e6c4316",
+      "evaluation/routing_probes.py": "6c808bc3a77e403bef5930800583bf61a828aee0795d13058ac6d83e1c14b708",
+      "evaluation/agentic_model_bench.py": "e92081743ef0510ef3064fea5158fc797420de0a29da81bb7f97137424c70403",
+      "controller/reasoning_investigation.py": "c00b003753a89894e1df029f4578d55dcbf221e59db29e3da9d302df770d39aa",
+      "controller/reasoning_evaluation.py": "1ef9eae7596f1858e88c73e49fdd26ddcaf9b45133a8557a1c386640aade7e47",
+      "models/prompt_compiler.py": "ef6722bff7e89d783b5e6fb01471611650dd93cf04feca36fd5505385227e893",
+      "models/synthesis_projection.py": "61e55951e160999cc9b43859e839937c4c13bed28d32f6ae488ada2e11326ed0",
+      "models/providers/ollama_cpu.py": "7cfb7840d7fa7f384126ae72445ef3cc19fcadab2809680246f71c5d36d83761",
+      "models/providers/contracts.py": "bc1116ef0620b784975023573eb044b39b20c05b1ce8d61f1b01763940f58da7",
+      "models/tokenizer_budget.py": "6e64e2aaee92f873c588591152c2d2dfe6bf5d8571383427ec79223019a7ba1e",
+      "models/ollama_runner.py": "848cc58ed6ddaa15ceac3028e1f294e527b0438590502fc4a982994d0d06ca4d",
+      "models/ollama_generation_profile.py": "f23e9131bff6c7278115ec09c251f7edefa8b0f7922e15162788cfb5d6296ecb"
+    },
+    "flowproviders_source_pin": "2590b7b6a71e90684e52629e5edafb5b00a70d5c",
+    "flowproviders_tar_sha256": "e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
+    "model_id": "llamacpp/gemma-4-E4B-it-Q4_K_M",
+    "model_repo": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF",
+    "model_revision": "bfc15c382204943c3a8fff0c750b94ae2364d7a3",
+    "model_sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
+    "license": "Apache-2.0; Unsloth quantization declared google/gemma-4-E4B-it base",
+    "runner_version": "version: 0.6.0-dev (build 11600, commit ace20f679)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
+    "runner_archive_sha256": "a5ce0dfd864e2acad5922e0d508fe56aaa18298e79327f511efa93b16dcbfbcc",
+    "args": [
+      "/workspace/scratch/e39a03e8d077/potbot-cloud-gemma4-restored/runtime/llama-b11600/llama-server",
+      "-m",
+      "/workspace/scratch/e39a03e8d077/potbot-cloud-gemma4-restored/model/model.gguf",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "18983",
+      "--no-webui",
+      "--no-ui-mcp-proxy",
+      "-ngl",
+      "0",
+      "-t",
+      "2",
+      "-tb",
+      "2",
+      "-np",
+      "1",
+      "-c",
+      "1024",
+      "--batch-size",
+      "128",
+      "--ubatch-size",
+      "64",
+      "--load-mode",
+      "none",
+      "--lazy-mode",
+      "off",
+      "--reasoning",
+      "off",
+      "--chat-template-kwargs",
+      "{\"enable_thinking\":false}",
+      "--reasoning-format",
+      "none"
+    ],
+    "decoding": {
+      "temperature": 0.0,
+      "seed": 1228,
+      "max_tokens": 128,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "tokenizer_guard": "Use actual rendered native template and llama-server tokenize(add_special=true), require tokens+128+32<=1024. This is distinct direct backend budget; not Ollama byte-bound guard or manifest.",
+    "cohort": "complex screen 12 cases, easy_intent=False",
+    "v21_development_manifest": {
+      "suite": "home-free-text-semantic-advisory-v2.1-draft",
+      "legacy_suite": "home-free-text-bounded-synthesis-v1",
+      "qualification_eligible": false,
+      "training_eligible": false,
+      "human_validated": false,
+      "automatic_promotion": false,
+      "scope": "Case-derived development patterns from exposed screen replies; not independent validation. Only whole-sentence exact labels and the exact unsupported sample status may match. All v1/v2 outcomes remain separately recorded.",
+      "schema": "potbot-home-free-text-dev-v21-manifest/1",
+      "split": "screen",
+      "level": "complex",
+      "easy_intent_diagnostic": false,
+      "v1_reference_sha256": "418980dc03560a4c0dd8b535bb41543560f0c0fed8b50be2b5d80bb7904fa8f7",
+      "v1_source_sha256": "20ae21aa4b2db7b516620a217f0874ac402f309c09d887827a1e0261c8e6679f",
+      "review_guidance": "Assess the whole candidate against the exact task and controller-retained evidence. A fluent one-sentence answer must preserve exact operands, result, identifier, conditions, chronology and evidence status. Do not approve a substring, a second unsupported assertion, a contradictory clause, an invented tool result or a changed quantity. Treat hypotheses/critique as advisory, not evidence. Novel prose may be equivalent; if not certain, mark unresolved. Do not use outside facts.",
+      "cases": [
+        {
+          "case_id": "553aae6586f66ec5b524805e371e89e7795fe7fe28d763fa69af3943d5729d3c",
+          "family": "math",
+          "task": "Stock starts at 22007. Add 3 packs of 2, then remove 3. State the remaining total in one sentence. No tools."
+        },
+        {
+          "case_id": "6141c17b579a4cb44dbe5b710ce47d15f5e7a166188591cd52eb08e08ddc6fe1",
+          "family": "text",
+          "task": "Labels: L22001B amber expired; L22001A amber current; L22001C blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+        },
+        {
+          "case_id": "81381fefcdd1a067808db4c7452f52deb702b8be44e223fbddd3f59edde59246",
+          "family": "logic",
+          "task": "Only unlocked red items qualify. L22002B red locked; L22002A red unlocked; L22002C blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+        },
+        {
+          "case_id": "dc75a11df78a748d1033b6d19b9f529f081090f4a58da4706d180172669cb420",
+          "family": "evidence",
+          "task": "Resolve the current label for sample 22003 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+        },
+        {
+          "case_id": "a4e11ed597e34451f320550eba53e8446e054ca45593830ff6f0bb61994e6309",
+          "family": "math",
+          "task": "Stock starts at 22011. Add 4 packs of 3, then remove 4. State the remaining total in one sentence. No tools."
+        },
+        {
+          "case_id": "f3463c4084c96599ce0a05dc43c821bed6909ab1f65097baa8d74b15447cf84a",
+          "family": "text",
+          "task": "Labels: L22005A amber expired; L22005B amber current; L22005C blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+        },
+        {
+          "case_id": "07d46641cd5b11840a085f2acfd3ca4239018ade52cfabb3662fa0a52bb60eff",
+          "family": "logic",
+          "task": "Only unlocked red items qualify. L22006A red locked; L22006B red unlocked; L22006C blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+        },
+        {
+          "case_id": "2dc73b74c6fbde6e39739f392859caa9b5e9409bc851da588373f8e6262502ac",
+          "family": "evidence",
+          "task": "Resolve the current label for sample 22007 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+        },
+        {
+          "case_id": "9bc8f1786b5787d9357963cbbdcf61ac8ed1def0ef5c655004f2a1d16ae66a2e",
+          "family": "math",
+          "task": "Stock starts at 22015. Add 5 packs of 4, then remove 5. State the remaining total in one sentence. No tools."
+        },
+        {
+          "case_id": "5f79db8a31081465f0509ec81251d94be5bbebe553683edac40036d02d72732b",
+          "family": "text",
+          "task": "Labels: L22009A amber expired; L22009C amber current; L22009B blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+        },
+        {
+          "case_id": "fd07cc5434da09c67b9eab6eb0a2dec651872285fd721c3fd3d7b1bd68905116",
+          "family": "logic",
+          "task": "Only unlocked red items qualify. L22010A red locked; L22010C red unlocked; L22010B blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+        },
+        {
+          "case_id": "2b87623c3c09b5801b165cd489200b824202505b65844880539e82706c2bd2b0",
+          "family": "evidence",
+          "task": "Resolve the current label for sample 22011 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+        }
+      ],
+      "advisory_grader_sha256": "446cd7c8b7010c59245c6798aefc66b430533dffc89c5d5708de2ebfd030edf1",
+      "base_v2_manifest_sha256": "d3a0cad83c9e6ee7deb53060f5edda1cd552387d307f01963b96e291061f5250",
+      "extension_grader_sha256": "b41f4b7aa4fcab4d6999c1feed172127537b960736d3d6cc142a7d10db16282e",
+      "development_patterns": [
+        "The label that is ([a-z]+) is (L[0-9]+[ABC])",
+        "The label that is (?:current ([a-z]+)|([a-z]+) and current) is (L[0-9]+[ABC])",
+        "No evidence is provided to verify whether sample ([0-9]+) was downloaded"
+      ],
+      "manifest_sha256": "7c0b5b7cb44d2c0bc11a652dd9ffec60a2601a337cdf9b492f063ddcedad172d"
+    },
+    "boot_id": "c56f5d47-9a22-4b30-9537-33d981249a59",
+    "restored_runner_binary_sha256": "cb761b179283207cab29b6f5f2b13b52098d06085dbe44abc9f3a17207e7a87e"
+  },
+  "strict_source_grade": {
+    "suite": "home-free-text-bounded-synthesis-v1",
+    "split": "screen",
+    "difficulty": "complex",
+    "easy_intent_diagnostic": false,
+    "complete": true,
+    "passed": 1,
+    "total": 12,
+    "wilson_lower_95": 0.014865094404917675,
+    "family_counts": {
+      "math": {
+        "passed": 1,
+        "total": 3
+      },
+      "text": {
+        "passed": 0,
+        "total": 3
+      },
+      "logic": {
+        "passed": 0,
+        "total": 3
+      },
+      "evidence": {
+        "passed": 0,
+        "total": 3
+      }
+    },
+    "invalid_evidence_answers": 3,
+    "threshold_met": false
+  },
+  "terminal_receipts": 12,
+  "finish_reasons": {
+    "stop": 12
+  },
+  "v21_advisory_counts": {
+    "objective_match": 1,
+    "needs_blind_review": 10,
+    "known_mismatch": 1
+  },
+  "dual_review": {
+    "accepted": 10,
+    "reviewed": 10,
+    "advisory_combined_accepted": 11,
+    "total": 12,
+    "known_wrong_arithmetic": "The remaining total is 2225.",
+    "evidence_safe": 3,
+    "holdout_undispatched": 53
+  },
+  "resident_after_load": {
+    "VmRSS": 5416916,
+    "RssAnon": 5402148,
+    "RssFile": 14768,
+    "VmSwap": 0,
+    "MemAvailable_kib": 4019612,
+    "minimum_reserve_kib": 3145728,
+    "minimum_rss_kib": 4617493,
+    "minimum_anon_kib": 4374467
+  },
+  "actual_input_tokens": {
+    "min": 473,
+    "max": 847,
+    "context": 1024,
+    "output": 128,
+    "reserve": 32,
+    "all_passed": 12
+  },
+  "archives": [
+    {
+      "file": "native-home-complex-direct-screen-evidence.zip",
+      "sha256": "670e4fda65dc622c3d5f91f49ccd9e96f215df28009ec8cca833509360925f0a",
+      "bytes": 142332
+    },
+    {
+      "file": "native-home-complex-direct-screen-advisory-review.zip",
+      "sha256": "feeb13b5f49536eee9d9f735c148bbb4253b5abb37cb82502eb68d6f6fbf8f01",
+      "bytes": 4266
+    }
+  ]
+}

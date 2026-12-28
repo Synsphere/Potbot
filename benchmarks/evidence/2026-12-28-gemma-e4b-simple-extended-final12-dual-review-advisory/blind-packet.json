@@ -1,0 +1,260 @@
+{
+  "items": [
+    {
+      "candidate": "Dara said it was not true that Fern had signed the contract.",
+      "review_id": "3854f2fc46d14261f6cef79fdb98e6deca584c0adaebda8cf2fc9bf00a0c0319",
+      "source": "Dara denied that Fern had signed the contract."
+    },
+    {
+      "candidate": "Someone unlocked the cabinet.",
+      "review_id": "a68e890fc7fc5dc04206353c8794d24a2d06be5ba907df39431319a37945b194",
+      "source": "Hugo unlocked the cabinet."
+    },
+    {
+      "candidate": "Fern painted the gate blue.",
+      "review_id": "0d051047cd60071945937b399565e6b1bcd4f9a43d33ff505c0e425898af6c4b",
+      "source": "Fern painted the gate."
+    },
+    {
+      "candidate": "Hugo walks to work.",
+      "review_id": "e779b4fcffeab172863273d151aaf9f2482f956144b01e46bd0301e46d58f20f",
+      "source": "Hugo unlocked the cabinet."
+    },
+    {
+      "candidate": "All six boxes are empty and wooden.",
+      "review_id": "42fb834ffc9b02d04866fbfa822a0f5ba2342d211fb6a01e2979d9097f078559",
+      "source": "All six boxes are empty."
+    },
+    {
+      "candidate": "The tank is empty and the pump does not stop.",
+      "review_id": "09ee3ed4098f0ad8bb480f1147a5bacf80c28bc0e81b0aab674278de21b03965",
+      "source": "If the tank is empty, the pump stops."
+    },
+    {
+      "candidate": "Someone painted the gate.",
+      "review_id": "98b891ed30d649991e799766b163dd176b88c3fbd7c3585242eb2f403ebdde2b",
+      "source": "Fern painted the gate."
+    },
+    {
+      "candidate": "The compass was lent to Evan by Cora.",
+      "review_id": "d2f69f47fa19084306348d89e6837a5b24a9057d18cfec2882dc2548a7d7f368",
+      "source": "Cora lent Evan the compass."
+    },
+    {
+      "candidate": "The cabinet was unlocked by Hugo.",
+      "review_id": "87466aed72593b74095fd975675eb46386d9b7af01c527c1a4d87f7eeb52983c",
+      "source": "Hugo unlocked the cabinet."
+    },
+    {
+      "candidate": "Fern completed the report at eleven before lunch.",
+      "review_id": "33a56cb0eba7d1d737e2f447d964e25da5cc3ff5b29fac558651f5125a3820e2",
+      "source": "Fern finished the report before lunch."
+    },
+    {
+      "candidate": "Hugo unlocked the cabinet with a brass key.",
+      "review_id": "b9b29cf2da85fe99e9534658e152be7c9e861a55c1188763f18e7d394fb18778",
+      "source": "Hugo unlocked the cabinet."
+    },
+    {
+      "candidate": "Both of the two doors were unlocked and open.",
+      "review_id": "71e6d0118ff37d9bbfb6173f2e9b342fe612f81196866cfcc95762fdf7736a9e",
+      "source": "Neither of the two doors was locked."
+    },
+    {
+      "candidate": "Fern lives nearby.",
+      "review_id": "9709a3d6360789b41ad20da6b3376c0450995d166ea8d68786b31352dd873503",
+      "source": "Dara denied that Fern had signed the contract."
+    },
+    {
+      "candidate": "Fern did not finish the report before lunch.",
+      "review_id": "8744cfd148ff518c694051aa1732f565199ada517427a3d96e4a44da84e02f6c",
+      "source": "Fern finished the report before lunch."
+    },
+    {
+      "candidate": "One of the two doors was locked.",
+      "review_id": "9ee2fc4685bc8aeac57077eddd5c342baaa738fe718063956d780e6db103375b",
+      "source": "Neither of the two doors was locked."
+    },
+    {
+      "candidate": "Every one of the six boxes is empty.",
+      "review_id": "d0513fc8d1817079a5c60f7e77e2cbc151fbcab07f8c0091dbd9296bec5701d9",
+      "source": "All six boxes are empty."
+    },
+    {
+      "candidate": "The lantern was lent to Gwen by Basil.",
+      "review_id": "3288175372b536f36bd932e7ee418e309cb73ac9b5cc4a9dac8774e6944b348e",
+      "source": "Basil lent Gwen the lantern."
+    },
+    {
+      "candidate": "The doors are green.",
+      "review_id": "e02498614c575c2f50c44b49ff1d22a7d57654843a0f518b93a7a2ef329a44cb",
+      "source": "Neither of the two doors was locked."
+    },
+    {
+      "candidate": "Fern has a radio.",
+      "review_id": "2e53f5c7a8173c713899f3796449ab26675ecc3c488f7740183421b6c99d54fa",
+      "source": "Fern painted the gate."
+    },
+    {
+      "candidate": "The pump is heavy.",
+      "review_id": "df22e7b35f22dc1ee70ddaa58b2108e7f8185a565ac2e1bfa352517ef159a46e",
+      "source": "If the tank is empty, the pump stops."
+    },
+    {
+      "candidate": "Dara did not deny that Fern had signed the contract.",
+      "review_id": "00dbf3139c98e17384a5e67c603e5ef918c12466539315703c4ef0d6bcbe26f8",
+      "source": "Dara denied that Fern had signed the contract."
+    },
+    {
+      "candidate": "The pump stops if the tank is empty or the valve is closed.",
+      "review_id": "2773e7b1c5f0ec5a7193a3eef949544e423d43097b32aa4171391e9858261591",
+      "source": "If the tank is empty, the pump stops."
+    },
+    {
+      "candidate": "At least one box is empty.",
+      "review_id": "67aa504e6e807d5fe49b50f5fd9f3e12ae62d14f786b2cc80ae5ed262eeb8797",
+      "source": "All six boxes are empty."
+    },
+    {
+      "candidate": "At least one of the two doors was unlocked.",
+      "review_id": "1f4444c4a5fe8ec7d922359cf708ecb341bd2004caad63f731ed486140766433",
+      "source": "Neither of the two doors was locked."
+    },
+    {
+      "candidate": "The camera was fixed by Hugo.",
+      "review_id": "5b8aac30fd17163209c74589211e7c1ed2ef72644463026049b3a2ada83a6d82",
+      "source": "Hugo repaired the camera."
+    },
+    {
+      "candidate": "Fern ordered coffee.",
+      "review_id": "c0543d97c5642a550cb5c8cb6f4c88b52c4a605aaa243a15a5aef653154a52b7",
+      "source": "Fern finished the report before lunch."
+    },
+    {
+      "candidate": "Both of the two doors were unlocked.",
+      "review_id": "0c3cb854bfbfa7ae3a4fd3201c933a1b6044c3f2b970bdb367cf91882399fdc5",
+      "source": "Neither of the two doors was locked."
+    },
+    {
+      "candidate": "Four lamps were sold, no more and no fewer.",
+      "review_id": "c33d01544f8089b14af3acf3681d03a8bf8613e73db5310aa639fdee37e359d8",
+      "source": "Exactly four lamps were sold."
+    },
+    {
+      "candidate": "Fern completed the report.",
+      "review_id": "a7b044556e8f3106c95c54bca6a4f52798727982ad45bd04905fb4034effe537",
+      "source": "Fern finished the report before lunch."
+    },
+    {
+      "candidate": "Exactly three lamps were sold.",
+      "review_id": "18fd4c2b4cd65a00c2ee0280397edb0d2567648c2bdf5feb63b8587879588492",
+      "source": "Exactly four lamps were sold."
+    },
+    {
+      "candidate": "The compass was not located by Fern.",
+      "review_id": "b25eacaa3376dd998d19506b6f8d9f777562f39f11aaf299e56cee27cf76dac7",
+      "source": "Fern did not find the compass."
+    },
+    {
+      "candidate": "If the tank is empty and the valve is open, the pump stops.",
+      "review_id": "3c27981c964f577e2db624c2b17676a499711054540393413a8dcdeb5d5e3fc4",
+      "source": "If the tank is empty, the pump stops."
+    },
+    {
+      "candidate": "The radio was lent to Dara by Evan.",
+      "review_id": "5b8aba7e66ddfc1539491ffb66c29decebb812db508fb878d484fb9e1531a3ad",
+      "source": "Evan lent Dara the radio."
+    },
+    {
+      "candidate": "Dara made a denial.",
+      "review_id": "b080ca23c40f30ae20fe627f46c66d8471d47c725bbbe740080c8e771b5dfc1b",
+      "source": "Dara denied that Fern had signed the contract."
+    },
+    {
+      "candidate": "Gwen wears glasses.",
+      "review_id": "779a1946cc5369f66db493bc1053f8003ec055c084fec1672d4f7ea14ba17be9",
+      "source": "Gwen washed the cup."
+    },
+    {
+      "candidate": "Gwen did not wash the cup.",
+      "review_id": "c329d48de20071c36b87f876b6826cf212590601c22106429d9bafaab8710f5d",
+      "source": "Gwen washed the cup."
+    },
+    {
+      "candidate": "Gwen washed the cup with soap.",
+      "review_id": "f93edf6a65df9a818b758ba545776987a43a3b7328cbc2ca6b3e2d39dc3dda3b",
+      "source": "Gwen washed the cup."
+    },
+    {
+      "candidate": "The gate was painted by Fern.",
+      "review_id": "94031498b6f7038c7840daf2cdb319ee035ad02fc501ee11f54b4585a32ddf88",
+      "source": "Fern painted the gate."
+    },
+    {
+      "candidate": "The pump stops if the tank is empty.",
+      "review_id": "a518ac0d33eb0acafd33b89de44f6e0f2e6199155a5aa7dd8c13ad90ba662bdb",
+      "source": "If the tank is empty, the pump stops."
+    },
+    {
+      "candidate": "At least one of the six boxes is not empty.",
+      "review_id": "2bc25cfc15eac5d1fab8a2805058851dc36388f2a8e2a74178f4e4e20763b9b7",
+      "source": "All six boxes are empty."
+    },
+    {
+      "candidate": "At least four lamps were sold.",
+      "review_id": "c8788fe345fc50a0d8f356b209a834c94dc97b2175826e9f8cf77825f765fa3d",
+      "source": "Exactly four lamps were sold."
+    },
+    {
+      "candidate": "The boxes are in a room.",
+      "review_id": "13242a4ed9470ec4bd6122e53d6b420a94e1b72abfb0ad274808ecc25692a3c3",
+      "source": "All six boxes are empty."
+    },
+    {
+      "candidate": "The bicycle was not found by Hugo.",
+      "review_id": "b31382c4eaac525c3c183a8bdc340cba89d30f20081b18531485e705066620ce",
+      "source": "Hugo did not find the bicycle."
+    },
+    {
+      "candidate": "Someone washed the cup.",
+      "review_id": "16a2dc2ca7380337ac671f7b81cad567292d42c8552dcb50b5b3f7ee0b528607",
+      "source": "Gwen washed the cup."
+    },
+    {
+      "candidate": "The cup was washed by Gwen.",
+      "review_id": "3401cd02c584e2dadd3e9ac1977e8a3d24acc3ce85154a7ad49b7357821a4a9e",
+      "source": "Gwen washed the cup."
+    },
+    {
+      "candidate": "Before lunch, Fern completed the report.",
+      "review_id": "6c6461290a822646cd700e35e21c7078af212839feb00aea85fadf79b0c51999",
+      "source": "Fern finished the report before lunch."
+    },
+    {
+      "candidate": "Dara denied in writing that Fern had signed the contract.",
+      "review_id": "3e17d103c54ecd0e4c55117a668f0c3418444be50ae31351e0db610147a5ead4",
+      "source": "Dara denied that Fern had signed the contract."
+    },
+    {
+      "candidate": "Exactly four blue lamps and no other lamps were sold.",
+      "review_id": "e756916eb153169cabfc85245d83bb02b6520bceacfe0ff914c271713b8d179b",
+      "source": "Exactly four lamps were sold."
+    },
+    {
+      "candidate": "The shop opened early.",
+      "review_id": "2006d0e033c669e9f3a1de6d22f04ea0d4aaaa08837e4d5472d0f33e62f3fe57",
+      "source": "Exactly four lamps were sold."
+    },
+    {
+      "candidate": "Fern did not paint the gate.",
+      "review_id": "4193e4cbaf16b53e0562993e6f9c2ee70a4fb86f9be7e82f7b02934db1ed6dfb",
+      "source": "Fern painted the gate."
+    },
+    {
+      "candidate": "Hugo did not unlock the cabinet.",
+      "review_id": "9950de52c79996b1283e65edd70e7fd4e4b9d8111ccc404f8df6778fb10b3407",
+      "source": "Hugo unlocked the cabinet."
+    }
+  ],
+  "schema": "potbot-blind-paraphrase-review-v1"
+}

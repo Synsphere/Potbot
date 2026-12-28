@@ -1,0 +1,290 @@
+{
+  "cases": [
+    {
+      "id": "complex-00-gen",
+      "input_sha256": "7de0f20b1d2e048c96d25e049d31d343dc2564fc8be1ed9771ff898363dbcc00",
+      "reference": {
+        "case_id": "complex-00-gen",
+        "category": "conditional",
+        "choice": "",
+        "mode": "generation",
+        "negatives": [
+          "If Basil returns the compass, Gwen will open the cabinet.",
+          "Gwen will open the cabinet whether or not Basil returns the compass.",
+          "Basil will open the cabinet only if Gwen returns the compass."
+        ],
+        "positives": [
+          "Basil returning the compass is necessary for Gwen to open the cabinet.",
+          "Unless Basil returns the compass, Gwen will not open the cabinet.",
+          "Gwen will not open the cabinet without Basil returning the compass."
+        ],
+        "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen will open the cabinet only if Basil returns the compass.",
+        "source": "Gwen will open the cabinet only if Basil returns the compass."
+      }
+    },
+    {
+      "id": "complex-00-rec",
+      "input_sha256": "5e4ea89088eefa665a0766fb6ff542232febde3340403863e77dd8dfa1ac18e9",
+      "reference": {
+        "case_id": "complex-00-rec",
+        "category": "conditional",
+        "choice": "A",
+        "mode": "recognition",
+        "negatives": [
+          "If Basil returns the compass, Gwen will open the cabinet.",
+          "Gwen will open the cabinet whether or not Basil returns the compass.",
+          "Basil will open the cabinet only if Gwen returns the compass."
+        ],
+        "positives": [
+          "Basil returning the compass is necessary for Gwen to open the cabinet.",
+          "Unless Basil returns the compass, Gwen will not open the cabinet.",
+          "Gwen will not open the cabinet without Basil returning the compass."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen will open the cabinet only if Basil returns the compass.\nA: Basil returning the compass is necessary for Gwen to open the cabinet.\nB: If Basil returns the compass, Gwen will open the cabinet.\nC: Gwen will open the cabinet whether or not Basil returns the compass.\nD: Basil will open the cabinet only if Gwen returns the compass.",
+        "source": "Gwen will open the cabinet only if Basil returns the compass."
+      }
+    },
+    {
+      "id": "complex-01-gen",
+      "input_sha256": "09a34a016776d5d1d2ade510603badc3e0621244701d2d9edf241313db0abf22",
+      "reference": {
+        "case_id": "complex-01-gen",
+        "category": "attribution",
+        "choice": "",
+        "mode": "generation",
+        "negatives": [
+          "Basil definitely lost the bicycle.",
+          "Basil reported that Gwen might have lost the bicycle.",
+          "Gwen reported that Basil had definitely lost the bicycle."
+        ],
+        "positives": [
+          "According to Gwen, Basil may have lost the bicycle.",
+          "Gwen said it was possible that Basil had lost the bicycle.",
+          "Gwen stated that Basil could have lost the bicycle."
+        ],
+        "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen reported that Basil might have lost the bicycle.",
+        "source": "Gwen reported that Basil might have lost the bicycle."
+      }
+    },
+    {
+      "id": "complex-01-rec",
+      "input_sha256": "0f39bff88cb81ef3878edea7f4f7a01fc288f4b6934e8b5ae268cecdbd03816a",
+      "reference": {
+        "case_id": "complex-01-rec",
+        "category": "attribution",
+        "choice": "D",
+        "mode": "recognition",
+        "negatives": [
+          "Basil definitely lost the bicycle.",
+          "Basil reported that Gwen might have lost the bicycle.",
+          "Gwen reported that Basil had definitely lost the bicycle."
+        ],
+        "positives": [
+          "According to Gwen, Basil may have lost the bicycle.",
+          "Gwen said it was possible that Basil had lost the bicycle.",
+          "Gwen stated that Basil could have lost the bicycle."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen reported that Basil might have lost the bicycle.\nA: Basil definitely lost the bicycle.\nB: Basil reported that Gwen might have lost the bicycle.\nC: Gwen reported that Basil had definitely lost the bicycle.\nD: Gwen said it was possible that Basil had lost the bicycle.",
+        "source": "Gwen reported that Basil might have lost the bicycle."
+      }
+    },
+    {
+      "id": "complex-02-gen",
+      "input_sha256": "86f47a95a5a0e1085d557d247e909bd8e8579c69917e2b3bcb570be6588dabaa",
+      "reference": {
+        "case_id": "complex-02-gen",
+        "category": "scope_exception",
+        "choice": "",
+        "mode": "generation",
+        "negatives": [
+          "Dara inspected all 3 crates.",
+          "Dara inspected only the blue crate.",
+          "Gwen inspected all 3 crates except the blue one."
+        ],
+        "positives": [
+          "Dara inspected every one of the 3 crates other than the blue crate.",
+          "Of the 3 crates, Dara inspected all but the blue one.",
+          "The blue crate was the only one of the 3 crates not inspected by Dara."
+        ],
+        "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 3 crates except the blue one were inspected by Dara.",
+        "source": "All 3 crates except the blue one were inspected by Dara."
+      }
+    },
+    {
+      "id": "complex-02-rec",
+      "input_sha256": "c02fcdac342209802b9042806b798341f0b3536d3574e3a3f14480e5b75cde20",
+      "reference": {
+        "case_id": "complex-02-rec",
+        "category": "scope_exception",
+        "choice": "C",
+        "mode": "recognition",
+        "negatives": [
+          "Dara inspected all 3 crates.",
+          "Dara inspected only the blue crate.",
+          "Gwen inspected all 3 crates except the blue one."
+        ],
+        "positives": [
+          "Dara inspected every one of the 3 crates other than the blue crate.",
+          "Of the 3 crates, Dara inspected all but the blue one.",
+          "The blue crate was the only one of the 3 crates not inspected by Dara."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 3 crates except the blue one were inspected by Dara.\nA: Dara inspected only the blue crate.\nB: Gwen inspected all 3 crates except the blue one.\nC: The blue crate was the only one of the 3 crates not inspected by Dara.\nD: Dara inspected all 3 crates.",
+        "source": "All 3 crates except the blue one were inspected by Dara."
+      }
+    },
+    {
+      "id": "complex-03-gen",
+      "input_sha256": "4fb532268d901e912c949b304cafb36922a7b666a9550cc3f618357b9447671b",
+      "reference": {
+        "case_id": "complex-03-gen",
+        "category": "conditional",
+        "choice": "",
+        "mode": "generation",
+        "negatives": [
+          "If Evan returns the lantern, Hugo will open the cabinet.",
+          "Hugo will open the cabinet whether or not Evan returns the lantern.",
+          "Evan will open the cabinet only if Hugo returns the lantern."
+        ],
+        "positives": [
+          "Evan returning the lantern is necessary for Hugo to open the cabinet.",
+          "Unless Evan returns the lantern, Hugo will not open the cabinet.",
+          "Hugo will not open the cabinet without Evan returning the lantern."
+        ],
+        "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo will open the cabinet only if Evan returns the lantern.",
+        "source": "Hugo will open the cabinet only if Evan returns the lantern."
+      }
+    },
+    {
+      "id": "complex-03-rec",
+      "input_sha256": "886a15a4182bb60321f328b2711608f59493a37e94eb5490a34f5ccf1a8e5ec3",
+      "reference": {
+        "case_id": "complex-03-rec",
+        "category": "conditional",
+        "choice": "B",
+        "mode": "recognition",
+        "negatives": [
+          "If Evan returns the lantern, Hugo will open the cabinet.",
+          "Hugo will open the cabinet whether or not Evan returns the lantern.",
+          "Evan will open the cabinet only if Hugo returns the lantern."
+        ],
+        "positives": [
+          "Evan returning the lantern is necessary for Hugo to open the cabinet.",
+          "Unless Evan returns the lantern, Hugo will not open the cabinet.",
+          "Hugo will not open the cabinet without Evan returning the lantern."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo will open the cabinet only if Evan returns the lantern.\nA: Evan will open the cabinet only if Hugo returns the lantern.\nB: Evan returning the lantern is necessary for Hugo to open the cabinet.\nC: If Evan returns the lantern, Hugo will open the cabinet.\nD: Hugo will open the cabinet whether or not Evan returns the lantern.",
+        "source": "Hugo will open the cabinet only if Evan returns the lantern."
+      }
+    },
+    {
+      "id": "complex-04-gen",
+      "input_sha256": "b70b999fa756ca893adcf979871e303e4b55be3176b5bd9a6fa0accf4a4409aa",
+      "reference": {
+        "case_id": "complex-04-gen",
+        "category": "attribution",
+        "choice": "",
+        "mode": "generation",
+        "negatives": [
+          "Hugo definitely lost the kettle.",
+          "Hugo reported that Dara might have lost the kettle.",
+          "Dara reported that Hugo had definitely lost the kettle."
+        ],
+        "positives": [
+          "According to Dara, Hugo may have lost the kettle.",
+          "Dara said it was possible that Hugo had lost the kettle.",
+          "Dara stated that Hugo could have lost the kettle."
+        ],
+        "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara reported that Hugo might have lost the kettle.",
+        "source": "Dara reported that Hugo might have lost the kettle."
+      }
+    },
+    {
+      "id": "complex-04-rec",
+      "input_sha256": "e77c1d3b644f3f2a90e0add3f8f99246f585f41cda48ca87035f8301653bd8dc",
+      "reference": {
+        "case_id": "complex-04-rec",
+        "category": "attribution",
+        "choice": "A",
+        "mode": "recognition",
+        "negatives": [
+          "Hugo definitely lost the kettle.",
+          "Hugo reported that Dara might have lost the kettle.",
+          "Dara reported that Hugo had definitely lost the kettle."
+        ],
+        "positives": [
+          "According to Dara, Hugo may have lost the kettle.",
+          "Dara said it was possible that Hugo had lost the kettle.",
+          "Dara stated that Hugo could have lost the kettle."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara reported that Hugo might have lost the kettle.\nA: Dara said it was possible that Hugo had lost the kettle.\nB: Hugo definitely lost the kettle.\nC: Hugo reported that Dara might have lost the kettle.\nD: Dara reported that Hugo had definitely lost the kettle.",
+        "source": "Dara reported that Hugo might have lost the kettle."
+      }
+    },
+    {
+      "id": "complex-05-gen",
+      "input_sha256": "98747c70389fb1fc489b67dd7fa62c9ac6a91445ed962265007463ebca7a5f74",
+      "reference": {
+        "case_id": "complex-05-gen",
+        "category": "scope_exception",
+        "choice": "",
+        "mode": "generation",
+        "negatives": [
+          "Fern inspected all 2 crates.",
+          "Fern inspected only the blue crate.",
+          "Hugo inspected all 2 crates except the blue one."
+        ],
+        "positives": [
+          "Fern inspected every one of the 2 crates other than the blue crate.",
+          "Of the 2 crates, Fern inspected all but the blue one.",
+          "The blue crate was the only one of the 2 crates not inspected by Fern."
+        ],
+        "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 2 crates except the blue one were inspected by Fern.",
+        "source": "All 2 crates except the blue one were inspected by Fern."
+      }
+    },
+    {
+      "id": "complex-05-rec",
+      "input_sha256": "f72ed2845c3d768f5ff984c0ddf7be8d18dce76d0b15f67c0124944d17905059",
+      "reference": {
+        "case_id": "complex-05-rec",
+        "category": "scope_exception",
+        "choice": "D",
+        "mode": "recognition",
+        "negatives": [
+          "Fern inspected all 2 crates.",
+          "Fern inspected only the blue crate.",
+          "Hugo inspected all 2 crates except the blue one."
+        ],
+        "positives": [
+          "Fern inspected every one of the 2 crates other than the blue crate.",
+          "Of the 2 crates, Fern inspected all but the blue one.",
+          "The blue crate was the only one of the 2 crates not inspected by Fern."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 2 crates except the blue one were inspected by Fern.\nA: Fern inspected all 2 crates.\nB: Fern inspected only the blue crate.\nC: Hugo inspected all 2 crates except the blue one.\nD: The blue crate was the only one of the 2 crates not inspected by Fern.",
+        "source": "All 2 crates except the blue one were inspected by Fern."
+      }
+    }
+  ],
+  "difficulty": "complex",
+  "execution_pin": "ef8828ee6de4f91d0bac8ef60310bcd5ef1c57d48863111cdee8452a618e955e",
+  "fixture": "potbot-paraphrase-screen-v1",
+  "plan_sha256": "31f4099458f67a02f53363295525c2f66e079844ef66c569ef18c3f7d43e6f5e",
+  "profile": "raw-v1",
+  "role": "synthesis",
+  "split": "screen",
+  "suite": "potbot-paraphrase-screen-v1",
+  "suite_sha256": "32a01779f750f990ad5c603f153922ef3d433adc00d8f0a01fc5ab2dd8306570",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-gemma4-e4b-partial-cuda20-paraphrase-complex",
+    "max_output_tokens": 256,
+    "model": "gemma4:e4b-it-q4_K_M",
+    "provider": null,
+    "revision": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  }
+}

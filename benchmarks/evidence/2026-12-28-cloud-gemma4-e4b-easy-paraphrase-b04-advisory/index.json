@@ -1,0 +1,92 @@
+{
+  "scope": "Unchanged exact Gemma4 baseline easy paraphrase authored development extension, no formal/human qualification. Prior 48 terminal IDs and new disjoint 12 frozen; raw source result immutable.",
+  "source_profile": {
+    "model_repo": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF",
+    "revision": "bfc15c382204943c3a8fff0c750b94ae2364d7a3",
+    "artifact": "gemma-4-E4B-it-Q4_K_M.gguf",
+    "artifact_sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
+    "license": "Apache-2.0",
+    "quantization_provenance": "Unsloth third-party quantization with declared google/gemma-4-E4B-it base and Apache-2.0. Exact published quant revision/hash pinned; official base documentation observed at 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c (not asserted as exact quant conversion source commit). Gemma4 E4B official card explicitly says remove <|think|> token to disable thinking; E4B does not need empty thought framing. Verify actual native template no thought triggers; raw reasoning-format none prevents hidden extraction. Text-only; no mmproj.",
+    "runner_repo": "https://github.com/ggml-org/llama.cpp",
+    "runner_tag": "b11600",
+    "runner_commit": "ace20f679e30a39c09a7b17bec14199855469633",
+    "runner_archive_sha256": "a5ce0dfd864e2acad5922e0d508fe56aaa18298e79327f511efa93b16dcbfbcc",
+    "runner_binary_sha256": "cb761b179283207cab29b6f5f2b13b52098d06085dbe44abc9f3a17207e7a87e",
+    "runner_version": "version: 0.6.0-dev (build 11600, commit ace20f679)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
+    "source_repo": "https://github.com/Synsphere/Potbot",
+    "source_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+    "args": [
+      "/workspace/scratch/e39a03e8d077/potbot-cloud-gemma4-restored/runtime/llama-b11600/llama-server",
+      "-m",
+      "/workspace/scratch/e39a03e8d077/potbot-cloud-gemma4-restored/model/model.gguf",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "18983",
+      "--no-webui",
+      "--no-ui-mcp-proxy",
+      "-ngl",
+      "0",
+      "-t",
+      "2",
+      "-tb",
+      "2",
+      "-np",
+      "1",
+      "-c",
+      "1024",
+      "--batch-size",
+      "128",
+      "--ubatch-size",
+      "64",
+      "--load-mode",
+      "none",
+      "--lazy-mode",
+      "off",
+      "--reasoning",
+      "off",
+      "--chat-template-kwargs",
+      "{\"enable_thinking\":false}",
+      "--reasoning-format",
+      "none"
+    ],
+    "decoding": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "seed": 1228,
+      "max_tokens": 128,
+      "stream": false,
+      "response_format": {
+        "type": "json_object"
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "suite": "paraphrase",
+    "tier": "simple",
+    "split": "extended",
+    "scope": "JSON object constrained public synthetic development screen; no schema or answer enum, unchanged prompt, strict source grader; novel generation needs independent blind review; no qualification."
+  },
+  "terminal_receipts": 12,
+  "raw_outcome_counts": {
+    "correct": 11,
+    "meaning_changed": 1
+  },
+  "advisory_definite_accepted": 11,
+  "known_meaning_changed": 1,
+  "combined_easy": {
+    "accepted": 58,
+    "total": 60,
+    "generation_accepted": 29,
+    "generation_total": 30,
+    "recognition_accepted": 29,
+    "recognition_total": 30,
+    "remaining_untouched": 24
+  },
+  "archive": {
+    "file": "paraphrase-simple-extended-b04-evidence.zip",
+    "sha256": "999e21cf36bf72fd4ad58f9dd7f25caa34589710473b830bc3b1b3a99679376e",
+    "bytes": 57214
+  }
+}

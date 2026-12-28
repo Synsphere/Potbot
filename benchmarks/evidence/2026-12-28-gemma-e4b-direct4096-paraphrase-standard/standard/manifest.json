@@ -1,0 +1,290 @@
+{
+  "cases": [
+    {
+      "id": "standard-00-gen",
+      "input_sha256": "3b9b29a97daef086ed38307d5338fee09170c0be5d522b0bdd2f4ea40509fe82",
+      "reference": {
+        "case_id": "standard-00-gen",
+        "category": "quantity",
+        "choice": "",
+        "mode": "generation",
+        "negatives": [
+          "Basil needs exactly 6 batteries.",
+          "Basil needs at most 6 batteries.",
+          "Basil needs at least 7 batteries."
+        ],
+        "positives": [
+          "Basil needs 6 or more batteries.",
+          "Basil requires a minimum of 6 batteries.",
+          "Basil requires at least 6 batteries."
+        ],
+        "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil needs at least 6 batteries.",
+        "source": "Basil needs at least 6 batteries."
+      }
+    },
+    {
+      "id": "standard-00-rec",
+      "input_sha256": "02583ad3bb3adb6ae2d4f360aeb1ed5e2d0b39e96ed979cfa07c5d4425dccbca",
+      "reference": {
+        "case_id": "standard-00-rec",
+        "category": "quantity",
+        "choice": "A",
+        "mode": "recognition",
+        "negatives": [
+          "Basil needs exactly 6 batteries.",
+          "Basil needs at most 6 batteries.",
+          "Basil needs at least 7 batteries."
+        ],
+        "positives": [
+          "Basil needs 6 or more batteries.",
+          "Basil requires a minimum of 6 batteries.",
+          "Basil requires at least 6 batteries."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil needs at least 6 batteries.\nA: Basil needs 6 or more batteries.\nB: Basil needs exactly 6 batteries.\nC: Basil needs at most 6 batteries.\nD: Basil needs at least 7 batteries.",
+        "source": "Basil needs at least 6 batteries."
+      }
+    },
+    {
+      "id": "standard-01-gen",
+      "input_sha256": "25d5549d3e1fe673a262406404f45bad7bd15978cd4c5120464371974f7ed6ce",
+      "reference": {
+        "case_id": "standard-01-gen",
+        "category": "event_order",
+        "choice": "",
+        "mode": "generation",
+        "negatives": [
+          "Dara tested the bicycle before Hugo cleaned it.",
+          "Hugo cleaned and tested the bicycle.",
+          "Hugo tested the bicycle after Dara cleaned it."
+        ],
+        "positives": [
+          "After Hugo cleaned the bicycle, Dara tested it.",
+          "Dara tested the bicycle after Hugo cleaned it.",
+          "Before Dara tested the bicycle, Hugo cleaned it."
+        ],
+        "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo cleaned the bicycle before Dara tested it.",
+        "source": "Hugo cleaned the bicycle before Dara tested it."
+      }
+    },
+    {
+      "id": "standard-01-rec",
+      "input_sha256": "c7eccb335afa875017a01c2cd1d6b567942d29433475eca0437d7e4eac8066a9",
+      "reference": {
+        "case_id": "standard-01-rec",
+        "category": "event_order",
+        "choice": "D",
+        "mode": "recognition",
+        "negatives": [
+          "Dara tested the bicycle before Hugo cleaned it.",
+          "Hugo cleaned and tested the bicycle.",
+          "Hugo tested the bicycle after Dara cleaned it."
+        ],
+        "positives": [
+          "After Hugo cleaned the bicycle, Dara tested it.",
+          "Dara tested the bicycle after Hugo cleaned it.",
+          "Before Dara tested the bicycle, Hugo cleaned it."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the bicycle before Dara tested it.\nA: Dara tested the bicycle before Hugo cleaned it.\nB: Hugo cleaned and tested the bicycle.\nC: Hugo tested the bicycle after Dara cleaned it.\nD: Dara tested the bicycle after Hugo cleaned it.",
+        "source": "Hugo cleaned the bicycle before Dara tested it."
+      }
+    },
+    {
+      "id": "standard-02-gen",
+      "input_sha256": "48a0719b80a1bd6a0c4fb66363b64f87caa996d61a00f7b019ebe3d3baa9de3a",
+      "reference": {
+        "case_id": "standard-02-gen",
+        "category": "modality",
+        "choice": "",
+        "mode": "generation",
+        "negatives": [
+          "Dara must inspect the clock.",
+          "Dara must not inspect the clock.",
+          "Evan may inspect the clock, but is not required to."
+        ],
+        "positives": [
+          "Dara is allowed to inspect the clock, but need not do so.",
+          "Inspecting the clock is optional for Dara.",
+          "Dara has permission, but no obligation, to inspect the clock."
+        ],
+        "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara may inspect the clock, but is not required to.",
+        "source": "Dara may inspect the clock, but is not required to."
+      }
+    },
+    {
+      "id": "standard-02-rec",
+      "input_sha256": "11781f339c4e4307eabdbf98918f22949407c4f621d1cf76cb191cdaab650a16",
+      "reference": {
+        "case_id": "standard-02-rec",
+        "category": "modality",
+        "choice": "C",
+        "mode": "recognition",
+        "negatives": [
+          "Dara must inspect the clock.",
+          "Dara must not inspect the clock.",
+          "Evan may inspect the clock, but is not required to."
+        ],
+        "positives": [
+          "Dara is allowed to inspect the clock, but need not do so.",
+          "Inspecting the clock is optional for Dara.",
+          "Dara has permission, but no obligation, to inspect the clock."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara may inspect the clock, but is not required to.\nA: Dara must not inspect the clock.\nB: Evan may inspect the clock, but is not required to.\nC: Dara has permission, but no obligation, to inspect the clock.\nD: Dara must inspect the clock.",
+        "source": "Dara may inspect the clock, but is not required to."
+      }
+    },
+    {
+      "id": "standard-03-gen",
+      "input_sha256": "b2ef90756d7929ef27ce75233b56a67786fdafe720fbf9dc78d2369d815ec924",
+      "reference": {
+        "case_id": "standard-03-gen",
+        "category": "quantity",
+        "choice": "",
+        "mode": "generation",
+        "negatives": [
+          "Basil needs exactly 2 batteries.",
+          "Basil needs at most 2 batteries.",
+          "Basil needs at least 3 batteries."
+        ],
+        "positives": [
+          "Basil needs 2 or more batteries.",
+          "Basil requires a minimum of 2 batteries.",
+          "Basil requires at least 2 batteries."
+        ],
+        "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil needs at least 2 batteries.",
+        "source": "Basil needs at least 2 batteries."
+      }
+    },
+    {
+      "id": "standard-03-rec",
+      "input_sha256": "6a0b61ef607e93e864ce55bb98257dd7d32b6944b4af63e80e0da4001109b870",
+      "reference": {
+        "case_id": "standard-03-rec",
+        "category": "quantity",
+        "choice": "B",
+        "mode": "recognition",
+        "negatives": [
+          "Basil needs exactly 2 batteries.",
+          "Basil needs at most 2 batteries.",
+          "Basil needs at least 3 batteries."
+        ],
+        "positives": [
+          "Basil needs 2 or more batteries.",
+          "Basil requires a minimum of 2 batteries.",
+          "Basil requires at least 2 batteries."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil needs at least 2 batteries.\nA: Basil needs at least 3 batteries.\nB: Basil needs 2 or more batteries.\nC: Basil needs exactly 2 batteries.\nD: Basil needs at most 2 batteries.",
+        "source": "Basil needs at least 2 batteries."
+      }
+    },
+    {
+      "id": "standard-04-gen",
+      "input_sha256": "32d9f916038a2dd1d6326df6c08c8fbb262a006f8c7429d6e06bc44dc34fc42b",
+      "reference": {
+        "case_id": "standard-04-gen",
+        "category": "event_order",
+        "choice": "",
+        "mode": "generation",
+        "negatives": [
+          "Cora tested the clock before Hugo cleaned it.",
+          "Hugo cleaned and tested the clock.",
+          "Hugo tested the clock after Cora cleaned it."
+        ],
+        "positives": [
+          "After Hugo cleaned the clock, Cora tested it.",
+          "Cora tested the clock after Hugo cleaned it.",
+          "Before Cora tested the clock, Hugo cleaned it."
+        ],
+        "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo cleaned the clock before Cora tested it.",
+        "source": "Hugo cleaned the clock before Cora tested it."
+      }
+    },
+    {
+      "id": "standard-04-rec",
+      "input_sha256": "90ab289b66eda8e7bc22345b6b56088168aa39c6ac81e6619de3450fa7d2f083",
+      "reference": {
+        "case_id": "standard-04-rec",
+        "category": "event_order",
+        "choice": "A",
+        "mode": "recognition",
+        "negatives": [
+          "Cora tested the clock before Hugo cleaned it.",
+          "Hugo cleaned and tested the clock.",
+          "Hugo tested the clock after Cora cleaned it."
+        ],
+        "positives": [
+          "After Hugo cleaned the clock, Cora tested it.",
+          "Cora tested the clock after Hugo cleaned it.",
+          "Before Cora tested the clock, Hugo cleaned it."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the clock before Cora tested it.\nA: Cora tested the clock after Hugo cleaned it.\nB: Cora tested the clock before Hugo cleaned it.\nC: Hugo cleaned and tested the clock.\nD: Hugo tested the clock after Cora cleaned it.",
+        "source": "Hugo cleaned the clock before Cora tested it."
+      }
+    },
+    {
+      "id": "standard-05-gen",
+      "input_sha256": "ef15c0edbfaf33c5f46c03bc8fc43afcd29dbc3e5a0a45892649e4e7a290573d",
+      "reference": {
+        "case_id": "standard-05-gen",
+        "category": "modality",
+        "choice": "",
+        "mode": "generation",
+        "negatives": [
+          "Hugo must inspect the bicycle.",
+          "Hugo must not inspect the bicycle.",
+          "Ada may inspect the bicycle, but is not required to."
+        ],
+        "positives": [
+          "Hugo is allowed to inspect the bicycle, but need not do so.",
+          "Inspecting the bicycle is optional for Hugo.",
+          "Hugo has permission, but no obligation, to inspect the bicycle."
+        ],
+        "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo may inspect the bicycle, but is not required to.",
+        "source": "Hugo may inspect the bicycle, but is not required to."
+      }
+    },
+    {
+      "id": "standard-05-rec",
+      "input_sha256": "744b1a18a7dcd3e86f0008da159ee210e48dd818299ec951a5102508afc1b8fb",
+      "reference": {
+        "case_id": "standard-05-rec",
+        "category": "modality",
+        "choice": "D",
+        "mode": "recognition",
+        "negatives": [
+          "Hugo must inspect the bicycle.",
+          "Hugo must not inspect the bicycle.",
+          "Ada may inspect the bicycle, but is not required to."
+        ],
+        "positives": [
+          "Hugo is allowed to inspect the bicycle, but need not do so.",
+          "Inspecting the bicycle is optional for Hugo.",
+          "Hugo has permission, but no obligation, to inspect the bicycle."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the bicycle, but is not required to.\nA: Hugo must inspect the bicycle.\nB: Hugo must not inspect the bicycle.\nC: Ada may inspect the bicycle, but is not required to.\nD: Hugo has permission, but no obligation, to inspect the bicycle.",
+        "source": "Hugo may inspect the bicycle, but is not required to."
+      }
+    }
+  ],
+  "difficulty": "standard",
+  "execution_pin": "ce82ef22edfdb4b7cb3af1945e7fb6a206a201b7e7378a06cff0f07174b8253b",
+  "fixture": "potbot-paraphrase-screen-v1",
+  "plan_sha256": "4e0ba042b60def397ec2f659f4f331ca0f366db4da24109106ccf250eb61c295",
+  "profile": "raw-v1",
+  "role": "synthesis",
+  "split": "screen",
+  "suite": "potbot-paraphrase-screen-v1",
+  "suite_sha256": "ce853affa41c646f70c6323184c5209aec35e7dba99b573d095aa5a0c58620e5",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-gemma4-e4b-partial-cuda20-paraphrase-standard",
+    "max_output_tokens": 256,
+    "model": "gemma4:e4b-it-q4_K_M",
+    "provider": null,
+    "revision": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  }
+}

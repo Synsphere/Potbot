@@ -1,0 +1,47 @@
+{
+  "advisory_only": true,
+  "control_repeat_caveat": true,
+  "cumulative_extended_attempted": 60,
+  "cumulative_extended_definite": 58,
+  "definite_correct_of12": 10,
+  "extended_untouched": 12,
+  "full_planned_extension": 72,
+  "generation_outcomes": {
+    "accepted": 4,
+    "unresolved": 2,
+    "unscored": 30
+  },
+  "paired_disagreements": [
+    {
+      "a": [
+        "equivalent",
+        true
+      ],
+      "b": [
+        "uncertain",
+        true
+      ],
+      "review_id": "18bdc67a39102ea0c6bd0806186796cd83e31bc1f87ea319f27ac1f748177cbb"
+    },
+    {
+      "a": [
+        "equivalent",
+        true
+      ],
+      "b": [
+        "uncertain",
+        true
+      ],
+      "review_id": "63c51e5f87e6d3b1da0aa88315e03c6b8813f1c290a14b38318682bec5ddf215"
+    }
+  ],
+  "prior_extended_attempted": 48,
+  "prior_extended_definite": 48,
+  "qualified": false,
+  "raw_review_sha256": [
+    "b76dd46f7f173a959b527c9c55efc7f2da585f7138d252ec9ff908debabc9e92",
+    "8be058203ff3af0ac6ad6fa30a6a917b4d0fdb904d233f58214a5e8b54935309"
+  ],
+  "recognition_attempted_new": 6,
+  "recognition_correct_new": 6
+}

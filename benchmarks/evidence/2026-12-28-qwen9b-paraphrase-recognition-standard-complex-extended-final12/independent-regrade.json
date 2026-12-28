@@ -1,0 +1,185 @@
+{
+  "advisory_only": true,
+  "correct": 24,
+  "cumulative_standard_complex_recognition": 84,
+  "generation_extended_untouched": 72,
+  "generation_screen_untouched": 12,
+  "matched": 24,
+  "median_ms": 2718.0,
+  "port11457_closed": true,
+  "prior_extended_not_replayed": 48,
+  "qualified": false,
+  "recognition_extended_untouched": 0,
+  "rows": [
+    {
+      "case_id": "standard-30-rec",
+      "elapsed_ms": 3140,
+      "expected": "C",
+      "observed": "C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-31-rec",
+      "elapsed_ms": 2781,
+      "expected": "B",
+      "observed": "B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-32-rec",
+      "elapsed_ms": 2844,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-33-rec",
+      "elapsed_ms": 2766,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-34-rec",
+      "elapsed_ms": 2734,
+      "expected": "C",
+      "observed": "C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-35-rec",
+      "elapsed_ms": 2687,
+      "expected": "B",
+      "observed": "B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-36-rec",
+      "elapsed_ms": 2688,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-37-rec",
+      "elapsed_ms": 2734,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-38-rec",
+      "elapsed_ms": 2704,
+      "expected": "C",
+      "observed": "C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-39-rec",
+      "elapsed_ms": 2672,
+      "expected": "B",
+      "observed": "B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-40-rec",
+      "elapsed_ms": 2718,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-41-rec",
+      "elapsed_ms": 2750,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-30-rec",
+      "elapsed_ms": 2875,
+      "expected": "C",
+      "observed": "C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-31-rec",
+      "elapsed_ms": 2766,
+      "expected": "B",
+      "observed": "B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-32-rec",
+      "elapsed_ms": 2735,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-33-rec",
+      "elapsed_ms": 2704,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-34-rec",
+      "elapsed_ms": 2718,
+      "expected": "C",
+      "observed": "C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-35-rec",
+      "elapsed_ms": 2703,
+      "expected": "B",
+      "observed": "B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-36-rec",
+      "elapsed_ms": 2687,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-37-rec",
+      "elapsed_ms": 2688,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-38-rec",
+      "elapsed_ms": 2734,
+      "expected": "C",
+      "observed": "C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-39-rec",
+      "elapsed_ms": 2703,
+      "expected": "B",
+      "observed": "B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-40-rec",
+      "elapsed_ms": 2609,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-41-rec",
+      "elapsed_ms": 2688,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    }
+  ],
+  "screen_not_replayed": 12,
+  "unmatched": 0
+}

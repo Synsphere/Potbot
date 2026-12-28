@@ -1,0 +1,3 @@
+# Gemma4 E4B fourth untouched easy paraphrase extension
+
+Exact prior native nonthinking JSON-object baseline, same pinned CPU b11600 physically resident no-mmap profile. Simple24–29: six generation, six recognition, disjoint from previous 48 terminal easy IDs. All 12 terminal `stop`: 11 authored correct, one known recognition error (simple28-rec: loan-versus-receipt distinction). No blinded novel generation needed. Combined easy 58/60 (29/30 gen,29/30 recognition), 24 remaining authored cases untouched. No formal qualification, no independent holdout, no human calibration. The raw source output and strict source grader remain immutable.

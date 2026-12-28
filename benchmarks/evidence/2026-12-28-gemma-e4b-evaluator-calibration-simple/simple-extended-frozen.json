@@ -1,0 +1,437 @@
+[
+  {
+    "packet": {
+      "identity": "4530f3d6ccb420acbb71ee7e3dd3dfd18f8caf96a8aad91af331dcde44828f86",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The parcel weighs exactly two kilograms.\nB: The parcel weighs less than three kilograms."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The parcel weighs less than three kilograms.",
+      "case_id": "cal-simple-4-forward_only",
+      "category": "family-4",
+      "mode": "entailment",
+      "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The parcel weighs exactly two kilograms.\nB: The parcel weighs less than three kilograms.",
+      "relation": "forward_only",
+      "source": "The parcel weighs exactly two kilograms."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "fa71acb5c757f4fd3e689fa0168ebeb110ba6ef8b4fd435291444d9e7789fa1e",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Leah closed the door.\nB: Leah washed the dishes."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Leah washed the dishes.",
+      "case_id": "cal-simple-3-neither",
+      "category": "family-3",
+      "mode": "entailment",
+      "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Leah closed the door.\nB: Leah washed the dishes.",
+      "relation": "neither",
+      "source": "Leah closed the door."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "13df0dca9ac06ba770b6ef932bc22ed4f3ee7b3d1c2ef3e79bc6ccd743a86c9d",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The west gate is locked.\nB: The west gate is unlocked."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The west gate is unlocked.",
+      "case_id": "cal-simple-5-contradiction",
+      "category": "family-5",
+      "mode": "entailment",
+      "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The west gate is locked.\nB: The west gate is unlocked.",
+      "relation": "contradiction",
+      "source": "The west gate is locked."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "d1f86011cbfa44361a7091e2e289ea642ed50fae4bfa9ffb2e01963f1a63d088",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Leah closed the door.\nB: Someone closed the door."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Someone closed the door.",
+      "case_id": "cal-simple-3-forward_only",
+      "category": "family-3",
+      "mode": "entailment",
+      "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Leah closed the door.\nB: Someone closed the door.",
+      "relation": "forward_only",
+      "source": "Leah closed the door."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "ed8380b93cf99656a7d61aa6f8d071948a81c9c6f572d2f21af101db0a0e5a22",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The west gate is locked.\nB: At least one gate is locked."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "At least one gate is locked.",
+      "case_id": "cal-simple-5-forward_only",
+      "category": "family-5",
+      "mode": "entailment",
+      "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The west gate is locked.\nB: At least one gate is locked.",
+      "relation": "forward_only",
+      "source": "The west gate is locked."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "a5d3cec86bd44f02de8b2c0f6dc62af5bd36fed75a869ec3bc199c375de21340",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Leah closed the door.\nB: Leah shut the door."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Leah shut the door.",
+      "case_id": "cal-simple-3-equivalent",
+      "category": "family-3",
+      "mode": "entailment",
+      "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Leah closed the door.\nB: Leah shut the door.",
+      "relation": "equivalent",
+      "source": "Leah closed the door."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "b9083bb32b3d7dab862aa82f30f02e4261e822c46a9f6128caaab1d3863d346c",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The west gate is locked.\nB: The west gate is painted green."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The west gate is painted green.",
+      "case_id": "cal-simple-5-neither",
+      "category": "family-5",
+      "mode": "entailment",
+      "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The west gate is locked.\nB: The west gate is painted green.",
+      "relation": "neither",
+      "source": "The west gate is locked."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "416bcf5565b64868d6bffa8ac3429b66329585ace03a5881135f1089961db1de",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The west gate is locked.\nB: The west gate is not unlocked."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The west gate is not unlocked.",
+      "case_id": "cal-simple-5-equivalent",
+      "category": "family-5",
+      "mode": "entailment",
+      "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The west gate is locked.\nB: The west gate is not unlocked.",
+      "relation": "equivalent",
+      "source": "The west gate is locked."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "24bacf15b75d14b9eb55bad77f55579551e5a1dc38e27700c2a9a5d492e1ced5",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The parcel weighs exactly two kilograms.\nB: The parcel weighs exactly three kilograms."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The parcel weighs exactly three kilograms.",
+      "case_id": "cal-simple-4-contradiction",
+      "category": "family-4",
+      "mode": "entailment",
+      "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The parcel weighs exactly two kilograms.\nB: The parcel weighs exactly three kilograms.",
+      "relation": "contradiction",
+      "source": "The parcel weighs exactly two kilograms."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "2facfaf30a2aefa91c5bd4843279e84329854c86ed54b4f82c8b1436cb700a1c",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Leah closed the door.\nB: Leah closed the door at dusk."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Leah closed the door at dusk.",
+      "case_id": "cal-simple-3-reverse_only",
+      "category": "family-3",
+      "mode": "entailment",
+      "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Leah closed the door.\nB: Leah closed the door at dusk.",
+      "relation": "reverse_only",
+      "source": "Leah closed the door."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "58e34785b8406674458051b5aeb1a512c897a4899494aa7018cbf222b087b099",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The parcel weighs exactly two kilograms.\nB: The paper parcel weighs exactly two kilograms."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The paper parcel weighs exactly two kilograms.",
+      "case_id": "cal-simple-4-reverse_only",
+      "category": "family-4",
+      "mode": "entailment",
+      "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The parcel weighs exactly two kilograms.\nB: The paper parcel weighs exactly two kilograms.",
+      "relation": "reverse_only",
+      "source": "The parcel weighs exactly two kilograms."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "14fb1ce352c9ad6af80c52782904cd291e9caf97f12697ac704a25910a7d9a24",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The parcel weighs exactly two kilograms.\nB: The parcel has a weight of precisely two kilograms."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The parcel has a weight of precisely two kilograms.",
+      "case_id": "cal-simple-4-equivalent",
+      "category": "family-4",
+      "mode": "entailment",
+      "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The parcel weighs exactly two kilograms.\nB: The parcel has a weight of precisely two kilograms.",
+      "relation": "equivalent",
+      "source": "The parcel weighs exactly two kilograms."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "4a8aeadad2b0c3babbfa2fcf811173fab45ba1e7fa941b8975a374f91e2cee6b",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Leah closed the door.\nB: Leah did not close the door."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Leah did not close the door.",
+      "case_id": "cal-simple-3-contradiction",
+      "category": "family-3",
+      "mode": "entailment",
+      "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Leah closed the door.\nB: Leah did not close the door.",
+      "relation": "contradiction",
+      "source": "Leah closed the door."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "cef2faf83e0aac0b08b91dcd9758bdcc4ec2de35ce1c838841cfd67942b71856",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The west gate is locked.\nB: The west gate and east gate are locked."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The west gate and east gate are locked.",
+      "case_id": "cal-simple-5-reverse_only",
+      "category": "family-5",
+      "mode": "entailment",
+      "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The west gate is locked.\nB: The west gate and east gate are locked.",
+      "relation": "reverse_only",
+      "source": "The west gate is locked."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "c0c0c7873d3a0b205598958fcecd5882d9018948192922c33bc18e85f706e7ef",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The parcel weighs exactly two kilograms.\nB: The parcel is square."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The parcel is square.",
+      "case_id": "cal-simple-4-neither",
+      "category": "family-4",
+      "mode": "entailment",
+      "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The parcel weighs exactly two kilograms.\nB: The parcel is square.",
+      "relation": "neither",
+      "source": "The parcel weighs exactly two kilograms."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  }
+]

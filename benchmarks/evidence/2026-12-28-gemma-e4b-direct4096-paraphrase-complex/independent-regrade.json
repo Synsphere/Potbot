@@ -1,0 +1,89 @@
+{
+  "advisory_only": true,
+  "blind_packet_sha256": "130c0aad51efacdf17862b209d2b69ba6c330818bbb9a1316f116278042b84e7",
+  "extended_untouched": 72,
+  "generation_authored_correct": 0,
+  "generation_needs_blind_review": 6,
+  "median_ms": 2656.0,
+  "owned_server_unloaded": true,
+  "port11457_closed": true,
+  "private_index_sealed": true,
+  "qualified": false,
+  "recognition_correct": 6,
+  "rows": [
+    {
+      "case_id": "complex-00-gen",
+      "elapsed_ms": 3953,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "complex-00-rec",
+      "elapsed_ms": 2062,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-01-gen",
+      "elapsed_ms": 3234,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "complex-01-rec",
+      "elapsed_ms": 2047,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-02-gen",
+      "elapsed_ms": 3282,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "complex-02-rec",
+      "elapsed_ms": 2047,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-03-gen",
+      "elapsed_ms": 3547,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "complex-03-rec",
+      "elapsed_ms": 2078,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-04-gen",
+      "elapsed_ms": 3297,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "complex-04-rec",
+      "elapsed_ms": 2078,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-05-gen",
+      "elapsed_ms": 3609,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "complex-05-rec",
+      "elapsed_ms": 2078,
+      "mode": "recognition",
+      "outcome": "correct"
+    }
+  ],
+  "terminal": 12,
+  "unmatched": 0
+}

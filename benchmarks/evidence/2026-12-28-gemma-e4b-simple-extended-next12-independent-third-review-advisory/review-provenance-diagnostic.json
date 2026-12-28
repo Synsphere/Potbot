@@ -1,0 +1,9 @@
+{
+  "actual_first_path_packet": "120cfd07871ba9b592b4c415d5ffbd724458fc58246803772fcaba0e2ec41ea4",
+  "actual_first_path_sha256": "73cec94c62259dca40d0c53ae93ee68cc2e177ebb4f328567476c774b824a415",
+  "actual_second_packet": "7a2916bac580e4a30b14f096b97b4080005a80754ea7b1d50e0becd2dca5fad0",
+  "actual_second_path_sha256": "f141056b4847b55e7119eb656518898dcf1bda2d14528339e9e31da0ab6fe269",
+  "first_claimed_library_status": "404 Library file not found on authorized prepare_materialize",
+  "first_claimed_sha256": "2c1e1079bf5995fa8651333439fa4636f32375ac6e2be681364876b4dad41234",
+  "status": "first claim uncorroborated; A+second provisional only; third independent review required"
+}

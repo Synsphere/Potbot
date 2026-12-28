@@ -147,9 +147,18 @@ def owned_bytes(selected: Path, *, owner: int, maximum: int) -> bytes:
                 not stat.S_ISREG(before.st_mode)
                 or before.st_uid != owner
                 or before.st_mode & 0o077
-                or before.st_nlink != 1
                 or not 0 < before.st_size <= maximum
             ):
+                raise ScopeDeniedError("Native display state owner or bound changed")
+            if before.st_nlink == 0:
+                # Atomic heartbeat replacement may unlink the old record
+                # between open() and the first fstat(). Never consume that
+                # inode: require a different current path and repeat every
+                # custody check on the replacement in a bounded new attempt.
+                current = selected.lstat()
+                if (current.st_dev, current.st_ino) != (before.st_dev, before.st_ino):
+                    continue
+            if before.st_nlink != 1:
                 raise ScopeDeniedError("Native display state owner or bound changed")
             raw = stream.read(maximum + 1)
             after = os.fstat(stream.fileno())

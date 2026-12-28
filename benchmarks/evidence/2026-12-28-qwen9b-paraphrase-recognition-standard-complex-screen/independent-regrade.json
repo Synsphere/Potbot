@@ -1,0 +1,98 @@
+{
+  "advisory_only": true,
+  "correct": 12,
+  "generation_extended_untouched": 72,
+  "generation_screen_untouched": 12,
+  "matched": 12,
+  "median_ms": 2766.0,
+  "port11457_closed": true,
+  "qualified": false,
+  "recognition_extended_untouched": 72,
+  "rows": [
+    {
+      "case_id": "standard-00-rec",
+      "elapsed_ms": 3297,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-01-rec",
+      "elapsed_ms": 2828,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-02-rec",
+      "elapsed_ms": 2797,
+      "expected": "C",
+      "observed": "C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-03-rec",
+      "elapsed_ms": 2719,
+      "expected": "B",
+      "observed": "B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-04-rec",
+      "elapsed_ms": 2766,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-05-rec",
+      "elapsed_ms": 2703,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-00-rec",
+      "elapsed_ms": 3047,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-01-rec",
+      "elapsed_ms": 2719,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-02-rec",
+      "elapsed_ms": 2906,
+      "expected": "C",
+      "observed": "C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-03-rec",
+      "elapsed_ms": 2766,
+      "expected": "B",
+      "observed": "B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-04-rec",
+      "elapsed_ms": 2734,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "complex-05-rec",
+      "elapsed_ms": 2703,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    }
+  ],
+  "unmatched": 0
+}

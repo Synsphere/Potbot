@@ -1,0 +1,118 @@
+{
+  "cases": [
+    {
+      "id": "order-standard-3",
+      "input_sha256": "f8a1b2700644607b9b55ccf798acc687dc4a04d2ebb26bb071bca8a0253bffb3",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-standard-3",
+        "category": "partial_order",
+        "edges": [
+          [
+            "D",
+            "B"
+          ],
+          [
+            "B",
+            "A"
+          ],
+          [
+            "C",
+            "A"
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The flag fell after the rain began. The parade ended after the flag fell. The camera clicked before the parade ended.\nEvents:\nA: The parade ended\nB: The flag fell\nC: The camera clicked\nD: The rain began",
+        "source": "The flag fell after the rain began. The parade ended after the flag fell. The camera clicked before the parade ended."
+      }
+    },
+    {
+      "id": "order-standard-4",
+      "input_sha256": "f8965e6780ab0499b0e845db5f595eec399755832ea3cd74ebc8f44f145205fc",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-standard-4",
+        "category": "partial_order",
+        "edges": [
+          [
+            "C",
+            "B"
+          ],
+          [
+            "B",
+            "A"
+          ],
+          [
+            "A",
+            "D"
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The curtain rose after the lights dimmed and before the singer entered. The clapping was after the singer entered.\nEvents:\nA: The singer entered\nB: The curtain rose\nC: The lights dimmed\nD: The audience clapped",
+        "source": "The curtain rose after the lights dimmed and before the singer entered. The clapping was after the singer entered."
+      }
+    },
+    {
+      "id": "order-standard-5",
+      "input_sha256": "57c130a674c85dfaf3577fab2caa61dea7b89da5b405d94e4e3f37e549c5ce18",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-standard-5",
+        "category": "partial_order",
+        "edges": [
+          [
+            "C",
+            "B"
+          ],
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The owl called before the fox stopped. The rabbit hid before the fox stopped. The wind rose at an unspecified time.\nEvents:\nA: The rabbit hid\nB: The fox stopped\nC: The owl called\nD: The wind rose",
+        "source": "The owl called before the fox stopped. The rabbit hid before the fox stopped. The wind rose at an unspecified time."
+      }
+    }
+  ],
+  "difficulty": "standard",
+  "execution_pin": "3f6e014a32f848924101aed6e359d7adb1de8b0f8317b7e8fa8287b3dae90e69",
+  "fixture": "potbot-narrative-order-v1",
+  "plan_sha256": "8590f84129d1b088769349faacc628d1ecbd6b9c2e9f4cf89aa27d771f594a56",
+  "profile": "raw-v1",
+  "role": "synthesis",
+  "split": "extended",
+  "suite": "potbot-narrative-order-v1",
+  "suite_sha256": "0fc8e3624c64aeb0d8dfd671df02450ce320f8d611f39369e05811e20209970c",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-qwen9b-partial-cuda16-narrative",
+    "max_output_tokens": 256,
+    "model": "qwen3.5:9b-q4_K_M",
+    "provider": null,
+    "revision": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  }
+}

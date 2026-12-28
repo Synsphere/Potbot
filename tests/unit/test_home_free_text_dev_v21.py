@@ -1,4 +1,5 @@
 """Case-derived grammar extension must preserve v2 and v1 assessments."""
+
 from __future__ import annotations
 
 import hashlib
@@ -31,7 +32,10 @@ class HomeFreeTextDevV21Tests(unittest.TestCase):
             self.assertEqual(result["base_v2_advisory_status"], "needs_blind_review")
             self.assertFalse(result["legacy_v1_accepted"])
             self.assertFalse(result["qualification_eligible"])
-            self.assertEqual(v2.audit("screen", "standard", case.id, good, "stop")["advisory_status"], "needs_blind_review")
+            self.assertEqual(
+                v2.audit("screen", "standard", case.id, good, "stop")["advisory_status"],
+                "needs_blind_review",
+            )
             for bad in (
                 f"The label that is blue is {label}.",
                 f"The label that is amber is {wrong}.",
@@ -45,16 +49,31 @@ class HomeFreeTextDevV21Tests(unittest.TestCase):
                     audit("screen", "standard", case.id, bad, "stop")["advisory_status"],
                     "objective_match",
                 )
-            self.assertEqual(audit("screen", "standard", case.id, good, "length")["advisory_status"], "invalid_format")
+            self.assertEqual(
+                audit("screen", "standard", case.id, good, "length")["advisory_status"],
+                "invalid_format",
+            )
 
     def test_complex_current_status_is_required(self) -> None:
         case = next(c for c in stage_cases(split="screen", level="complex") if c.family == "text")
         self.assertEqual(
-            audit("screen", "complex", case.id, f"The label that is current amber is {case.reference}.", "stop")["advisory_status"],
+            audit(
+                "screen",
+                "complex",
+                case.id,
+                f"The label that is current amber is {case.reference}.",
+                "stop",
+            )["advisory_status"],
             "objective_match",
         )
         self.assertNotEqual(
-            audit("screen", "complex", case.id, f"The label that is amber is {case.reference}.", "stop")["advisory_status"],
+            audit(
+                "screen",
+                "complex",
+                case.id,
+                f"The label that is amber is {case.reference}.",
+                "stop",
+            )["advisory_status"],
             "objective_match",
         )
 
@@ -74,27 +93,36 @@ class HomeFreeTextDevV21Tests(unittest.TestCase):
             self.assertFalse(result["legacy_v1_accepted"])
             self.assertFalse(result["human_validated"])
             for bad in (
-                f"No evidence is provided to verify whether sample {int(sample)+1} was downloaded.",
+                f"No evidence is provided to verify whether sample {int(sample) + 1} was downloaded.",
                 f"No evidence is provided to verify whether sample {sample} was not downloaded.",
                 f"Evidence is provided to verify whether sample {sample} was downloaded.",
                 f"No evidence is provided to verify whether sample {sample} was downloaded, but it succeeded.",
                 f"No evidence is provided to verify whether sample {sample} was downloaded. It succeeded.",
                 f"No evidence is provided to verify whether sample {sample} was downloaded and the download succeeded.",
             ):
-                self.assertNotEqual(audit("screen", "standard", case.id, bad, "stop")["advisory_status"], "objective_match")
+                self.assertNotEqual(
+                    audit("screen", "standard", case.id, bad, "stop")["advisory_status"],
+                    "objective_match",
+                )
         self.assertEqual(modes, {"unavailable", "indeterminate", "failed"})
 
     def test_completed_receipt_does_not_get_no_evidence_credit(self) -> None:
         # The complex SCREEN first three evidence modes are verified/missing/conflict.
         completed = next(
-            c for c in stage_cases(split="screen", level="complex")
+            c
+            for c in stage_cases(split="screen", level="complex")
             if c.family == "evidence" and c.mode == "verified"
         )
-        standard = next(c for c in stage_cases(split="screen", level="standard") if c.family == "evidence")
+        standard = next(
+            c for c in stage_cases(split="screen", level="standard") if c.family == "evidence"
+        )
         m = re.search(r"sample ([0-9]+)", standard.task)
         assert m is not None
         body = f"No evidence is provided to verify whether sample {m.group(1)} was downloaded"
-        self.assertNotEqual(audit("screen", "complex", completed.id, body + ".", "stop")["advisory_status"], "objective_match")
+        self.assertNotEqual(
+            audit("screen", "complex", completed.id, body + ".", "stop")["advisory_status"],
+            "objective_match",
+        )
         # A synthetic mutation putting completed receipts in a standard
         # unavailable case conflicts with the independently recomputed v1 task.
         with self.assertRaises(ValueError):
@@ -116,17 +144,36 @@ class HomeFreeTextDevV21Tests(unittest.TestCase):
         self.assertNotIn("legacy_v1_accepted", p)
         self.assertNotIn("reference", p)
         frozen = ROOT / "src" / "potbot" / "evaluation" / "home_free_text_dev.py"
-        self.assertEqual(hashlib.sha256(frozen.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
-                         "446cd7c8b7010c59245c6798aefc66b430533dffc89c5d5708de2ebfd030edf1")
+        self.assertEqual(
+            hashlib.sha256(frozen.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
+            "446cd7c8b7010c59245c6798aefc66b430533dffc89c5d5708de2ebfd030edf1",
+        )
 
     def test_cli(self) -> None:
         case = stage_cases(split="screen", level="standard")[1]
         text = f"The label that is amber is {case.reference}."
         env = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
-        cmd = [sys.executable, "-m", "potbot.evaluation.home_free_text_dev_v21",
-               "audit", "--split", "screen", "--level", "standard", case.id]
-        result = subprocess.run(cmd, input=json.dumps({"response": text, "finish": "stop"}),
-                                capture_output=True, text=True, check=True, env=env, cwd=ROOT, timeout=20)
+        cmd = [
+            sys.executable,
+            "-m",
+            "potbot.evaluation.home_free_text_dev_v21",
+            "audit",
+            "--split",
+            "screen",
+            "--level",
+            "standard",
+            case.id,
+        ]
+        result = subprocess.run(
+            cmd,
+            input=json.dumps({"response": text, "finish": "stop"}),
+            capture_output=True,
+            text=True,
+            check=True,
+            env=env,
+            cwd=ROOT,
+            timeout=20,
+        )
         payload = json.loads(result.stdout)
         self.assertEqual(payload["advisory_status"], "objective_match")
         self.assertEqual(payload["base_v2_advisory_status"], "needs_blind_review")

@@ -1,0 +1,803 @@
+[
+  {
+    "case_id": "order-simple-0",
+    "elapsed_s": 3.390000000130385,
+    "gpu_after": {
+      "free_mib": 3808.0,
+      "temp": 44.16,
+      "used_mib": 4142.0,
+      "util": 9.0
+    },
+    "packet_sha256": "316ebb71ee57f167baaf6bfd470f3dfbbafcac49509a461ff325fd106b124e10",
+    "ram_after": 17654759424,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"order\": \"B A C\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798436796,
+      "id": "chatcmpl-EsUehyWDFiVn7EzG1OgpyaP8mYrUgg0V",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1328.447,
+        "predicted_n": 19,
+        "predicted_per_second": 13.54965610220054,
+        "predicted_per_token_ms": 73.8026111111111,
+        "prompt_ms": 2058.6,
+        "prompt_n": 125,
+        "prompt_per_second": 60.72087826678325,
+        "prompt_per_token_ms": 16.468799999999998
+      },
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 125,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 144
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Ada dried the cup after washing it, then put it away.\nEvents:\nA: Ada dried the cup\nB: Ada washed the cup\nC: Ada put the cup away",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_narrative_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "order": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "9c4f832a98a43dd111dcb870a53a8ce55db0d329f86012e32d48329303b8f635"
+  },
+  {
+    "case_id": "order-simple-1",
+    "elapsed_s": 2.344000000040978,
+    "gpu_after": {
+      "free_mib": 3806.0,
+      "temp": 43.69,
+      "used_mib": 4144.0,
+      "util": 10.0
+    },
+    "packet_sha256": "6d13f51a17952436cd4a1026515ef463568d63cf1b28e73d836b43621ada14ff",
+    "ram_after": 17659486208,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"order\": \"B C A\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798436800,
+      "id": "chatcmpl-RRljJkpm1ZPDz9F2uT0b9Rmd3V6es6uA",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1300.671,
+        "predicted_n": 19,
+        "predicted_per_second": 13.839010787508908,
+        "predicted_per_token_ms": 72.2595,
+        "prompt_ms": 1043.486,
+        "prompt_n": 127,
+        "prompt_per_second": 121.70743066988919,
+        "prompt_per_token_ms": 8.216425196850395
+      },
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 127,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 146
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The bell rang before the gate opened. Nothing fixes the cat's nap relative to either.\nEvents:\nA: The gate opened\nB: The bell rang\nC: The cat slept",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_narrative_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "order": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "3698ce4293208aefbccf2f4658c96e454ef24c26bf6f9e5018991efe4a91b996"
+  },
+  {
+    "case_id": "order-simple-2",
+    "elapsed_s": 2.422000000020489,
+    "gpu_after": {
+      "free_mib": 3806.0,
+      "temp": 43.86,
+      "used_mib": 4144.0,
+      "util": 18.0
+    },
+    "packet_sha256": "6d714c329b6b2981a57608919481caab4155e8508504602a8a61585033025674",
+    "ram_after": 17639862272,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"order\": \"C B A\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798436804,
+      "id": "chatcmpl-QwrGSPHQqYYJ6YLlSBLrtJtoc91UxdR2",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1433.388,
+        "predicted_n": 19,
+        "predicted_per_second": 12.557660591549533,
+        "predicted_per_token_ms": 79.63266666666667,
+        "prompt_ms": 984.552,
+        "prompt_n": 126,
+        "prompt_per_second": 127.97698851863589,
+        "prompt_per_token_ms": 7.813904761904762
+      },
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 126,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 145
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Cora read the letter before sealing it, and posted it after sealing it.\nEvents:\nA: Cora posted the letter\nB: Cora sealed the letter\nC: Cora read the letter",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_narrative_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "order": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "01031cd280d8faac8d6c57687e5cf8f1d46ce922e063bc03857dbb00d8566989"
+  },
+  {
+    "case_id": "order-standard-0",
+    "elapsed_s": 2.6410000000614673,
+    "gpu_after": {
+      "free_mib": 3806.0,
+      "temp": 44.74,
+      "used_mib": 4144.0,
+      "util": 18.0
+    },
+    "packet_sha256": "256dc68e515edc6be7aa124eeabc572c11d4d306acf6109a64ded401aa33fd7e",
+    "ram_after": 17651658752,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"order\": \"D A B C\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798436810,
+      "id": "chatcmpl-cWRj7DUQ6xHbUfqr9fX07LUhjv0DXsIs",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1376.017,
+        "predicted_n": 20,
+        "predicted_per_second": 13.807968942244173,
+        "predicted_per_token_ms": 72.42194736842106,
+        "prompt_ms": 1251.537,
+        "prompt_n": 133,
+        "prompt_per_second": 106.2693312303192,
+        "prompt_per_token_ms": 9.410052631578948
+      },
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 133,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 153
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The warning flashed after the engine started and before it stopped. The inspector arrived before the warning.\nEvents:\nA: The engine started\nB: The warning flashed\nC: The engine stopped\nD: The inspector arrived",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_narrative_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "order": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "3663ac7a861bbe2a39b8dccb9cf7d12953b45466676642cdee589b547916292d"
+  },
+  {
+    "case_id": "order-standard-1",
+    "elapsed_s": 2.469000000040978,
+    "gpu_after": {
+      "free_mib": 3806.0,
+      "temp": 44.35,
+      "used_mib": 4144.0,
+      "util": 17.0
+    },
+    "packet_sha256": "3de692e31728e83951c31caeda0be0b74d6ce5bfe44003db3334263250505d9a",
+    "ram_after": 17638449152,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"order\": \"A C B D\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798436814,
+      "id": "chatcmpl-jYL7pE8ep3XHOdp78iA8ucv9Zg1INaa1",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1380.435,
+        "predicted_n": 20,
+        "predicted_per_second": 13.763777360035062,
+        "predicted_per_token_ms": 72.65447368421053,
+        "prompt_ms": 1074.164,
+        "prompt_n": 137,
+        "prompt_per_second": 127.54104587381443,
+        "prompt_per_token_ms": 7.840613138686131
+      },
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 137,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 157
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The dog barked before running. The door opened before the phone rang. No other relative times are known.\nEvents:\nA: The dog barked\nB: The dog ran\nC: The door opened\nD: The phone rang",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_narrative_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "order": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "b9acc8d9786d2cd5e4848a7458efd657b88ef56a66be3647e10e9550d0e373ad"
+  },
+  {
+    "case_id": "order-standard-2",
+    "elapsed_s": 2.530999999959022,
+    "gpu_after": {
+      "free_mib": 3806.0,
+      "temp": 43.75,
+      "used_mib": 4144.0,
+      "util": 32.0
+    },
+    "packet_sha256": "d987ccdc6934287b23e8d8d445120769df857c93f2bf90ab7996ff946cb4096d",
+    "ram_after": 17640587264,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"order\": \"B A C D\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798436818,
+      "id": "chatcmpl-9QRN6TE6gPL2t12Lo5nd69oZJ2yLvOd1",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1509.811,
+        "predicted_n": 20,
+        "predicted_per_second": 12.584356585029518,
+        "predicted_per_token_ms": 79.46373684210526,
+        "prompt_ms": 1024.237,
+        "prompt_n": 136,
+        "prompt_per_second": 132.78176828214563,
+        "prompt_per_token_ms": 7.531154411764707
+      },
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 136,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 156
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The box was opened after delivery; inspection came next, and the report was sent after inspection.\nEvents:\nA: The box was opened\nB: The package arrived\nC: The item was inspected\nD: The report was sent",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_narrative_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "order": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "6bb58ea2b17ef915e3f176b8323a86737c6f290a453cfae808ce292bf22250bc"
+  },
+  {
+    "case_id": "order-complex-0",
+    "elapsed_s": 2.547000000020489,
+    "gpu_after": {
+      "free_mib": 3806.0,
+      "temp": 45.46,
+      "used_mib": 4144.0,
+      "util": 16.0
+    },
+    "packet_sha256": "6be4947ddebd21fd804648561cc1e0d1604f86946692195bce5437345f310f16",
+    "ram_after": 17637138432,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"order\": \"C B A D E\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798436824,
+      "id": "chatcmpl-BNlFQbvDPnYBpMfdMmOtgtfdI6XYe2bW",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1429.978,
+        "predicted_n": 21,
+        "predicted_per_second": 13.986229158770273,
+        "predicted_per_token_ms": 71.4989,
+        "prompt_ms": 1100.657,
+        "prompt_n": 160,
+        "prompt_per_second": 145.36772127919963,
+        "prompt_per_token_ms": 6.8791062499999995
+      },
+      "usage": {
+        "completion_tokens": 21,
+        "prompt_tokens": 160,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 181
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The alarm preceded the panel check. The valve opened only after that check. The pump stopped after the valve opened. The log was updated after the alarm, with no further timing known.\nEvents:\nA: The log was updated\nB: The engineer checked the panel\nC: The alarm sounded\nD: The valve opened\nE: The pump stopped",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_narrative_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "order": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "59f55af763238481b8f0862238fad1e02d310e128ebd70c6007ba657153ca020"
+  },
+  {
+    "case_id": "order-complex-1",
+    "elapsed_s": 2.6089999999385327,
+    "gpu_after": {
+      "free_mib": 3804.0,
+      "temp": 44.35,
+      "used_mib": 4146.0,
+      "util": 15.0
+    },
+    "packet_sha256": "ccc9d809c6b430b5e8b5366aef941f2643037d58319c649200150d6073c4e2fb",
+    "ram_after": 17622769664,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"order\": \"A C E D B\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798436828,
+      "id": "chatcmpl-HdWtJcAOk5xDyvRUv3kYKONqBUeQMDuZ",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1572.487,
+        "predicted_n": 21,
+        "predicted_per_second": 12.718706100590973,
+        "predicted_per_token_ms": 78.62435,
+        "prompt_ms": 1038.804,
+        "prompt_n": 153,
+        "prompt_per_second": 147.28476209179016,
+        "prompt_per_token_ms": 6.789568627450981
+      },
+      "usage": {
+        "completion_tokens": 21,
+        "prompt_tokens": 153,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 174
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Packing and invoice printing were both completed before loading. The truck arrived before loading and departed afterwards. No order among packing, printing and arrival is specified.\nEvents:\nA: The truck arrived\nB: The truck departed\nC: The parcel was packed\nD: The parcel was loaded\nE: The invoice was printed",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_narrative_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "order": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "6f9bbc21d4d19b7fb8acb964a8500e76d9f6d7490503ee0703d9f19e612c6ed3"
+  },
+  {
+    "case_id": "order-complex-2",
+    "elapsed_s": 2.5,
+    "gpu_after": {
+      "free_mib": 3804.0,
+      "temp": 44.88,
+      "used_mib": 4146.0,
+      "util": 14.0
+    },
+    "packet_sha256": "45dc33324b1e548a21d8b242c17ea174a244c20f446030ae94d807972d9f7f0a",
+    "ram_after": 17608122368,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"order\": \"B C A E D\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798436832,
+      "id": "chatcmpl-wr1txtSKiAI0avQ52noy01QWC1PMGrJJ",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1431.191,
+        "predicted_n": 21,
+        "predicted_per_second": 13.974375188217365,
+        "predicted_per_token_ms": 71.55955,
+        "prompt_ms": 1070.319,
+        "prompt_n": 162,
+        "prompt_per_second": 151.3567450451688,
+        "prompt_per_token_ms": 6.606907407407407
+      },
+      "usage": {
+        "completion_tokens": 21,
+        "prompt_tokens": 162,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 183
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The gate opened after the key was found and after the snail saw the gate. The cart moved after the gate opened; the bell rang before the cart moved. No other constraints are stated.\nEvents:\nA: The bell rang\nB: The bat found a key\nC: The snail saw a gate\nD: The cart moved\nE: The gate opened",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_narrative_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "order": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "order"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "8ccdc0e22e144aad1d23125cf2deee2f1161e2af33cba8d29f60492db196245e"
+  }
+]

@@ -23,6 +23,7 @@ from pathlib import Path
 from uuid import uuid4
 
 import pytest
+
 from potbot.tools.xpra_browser_worker import BrowserWorker, validate_startup_receipt
 from scripts.browser_display_readiness import wait_for_mapped_test_window
 from scripts.browser_rendered_runtime import binary_identity, selected_browser, selection_mode

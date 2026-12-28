@@ -1,0 +1,278 @@
+{
+  "scope": "Actual authored contextual lexical simple development negative; separate from evaluator calibration, five paired source groups, no formal qualification.",
+  "model": {
+    "repo": "cross-encoder/nli-roberta-base",
+    "revision": "1be0567456f0543475805e758725f151f283705a",
+    "license": "Apache-2.0",
+    "artifact": {
+      "rfilename": "onnx/model.onnx",
+      "blobId": "65ca8d921a3bd6b03d609842ff85c58726270117",
+      "size": 498911192,
+      "lfs": {
+        "sha256": "50dbf8939f1fdc45ae31fd6c1e6680489c6560b0f5e37b13da0e7979b8384ad0",
+        "size": 498911192,
+        "pointerSize": 134
+      }
+    },
+    "metadata_files": [
+      {
+        "name": "config.json",
+        "size": 702,
+        "sha256": "20b692ce487e9ae8f5e97d08c795eed4ba6fb6a5f89fd67f64880dbd232d8da4",
+        "blobId": "bedcf6808384112f9da4ecc439f2addbdac3785b"
+      },
+      {
+        "name": "tokenizer.json",
+        "size": 3558642,
+        "sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+        "blobId": "d8059234da10f3ae6513891308e25f256dc1db6d"
+      },
+      {
+        "name": "README.md",
+        "size": 2652,
+        "sha256": "2467ea92656cd8dd520f858d32eca51a70ab1fd0d9215b0a640a36d2e041c28d",
+        "blobId": "368ed67c15df571f78fa692ab0e20262d0cbe8cc"
+      }
+    ],
+    "scope": "Distinct prospective FP32 CPU bidirectional NLI authored development screen; no qualification."
+  },
+  "runtime_ready": {
+    "boot_id": "254025d2-c3c6-471d-b34b-73208bcaab69",
+    "pid": 2,
+    "plan_sha256": "68dfa693d4c905ff3ae1b0d00752dc978a5c83324c8b9f12dbeccf7acb0a0bf8",
+    "artifact_sha256": "50dbf8939f1fdc45ae31fd6c1e6680489c6560b0f5e37b13da0e7979b8384ad0",
+    "model_revision": "1be0567456f0543475805e758725f151f283705a",
+    "runtime": "1.22.1",
+    "runtime_providers": [
+      "CPUExecutionProvider"
+    ],
+    "runtime_package_hashes": [
+      {
+        "package": "click",
+        "version": "8.5.1",
+        "filename": "click-8.5.1-py3-none-any.whl",
+        "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37",
+        "bytes": 126163
+      },
+      {
+        "package": "coloredlogs",
+        "version": "15.0.1",
+        "filename": "coloredlogs-15.0.1-py2.py3-none-any.whl",
+        "sha256": "612ee75c546f53e92e70049c9dbfcc18c935a2b9a53b66085ce9ef6a6e5c0934",
+        "bytes": 46018
+      },
+      {
+        "package": "filelock",
+        "version": "4.7.0",
+        "filename": "filelock-4.7.0-py3-none-any.whl",
+        "sha256": "4683ff145006a0a568ae9ebcacedab5b7c36974ff1852beb8d24eb543b68769b",
+        "bytes": 250968
+      },
+      {
+        "package": "flatbuffers",
+        "version": "26.12.11",
+        "filename": "flatbuffers-26.12.11-py3-none-any.whl",
+        "sha256": "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3",
+        "bytes": 30962
+      },
+      {
+        "package": "fsspec",
+        "version": "2026.9.0",
+        "filename": "fsspec-2026.9.0-py3-none-any.whl",
+        "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f",
+        "bytes": 221738
+      },
+      {
+        "package": "hf-xet",
+        "version": "1.8.2",
+        "filename": "hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "sha256": "37ca99065226ae1795d51108603d3b7822e2f95b6e643aa10a10ab59d0704802",
+        "bytes": 4416444
+      },
+      {
+        "package": "huggingface-hub",
+        "version": "1.33.0",
+        "filename": "huggingface_hub-1.33.0-py3-none-any.whl",
+        "sha256": "04e434b06e100eddbce9a6e817d72693a7884b10a79bd67ab48080d5c07eb899",
+        "bytes": 846435
+      },
+      {
+        "package": "humanfriendly",
+        "version": "10.1",
+        "filename": "humanfriendly-10.1-py2.py3-none-any.whl",
+        "sha256": "4b81ab6caae69668d04ba85f5446bf193a96e98ecc585ed211043892e912ac87",
+        "bytes": 86889
+      },
+      {
+        "package": "onnxruntime",
+        "version": "1.22.1",
+        "filename": "onnxruntime-1.22.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "2d39a530aff1ec8d02e365f35e503193991417788641b184f5b1e8c9a6d5ce8d",
+        "bytes": 16475713
+      },
+      {
+        "package": "protobuf",
+        "version": "7.37.1",
+        "filename": "protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl",
+        "sha256": "bd78ca54d30a0569dafd4230d20891906145c06a98343e83bf71b186fca81417",
+        "bytes": 360691
+      },
+      {
+        "package": "pyyaml",
+        "version": "6.0.5",
+        "filename": "pyyaml-6.0.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+        "sha256": "16aa9de7f6e3f71936a4bd131b00fe968a35c5964ae7a2af6395c69686860426",
+        "bytes": 848765
+      },
+      {
+        "package": "tokenizers",
+        "version": "0.22.1",
+        "filename": "tokenizers-0.22.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "sha256": "e2ef6063d7a84994129732b47e7915e8710f27f99f3a3260b8a38fc7ccd083f4",
+        "bytes": 3250221
+      },
+      {
+        "package": "tqdm",
+        "version": "4.70.2",
+        "filename": "tqdm-4.70.2-py3-none-any.whl",
+        "sha256": "5420da0446299e28e4ffacbf567e78f76c304202c830ce2d8333284137ec592e",
+        "bytes": 80326
+      }
+    ],
+    "inputs": [
+      [
+        "input_ids",
+        "tensor(int64)"
+      ],
+      [
+        "attention_mask",
+        "tensor(int64)"
+      ]
+    ],
+    "cpu_threads": 2,
+    "resident": {
+      "VmRSS": 950164,
+      "RssAnon": 922612,
+      "VmSwap": 0
+    },
+    "MemAvailable_kib": 8549024,
+    "token_preflight": [
+      {
+        "ordinal": 0,
+        "opaque_id": "825e57a3f8a0e3e624cc5a2819af6c8d68c91258e7f283b17ad6be3852b10084",
+        "AB_tokens": 17,
+        "BA_tokens": 17
+      },
+      {
+        "ordinal": 1,
+        "opaque_id": "43fc190e059e163c73ad9c67e54bdcb9ee8e63daee52edccb75cdc34bafc1390",
+        "AB_tokens": 17,
+        "BA_tokens": 17
+      },
+      {
+        "ordinal": 2,
+        "opaque_id": "5b1bd8c8881b3161b257384dd72b6468d9ff5395694d94d60b3bc7d754ac7055",
+        "AB_tokens": 16,
+        "BA_tokens": 16
+      },
+      {
+        "ordinal": 3,
+        "opaque_id": "9d3fc25dfe672621f2db5660fd789e9d4f3f1302ec1dd54b5f3806acae68e6d2",
+        "AB_tokens": 14,
+        "BA_tokens": 14
+      },
+      {
+        "ordinal": 4,
+        "opaque_id": "0dc202bce06fca4bb578602654657d760c9a98e2d44b0aad6b7509633c98b430",
+        "AB_tokens": 16,
+        "BA_tokens": 16
+      },
+      {
+        "ordinal": 5,
+        "opaque_id": "083e7e8e343f7ec1004806c38844f5221756251a574f0c4f45bc17f7aa9d955a",
+        "AB_tokens": 17,
+        "BA_tokens": 17
+      },
+      {
+        "ordinal": 6,
+        "opaque_id": "592280a5afa8b66172688eae4f534b603a3dc3ccbc362dbb7cb8d0355aa78afe",
+        "AB_tokens": 17,
+        "BA_tokens": 17
+      },
+      {
+        "ordinal": 7,
+        "opaque_id": "bb27fe78f7808789f677c91d97c31a4c9369fd9b8d0ef97ed50989b872ff418e",
+        "AB_tokens": 17,
+        "BA_tokens": 17
+      },
+      {
+        "ordinal": 8,
+        "opaque_id": "9dde6198049ed7970752bec450a26465f667457d13b8cad40291ba7017ef20d6",
+        "AB_tokens": 17,
+        "BA_tokens": 17
+      },
+      {
+        "ordinal": 9,
+        "opaque_id": "5213378cd5200b00d58a07eb0db2d337c99610394d76f64e00bca968f740045a",
+        "AB_tokens": 14,
+        "BA_tokens": 14
+      }
+    ],
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "time": 1798442741.4517567,
+    "scope": "No inference on startup, only tokenizer preflight."
+  },
+  "planned": 10,
+  "terminal_case_pairs": 10,
+  "actual_directional_model_calls": 20,
+  "unmatched": 0,
+  "correct": 8,
+  "wrong": 2,
+  "abstained": 0,
+  "false_equivalent": 2,
+  "per_relation": {
+    "equivalent": {
+      "correct": 2
+    },
+    "forward_only": {
+      "correct": 2
+    },
+    "reverse_only": {
+      "correct": 2
+    },
+    "contradiction": {
+      "correct": 2
+    },
+    "neither": {
+      "meaning_changed": 2
+    }
+  },
+  "lexical_diagnostics": {
+    "categories": {
+      "complement": {
+        "correct": 2
+      },
+      "homophone": {
+        "meaning_changed": 2
+      },
+      "specificity": {
+        "correct": 4
+      },
+      "synonym": {
+        "correct": 2
+      }
+    },
+    "pairs_planned": 5,
+    "pairs_both_correct": 4,
+    "pairs_both_definite": 5,
+    "pairs_direction_consistent": 5,
+    "warning": "Direction consistency is not correctness; authored semantic judgements are not human confusion probabilities."
+  },
+  "last_terminal_utc": "2026-12-28T07:32:03.941085+00:00",
+  "durability": "Every immutable per-case intent and terminal prefix uploaded/readback verified before next case; all unique chain links preserved and regraded.",
+  "archive": {
+    "file": "Potbot-cloud-RoBERTa-FP32-lexical-simple-10-durable-evidence.zip",
+    "sha256": "ded38599cf1fc2794c680f9c536ac55dc29737c060bcdbbf7fe43b7c8d172418",
+    "bytes": 56942
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "advisory_only": true,
+  "correct": 7,
+  "extended_untouched": 10,
+  "matched": 10,
+  "median_ms": 2344.0,
+  "port11457_closed": true,
+  "qualified": false,
+  "reverse_only_correct": 0,
+  "rows": [
+    {
+      "case_id": "lex-simple-4-1",
+      "elapsed_ms": 2937,
+      "expected": "neither",
+      "observed": "neither",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "lex-simple-2-0",
+      "elapsed_ms": 2406,
+      "expected": "reverse_only",
+      "observed": "forward_only",
+      "outcome": "meaning_changed"
+    },
+    {
+      "case_id": "lex-simple-0-1",
+      "elapsed_ms": 2359,
+      "expected": "equivalent",
+      "observed": "neither",
+      "outcome": "meaning_changed"
+    },
+    {
+      "case_id": "lex-simple-3-0",
+      "elapsed_ms": 2312,
+      "expected": "contradiction",
+      "observed": "contradiction",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "lex-simple-0-0",
+      "elapsed_ms": 2890,
+      "expected": "equivalent",
+      "observed": "equivalent",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "lex-simple-1-0",
+      "elapsed_ms": 2344,
+      "expected": "forward_only",
+      "observed": "forward_only",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "lex-simple-1-1",
+      "elapsed_ms": 2203,
+      "expected": "reverse_only",
+      "observed": "forward_only",
+      "outcome": "meaning_changed"
+    },
+    {
+      "case_id": "lex-simple-2-1",
+      "elapsed_ms": 2344,
+      "expected": "forward_only",
+      "observed": "forward_only",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "lex-simple-4-0",
+      "elapsed_ms": 2094,
+      "expected": "neither",
+      "observed": "neither",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "lex-simple-3-1",
+      "elapsed_ms": 2250,
+      "expected": "contradiction",
+      "observed": "contradiction",
+      "outcome": "correct"
+    }
+  ],
+  "unmatched": 0
+}

@@ -1,0 +1,21 @@
+{
+  "advisory_only": true,
+  "cumulative_extended_attempted": 36,
+  "cumulative_extended_definite": 36,
+  "definite_correct_of12": 12,
+  "extended_untouched": 36,
+  "full_planned_extension": 72,
+  "generation_outcomes": {
+    "accepted": 6,
+    "unscored": 30
+  },
+  "prior_extended_attempted": 24,
+  "prior_extended_definite": 24,
+  "qualified": false,
+  "raw_review_sha256": [
+    "be2c6dd8301d14abed354ad2702da89ab081e7d7500748a3b11a3e74877dbaa1",
+    "384884e19a5123fd1d07a76ee57e5c02d1386b5cd616e5d6b58e6d7787d63ae2"
+  ],
+  "recognition_attempted_new": 6,
+  "recognition_correct_new": 6
+}

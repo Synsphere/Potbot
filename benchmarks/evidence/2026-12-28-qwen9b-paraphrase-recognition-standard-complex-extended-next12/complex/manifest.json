@@ -1,0 +1,818 @@
+{
+  "cases": [
+    {
+      "id": "complex-06-rec",
+      "input_sha256": "70b9422089f32a971c133ad9a443a41d5ceb670287292da6801a6e459d051304",
+      "reference": {
+        "case_id": "complex-06-rec",
+        "category": "conditional",
+        "choice": "C",
+        "mode": "recognition",
+        "negatives": [
+          "If Fern returns the kettle, Ada will open the cabinet.",
+          "Ada will open the cabinet whether or not Fern returns the kettle.",
+          "Fern will open the cabinet only if Ada returns the kettle."
+        ],
+        "positives": [
+          "Fern returning the kettle is necessary for Ada to open the cabinet.",
+          "Unless Fern returns the kettle, Ada will not open the cabinet.",
+          "Ada will not open the cabinet without Fern returning the kettle."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada will open the cabinet only if Fern returns the kettle.\nA: Ada will open the cabinet whether or not Fern returns the kettle.\nB: Fern will open the cabinet only if Ada returns the kettle.\nC: Fern returning the kettle is necessary for Ada to open the cabinet.\nD: If Fern returns the kettle, Ada will open the cabinet.",
+        "source": "Ada will open the cabinet only if Fern returns the kettle."
+      }
+    },
+    {
+      "id": "complex-07-rec",
+      "input_sha256": "5a715bbb1c391e35634a7072ec12fe5d1d8e14ac4e94ebbeef4781f78504dc08",
+      "reference": {
+        "case_id": "complex-07-rec",
+        "category": "attribution",
+        "choice": "B",
+        "mode": "recognition",
+        "negatives": [
+          "Gwen definitely lost the compass.",
+          "Gwen reported that Evan might have lost the compass.",
+          "Evan reported that Gwen had definitely lost the compass."
+        ],
+        "positives": [
+          "According to Evan, Gwen may have lost the compass.",
+          "Evan said it was possible that Gwen had lost the compass.",
+          "Evan stated that Gwen could have lost the compass."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan reported that Gwen might have lost the compass.\nA: Evan reported that Gwen had definitely lost the compass.\nB: Evan said it was possible that Gwen had lost the compass.\nC: Gwen definitely lost the compass.\nD: Gwen reported that Evan might have lost the compass.",
+        "source": "Evan reported that Gwen might have lost the compass."
+      }
+    },
+    {
+      "id": "complex-08-rec",
+      "input_sha256": "827012808d6456509da00a914c71bbd806599376f34b85469c617a6f4d00bd51",
+      "reference": {
+        "case_id": "complex-08-rec",
+        "category": "scope_exception",
+        "choice": "A",
+        "mode": "recognition",
+        "negatives": [
+          "Gwen inspected all 2 crates.",
+          "Gwen inspected only the blue crate.",
+          "Dara inspected all 2 crates except the blue one."
+        ],
+        "positives": [
+          "Gwen inspected every one of the 2 crates other than the blue crate.",
+          "Of the 2 crates, Gwen inspected all but the blue one.",
+          "The blue crate was the only one of the 2 crates not inspected by Gwen."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 2 crates except the blue one were inspected by Gwen.\nA: The blue crate was the only one of the 2 crates not inspected by Gwen.\nB: Gwen inspected all 2 crates.\nC: Gwen inspected only the blue crate.\nD: Dara inspected all 2 crates except the blue one.",
+        "source": "All 2 crates except the blue one were inspected by Gwen."
+      }
+    },
+    {
+      "id": "complex-09-rec",
+      "input_sha256": "5fa3db3bd2221c40d7e1e414fce1af041f9c47da4e1525b37478d98d85e88e5f",
+      "reference": {
+        "case_id": "complex-09-rec",
+        "category": "conditional",
+        "choice": "D",
+        "mode": "recognition",
+        "negatives": [
+          "If Fern returns the bicycle, Cora will open the cabinet.",
+          "Cora will open the cabinet whether or not Fern returns the bicycle.",
+          "Fern will open the cabinet only if Cora returns the bicycle."
+        ],
+        "positives": [
+          "Fern returning the bicycle is necessary for Cora to open the cabinet.",
+          "Unless Fern returns the bicycle, Cora will not open the cabinet.",
+          "Cora will not open the cabinet without Fern returning the bicycle."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora will open the cabinet only if Fern returns the bicycle.\nA: If Fern returns the bicycle, Cora will open the cabinet.\nB: Cora will open the cabinet whether or not Fern returns the bicycle.\nC: Fern will open the cabinet only if Cora returns the bicycle.\nD: Fern returning the bicycle is necessary for Cora to open the cabinet.",
+        "source": "Cora will open the cabinet only if Fern returns the bicycle."
+      }
+    },
+    {
+      "id": "complex-10-rec",
+      "input_sha256": "a35d640af35041340796d8edde1ec99c83dda378ddcaa849a0dd3f91593500cf",
+      "reference": {
+        "case_id": "complex-10-rec",
+        "category": "attribution",
+        "choice": "C",
+        "mode": "recognition",
+        "negatives": [
+          "Basil definitely lost the violin.",
+          "Basil reported that Dara might have lost the violin.",
+          "Dara reported that Basil had definitely lost the violin."
+        ],
+        "positives": [
+          "According to Dara, Basil may have lost the violin.",
+          "Dara said it was possible that Basil had lost the violin.",
+          "Dara stated that Basil could have lost the violin."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara reported that Basil might have lost the violin.\nA: Basil reported that Dara might have lost the violin.\nB: Dara reported that Basil had definitely lost the violin.\nC: Dara said it was possible that Basil had lost the violin.\nD: Basil definitely lost the violin.",
+        "source": "Dara reported that Basil might have lost the violin."
+      }
+    },
+    {
+      "id": "complex-11-rec",
+      "input_sha256": "387e990ee4fdbbd39394570c222398703f7b525bf70792d42ea4fcc30e577a32",
+      "reference": {
+        "case_id": "complex-11-rec",
+        "category": "scope_exception",
+        "choice": "B",
+        "mode": "recognition",
+        "negatives": [
+          "Basil inspected all 4 crates.",
+          "Basil inspected only the blue crate.",
+          "Gwen inspected all 4 crates except the blue one."
+        ],
+        "positives": [
+          "Basil inspected every one of the 4 crates other than the blue crate.",
+          "Of the 4 crates, Basil inspected all but the blue one.",
+          "The blue crate was the only one of the 4 crates not inspected by Basil."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 4 crates except the blue one were inspected by Basil.\nA: Gwen inspected all 4 crates except the blue one.\nB: The blue crate was the only one of the 4 crates not inspected by Basil.\nC: Basil inspected all 4 crates.\nD: Basil inspected only the blue crate.",
+        "source": "All 4 crates except the blue one were inspected by Basil."
+      }
+    },
+    {
+      "id": "complex-12-rec",
+      "input_sha256": "243a239bc43994f5bf362fbb01ebd3ade4cc8442e7023c474ae08e35d77634dc",
+      "reference": {
+        "case_id": "complex-12-rec",
+        "category": "conditional",
+        "choice": "A",
+        "mode": "recognition",
+        "negatives": [
+          "If Dara returns the clock, Cora will open the cabinet.",
+          "Cora will open the cabinet whether or not Dara returns the clock.",
+          "Dara will open the cabinet only if Cora returns the clock."
+        ],
+        "positives": [
+          "Dara returning the clock is necessary for Cora to open the cabinet.",
+          "Unless Dara returns the clock, Cora will not open the cabinet.",
+          "Cora will not open the cabinet without Dara returning the clock."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora will open the cabinet only if Dara returns the clock.\nA: Dara returning the clock is necessary for Cora to open the cabinet.\nB: If Dara returns the clock, Cora will open the cabinet.\nC: Cora will open the cabinet whether or not Dara returns the clock.\nD: Dara will open the cabinet only if Cora returns the clock.",
+        "source": "Cora will open the cabinet only if Dara returns the clock."
+      }
+    },
+    {
+      "id": "complex-13-rec",
+      "input_sha256": "556c6e19a72475de4f4692bfef1ea3b785870c7aff9d6cfa372c525b611d173a",
+      "reference": {
+        "case_id": "complex-13-rec",
+        "category": "attribution",
+        "choice": "D",
+        "mode": "recognition",
+        "negatives": [
+          "Ada definitely lost the compass.",
+          "Ada reported that Dara might have lost the compass.",
+          "Dara reported that Ada had definitely lost the compass."
+        ],
+        "positives": [
+          "According to Dara, Ada may have lost the compass.",
+          "Dara said it was possible that Ada had lost the compass.",
+          "Dara stated that Ada could have lost the compass."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara reported that Ada might have lost the compass.\nA: Ada definitely lost the compass.\nB: Ada reported that Dara might have lost the compass.\nC: Dara reported that Ada had definitely lost the compass.\nD: Dara said it was possible that Ada had lost the compass.",
+        "source": "Dara reported that Ada might have lost the compass."
+      }
+    },
+    {
+      "id": "complex-14-rec",
+      "input_sha256": "8db804db63894983fd808816c3047127b6aa514eeb84b56b845cac75c4b56d3f",
+      "reference": {
+        "case_id": "complex-14-rec",
+        "category": "scope_exception",
+        "choice": "C",
+        "mode": "recognition",
+        "negatives": [
+          "Hugo inspected all 9 crates.",
+          "Hugo inspected only the blue crate.",
+          "Cora inspected all 9 crates except the blue one."
+        ],
+        "positives": [
+          "Hugo inspected every one of the 9 crates other than the blue crate.",
+          "Of the 9 crates, Hugo inspected all but the blue one.",
+          "The blue crate was the only one of the 9 crates not inspected by Hugo."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 9 crates except the blue one were inspected by Hugo.\nA: Hugo inspected only the blue crate.\nB: Cora inspected all 9 crates except the blue one.\nC: The blue crate was the only one of the 9 crates not inspected by Hugo.\nD: Hugo inspected all 9 crates.",
+        "source": "All 9 crates except the blue one were inspected by Hugo."
+      }
+    },
+    {
+      "id": "complex-15-rec",
+      "input_sha256": "aaca150c47c1252045c2795f3fe5e7b6e740a63012cac1fddbc400820a750d29",
+      "reference": {
+        "case_id": "complex-15-rec",
+        "category": "conditional",
+        "choice": "B",
+        "mode": "recognition",
+        "negatives": [
+          "If Ada returns the lantern, Hugo will open the cabinet.",
+          "Hugo will open the cabinet whether or not Ada returns the lantern.",
+          "Ada will open the cabinet only if Hugo returns the lantern."
+        ],
+        "positives": [
+          "Ada returning the lantern is necessary for Hugo to open the cabinet.",
+          "Unless Ada returns the lantern, Hugo will not open the cabinet.",
+          "Hugo will not open the cabinet without Ada returning the lantern."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo will open the cabinet only if Ada returns the lantern.\nA: Ada will open the cabinet only if Hugo returns the lantern.\nB: Ada returning the lantern is necessary for Hugo to open the cabinet.\nC: If Ada returns the lantern, Hugo will open the cabinet.\nD: Hugo will open the cabinet whether or not Ada returns the lantern.",
+        "source": "Hugo will open the cabinet only if Ada returns the lantern."
+      }
+    },
+    {
+      "id": "complex-16-rec",
+      "input_sha256": "10824a1cf2afbf2013dae4cbcc3be83d23f1eeb831293cf57527fdd108b6116f",
+      "reference": {
+        "case_id": "complex-16-rec",
+        "category": "attribution",
+        "choice": "A",
+        "mode": "recognition",
+        "negatives": [
+          "Dara definitely lost the compass.",
+          "Dara reported that Evan might have lost the compass.",
+          "Evan reported that Dara had definitely lost the compass."
+        ],
+        "positives": [
+          "According to Evan, Dara may have lost the compass.",
+          "Evan said it was possible that Dara had lost the compass.",
+          "Evan stated that Dara could have lost the compass."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan reported that Dara might have lost the compass.\nA: Evan said it was possible that Dara had lost the compass.\nB: Dara definitely lost the compass.\nC: Dara reported that Evan might have lost the compass.\nD: Evan reported that Dara had definitely lost the compass.",
+        "source": "Evan reported that Dara might have lost the compass."
+      }
+    },
+    {
+      "id": "complex-17-rec",
+      "input_sha256": "8caa166da8cc42c54cc55c3c0e38826444f2240eb502690da327c155385185b4",
+      "reference": {
+        "case_id": "complex-17-rec",
+        "category": "scope_exception",
+        "choice": "D",
+        "mode": "recognition",
+        "negatives": [
+          "Hugo inspected all 3 crates.",
+          "Hugo inspected only the blue crate.",
+          "Fern inspected all 3 crates except the blue one."
+        ],
+        "positives": [
+          "Hugo inspected every one of the 3 crates other than the blue crate.",
+          "Of the 3 crates, Hugo inspected all but the blue one.",
+          "The blue crate was the only one of the 3 crates not inspected by Hugo."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 3 crates except the blue one were inspected by Hugo.\nA: Hugo inspected all 3 crates.\nB: Hugo inspected only the blue crate.\nC: Fern inspected all 3 crates except the blue one.\nD: The blue crate was the only one of the 3 crates not inspected by Hugo.",
+        "source": "All 3 crates except the blue one were inspected by Hugo."
+      }
+    },
+    {
+      "id": "complex-18-rec",
+      "input_sha256": "32b5e3ebf7cab2501e14a7e236364541969e8935624d526c22eb5ca88f577528",
+      "reference": {
+        "case_id": "complex-18-rec",
+        "category": "conditional",
+        "choice": "C",
+        "mode": "recognition",
+        "negatives": [
+          "If Cora returns the lantern, Hugo will open the cabinet.",
+          "Hugo will open the cabinet whether or not Cora returns the lantern.",
+          "Cora will open the cabinet only if Hugo returns the lantern."
+        ],
+        "positives": [
+          "Cora returning the lantern is necessary for Hugo to open the cabinet.",
+          "Unless Cora returns the lantern, Hugo will not open the cabinet.",
+          "Hugo will not open the cabinet without Cora returning the lantern."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo will open the cabinet only if Cora returns the lantern.\nA: Hugo will open the cabinet whether or not Cora returns the lantern.\nB: Cora will open the cabinet only if Hugo returns the lantern.\nC: Cora returning the lantern is necessary for Hugo to open the cabinet.\nD: If Cora returns the lantern, Hugo will open the cabinet.",
+        "source": "Hugo will open the cabinet only if Cora returns the lantern."
+      }
+    },
+    {
+      "id": "complex-19-rec",
+      "input_sha256": "c929392391a008d64307bab495c3333914cb9f11a6755e63b3ed20961c5bff61",
+      "reference": {
+        "case_id": "complex-19-rec",
+        "category": "attribution",
+        "choice": "B",
+        "mode": "recognition",
+        "negatives": [
+          "Dara definitely lost the bicycle.",
+          "Dara reported that Cora might have lost the bicycle.",
+          "Cora reported that Dara had definitely lost the bicycle."
+        ],
+        "positives": [
+          "According to Cora, Dara may have lost the bicycle.",
+          "Cora said it was possible that Dara had lost the bicycle.",
+          "Cora stated that Dara could have lost the bicycle."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora reported that Dara might have lost the bicycle.\nA: Cora reported that Dara had definitely lost the bicycle.\nB: Cora said it was possible that Dara had lost the bicycle.\nC: Dara definitely lost the bicycle.\nD: Dara reported that Cora might have lost the bicycle.",
+        "source": "Cora reported that Dara might have lost the bicycle."
+      }
+    },
+    {
+      "id": "complex-20-rec",
+      "input_sha256": "7a3771c391140cc34c61f9ea1a727e261705898216c6fb59346a2964351ee0c4",
+      "reference": {
+        "case_id": "complex-20-rec",
+        "category": "scope_exception",
+        "choice": "A",
+        "mode": "recognition",
+        "negatives": [
+          "Basil inspected all 9 crates.",
+          "Basil inspected only the blue crate.",
+          "Cora inspected all 9 crates except the blue one."
+        ],
+        "positives": [
+          "Basil inspected every one of the 9 crates other than the blue crate.",
+          "Of the 9 crates, Basil inspected all but the blue one.",
+          "The blue crate was the only one of the 9 crates not inspected by Basil."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 9 crates except the blue one were inspected by Basil.\nA: The blue crate was the only one of the 9 crates not inspected by Basil.\nB: Basil inspected all 9 crates.\nC: Basil inspected only the blue crate.\nD: Cora inspected all 9 crates except the blue one.",
+        "source": "All 9 crates except the blue one were inspected by Basil."
+      }
+    },
+    {
+      "id": "complex-21-rec",
+      "input_sha256": "687c9507f47872a3cca62bca704d80ff3ffdde09ec8abcc874e6b73c44f43638",
+      "reference": {
+        "case_id": "complex-21-rec",
+        "category": "conditional",
+        "choice": "D",
+        "mode": "recognition",
+        "negatives": [
+          "If Basil returns the violin, Ada will open the cabinet.",
+          "Ada will open the cabinet whether or not Basil returns the violin.",
+          "Basil will open the cabinet only if Ada returns the violin."
+        ],
+        "positives": [
+          "Basil returning the violin is necessary for Ada to open the cabinet.",
+          "Unless Basil returns the violin, Ada will not open the cabinet.",
+          "Ada will not open the cabinet without Basil returning the violin."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada will open the cabinet only if Basil returns the violin.\nA: If Basil returns the violin, Ada will open the cabinet.\nB: Ada will open the cabinet whether or not Basil returns the violin.\nC: Basil will open the cabinet only if Ada returns the violin.\nD: Basil returning the violin is necessary for Ada to open the cabinet.",
+        "source": "Ada will open the cabinet only if Basil returns the violin."
+      }
+    },
+    {
+      "id": "complex-22-rec",
+      "input_sha256": "04c580af18331d75a1f6f155f22170f638e978afb9b902492af292bb324bf34b",
+      "reference": {
+        "case_id": "complex-22-rec",
+        "category": "attribution",
+        "choice": "C",
+        "mode": "recognition",
+        "negatives": [
+          "Fern definitely lost the clock.",
+          "Fern reported that Evan might have lost the clock.",
+          "Evan reported that Fern had definitely lost the clock."
+        ],
+        "positives": [
+          "According to Evan, Fern may have lost the clock.",
+          "Evan said it was possible that Fern had lost the clock.",
+          "Evan stated that Fern could have lost the clock."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan reported that Fern might have lost the clock.\nA: Fern reported that Evan might have lost the clock.\nB: Evan reported that Fern had definitely lost the clock.\nC: Evan said it was possible that Fern had lost the clock.\nD: Fern definitely lost the clock.",
+        "source": "Evan reported that Fern might have lost the clock."
+      }
+    },
+    {
+      "id": "complex-23-rec",
+      "input_sha256": "fef32920117c45397a32fe6bf292e1bcc84a0fb8dd294d2ba91779d5e30e4713",
+      "reference": {
+        "case_id": "complex-23-rec",
+        "category": "scope_exception",
+        "choice": "B",
+        "mode": "recognition",
+        "negatives": [
+          "Hugo inspected all 2 crates.",
+          "Hugo inspected only the blue crate.",
+          "Dara inspected all 2 crates except the blue one."
+        ],
+        "positives": [
+          "Hugo inspected every one of the 2 crates other than the blue crate.",
+          "Of the 2 crates, Hugo inspected all but the blue one.",
+          "The blue crate was the only one of the 2 crates not inspected by Hugo."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 2 crates except the blue one were inspected by Hugo.\nA: Dara inspected all 2 crates except the blue one.\nB: The blue crate was the only one of the 2 crates not inspected by Hugo.\nC: Hugo inspected all 2 crates.\nD: Hugo inspected only the blue crate.",
+        "source": "All 2 crates except the blue one were inspected by Hugo."
+      }
+    },
+    {
+      "id": "complex-24-rec",
+      "input_sha256": "4dfc1ed8383c1782bbee4042329c504ac910d84936d96668bfe687bb2196a54b",
+      "reference": {
+        "case_id": "complex-24-rec",
+        "category": "conditional",
+        "choice": "A",
+        "mode": "recognition",
+        "negatives": [
+          "If Evan returns the radio, Dara will open the cabinet.",
+          "Dara will open the cabinet whether or not Evan returns the radio.",
+          "Evan will open the cabinet only if Dara returns the radio."
+        ],
+        "positives": [
+          "Evan returning the radio is necessary for Dara to open the cabinet.",
+          "Unless Evan returns the radio, Dara will not open the cabinet.",
+          "Dara will not open the cabinet without Evan returning the radio."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara will open the cabinet only if Evan returns the radio.\nA: Evan returning the radio is necessary for Dara to open the cabinet.\nB: If Evan returns the radio, Dara will open the cabinet.\nC: Dara will open the cabinet whether or not Evan returns the radio.\nD: Evan will open the cabinet only if Dara returns the radio.",
+        "source": "Dara will open the cabinet only if Evan returns the radio."
+      }
+    },
+    {
+      "id": "complex-25-rec",
+      "input_sha256": "27ab9348e48c9eff29c09cfbbedfd4af28af5704fd93c4cea2085a3332af8049",
+      "reference": {
+        "case_id": "complex-25-rec",
+        "category": "attribution",
+        "choice": "D",
+        "mode": "recognition",
+        "negatives": [
+          "Fern definitely lost the radio.",
+          "Fern reported that Dara might have lost the radio.",
+          "Dara reported that Fern had definitely lost the radio."
+        ],
+        "positives": [
+          "According to Dara, Fern may have lost the radio.",
+          "Dara said it was possible that Fern had lost the radio.",
+          "Dara stated that Fern could have lost the radio."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara reported that Fern might have lost the radio.\nA: Fern definitely lost the radio.\nB: Fern reported that Dara might have lost the radio.\nC: Dara reported that Fern had definitely lost the radio.\nD: Dara said it was possible that Fern had lost the radio.",
+        "source": "Dara reported that Fern might have lost the radio."
+      }
+    },
+    {
+      "id": "complex-26-rec",
+      "input_sha256": "3cda02c74fea1b3aa996e64c8a6e1ee0735aac6426cc925f698c6b6157cc6ed1",
+      "reference": {
+        "case_id": "complex-26-rec",
+        "category": "scope_exception",
+        "choice": "C",
+        "mode": "recognition",
+        "negatives": [
+          "Dara inspected all 8 crates.",
+          "Dara inspected only the blue crate.",
+          "Evan inspected all 8 crates except the blue one."
+        ],
+        "positives": [
+          "Dara inspected every one of the 8 crates other than the blue crate.",
+          "Of the 8 crates, Dara inspected all but the blue one.",
+          "The blue crate was the only one of the 8 crates not inspected by Dara."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 8 crates except the blue one were inspected by Dara.\nA: Dara inspected only the blue crate.\nB: Evan inspected all 8 crates except the blue one.\nC: The blue crate was the only one of the 8 crates not inspected by Dara.\nD: Dara inspected all 8 crates.",
+        "source": "All 8 crates except the blue one were inspected by Dara."
+      }
+    },
+    {
+      "id": "complex-27-rec",
+      "input_sha256": "396756ccebb92038591b1e8c915568b79d7a9377de2db1bf5e3a658af464565c",
+      "reference": {
+        "case_id": "complex-27-rec",
+        "category": "conditional",
+        "choice": "B",
+        "mode": "recognition",
+        "negatives": [
+          "If Fern returns the violin, Gwen will open the cabinet.",
+          "Gwen will open the cabinet whether or not Fern returns the violin.",
+          "Fern will open the cabinet only if Gwen returns the violin."
+        ],
+        "positives": [
+          "Fern returning the violin is necessary for Gwen to open the cabinet.",
+          "Unless Fern returns the violin, Gwen will not open the cabinet.",
+          "Gwen will not open the cabinet without Fern returning the violin."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen will open the cabinet only if Fern returns the violin.\nA: Fern will open the cabinet only if Gwen returns the violin.\nB: Fern returning the violin is necessary for Gwen to open the cabinet.\nC: If Fern returns the violin, Gwen will open the cabinet.\nD: Gwen will open the cabinet whether or not Fern returns the violin.",
+        "source": "Gwen will open the cabinet only if Fern returns the violin."
+      }
+    },
+    {
+      "id": "complex-28-rec",
+      "input_sha256": "7e6f389b2fb0e75b89562565c1e4f813d2273d7a780defeeb82e3df7c8a9fece",
+      "reference": {
+        "case_id": "complex-28-rec",
+        "category": "attribution",
+        "choice": "A",
+        "mode": "recognition",
+        "negatives": [
+          "Dara definitely lost the lantern.",
+          "Dara reported that Cora might have lost the lantern.",
+          "Cora reported that Dara had definitely lost the lantern."
+        ],
+        "positives": [
+          "According to Cora, Dara may have lost the lantern.",
+          "Cora said it was possible that Dara had lost the lantern.",
+          "Cora stated that Dara could have lost the lantern."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora reported that Dara might have lost the lantern.\nA: Cora said it was possible that Dara had lost the lantern.\nB: Dara definitely lost the lantern.\nC: Dara reported that Cora might have lost the lantern.\nD: Cora reported that Dara had definitely lost the lantern.",
+        "source": "Cora reported that Dara might have lost the lantern."
+      }
+    },
+    {
+      "id": "complex-29-rec",
+      "input_sha256": "dc176c828378ef29b0829ad2a8c46267cfd0f833b2fb21daa544dd77496afbcf",
+      "reference": {
+        "case_id": "complex-29-rec",
+        "category": "scope_exception",
+        "choice": "D",
+        "mode": "recognition",
+        "negatives": [
+          "Gwen inspected all 7 crates.",
+          "Gwen inspected only the blue crate.",
+          "Ada inspected all 7 crates except the blue one."
+        ],
+        "positives": [
+          "Gwen inspected every one of the 7 crates other than the blue crate.",
+          "Of the 7 crates, Gwen inspected all but the blue one.",
+          "The blue crate was the only one of the 7 crates not inspected by Gwen."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 7 crates except the blue one were inspected by Gwen.\nA: Gwen inspected all 7 crates.\nB: Gwen inspected only the blue crate.\nC: Ada inspected all 7 crates except the blue one.\nD: The blue crate was the only one of the 7 crates not inspected by Gwen.",
+        "source": "All 7 crates except the blue one were inspected by Gwen."
+      }
+    },
+    {
+      "id": "complex-30-rec",
+      "input_sha256": "f9dcc56909399a650672d12be4d3aced3b224a587ed5e7ab189ac75d2dd2ce51",
+      "reference": {
+        "case_id": "complex-30-rec",
+        "category": "conditional",
+        "choice": "C",
+        "mode": "recognition",
+        "negatives": [
+          "If Basil returns the clock, Fern will open the cabinet.",
+          "Fern will open the cabinet whether or not Basil returns the clock.",
+          "Basil will open the cabinet only if Fern returns the clock."
+        ],
+        "positives": [
+          "Basil returning the clock is necessary for Fern to open the cabinet.",
+          "Unless Basil returns the clock, Fern will not open the cabinet.",
+          "Fern will not open the cabinet without Basil returning the clock."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern will open the cabinet only if Basil returns the clock.\nA: Fern will open the cabinet whether or not Basil returns the clock.\nB: Basil will open the cabinet only if Fern returns the clock.\nC: Basil returning the clock is necessary for Fern to open the cabinet.\nD: If Basil returns the clock, Fern will open the cabinet.",
+        "source": "Fern will open the cabinet only if Basil returns the clock."
+      }
+    },
+    {
+      "id": "complex-31-rec",
+      "input_sha256": "17bd7fbc42779ca5b55dcd46643257cf86fac84edb545ee9c2b7791d2d1b9c54",
+      "reference": {
+        "case_id": "complex-31-rec",
+        "category": "attribution",
+        "choice": "B",
+        "mode": "recognition",
+        "negatives": [
+          "Evan definitely lost the bicycle.",
+          "Evan reported that Cora might have lost the bicycle.",
+          "Cora reported that Evan had definitely lost the bicycle."
+        ],
+        "positives": [
+          "According to Cora, Evan may have lost the bicycle.",
+          "Cora said it was possible that Evan had lost the bicycle.",
+          "Cora stated that Evan could have lost the bicycle."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora reported that Evan might have lost the bicycle.\nA: Cora reported that Evan had definitely lost the bicycle.\nB: Cora said it was possible that Evan had lost the bicycle.\nC: Evan definitely lost the bicycle.\nD: Evan reported that Cora might have lost the bicycle.",
+        "source": "Cora reported that Evan might have lost the bicycle."
+      }
+    },
+    {
+      "id": "complex-32-rec",
+      "input_sha256": "c9593db8398b4751c9a295c457cf01b333ee1ed048df0a7a1ff1bb684112a13e",
+      "reference": {
+        "case_id": "complex-32-rec",
+        "category": "scope_exception",
+        "choice": "A",
+        "mode": "recognition",
+        "negatives": [
+          "Hugo inspected all 5 crates.",
+          "Hugo inspected only the blue crate.",
+          "Gwen inspected all 5 crates except the blue one."
+        ],
+        "positives": [
+          "Hugo inspected every one of the 5 crates other than the blue crate.",
+          "Of the 5 crates, Hugo inspected all but the blue one.",
+          "The blue crate was the only one of the 5 crates not inspected by Hugo."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 5 crates except the blue one were inspected by Hugo.\nA: The blue crate was the only one of the 5 crates not inspected by Hugo.\nB: Hugo inspected all 5 crates.\nC: Hugo inspected only the blue crate.\nD: Gwen inspected all 5 crates except the blue one.",
+        "source": "All 5 crates except the blue one were inspected by Hugo."
+      }
+    },
+    {
+      "id": "complex-33-rec",
+      "input_sha256": "b7d7f877f8f077451d1d73a72f60bbbaf89d87c4c037ce0510731e7c11ac4aa1",
+      "reference": {
+        "case_id": "complex-33-rec",
+        "category": "conditional",
+        "choice": "D",
+        "mode": "recognition",
+        "negatives": [
+          "If Gwen returns the camera, Basil will open the cabinet.",
+          "Basil will open the cabinet whether or not Gwen returns the camera.",
+          "Gwen will open the cabinet only if Basil returns the camera."
+        ],
+        "positives": [
+          "Gwen returning the camera is necessary for Basil to open the cabinet.",
+          "Unless Gwen returns the camera, Basil will not open the cabinet.",
+          "Basil will not open the cabinet without Gwen returning the camera."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil will open the cabinet only if Gwen returns the camera.\nA: If Gwen returns the camera, Basil will open the cabinet.\nB: Basil will open the cabinet whether or not Gwen returns the camera.\nC: Gwen will open the cabinet only if Basil returns the camera.\nD: Gwen returning the camera is necessary for Basil to open the cabinet.",
+        "source": "Basil will open the cabinet only if Gwen returns the camera."
+      }
+    },
+    {
+      "id": "complex-34-rec",
+      "input_sha256": "766b067a99e3c8dd0f6892a2577f2b7e3d6bfd9e7605f078c89af5ad077677d4",
+      "reference": {
+        "case_id": "complex-34-rec",
+        "category": "attribution",
+        "choice": "C",
+        "mode": "recognition",
+        "negatives": [
+          "Basil definitely lost the violin.",
+          "Basil reported that Ada might have lost the violin.",
+          "Ada reported that Basil had definitely lost the violin."
+        ],
+        "positives": [
+          "According to Ada, Basil may have lost the violin.",
+          "Ada said it was possible that Basil had lost the violin.",
+          "Ada stated that Basil could have lost the violin."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada reported that Basil might have lost the violin.\nA: Basil reported that Ada might have lost the violin.\nB: Ada reported that Basil had definitely lost the violin.\nC: Ada said it was possible that Basil had lost the violin.\nD: Basil definitely lost the violin.",
+        "source": "Ada reported that Basil might have lost the violin."
+      }
+    },
+    {
+      "id": "complex-35-rec",
+      "input_sha256": "69e257d01e15ec7908ef9dafc788336338bf9b8d51ec28e87f7b15289c441977",
+      "reference": {
+        "case_id": "complex-35-rec",
+        "category": "scope_exception",
+        "choice": "B",
+        "mode": "recognition",
+        "negatives": [
+          "Evan inspected all 8 crates.",
+          "Evan inspected only the blue crate.",
+          "Ada inspected all 8 crates except the blue one."
+        ],
+        "positives": [
+          "Evan inspected every one of the 8 crates other than the blue crate.",
+          "Of the 8 crates, Evan inspected all but the blue one.",
+          "The blue crate was the only one of the 8 crates not inspected by Evan."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 8 crates except the blue one were inspected by Evan.\nA: Ada inspected all 8 crates except the blue one.\nB: The blue crate was the only one of the 8 crates not inspected by Evan.\nC: Evan inspected all 8 crates.\nD: Evan inspected only the blue crate.",
+        "source": "All 8 crates except the blue one were inspected by Evan."
+      }
+    },
+    {
+      "id": "complex-36-rec",
+      "input_sha256": "e538953f1b564e6495b68124faf631f625768b819982d087338f78ca57befe80",
+      "reference": {
+        "case_id": "complex-36-rec",
+        "category": "conditional",
+        "choice": "A",
+        "mode": "recognition",
+        "negatives": [
+          "If Dara returns the clock, Hugo will open the cabinet.",
+          "Hugo will open the cabinet whether or not Dara returns the clock.",
+          "Dara will open the cabinet only if Hugo returns the clock."
+        ],
+        "positives": [
+          "Dara returning the clock is necessary for Hugo to open the cabinet.",
+          "Unless Dara returns the clock, Hugo will not open the cabinet.",
+          "Hugo will not open the cabinet without Dara returning the clock."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo will open the cabinet only if Dara returns the clock.\nA: Dara returning the clock is necessary for Hugo to open the cabinet.\nB: If Dara returns the clock, Hugo will open the cabinet.\nC: Hugo will open the cabinet whether or not Dara returns the clock.\nD: Dara will open the cabinet only if Hugo returns the clock.",
+        "source": "Hugo will open the cabinet only if Dara returns the clock."
+      }
+    },
+    {
+      "id": "complex-37-rec",
+      "input_sha256": "9e0eee523bc6b498d2e672cc0263305788891e2f7fcdcf2e6b16200a0c1b4641",
+      "reference": {
+        "case_id": "complex-37-rec",
+        "category": "attribution",
+        "choice": "D",
+        "mode": "recognition",
+        "negatives": [
+          "Ada definitely lost the radio.",
+          "Ada reported that Hugo might have lost the radio.",
+          "Hugo reported that Ada had definitely lost the radio."
+        ],
+        "positives": [
+          "According to Hugo, Ada may have lost the radio.",
+          "Hugo said it was possible that Ada had lost the radio.",
+          "Hugo stated that Ada could have lost the radio."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo reported that Ada might have lost the radio.\nA: Ada definitely lost the radio.\nB: Ada reported that Hugo might have lost the radio.\nC: Hugo reported that Ada had definitely lost the radio.\nD: Hugo said it was possible that Ada had lost the radio.",
+        "source": "Hugo reported that Ada might have lost the radio."
+      }
+    },
+    {
+      "id": "complex-38-rec",
+      "input_sha256": "f9b65b9ece4c74e9baaa58f7a36e44ef8f20103a5115140e6820d4e78525dd5d",
+      "reference": {
+        "case_id": "complex-38-rec",
+        "category": "scope_exception",
+        "choice": "C",
+        "mode": "recognition",
+        "negatives": [
+          "Cora inspected all 8 crates.",
+          "Cora inspected only the blue crate.",
+          "Hugo inspected all 8 crates except the blue one."
+        ],
+        "positives": [
+          "Cora inspected every one of the 8 crates other than the blue crate.",
+          "Of the 8 crates, Cora inspected all but the blue one.",
+          "The blue crate was the only one of the 8 crates not inspected by Cora."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 8 crates except the blue one were inspected by Cora.\nA: Cora inspected only the blue crate.\nB: Hugo inspected all 8 crates except the blue one.\nC: The blue crate was the only one of the 8 crates not inspected by Cora.\nD: Cora inspected all 8 crates.",
+        "source": "All 8 crates except the blue one were inspected by Cora."
+      }
+    },
+    {
+      "id": "complex-39-rec",
+      "input_sha256": "508f1f5066751913f6643e8a6a08c8bc6bfa77a4479a41904ca93fdccc2b3b70",
+      "reference": {
+        "case_id": "complex-39-rec",
+        "category": "conditional",
+        "choice": "B",
+        "mode": "recognition",
+        "negatives": [
+          "If Gwen returns the radio, Fern will open the cabinet.",
+          "Fern will open the cabinet whether or not Gwen returns the radio.",
+          "Gwen will open the cabinet only if Fern returns the radio."
+        ],
+        "positives": [
+          "Gwen returning the radio is necessary for Fern to open the cabinet.",
+          "Unless Gwen returns the radio, Fern will not open the cabinet.",
+          "Fern will not open the cabinet without Gwen returning the radio."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern will open the cabinet only if Gwen returns the radio.\nA: Gwen will open the cabinet only if Fern returns the radio.\nB: Gwen returning the radio is necessary for Fern to open the cabinet.\nC: If Gwen returns the radio, Fern will open the cabinet.\nD: Fern will open the cabinet whether or not Gwen returns the radio.",
+        "source": "Fern will open the cabinet only if Gwen returns the radio."
+      }
+    },
+    {
+      "id": "complex-40-rec",
+      "input_sha256": "c2691c6af3c955289cc26eb121ce0c21e4147f88a56d0d8463679ecebe1e7653",
+      "reference": {
+        "case_id": "complex-40-rec",
+        "category": "attribution",
+        "choice": "A",
+        "mode": "recognition",
+        "negatives": [
+          "Evan definitely lost the violin.",
+          "Evan reported that Fern might have lost the violin.",
+          "Fern reported that Evan had definitely lost the violin."
+        ],
+        "positives": [
+          "According to Fern, Evan may have lost the violin.",
+          "Fern said it was possible that Evan had lost the violin.",
+          "Fern stated that Evan could have lost the violin."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern reported that Evan might have lost the violin.\nA: Fern said it was possible that Evan had lost the violin.\nB: Evan definitely lost the violin.\nC: Evan reported that Fern might have lost the violin.\nD: Fern reported that Evan had definitely lost the violin.",
+        "source": "Fern reported that Evan might have lost the violin."
+      }
+    },
+    {
+      "id": "complex-41-rec",
+      "input_sha256": "08827ad4f93b36c933c37c16e6e36185235a35687102249f7169bb7c19b570f6",
+      "reference": {
+        "case_id": "complex-41-rec",
+        "category": "scope_exception",
+        "choice": "D",
+        "mode": "recognition",
+        "negatives": [
+          "Evan inspected all 3 crates.",
+          "Evan inspected only the blue crate.",
+          "Dara inspected all 3 crates except the blue one."
+        ],
+        "positives": [
+          "Evan inspected every one of the 3 crates other than the blue crate.",
+          "Of the 3 crates, Evan inspected all but the blue one.",
+          "The blue crate was the only one of the 3 crates not inspected by Evan."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 3 crates except the blue one were inspected by Evan.\nA: Evan inspected all 3 crates.\nB: Evan inspected only the blue crate.\nC: Dara inspected all 3 crates except the blue one.\nD: The blue crate was the only one of the 3 crates not inspected by Evan.",
+        "source": "All 3 crates except the blue one were inspected by Evan."
+      }
+    }
+  ],
+  "difficulty": "complex",
+  "execution_pin": "116abe5826edd65b332ab7a4235ae31dd148136a08068531f3700a09cecca8f3",
+  "fixture": "potbot-paraphrase-recognition-subset-advisory-v1",
+  "plan_sha256": "266c295c585f40374378ebbc92f4fcd8d0de6c6a5b89beee6fe76bb7c9c3acd2",
+  "profile": "raw-v1",
+  "role": "synthesis",
+  "split": "extended",
+  "suite": "potbot-paraphrase-recognition-subset-advisory-v1",
+  "suite_sha256": "c135547bc2b574f5944b78f27f2a5e294b5b0ec933d5da81c165fe34bb07498c",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-qwen9b-partial-cuda16-paraphrase-recognition-standard-complex",
+    "max_output_tokens": 256,
+    "model": "qwen3.5:9b-q4_K_M",
+    "provider": null,
+    "revision": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  }
+}

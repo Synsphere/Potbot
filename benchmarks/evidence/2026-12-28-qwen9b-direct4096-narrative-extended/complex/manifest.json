@@ -1,0 +1,133 @@
+{
+  "cases": [
+    {
+      "id": "order-complex-3",
+      "input_sha256": "ebd51f795602d81474cab5566c1a787ec371b7a3224b352f2952945ff0f83109",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-complex-3",
+        "category": "partial_order",
+        "edges": [
+          [
+            "A",
+            "C"
+          ],
+          [
+            "C",
+            "E"
+          ],
+          [
+            "B",
+            "E"
+          ],
+          [
+            "E",
+            "D"
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Labelling followed receipt. The test followed both labelling and warmup. Filing followed the test. The warmup has no specified timing relative to receipt or labelling.\nEvents:\nA: The lab received a sample\nB: The machine warmed up\nC: The sample was labelled\nD: The result was filed\nE: The test ran",
+        "source": "Labelling followed receipt. The test followed both labelling and warmup. Filing followed the test. The warmup has no specified timing relative to receipt or labelling."
+      }
+    },
+    {
+      "id": "order-complex-4",
+      "input_sha256": "f4a2c5599f9af288c010b00daf4315cf635cdc6408ad53f0187b7a2bc9d2b7e8",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-complex-4",
+        "category": "partial_order",
+        "edges": [
+          [
+            "A",
+            "D"
+          ],
+          [
+            "B",
+            "D"
+          ],
+          [
+            "D",
+            "E"
+          ],
+          [
+            "C",
+            "E"
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The reply followed both messages. The alarm rang before the screen went dark; the reply also preceded the screen going dark. The first and second labels identify messages, not arrival order.\nEvents:\nA: The first message arrived\nB: The second message arrived\nC: The alarm rang\nD: The reply was sent\nE: The screen went dark",
+        "source": "The reply followed both messages. The alarm rang before the screen went dark; the reply also preceded the screen going dark. The first and second labels identify messages, not arrival order."
+      }
+    },
+    {
+      "id": "order-complex-5",
+      "input_sha256": "20b07a28b62235811ab6b2505316114e8f5b84df5ce78d8b0cd70ea4776ba583",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-complex-5",
+        "category": "partial_order",
+        "edges": [
+          [
+            "C",
+            "B"
+          ],
+          [
+            "B",
+            "E"
+          ],
+          [
+            "A",
+            "D"
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The dog entered after the door opened and before the door closed. The spare lamp lit after the lamp failed. Nothing relates the two event chains.\nEvents:\nA: The lamp failed\nB: The dog entered\nC: The door opened\nD: The spare lamp lit\nE: The door closed",
+        "source": "The dog entered after the door opened and before the door closed. The spare lamp lit after the lamp failed. Nothing relates the two event chains."
+      }
+    }
+  ],
+  "difficulty": "complex",
+  "execution_pin": "3f6e014a32f848924101aed6e359d7adb1de8b0f8317b7e8fa8287b3dae90e69",
+  "fixture": "potbot-narrative-order-v1",
+  "plan_sha256": "2989a2ea79d041802b99f0974aa4024ea282d3d20d86c0798f7702244adc8654",
+  "profile": "raw-v1",
+  "role": "synthesis",
+  "split": "extended",
+  "suite": "potbot-narrative-order-v1",
+  "suite_sha256": "899b3b858f4bcd9cb4730d83727996e5da0f74877cafc135b309e5f0a44ef5b0",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-qwen9b-partial-cuda16-narrative",
+    "max_output_tokens": 256,
+    "model": "qwen3.5:9b-q4_K_M",
+    "provider": null,
+    "revision": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  }
+}

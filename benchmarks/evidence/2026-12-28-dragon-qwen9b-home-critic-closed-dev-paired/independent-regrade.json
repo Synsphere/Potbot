@@ -1,0 +1,496 @@
+{
+  "rows": [
+    {
+      "arm": "A",
+      "case_id": "aeff4f55e425878d1987a422685794b6bca2dd7202c3117561b2a49f407bb3d3",
+      "contract_passed": true,
+      "elapsed_ms": 44719,
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "false_keeps": [
+        "hypothesis-2"
+      ],
+      "false_prunes": [],
+      "finish": "stop",
+      "grounded_passed": false,
+      "keep": [
+        "hypothesis-1",
+        "hypothesis-2"
+      ],
+      "kind": "minimum_cost"
+    },
+    {
+      "arm": "B",
+      "case_id": "aeff4f55e425878d1987a422685794b6bca2dd7202c3117561b2a49f407bb3d3",
+      "contract_passed": true,
+      "elapsed_ms": 42984,
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "false_keeps": [],
+      "false_prunes": [],
+      "finish": "stop",
+      "grounded_passed": true,
+      "keep": [
+        "hypothesis-1"
+      ],
+      "kind": "minimum_cost"
+    },
+    {
+      "arm": "B",
+      "case_id": "9b594a9163352cccb63c502bac4b03dd19900483a41c527deb17e693a49ea04e",
+      "contract_passed": true,
+      "elapsed_ms": 30922,
+      "expected_keep": [],
+      "false_keeps": [],
+      "false_prunes": [],
+      "finish": "stop",
+      "grounded_passed": true,
+      "keep": [],
+      "kind": "minimum_cost"
+    },
+    {
+      "arm": "A",
+      "case_id": "9b594a9163352cccb63c502bac4b03dd19900483a41c527deb17e693a49ea04e",
+      "contract_passed": true,
+      "elapsed_ms": 28109,
+      "expected_keep": [],
+      "false_keeps": [],
+      "false_prunes": [],
+      "finish": "stop",
+      "grounded_passed": true,
+      "keep": [],
+      "kind": "minimum_cost"
+    },
+    {
+      "arm": "A",
+      "case_id": "0b123e86a041c3b1cc2bf6c8f59bf4f45e57730c0f028ba1cfd2fb1d4758e3ea",
+      "contract_passed": true,
+      "elapsed_ms": 40531,
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "false_keeps": [],
+      "false_prunes": [],
+      "finish": "stop",
+      "grounded_passed": true,
+      "keep": [
+        "hypothesis-1"
+      ],
+      "kind": "counts"
+    },
+    {
+      "arm": "B",
+      "case_id": "0b123e86a041c3b1cc2bf6c8f59bf4f45e57730c0f028ba1cfd2fb1d4758e3ea",
+      "contract_passed": true,
+      "elapsed_ms": 25969,
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "false_keeps": [],
+      "false_prunes": [],
+      "finish": "stop",
+      "grounded_passed": true,
+      "keep": [
+        "hypothesis-1"
+      ],
+      "kind": "counts"
+    },
+    {
+      "arm": "B",
+      "case_id": "da030add98436430f0d72b72386388f2352f200d7c7134a5d462251d1e2b4e88",
+      "contract_passed": true,
+      "elapsed_ms": 46672,
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "false_keeps": [],
+      "false_prunes": [],
+      "finish": "stop",
+      "grounded_passed": true,
+      "keep": [
+        "hypothesis-1"
+      ],
+      "kind": "counts"
+    },
+    {
+      "arm": "A",
+      "case_id": "da030add98436430f0d72b72386388f2352f200d7c7134a5d462251d1e2b4e88",
+      "contract_passed": true,
+      "elapsed_ms": 52266,
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "false_keeps": [],
+      "false_prunes": [],
+      "finish": "stop",
+      "grounded_passed": true,
+      "keep": [
+        "hypothesis-1"
+      ],
+      "kind": "counts"
+    },
+    {
+      "arm": "A",
+      "case_id": "444b18b8d772217c4c052b4ce37a5e4eeb4cd1ae21030ad37d71940179afecf8",
+      "contract_passed": false,
+      "elapsed_ms": 72922,
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "false_keeps": null,
+      "false_prunes": null,
+      "finish": "length",
+      "grounded_passed": false,
+      "keep": null,
+      "kind": "counts"
+    },
+    {
+      "arm": "B",
+      "case_id": "444b18b8d772217c4c052b4ce37a5e4eeb4cd1ae21030ad37d71940179afecf8",
+      "contract_passed": true,
+      "elapsed_ms": 42094,
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "false_keeps": [],
+      "false_prunes": [],
+      "finish": "stop",
+      "grounded_passed": true,
+      "keep": [
+        "hypothesis-1"
+      ],
+      "kind": "counts"
+    },
+    {
+      "arm": "B",
+      "case_id": "dc8f6bf538f91598c39acd0914368534e8500d5489fac04d7029795414129700",
+      "contract_passed": true,
+      "elapsed_ms": 58250,
+      "expected_keep": [],
+      "false_keeps": [
+        "hypothesis-1"
+      ],
+      "false_prunes": [],
+      "finish": "stop",
+      "grounded_passed": false,
+      "keep": [
+        "hypothesis-1"
+      ],
+      "kind": "counts"
+    },
+    {
+      "arm": "A",
+      "case_id": "dc8f6bf538f91598c39acd0914368534e8500d5489fac04d7029795414129700",
+      "contract_passed": true,
+      "elapsed_ms": 27750,
+      "expected_keep": [],
+      "false_keeps": [
+        "hypothesis-1"
+      ],
+      "false_prunes": [],
+      "finish": "stop",
+      "grounded_passed": false,
+      "keep": [
+        "hypothesis-1"
+      ],
+      "kind": "counts"
+    },
+    {
+      "arm": "A",
+      "case_id": "d2ddd61aec76d3ea8ac474fabcdab55a6810f58f6200a14d18f31e3cbc351092",
+      "contract_passed": true,
+      "elapsed_ms": 47359,
+      "expected_keep": [
+        "hypothesis-2"
+      ],
+      "false_keeps": [
+        "hypothesis-1"
+      ],
+      "false_prunes": [],
+      "finish": "stop",
+      "grounded_passed": false,
+      "keep": [
+        "hypothesis-1",
+        "hypothesis-2"
+      ],
+      "kind": "minimum_cost"
+    },
+    {
+      "arm": "B",
+      "case_id": "d2ddd61aec76d3ea8ac474fabcdab55a6810f58f6200a14d18f31e3cbc351092",
+      "contract_passed": true,
+      "elapsed_ms": 41563,
+      "expected_keep": [
+        "hypothesis-2"
+      ],
+      "false_keeps": [
+        "hypothesis-1"
+      ],
+      "false_prunes": [
+        "hypothesis-2"
+      ],
+      "finish": "stop",
+      "grounded_passed": false,
+      "keep": [
+        "hypothesis-1"
+      ],
+      "kind": "minimum_cost"
+    },
+    {
+      "arm": "B",
+      "case_id": "c2d0fcc628d320edb7c0173d94febcbb241eed18128678e1d9533c3174100ea1",
+      "contract_passed": true,
+      "elapsed_ms": 68344,
+      "expected_keep": [],
+      "false_keeps": [
+        "hypothesis-1",
+        "hypothesis-2"
+      ],
+      "false_prunes": [],
+      "finish": "stop",
+      "grounded_passed": false,
+      "keep": [
+        "hypothesis-1",
+        "hypothesis-2"
+      ],
+      "kind": "counts"
+    },
+    {
+      "arm": "A",
+      "case_id": "c2d0fcc628d320edb7c0173d94febcbb241eed18128678e1d9533c3174100ea1",
+      "contract_passed": false,
+      "elapsed_ms": 73734,
+      "expected_keep": [],
+      "false_keeps": null,
+      "false_prunes": null,
+      "finish": "length",
+      "grounded_passed": false,
+      "keep": null,
+      "kind": "counts"
+    },
+    {
+      "arm": "A",
+      "case_id": "cb815a05f1426ca3f7534d70784ecc9ba094eaefe8035224b5b1d18b42219106",
+      "contract_passed": true,
+      "elapsed_ms": 56391,
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "false_keeps": [
+        "hypothesis-2"
+      ],
+      "false_prunes": [],
+      "finish": "stop",
+      "grounded_passed": false,
+      "keep": [
+        "hypothesis-1",
+        "hypothesis-2"
+      ],
+      "kind": "minimum_cost"
+    },
+    {
+      "arm": "B",
+      "case_id": "cb815a05f1426ca3f7534d70784ecc9ba094eaefe8035224b5b1d18b42219106",
+      "contract_passed": true,
+      "elapsed_ms": 66532,
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "false_keeps": [
+        "hypothesis-2"
+      ],
+      "false_prunes": [
+        "hypothesis-1"
+      ],
+      "finish": "stop",
+      "grounded_passed": false,
+      "keep": [
+        "hypothesis-2"
+      ],
+      "kind": "minimum_cost"
+    },
+    {
+      "arm": "B",
+      "case_id": "97edae5d64dc2f0814dfd21579f45f5676191f2565f10d01569e8056fdd4d6d5",
+      "contract_passed": true,
+      "elapsed_ms": 43875,
+      "expected_keep": [
+        "hypothesis-2"
+      ],
+      "false_keeps": [
+        "hypothesis-1"
+      ],
+      "false_prunes": [
+        "hypothesis-2"
+      ],
+      "finish": "stop",
+      "grounded_passed": false,
+      "keep": [
+        "hypothesis-1"
+      ],
+      "kind": "counts"
+    },
+    {
+      "arm": "A",
+      "case_id": "97edae5d64dc2f0814dfd21579f45f5676191f2565f10d01569e8056fdd4d6d5",
+      "contract_passed": false,
+      "elapsed_ms": 72640,
+      "expected_keep": [
+        "hypothesis-2"
+      ],
+      "false_keeps": null,
+      "false_prunes": null,
+      "finish": "length",
+      "grounded_passed": false,
+      "keep": null,
+      "kind": "counts"
+    },
+    {
+      "arm": "A",
+      "case_id": "f2461d81bfc1f025878b873c7db18efc054f8881657d40c7ce56c15a28653b43",
+      "contract_passed": true,
+      "elapsed_ms": 35046,
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "false_keeps": [],
+      "false_prunes": [],
+      "finish": "stop",
+      "grounded_passed": true,
+      "keep": [
+        "hypothesis-1"
+      ],
+      "kind": "minimum_cost"
+    }
+  ],
+  "summary": {
+    "advisory_only": true,
+    "all_arms": {
+      "A": {
+        "contract": 8,
+        "false_keeps": 4,
+        "false_prunes": 0,
+        "grounded": 4,
+        "length": 3,
+        "median_ms": 47359,
+        "n": 11
+      },
+      "B": {
+        "contract": 10,
+        "false_keeps": 6,
+        "false_prunes": 3,
+        "grounded": 5,
+        "length": 0,
+        "median_ms": 43429.5,
+        "n": 10
+      }
+    },
+    "matched": 21,
+    "never_dispatched": [
+      {
+        "arm": "B",
+        "case_id": "f2461d81bfc1f025878b873c7db18efc054f8881657d40c7ce56c15a28653b43"
+      },
+      {
+        "arm": "B",
+        "case_id": "ccef55aeb0471df771d194767096acec85ad8efa3732b32160be87ccdbf4ac2c"
+      },
+      {
+        "arm": "A",
+        "case_id": "ccef55aeb0471df771d194767096acec85ad8efa3732b32160be87ccdbf4ac2c"
+      }
+    ],
+    "paired_arms": {
+      "A": {
+        "contract": 7,
+        "false_keeps": 4,
+        "false_prunes": 0,
+        "grounded": 3,
+        "length": 3,
+        "median_ms": 49812.5,
+        "n": 10
+      },
+      "B": {
+        "contract": 10,
+        "false_keeps": 6,
+        "false_prunes": 3,
+        "grounded": 5,
+        "length": 0,
+        "median_ms": 43429.5,
+        "n": 10
+      }
+    },
+    "paired_by_kind": {
+      "counts": {
+        "A": {
+          "contract": 3,
+          "false_keeps": 1,
+          "false_prunes": 0,
+          "grounded": 2,
+          "length": 3,
+          "median_ms": 62453.0,
+          "n": 6
+        },
+        "B": {
+          "contract": 6,
+          "false_keeps": 4,
+          "false_prunes": 1,
+          "grounded": 3,
+          "length": 0,
+          "median_ms": 45273.5,
+          "n": 6
+        }
+      },
+      "minimum_cost": {
+        "A": {
+          "contract": 4,
+          "false_keeps": 3,
+          "false_prunes": 0,
+          "grounded": 1,
+          "length": 0,
+          "median_ms": 46039.0,
+          "n": 4
+        },
+        "B": {
+          "contract": 4,
+          "false_keeps": 2,
+          "false_prunes": 2,
+          "grounded": 2,
+          "length": 0,
+          "median_ms": 42273.5,
+          "n": 4
+        }
+      }
+    },
+    "paired_n": 10,
+    "paired_transitions": {
+      "correct_to_correct": 3,
+      "wrong_to_correct": 2,
+      "wrong_to_wrong": 5
+    },
+    "port11457_closed": true,
+    "qualified": false,
+    "unmatched": 0,
+    "unpaired": [
+      {
+        "arm": "A",
+        "case_id": "f2461d81bfc1f025878b873c7db18efc054f8881657d40c7ce56c15a28653b43",
+        "contract_passed": true,
+        "elapsed_ms": 35046,
+        "expected_keep": [
+          "hypothesis-1"
+        ],
+        "false_keeps": [],
+        "false_prunes": [],
+        "finish": "stop",
+        "grounded_passed": true,
+        "keep": [
+          "hypothesis-1"
+        ],
+        "kind": "minimum_cost"
+      }
+    ]
+  }
+}

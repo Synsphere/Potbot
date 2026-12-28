@@ -14,7 +14,11 @@ from typing import Any
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.model_specialization import MODEL_ROLES
 from potbot.domain.step_workload import (
-    COUNTS, DIFFICULTIES, FLAGS, Workload, WorkloadAdvice,
+    COUNTS,
+    DIFFICULTIES,
+    FLAGS,
+    Workload,
+    WorkloadAdvice,
 )
 
 SCHEMA = "potbot-step-workload-nb-v1"
@@ -40,7 +44,12 @@ def read_examples(path: Path) -> tuple[list[Example], str]:
     for line in raw.splitlines():
         row = json.loads(line)
         if not isinstance(row, dict) or set(row) != {
-            "id", "family", "operation", "facts", "specialization", "difficulty"
+            "id",
+            "family",
+            "operation",
+            "facts",
+            "specialization",
+            "difficulty",
         }:
             raise InvalidInputError("Invalid corpus row")
         if any(type(row[key]) is not str or not row[key].strip() for key in ("id", "family")):
@@ -53,8 +62,9 @@ def read_examples(path: Path) -> tuple[list[Example], str]:
             raise InvalidInputError("Duplicate corpus identity or input")
         seen.add(row["id"])
         unique_inputs.add(identity)
-        examples.append(Example(row["id"], row["family"], workload,
-                                row["specialization"], row["difficulty"]))
+        examples.append(
+            Example(row["id"], row["family"], workload, row["specialization"], row["difficulty"])
+        )
     if not examples:
         raise InvalidInputError("Empty corpus")
     return examples, hashlib.sha256(raw).hexdigest()
@@ -66,7 +76,7 @@ def input_identity(workload: Workload) -> str:
 
 def role_features(workload: Workload) -> list[str]:
     words = re.findall(r"[a-z0-9]+", workload.operation.casefold())
-    return [*words, *(" ".join(pair) for pair in zip(words, words[1:]))]
+    return [*words, *(" ".join(pair) for pair in zip(words, words[1:], strict=False))]
 
 
 def difficulty_features(workload: Workload) -> list[str]:
@@ -90,18 +100,25 @@ def _fit(examples: list[Example], labels: tuple[str, ...], head: str) -> dict[st
     if set(prior) != set(labels):
         raise InvalidInputError("Training corpus must cover every label")
     vocab = sorted({word for count in counts.values() for word in count})
-    return {"prior": dict(prior), "counts": {key: dict(value) for key, value in counts.items()},
-            "vocab": vocab}
+    return {
+        "prior": dict(prior),
+        "counts": {key: dict(value) for key, value in counts.items()},
+        "vocab": vocab,
+    }
 
 
 def train(examples: list[Example], data_sha: str) -> dict[str, Any]:
-    return {"schema": SCHEMA, "training_sha256": data_sha,
-            "training_ids": sorted(row.id for row in examples),
-            "training_families": sorted({row.family for row in examples}),
-            "training_inputs": sorted(hashlib.sha256(input_identity(row.workload).encode()).hexdigest()
-                                      for row in examples),
-            "role": _fit(examples, MODEL_ROLES, "specialization"),
-            "difficulty": _fit(examples, DIFFICULTIES, "difficulty")}
+    return {
+        "schema": SCHEMA,
+        "training_sha256": data_sha,
+        "training_ids": sorted(row.id for row in examples),
+        "training_families": sorted({row.family for row in examples}),
+        "training_inputs": sorted(
+            hashlib.sha256(input_identity(row.workload).encode()).hexdigest() for row in examples
+        ),
+        "role": _fit(examples, MODEL_ROLES, "specialization"),
+        "difficulty": _fit(examples, DIFFICULTIES, "difficulty"),
+    }
 
 
 def write_artifact(artifact: dict[str, Any], path: Path) -> str:
@@ -132,7 +149,9 @@ def _score(head: dict[str, Any], features: list[str], threshold: float) -> tuple
     best = max(scores.values())
     weights = {label: math.exp(score - best) for label, score in scores.items()}
     total_weight = sum(weights.values())
-    ranked = sorted(((weight / total_weight, label) for label, weight in weights.items()), reverse=True)
+    ranked = sorted(
+        ((weight / total_weight, label) for label, weight in weights.items()), reverse=True
+    )
     confidence, label = ranked[0]
     if confidence < threshold or confidence - ranked[1][0] < MARGIN:
         return None, confidence

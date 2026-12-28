@@ -1,0 +1,44 @@
+{
+  "execution_pin": "116abe5826edd65b332ab7a4235ae31dd148136a08068531f3700a09cecca8f3",
+  "next_ids": [
+    "standard-30-rec",
+    "standard-31-rec",
+    "standard-32-rec",
+    "standard-33-rec",
+    "standard-34-rec",
+    "standard-35-rec",
+    "standard-36-rec",
+    "standard-37-rec",
+    "standard-38-rec",
+    "standard-39-rec",
+    "standard-40-rec",
+    "standard-41-rec",
+    "complex-30-rec",
+    "complex-31-rec",
+    "complex-32-rec",
+    "complex-33-rec",
+    "complex-34-rec",
+    "complex-35-rec",
+    "complex-36-rec",
+    "complex-37-rec",
+    "complex-38-rec",
+    "complex-39-rec",
+    "complex-40-rec",
+    "complex-41-rec"
+  ],
+  "normal_guard": {
+    "cold_gpu_mib": 5100,
+    "cold_ram_gib": 18.0,
+    "resident_gpu_mib": 1500,
+    "resident_ram_gib": 12
+  },
+  "prior_journals": {
+    "complex": "2d0d17c9c7d98ae7c9d55e3a8058610bb3ac676f53600f52bf128cd8b9d456f7",
+    "standard": "9c292d18571ed7df2946aaa0610f59224e15a29cc5e1255b6fa399fcf5fc3d7d"
+  },
+  "prior_manifests": {
+    "complex": "a79aa5042df44792f6732840497c5c49bcf4537f927886660defd47eb001e9e3",
+    "standard": "dbc700d57af77dfa6a7cdba68e78b06edc2d3db272a77199c080524b650e1f97"
+  },
+  "supervision_controller_sha256": "fc36352ca11ac21669d73609b7ea9f5affbddaabd339bdefac30793570ce8ce9"
+}

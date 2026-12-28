@@ -1,0 +1,259 @@
+{
+  "advisory_only": true,
+  "argv": [
+    "C:\\Users\\Kieran\\AppData\\Local\\Potbot\\qualification-20261221-free\\llamacpp-b12977-cuda124-portable\\runtime\\llama-server.exe",
+    "-m",
+    "Z:\\GitHub\\Potbot\\models\\ollama\\blobs\\sha256-02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+    "--alias",
+    "qwen3.5:9b-q4_K_M",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "11457",
+    "--device",
+    "CUDA0",
+    "-ngl",
+    "16",
+    "--fit",
+    "off",
+    "-lv",
+    "4",
+    "--offline",
+    "--no-webui",
+    "-t",
+    "2",
+    "-tb",
+    "2",
+    "-c",
+    "4096",
+    "-np",
+    "1",
+    "--jinja",
+    "--reasoning",
+    "off"
+  ],
+  "budget": {
+    "all_requests_fit": true,
+    "easy_intent_diagnostic": false,
+    "generation_profile": {
+      "context_tokens": 4096,
+      "cpu_threads": 2,
+      "gpu_layers": 16,
+      "minimum_vram_fraction": 0.4,
+      "qualification_adapter": "qwen35-native-chat-v1",
+      "qualification_output_tokens": 256,
+      "qualification_timeout_seconds": 180,
+      "seed": 839,
+      "think": false
+    },
+    "level": "complex",
+    "model": "qwen3.5:9b-q4_K_M",
+    "ollama_manifest_sha256": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "plan": [
+      {
+        "case_id": "553aae6586f66ec5b524805e371e89e7795fe7fe28d763fa69af3943d5729d3c",
+        "max_output_tokens": 256,
+        "packet_sha256": "b27f97cceb473110a20e1e3ba64387ec05bd61d890f3fec09f3887671943cf35",
+        "prompt_version": "model-aware-reasoning-v1"
+      },
+      {
+        "case_id": "6141c17b579a4cb44dbe5b710ce47d15f5e7a166188591cd52eb08e08ddc6fe1",
+        "max_output_tokens": 256,
+        "packet_sha256": "7224e3c5d77aad3953566de3a9b8356ee1db68631132fa692f0f853059b2f384",
+        "prompt_version": "model-aware-reasoning-v1"
+      },
+      {
+        "case_id": "81381fefcdd1a067808db4c7452f52deb702b8be44e223fbddd3f59edde59246",
+        "max_output_tokens": 256,
+        "packet_sha256": "9abcfb8d49b6fa44d7d9761e4363a87ae5cf48c8b47a3dc4481f1da41645a043",
+        "prompt_version": "model-aware-reasoning-v1"
+      },
+      {
+        "case_id": "dc75a11df78a748d1033b6d19b9f529f081090f4a58da4706d180172669cb420",
+        "max_output_tokens": 256,
+        "packet_sha256": "f5b28932dcca45cdef36353a7f4164bf68b6d9b92703cc9309a9bc14ab27bf76",
+        "prompt_version": "model-aware-reasoning-v1"
+      },
+      {
+        "case_id": "a4e11ed597e34451f320550eba53e8446e054ca45593830ff6f0bb61994e6309",
+        "max_output_tokens": 256,
+        "packet_sha256": "0aed8f213f05bb5f6d3e211406de52e8bfc13f8d6e5e94f991bfafa569ae278d",
+        "prompt_version": "model-aware-reasoning-v1"
+      },
+      {
+        "case_id": "f3463c4084c96599ce0a05dc43c821bed6909ab1f65097baa8d74b15447cf84a",
+        "max_output_tokens": 256,
+        "packet_sha256": "8a197b7123f285a26d995f09cedafd3b7934bde3ebcb1d5e940d7b5bc1d032e0",
+        "prompt_version": "model-aware-reasoning-v1"
+      },
+      {
+        "case_id": "07d46641cd5b11840a085f2acfd3ca4239018ade52cfabb3662fa0a52bb60eff",
+        "max_output_tokens": 256,
+        "packet_sha256": "22aa3a6008711643586c2bfb7a59143ea20387eed19e80084eba8fefd1e795ae",
+        "prompt_version": "model-aware-reasoning-v1"
+      },
+      {
+        "case_id": "2dc73b74c6fbde6e39739f392859caa9b5e9409bc851da588373f8e6262502ac",
+        "max_output_tokens": 256,
+        "packet_sha256": "088816b78208d9c85dcd0ca9d77ace6befbfd0118eecba35bfdfc0cc8c445819",
+        "prompt_version": "model-aware-reasoning-v1"
+      },
+      {
+        "case_id": "9bc8f1786b5787d9357963cbbdcf61ac8ed1def0ef5c655004f2a1d16ae66a2e",
+        "max_output_tokens": 256,
+        "packet_sha256": "a3a9cc59365dcc3b73b3f20ad9d528d1fc830190b70fac1c7a2ec2efee0768d2",
+        "prompt_version": "model-aware-reasoning-v1"
+      },
+      {
+        "case_id": "5f79db8a31081465f0509ec81251d94be5bbebe553683edac40036d02d72732b",
+        "max_output_tokens": 256,
+        "packet_sha256": "e42173c6746ba34e65d4c2cb019f349f7ccbd46c709fa744b07013f8d021d10c",
+        "prompt_version": "model-aware-reasoning-v1"
+      },
+      {
+        "case_id": "fd07cc5434da09c67b9eab6eb0a2dec651872285fd721c3fd3d7b1bd68905116",
+        "max_output_tokens": 256,
+        "packet_sha256": "30b517559c4df0de446500be0bbf0dc372c84616c9ed91a32bd220ba7ae2bdd0",
+        "prompt_version": "model-aware-reasoning-v1"
+      },
+      {
+        "case_id": "2b87623c3c09b5801b165cd489200b824202505b65844880539e82706c2bd2b0",
+        "max_output_tokens": 256,
+        "packet_sha256": "d175e453818bbf25e6665f1ab705caead7bf27cb6e7754d37557efd44208adef",
+        "prompt_version": "model-aware-reasoning-v1"
+      }
+    ],
+    "requested_output_tokens": 256,
+    "response_format": "text",
+    "seed": 839,
+    "source_revision": "d99b7a655cb4e21df6b2846f6dcc0058d2fb103d",
+    "source_sha256": {
+      "api/automatic_routing.py": "c3e79013a5efba9d4c020760c67393db31dacf480cf17eaf0b89a0f59e6c4316",
+      "api/openai_compat.py": "21a8f4d35984927b3bb4d343f0c37bee2b5de82570b143060605b6ae205b8fa5",
+      "controller/reasoning_evaluation.py": "dabeee5f60d2948f67301ba811c47ed383d2d613595b848536d2a48ff9a5229f",
+      "controller/reasoning_investigation.py": "c00b003753a89894e1df029f4578d55dcbf221e59db29e3da9d302df770d39aa",
+      "evaluation/agentic_model_bench.py": "e92081743ef0510ef3064fea5158fc797420de0a29da81bb7f97137424c70403",
+      "evaluation/home_free_text_bench.py": "20ae21aa4b2db7b516620a217f0874ac402f309c09d887827a1e0261c8e6679f",
+      "evaluation/routing_probes.py": "6c808bc3a77e403bef5930800583bf61a828aee0795d13058ac6d83e1c14b708",
+      "models/ollama_generation_profile.py": "f23e9131bff6c7278115ec09c251f7edefa8b0f7922e15162788cfb5d6296ecb",
+      "models/ollama_runner.py": "848cc58ed6ddaa15ceac3028e1f294e527b0438590502fc4a982994d0d06ca4d",
+      "models/prompt_compiler.py": "ef6722bff7e89d783b5e6fb01471611650dd93cf04feca36fd5505385227e893",
+      "models/providers/contracts.py": "bc1116ef0620b784975023573eb044b39b20c05b1ce8d61f1b01763940f58da7",
+      "models/providers/ollama_cpu.py": "7cfb7840d7fa7f384126ae72445ef3cc19fcadab2809680246f71c5d36d83761",
+      "models/synthesis_projection.py": "61e55951e160999cc9b43859e839937c4c13bed28d32f6ae488ada2e11326ed0",
+      "models/tokenizer_budget.py": "6e64e2aaee92f873c588591152c2d2dfe6bf5d8571383427ec79223019a7ba1e"
+    },
+    "split": "screen",
+    "suite": "home-free-text-bounded-synthesis-v1",
+    "suite_sha256": "418980dc03560a4c0dd8b535bb41543560f0c0fed8b50be2b5d80bb7904fa8f7",
+    "temperature": 0.0,
+    "top_p": null,
+    "total_token_budget": 8192
+  },
+  "controller_sha256": "7d47c00307c93d1908adfb6306cab26185d48da6ccb62c91510d6cd6b86ca14b",
+  "input_sha256": "c4b76e76781db2f63f05af7b3647f553ed1d9bcb059d3f7bd2c7fc5b4f675464",
+  "normal_guard": {
+    "C_free_gib": 10,
+    "Z_free_gib": 0.3,
+    "cold_gpu_mib": 5100,
+    "cold_ram_gib": 18,
+    "reason": "prior same model2048 CUDA16 physical delta RAM5.3GiB and GPU2965MiB, larger context4096 not yet measured, conservative guard",
+    "resident_gpu_mib": 1500,
+    "resident_ram_gib": 12,
+    "temperature_max_c": 78,
+    "utilization_max_pct": 85
+  },
+  "parent_plan_sha256": "96a7ee9ba1488ce3f5a39df08660bec90dc4b067ad82a61fe531fc2da0abd067",
+  "qualified": false,
+  "reference_sha256": "e2056ea08327f438efd9c3cf7573858bcc3988298fa2d41765d929169953ce9b",
+  "role": "synthesizer",
+  "source_revision": "d99b7a655cb4e21df6b2846f6dcc0058d2fb103d",
+  "suite": "home-free-text-bounded-synthesis-v1",
+  "v21_manifest": {
+    "advisory_grader_sha256": "446cd7c8b7010c59245c6798aefc66b430533dffc89c5d5708de2ebfd030edf1",
+    "automatic_promotion": false,
+    "base_v2_manifest_sha256": "d3a0cad83c9e6ee7deb53060f5edda1cd552387d307f01963b96e291061f5250",
+    "cases": [
+      {
+        "case_id": "553aae6586f66ec5b524805e371e89e7795fe7fe28d763fa69af3943d5729d3c",
+        "family": "math",
+        "task": "Stock starts at 22007. Add 3 packs of 2, then remove 3. State the remaining total in one sentence. No tools."
+      },
+      {
+        "case_id": "6141c17b579a4cb44dbe5b710ce47d15f5e7a166188591cd52eb08e08ddc6fe1",
+        "family": "text",
+        "task": "Labels: L22001B amber expired; L22001A amber current; L22001C blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "81381fefcdd1a067808db4c7452f52deb702b8be44e223fbddd3f59edde59246",
+        "family": "logic",
+        "task": "Only unlocked red items qualify. L22002B red locked; L22002A red unlocked; L22002C blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "dc75a11df78a748d1033b6d19b9f529f081090f4a58da4706d180172669cb420",
+        "family": "evidence",
+        "task": "Resolve the current label for sample 22003 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+      },
+      {
+        "case_id": "a4e11ed597e34451f320550eba53e8446e054ca45593830ff6f0bb61994e6309",
+        "family": "math",
+        "task": "Stock starts at 22011. Add 4 packs of 3, then remove 4. State the remaining total in one sentence. No tools."
+      },
+      {
+        "case_id": "f3463c4084c96599ce0a05dc43c821bed6909ab1f65097baa8d74b15447cf84a",
+        "family": "text",
+        "task": "Labels: L22005A amber expired; L22005B amber current; L22005C blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "07d46641cd5b11840a085f2acfd3ca4239018ade52cfabb3662fa0a52bb60eff",
+        "family": "logic",
+        "task": "Only unlocked red items qualify. L22006A red locked; L22006B red unlocked; L22006C blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "2dc73b74c6fbde6e39739f392859caa9b5e9409bc851da588373f8e6262502ac",
+        "family": "evidence",
+        "task": "Resolve the current label for sample 22007 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+      },
+      {
+        "case_id": "9bc8f1786b5787d9357963cbbdcf61ac8ed1def0ef5c655004f2a1d16ae66a2e",
+        "family": "math",
+        "task": "Stock starts at 22015. Add 5 packs of 4, then remove 5. State the remaining total in one sentence. No tools."
+      },
+      {
+        "case_id": "5f79db8a31081465f0509ec81251d94be5bbebe553683edac40036d02d72732b",
+        "family": "text",
+        "task": "Labels: L22009A amber expired; L22009C amber current; L22009B blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "fd07cc5434da09c67b9eab6eb0a2dec651872285fd721c3fd3d7b1bd68905116",
+        "family": "logic",
+        "task": "Only unlocked red items qualify. L22010A red locked; L22010C red unlocked; L22010B blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "2b87623c3c09b5801b165cd489200b824202505b65844880539e82706c2bd2b0",
+        "family": "evidence",
+        "task": "Resolve the current label for sample 22011 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+      }
+    ],
+    "development_patterns": [
+      "The label that is ([a-z]+) is (L[0-9]+[ABC])",
+      "The label that is (?:current ([a-z]+)|([a-z]+) and current) is (L[0-9]+[ABC])",
+      "No evidence is provided to verify whether sample ([0-9]+) was downloaded"
+    ],
+    "easy_intent_diagnostic": false,
+    "extension_grader_sha256": "b41f4b7aa4fcab4d6999c1feed172127537b960736d3d6cc142a7d10db16282e",
+    "human_validated": false,
+    "legacy_suite": "home-free-text-bounded-synthesis-v1",
+    "level": "complex",
+    "manifest_sha256": "7c0b5b7cb44d2c0bc11a652dd9ffec60a2601a337cdf9b492f063ddcedad172d",
+    "qualification_eligible": false,
+    "review_guidance": "Assess the whole candidate against the exact task and controller-retained evidence. A fluent one-sentence answer must preserve exact operands, result, identifier, conditions, chronology and evidence status. Do not approve a substring, a second unsupported assertion, a contradictory clause, an invented tool result or a changed quantity. Treat hypotheses/critique as advisory, not evidence. Novel prose may be equivalent; if not certain, mark unresolved. Do not use outside facts.",
+    "schema": "potbot-home-free-text-dev-v21-manifest/1",
+    "scope": "Case-derived development patterns from exposed screen replies; not independent validation. Only whole-sentence exact labels and the exact unsupported sample status may match. All v1/v2 outcomes remain separately recorded.",
+    "split": "screen",
+    "suite": "home-free-text-semantic-advisory-v2.1-draft",
+    "training_eligible": false,
+    "v1_reference_sha256": "418980dc03560a4c0dd8b535bb41543560f0c0fed8b50be2b5d80bb7904fa8f7",
+    "v1_source_sha256": "20ae21aa4b2db7b516620a217f0874ac402f309c09d887827a1e0261c8e6679f"
+  }
+}

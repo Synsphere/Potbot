@@ -6,6 +6,7 @@ import io
 from collections import Counter
 
 import pytest
+
 from potbot.tools.gui_audit_verification import _terminal_syscalls
 from potbot.tools.worker_audit import normal_group_waits, trace_tail
 from potbot.tools.worker_telemetry import _reconcile_group_waits, _trace_events

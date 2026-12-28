@@ -1,0 +1,89 @@
+{
+  "advisory_only": true,
+  "blind_packet_sha256": "15164b6471bb6b2578dfbb214b63a4a6332229fd7b49df92697f1f64f645d0a6",
+  "extended_untouched": 72,
+  "generation_authored_correct": 4,
+  "generation_needs_blind_review": 2,
+  "median_ms": 2460.5,
+  "owned_server_unloaded": true,
+  "port11457_closed": true,
+  "private_index_sealed": true,
+  "qualified": false,
+  "recognition_correct": 6,
+  "rows": [
+    {
+      "case_id": "simple-00-gen",
+      "elapsed_ms": 3141,
+      "mode": "generation",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-00-rec",
+      "elapsed_ms": 2140,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-01-gen",
+      "elapsed_ms": 3203,
+      "mode": "generation",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-01-rec",
+      "elapsed_ms": 2000,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-02-gen",
+      "elapsed_ms": 2890,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "simple-02-rec",
+      "elapsed_ms": 2046,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-03-gen",
+      "elapsed_ms": 2734,
+      "mode": "generation",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-03-rec",
+      "elapsed_ms": 2187,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-04-gen",
+      "elapsed_ms": 3047,
+      "mode": "generation",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-04-rec",
+      "elapsed_ms": 2016,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-05-gen",
+      "elapsed_ms": 2875,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "simple-05-rec",
+      "elapsed_ms": 2063,
+      "mode": "recognition",
+      "outcome": "correct"
+    }
+  ],
+  "terminal": 12,
+  "unmatched": 0
+}

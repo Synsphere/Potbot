@@ -1,0 +1,265 @@
+{
+  "advisory_only": true,
+  "extended_remaining": 0,
+  "owned_server_unloaded": true,
+  "prior_screen_not_replayed": 9,
+  "qualified": false,
+  "reports": {
+    "complex": {
+      "advisory_only": true,
+      "fixture_sha256": "63828f91de4fe8195a735b5d93c2182c504b63df3f311e0568bcdecc062b2502",
+      "grades": [
+        {
+          "adapted": "{\n  \"order\": \"C A B E D\"\n}",
+          "billed_microunits": null,
+          "case_id": "order-complex-3",
+          "category": "partial_order",
+          "elapsed_ms": 2719,
+          "input_tokens": 155,
+          "mode": "ordering",
+          "outcome": "meaning_changed",
+          "output_tokens": 21,
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "adapted": "{\n  \"order\": \"A B C D E\"\n}",
+          "billed_microunits": null,
+          "case_id": "order-complex-4",
+          "category": "partial_order",
+          "elapsed_ms": 2625,
+          "input_tokens": 160,
+          "mode": "ordering",
+          "outcome": "correct",
+          "output_tokens": 21,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"order\": \"C A B D E\"\n}",
+          "billed_microunits": null,
+          "case_id": "order-complex-5",
+          "category": "partial_order",
+          "elapsed_ms": 2562,
+          "input_tokens": 150,
+          "mode": "ordering",
+          "outcome": "correct",
+          "output_tokens": 21,
+          "strict_outcome": "correct"
+        }
+      ],
+      "held_cases": [],
+      "horizon": 3,
+      "identity": "8b49680ca663f19e1d8297eadc302230c6954f65df5173956343f3fd3233fc06",
+      "limitations": "Finite reference matches; novel paraphrases need independent review. Templated fixtures do not establish open-ended model quality.",
+      "modes": {
+        "ordering": {
+          "cases_accepting_multiple_orders": 3,
+          "elapsed_ms_total": 7906,
+          "known_correct_fraction_of_scored": 0.6666666666666666,
+          "outcomes": {
+            "copied": 0,
+            "correct": 2,
+            "invalid_format": 0,
+            "meaning_changed": 1,
+            "needs_review": 0
+          },
+          "planned": 3,
+          "scored": 3,
+          "unreviewed_fraction_of_scored": 0.0
+        }
+      },
+      "ollama_deployment": null,
+      "profile": "raw-v1",
+      "qualified": false,
+      "remaining": 0,
+      "schema": "potbot-narrative-order-v1",
+      "scored": 3,
+      "split": "extended",
+      "suite_sha256": "899b3b858f4bcd9cb4730d83727996e5da0f74877cafc135b309e5f0a44ef5b0",
+      "target": {
+        "backend": "loopback_openai",
+        "base_url": "http://127.0.0.1:11457/v1",
+        "id": "dragon-gemma4-e4b-partial-cuda20-narrative",
+        "max_output_tokens": 256,
+        "model": "gemma4:e4b-it-q4_K_M",
+        "provider": null,
+        "revision": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+        "roles": [
+          "synthesis"
+        ],
+        "tier": "small"
+      },
+      "tier": "complex"
+    },
+    "simple": {
+      "advisory_only": true,
+      "fixture_sha256": "72284270f3f7f8c5b7b1dd64f3d72b2435247d1a610e8abd7a5f4d8f79aa8891",
+      "grades": [
+        {
+          "adapted": "{\n  \"order\": \"C B A\"\n}",
+          "billed_microunits": null,
+          "case_id": "order-simple-3",
+          "category": "partial_order",
+          "elapsed_ms": 3156,
+          "input_tokens": 128,
+          "mode": "ordering",
+          "outcome": "correct",
+          "output_tokens": 19,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"order\": \"C A B\"\n}",
+          "billed_microunits": null,
+          "case_id": "order-simple-4",
+          "category": "partial_order",
+          "elapsed_ms": 2875,
+          "input_tokens": 125,
+          "mode": "ordering",
+          "outcome": "correct",
+          "output_tokens": 19,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"order\": \"A B C\"\n}",
+          "billed_microunits": null,
+          "case_id": "order-simple-5",
+          "category": "partial_order",
+          "elapsed_ms": 2718,
+          "input_tokens": 118,
+          "mode": "ordering",
+          "outcome": "correct",
+          "output_tokens": 19,
+          "strict_outcome": "correct"
+        }
+      ],
+      "held_cases": [],
+      "horizon": 3,
+      "identity": "9dd1c0d0b5192946d9bab46f528b8cb9081a3f8d43cef1bd50a288e069558f31",
+      "limitations": "Finite reference matches; novel paraphrases need independent review. Templated fixtures do not establish open-ended model quality.",
+      "modes": {
+        "ordering": {
+          "cases_accepting_multiple_orders": 2,
+          "elapsed_ms_total": 8749,
+          "known_correct_fraction_of_scored": 1.0,
+          "outcomes": {
+            "copied": 0,
+            "correct": 3,
+            "invalid_format": 0,
+            "meaning_changed": 0,
+            "needs_review": 0
+          },
+          "planned": 3,
+          "scored": 3,
+          "unreviewed_fraction_of_scored": 0.0
+        }
+      },
+      "ollama_deployment": null,
+      "profile": "raw-v1",
+      "qualified": false,
+      "remaining": 0,
+      "schema": "potbot-narrative-order-v1",
+      "scored": 3,
+      "split": "extended",
+      "suite_sha256": "074a8fdce2e67a2f03dd19b54d9d8456d10965dfb12051a1d770b4db396d91e6",
+      "target": {
+        "backend": "loopback_openai",
+        "base_url": "http://127.0.0.1:11457/v1",
+        "id": "dragon-gemma4-e4b-partial-cuda20-narrative",
+        "max_output_tokens": 256,
+        "model": "gemma4:e4b-it-q4_K_M",
+        "provider": null,
+        "revision": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+        "roles": [
+          "synthesis"
+        ],
+        "tier": "small"
+      },
+      "tier": "simple"
+    },
+    "standard": {
+      "advisory_only": true,
+      "fixture_sha256": "366c491bf1813988d784454c35edc91c6ce7baa1e1f142eca1f5d1a79915acf4",
+      "grades": [
+        {
+          "adapted": "{\n  \"order\": \"D C B A\"\n}",
+          "billed_microunits": null,
+          "case_id": "order-standard-3",
+          "category": "partial_order",
+          "elapsed_ms": 2531,
+          "input_tokens": 138,
+          "mode": "ordering",
+          "outcome": "correct",
+          "output_tokens": 20,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"order\": \"C B A D\"\n}",
+          "billed_microunits": null,
+          "case_id": "order-standard-4",
+          "category": "partial_order",
+          "elapsed_ms": 2375,
+          "input_tokens": 136,
+          "mode": "ordering",
+          "outcome": "correct",
+          "output_tokens": 20,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"order\": \"C A B D\"\n}",
+          "billed_microunits": null,
+          "case_id": "order-standard-5",
+          "category": "partial_order",
+          "elapsed_ms": 2625,
+          "input_tokens": 138,
+          "mode": "ordering",
+          "outcome": "correct",
+          "output_tokens": 20,
+          "strict_outcome": "correct"
+        }
+      ],
+      "held_cases": [],
+      "horizon": 3,
+      "identity": "da49701944b863ffbd8bde6097bf76221d7c52d26b3e06e245d7c3f3968976be",
+      "limitations": "Finite reference matches; novel paraphrases need independent review. Templated fixtures do not establish open-ended model quality.",
+      "modes": {
+        "ordering": {
+          "cases_accepting_multiple_orders": 2,
+          "elapsed_ms_total": 7531,
+          "known_correct_fraction_of_scored": 1.0,
+          "outcomes": {
+            "copied": 0,
+            "correct": 3,
+            "invalid_format": 0,
+            "meaning_changed": 0,
+            "needs_review": 0
+          },
+          "planned": 3,
+          "scored": 3,
+          "unreviewed_fraction_of_scored": 0.0
+        }
+      },
+      "ollama_deployment": null,
+      "profile": "raw-v1",
+      "qualified": false,
+      "remaining": 0,
+      "schema": "potbot-narrative-order-v1",
+      "scored": 3,
+      "split": "extended",
+      "suite_sha256": "0fc8e3624c64aeb0d8dfd671df02450ce320f8d611f39369e05811e20209970c",
+      "target": {
+        "backend": "loopback_openai",
+        "base_url": "http://127.0.0.1:11457/v1",
+        "id": "dragon-gemma4-e4b-partial-cuda20-narrative",
+        "max_output_tokens": 256,
+        "model": "gemma4:e4b-it-q4_K_M",
+        "provider": null,
+        "revision": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+        "roles": [
+          "synthesis"
+        ],
+        "tier": "small"
+      },
+      "tier": "standard"
+    }
+  },
+  "terminal": 9
+}

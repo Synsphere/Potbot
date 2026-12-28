@@ -1,0 +1,23 @@
+{
+  "nonthinking_control_verified": true,
+  "prompt_sha256": "b7b516e0fa731be27575cdc4706f9678ba278621d974abf427f5174a9d6feb3b",
+  "rendered_prompt": "<|turn>system\nSolve the synthetic test. Follow its exact answer format. Do not execute tools or commands.<turn|>\n<|turn>user\nRewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil needs at least 6 batteries.<turn|>\n<|turn>model\n",
+  "request": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "messages": [
+      {
+        "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+        "role": "system"
+      },
+      {
+        "content": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil needs at least 6 batteries.",
+        "role": "user"
+      }
+    ]
+  },
+  "response": {
+    "prompt": "<|turn>system\nSolve the synthetic test. Follow its exact answer format. Do not execute tools or commands.<turn|>\n<|turn>user\nRewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil needs at least 6 batteries.<turn|>\n<|turn>model\n"
+  }
+}

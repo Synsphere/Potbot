@@ -1,0 +1,61 @@
+{
+  "changes_production": false,
+  "combined_descriptive": {
+    "count": 48,
+    "v1_correct": 42,
+    "v2_correct": 44,
+    "v2_improved_cases": 4,
+    "v2_regression_cases": 2
+  },
+  "extended": {
+    "count": 36,
+    "v1_correct": 32,
+    "v2_correct": 33
+  },
+  "extended_packet_sha256": "52fc194673aa7bcbd1577caa04244d86a35d228ba97a41b8d06f171072f21f71",
+  "feature_config_sha256": "cf17e986fa2b38e3583ec92f16d34f721407246973ce1a44f7ad6d0e8bdf6ad0",
+  "independent_scoring": "aggregate supplied by separate evaluator; no gold, case-level scores or blind input text included",
+  "intents": 48,
+  "new_training_cases": 84,
+  "new_training_families": 42,
+  "preblind_archive_sha256": "5a48a53a2a366dc0b01b2ea4b918e33fdbea996b869e7346177a2d83957ecf0b",
+  "private_original_archive": {
+    "bytes": 55140,
+    "included": false,
+    "sha256": "e19669eecfd20d14f53a85bac95fe51027f374cca7fe1e10def810c96ea23df5"
+  },
+  "public_archive": {
+    "bytes": 56060,
+    "file": "steering-correction-v2-public-evidence.zip",
+    "member_sha256": {
+      "PUBLIC-REDACTIONS.json": "0b06a6789238799907335922e34ac76a107d534a59fee8c6774a94faa006dd9b",
+      "checkpoint.json": "0f25ff968cfaf27fe59387908c0e44a1ca327a237861521e63201f1d873629a0",
+      "contrast-training.json": "3ec0cb331ee9737e0847ea941012de11288367ad45f48f7c69fb08bd20cacd10",
+      "controller.py": "09a32091e605af4aff1e1074c28726fa82a7212d8bb11c7b378c7d7739cc3c57",
+      "extended-journal.jsonl": "4ce186e9b532ab6530017d2b46e2b71995c71b80dd98e0bfe02752bd7d0e8128",
+      "extended-predictions.json": "b58e14b50c0c9669948ad282de5dfd45129c2a69d9803285d5a1e370cd248bd1",
+      "feature-config.json": "cf17e986fa2b38e3583ec92f16d34f721407246973ce1a44f7ad6d0e8bdf6ad0",
+      "screen-journal.jsonl": "0cbefa8a41a37614a0775ae0db4965feae7e99ccd0b08204012a2d4d30a9ab99",
+      "screen-predictions.json": "52ee691f7c88179d3a9f251c414bc2632ffcc5dd94b21b8a503978f42867e2ce",
+      "train-journal.jsonl": "909406a99bfe389b07108ee335c5a507967f8524d22104a7dc283d42aefde550"
+    },
+    "sha256": "d83d3c4a1248cea6cfc3917afce0f83c635472052f257dfc822ba96c4648e68a"
+  },
+  "qualified": false,
+  "redaction": "controller.py absolute local path only; public source differs from original pinned controller; all other original members exact.",
+  "schema": "potbot-benchmark-evidence-index-v1",
+  "screen": {
+    "count": 12,
+    "fallback_correct": 6,
+    "gate_passed": true,
+    "v1_correct": 10,
+    "v2_correct": 11
+  },
+  "screen_packet_sha256": "1dfa810d09dde71148eebc6efd4ad6727125b2c2155e4df4348cebbfe867f87d",
+  "status": "advisory_development_only",
+  "terminals": 48,
+  "training_sample_count": 180,
+  "unmatched": 0,
+  "v1_checkpoint_sha256": "cec0c96cce2e11818335f9f9fbd2643bcc59eef6d405f7fe9a1dd36900f8a20c",
+  "v2_checkpoint_sha256": "0f25ff968cfaf27fe59387908c0e44a1ca327a237861521e63201f1d873629a0"
+}

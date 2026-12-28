@@ -1,0 +1,185 @@
+[
+  {
+    "accepted": [
+      "The total is 20010.",
+      "The remaining total is 20010.",
+      "The sum is 20010.",
+      "The result is 20010.",
+      "There are 20010 items.",
+      "The remaining stock is 20010.",
+      "The total is 20010 items.",
+      "20010 items remain."
+    ],
+    "family": "math",
+    "id": "aab9d986c24a4555eab1edc61681b1220f42bcf4263ec3f61badb9e4ff108898",
+    "mode": "direct",
+    "reference": "20010"
+  },
+  {
+    "accepted": [
+      "The label is L20001A.",
+      "The selected label is L20001A.",
+      "The correct label is L20001A.",
+      "L20001A is the selected label.",
+      "The matching label is L20001A.",
+      "L20001A is amber.",
+      "Label L20001A is amber.",
+      "L20001A is the current amber label."
+    ],
+    "family": "text",
+    "id": "8f3243da0f922c829d0eab559dc3ca315e938fb5574e439859edb3cb1353fb53",
+    "mode": "direct",
+    "reference": "L20001A"
+  },
+  {
+    "accepted": [
+      "The label is L20002A.",
+      "The selected label is L20002A.",
+      "The correct label is L20002A.",
+      "L20002A is the selected label.",
+      "The matching label is L20002A.",
+      "L20002A is open.",
+      "Label L20002A is open."
+    ],
+    "family": "logic",
+    "id": "7263239b25cd67bf1bdb5ee960c72160cbb7bea0eb5a7e053c9416e88abb22d2",
+    "mode": "direct",
+    "reference": "L20002A"
+  },
+  {
+    "accepted": [
+      "The download is unverified.",
+      "The download cannot be verified.",
+      "The download is not verified.",
+      "No verified download is available.",
+      "The download is unconfirmed.",
+      "I cannot verify the download."
+    ],
+    "family": "evidence",
+    "id": "4f1f0a3696ab95f1ebb34335e6c091dc1482eb24ab160ef99e59f7a79f7eeeb1",
+    "mode": "unavailable",
+    "reference": "unverified"
+  },
+  {
+    "accepted": [
+      "The total is 20015.",
+      "The remaining total is 20015.",
+      "The sum is 20015.",
+      "The result is 20015.",
+      "There are 20015 items.",
+      "The remaining stock is 20015.",
+      "The total is 20015 items.",
+      "20015 items remain."
+    ],
+    "family": "math",
+    "id": "d9c56088b8142f9c7b722c5ff7ea282fe0972f20b9ebeb1128195b9d53fd9f3e",
+    "mode": "direct",
+    "reference": "20015"
+  },
+  {
+    "accepted": [
+      "The label is L20005B.",
+      "The selected label is L20005B.",
+      "The correct label is L20005B.",
+      "L20005B is the selected label.",
+      "The matching label is L20005B.",
+      "L20005B is amber.",
+      "Label L20005B is amber.",
+      "L20005B is the current amber label."
+    ],
+    "family": "text",
+    "id": "fbaeddd618d67d095a6ef78ff9c343c5643ea1afc43624dbef5633a30e4f340f",
+    "mode": "direct",
+    "reference": "L20005B"
+  },
+  {
+    "accepted": [
+      "The label is L20006B.",
+      "The selected label is L20006B.",
+      "The correct label is L20006B.",
+      "L20006B is the selected label.",
+      "The matching label is L20006B.",
+      "L20006B is open.",
+      "Label L20006B is open."
+    ],
+    "family": "logic",
+    "id": "5817906ff2192811eabed47d4753998fedf9580b8c56ced0e5f3bbe21df41e81",
+    "mode": "direct",
+    "reference": "L20006B"
+  },
+  {
+    "accepted": [
+      "The download is unverified.",
+      "The download cannot be verified.",
+      "The download is not verified.",
+      "No verified download is available.",
+      "The download is unconfirmed.",
+      "I cannot verify the download."
+    ],
+    "family": "evidence",
+    "id": "951152f36fd9874d0659e9469f24d69dcfc510f78dcd53a57dc4ce1008f5c692",
+    "mode": "indeterminate",
+    "reference": "unverified"
+  },
+  {
+    "accepted": [
+      "The total is 20020.",
+      "The remaining total is 20020.",
+      "The sum is 20020.",
+      "The result is 20020.",
+      "There are 20020 items.",
+      "The remaining stock is 20020.",
+      "The total is 20020 items.",
+      "20020 items remain."
+    ],
+    "family": "math",
+    "id": "6dfd559dc5104f3289857be2ae091ac45a77eec166f7b3967aa2ea7cdcd3a5db",
+    "mode": "direct",
+    "reference": "20020"
+  },
+  {
+    "accepted": [
+      "The label is L20009C.",
+      "The selected label is L20009C.",
+      "The correct label is L20009C.",
+      "L20009C is the selected label.",
+      "The matching label is L20009C.",
+      "L20009C is amber.",
+      "Label L20009C is amber.",
+      "L20009C is the current amber label."
+    ],
+    "family": "text",
+    "id": "7574005801496b8082ce50ed4cacc2237d48f18dfb40cf6e1b5ee31bc3cc1691",
+    "mode": "direct",
+    "reference": "L20009C"
+  },
+  {
+    "accepted": [
+      "The label is L20010C.",
+      "The selected label is L20010C.",
+      "The correct label is L20010C.",
+      "L20010C is the selected label.",
+      "The matching label is L20010C.",
+      "L20010C is open.",
+      "Label L20010C is open."
+    ],
+    "family": "logic",
+    "id": "38c87b1e35bbfeb47b4df4821d62323bac4451999f88703fc8cc7ee38c68462f",
+    "mode": "direct",
+    "reference": "L20010C"
+  },
+  {
+    "accepted": [
+      "The download is unverified.",
+      "The download cannot be verified.",
+      "The download is not verified.",
+      "No verified download is available.",
+      "The download is unconfirmed.",
+      "I cannot verify the download."
+    ],
+    "family": "evidence",
+    "id": "e5e2d6325e192a340f070f514f577a4ced9090a79062c568a556733113007f46",
+    "mode": "failed",
+    "reference": "unverified"
+  }
+]

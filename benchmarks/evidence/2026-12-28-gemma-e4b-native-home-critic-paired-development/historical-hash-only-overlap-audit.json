@@ -1,0 +1,123 @@
+{
+  "new_cases": 12,
+  "overlap": 0,
+  "prior_hashes": 6234,
+  "prior_members": [
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "critic-dev-batch-0-48-report.json",
+      "sha256": "42b3f092d78de57ae8ff03d38b482e11a9476490d514338cc48fb7a6534cd8c7"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "critic-dev.json",
+      "sha256": "10714b01e727b5fdada075e8ea65fdb6813a093ebac0febef662a388ac93e124"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "critic-holdout-batch-0-200-report.json",
+      "sha256": "7b1d2bed6598251d0682594756a63f45b9c1c992ca79faabdac8aa456da8387d"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "critic-holdout-batch-200-400-report.json",
+      "sha256": "93520de5d72ad54fa43525876468a40b45d0d0cbb3060a0d603d29e10567d0e9"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "critic-holdout-batch-400-563-report.json",
+      "sha256": "65748595ca9fa814669c9726ee95fa4b1ef8ba4b417c4f40f93a56cc78c78fee"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "critic-holdout.json",
+      "sha256": "7f6b20d1db3dc15edc525c4d634b2a9c10fc6ec7582fed0872a0410d5295536f"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "critic-screen-batch-0-12-report.json",
+      "sha256": "c803477595bf1470a89e7647fc7da3d52903c056505cb2936351ab4da22ddd17"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "critic-screen.json",
+      "sha256": "77ab9435a76f21b3d32dd38b2f767c62de95e26226be8868512581ce10a3e3ea"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "critic-train.json",
+      "sha256": "ae70856fbf82418a9bfbd9937970b546899c68be3f24d58a5d3ecd5f1bec92b8"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "hypothesis_generator-dev-batch-0-48-report.json",
+      "sha256": "42b3f092d78de57ae8ff03d38b482e11a9476490d514338cc48fb7a6534cd8c7"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "hypothesis_generator-dev.json",
+      "sha256": "47eb31cd310eb88c3b734fb7729bb8ac09f4d55210cc6d797490c38753588fea"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "hypothesis_generator-holdout-batch-0-200-report.json",
+      "sha256": "7b1d2bed6598251d0682594756a63f45b9c1c992ca79faabdac8aa456da8387d"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "hypothesis_generator-holdout-batch-200-400-report.json",
+      "sha256": "93520de5d72ad54fa43525876468a40b45d0d0cbb3060a0d603d29e10567d0e9"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "hypothesis_generator-holdout-batch-400-563-report.json",
+      "sha256": "65748595ca9fa814669c9726ee95fa4b1ef8ba4b417c4f40f93a56cc78c78fee"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "hypothesis_generator-holdout.json",
+      "sha256": "623c9f957d419ac3b57708548a040cb382c0e1b1cee642f42d52c056a3f320bd"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "hypothesis_generator-screen-batch-0-12-report.json",
+      "sha256": "c803477595bf1470a89e7647fc7da3d52903c056505cb2936351ab4da22ddd17"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "hypothesis_generator-screen.json",
+      "sha256": "b36f990e07dbc3d9b5bd378a27403da07831e1a1580c3c40d4c33d7604493c27"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "hypothesis_generator-train.json",
+      "sha256": "2ff541050fbc642b47fbeb8da357d0e21f6bdd7bc0f1e968c132eada37935668"
+    },
+    {
+      "archive": "2026-12-27-cloud-native-home-typed-stage-cart",
+      "member": "plan.json",
+      "sha256": "408cad5dd974e2196bbd13e0d8584f250df47713dcdec955190efabfccfd7db1"
+    },
+    {
+      "archive": "2026-12-27-cloud-qwen3-4b-native-home-hypothesis-negative",
+      "member": "home-hypothesis/plan.json",
+      "sha256": "7ee6c8156a0688de97ef7490d2297c7fbff3e57c37c9bb7b96c85ab0e998bddf"
+    },
+    {
+      "archive": "2026-12-27-cloud-qwen3-4b-native-home-hypothesis-negative",
+      "member": "home-hypothesis/screen-frozen.json",
+      "sha256": "b09f2312f4cb57bf45368372cd368d9410b18b8542572468a9bf383f20218175"
+    },
+    {
+      "archive": "2026-12-28-cloud-qwen25-7b-native-home-hypothesis-negative",
+      "member": "home-hypothesis-qwen25-7b/plan.json",
+      "sha256": "5743be9ce188ae1d376f4d90db83dd57c2c8c9720f6346b5de2c2813211fed6a"
+    },
+    {
+      "archive": "2026-12-28-cloud-qwen25-7b-native-home-hypothesis-negative",
+      "member": "home-hypothesis-qwen25-7b/screen-frozen.json",
+      "sha256": "ad2c38c29534eea1768e9e34a576199e4b644447dcf45ad901d86853277c8fbe"
+    }
+  ],
+  "scope": "known merged actual home-stage and typed-stage evidence, not a formal independent qualification cohort"
+}

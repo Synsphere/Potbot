@@ -1,0 +1,91 @@
+{
+  "advisory_only": true,
+  "authored_generation_correct": 0,
+  "definite_correct": 12,
+  "gate_met": true,
+  "novel": 6,
+  "novel_accepted": 6,
+  "novel_consensus": [
+    {
+      "case_id": "standard-00-gen",
+      "rating_A": [
+        "equivalent",
+        true
+      ],
+      "rating_B": [
+        "equivalent",
+        true
+      ],
+      "review_id": "7313117fd1d6f0a18da7b14c4350cf6cc4f36eeca11ccfb123f97a6819b4d065"
+    },
+    {
+      "case_id": "standard-01-gen",
+      "rating_A": [
+        "equivalent",
+        true
+      ],
+      "rating_B": [
+        "equivalent",
+        true
+      ],
+      "review_id": "cd835457284d51ab4a757fdebe9333f01e333269fb3d023bfe638fff707a3f13"
+    },
+    {
+      "case_id": "standard-02-gen",
+      "rating_A": [
+        "equivalent",
+        true
+      ],
+      "rating_B": [
+        "equivalent",
+        true
+      ],
+      "review_id": "08de0999ecbfade4e60c825e631f258c4f8c28aedcb6a542d0ee48aa1cbceb24"
+    },
+    {
+      "case_id": "standard-03-gen",
+      "rating_A": [
+        "equivalent",
+        true
+      ],
+      "rating_B": [
+        "equivalent",
+        true
+      ],
+      "review_id": "483e2c08b537491510f0eb9eaf3c202854a441e0c103d8195a46156e8ce48dbe"
+    },
+    {
+      "case_id": "standard-04-gen",
+      "rating_A": [
+        "equivalent",
+        true
+      ],
+      "rating_B": [
+        "equivalent",
+        true
+      ],
+      "review_id": "849120d56aca1c6faf7b875735a9d2c8135425cc1f09335d054d19b77bd54b20"
+    },
+    {
+      "case_id": "standard-05-gen",
+      "rating_A": [
+        "equivalent",
+        true
+      ],
+      "rating_B": [
+        "equivalent",
+        true
+      ],
+      "review_id": "180833c70b4dca2b5b94ca880effa8f3a93dda1860725fe2cc718dcd694ec817"
+    }
+  ],
+  "packet_sha256": "d73ad64e3612eeaf01ffb4db2c05a8e965d2449a5f645da21aa4adfc6cba3ccf",
+  "paired_disagreements": [],
+  "qualified": false,
+  "raw_review_sha256": [
+    "5c6334527a3afce7942e9cf0e9664aed76ec0ce2589fdc600151e3497d39bf8f",
+    "19b6cf60fc26897cbfd13b264cae0afe4ef0478ddbfd8675d361487ff7d42568"
+  ],
+  "recognition_correct": 6,
+  "reviewed_each": 51
+}

@@ -1,0 +1,206 @@
+{
+  "schema": "potbot-paraphrase-screen-v1",
+  "fixture_sha256": "184eae112beef852f075a0f7bec9b8631d16db1aa1014b0e49db6208f5fafe5a",
+  "identity": "47e86ed8b840940aaf8a159574007b0de86353a421c54cabaf22a2f88869c15c",
+  "suite_sha256": "df5f5c32853693a9e0eccbc97c65f1835ba1298f2fd41f6196dbe1b9c23a4bc9",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-qwen9b-partial-cuda16-paraphrase-simple",
+    "max_output_tokens": 256,
+    "model": "qwen3.5:9b-q4_K_M",
+    "provider": null,
+    "revision": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  },
+  "profile": "raw-v1",
+  "tier": "simple",
+  "split": "screen",
+  "scored": 12,
+  "horizon": 12,
+  "remaining": 0,
+  "held_cases": [],
+  "modes": {
+    "generation": {
+      "planned": 6,
+      "scored": 6,
+      "outcomes": {
+        "correct": 3,
+        "meaning_changed": 0,
+        "copied": 0,
+        "invalid_format": 0,
+        "needs_review": 3
+      },
+      "known_correct_fraction_of_scored": 0.5,
+      "unreviewed_fraction_of_scored": 0.5,
+      "elapsed_ms_total": 20392
+    },
+    "recognition": {
+      "planned": 6,
+      "scored": 6,
+      "outcomes": {
+        "correct": 6,
+        "meaning_changed": 0,
+        "copied": 0,
+        "invalid_format": 0,
+        "needs_review": 0
+      },
+      "known_correct_fraction_of_scored": 1.0,
+      "unreviewed_fraction_of_scored": 0.0,
+      "elapsed_ms_total": 16468
+    }
+  },
+  "grades": [
+    {
+      "case_id": "simple-00-gen",
+      "mode": "generation",
+      "category": "lexical",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 3766,
+      "input_tokens": 90,
+      "output_tokens": 17,
+      "billed_microunits": null,
+      "adapted": "{\n  \"paraphrase\": \"Ada fixed the lantern.\"\n}"
+    },
+    {
+      "case_id": "simple-00-rec",
+      "mode": "recognition",
+      "category": "lexical",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2984,
+      "input_tokens": 108,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"A\"\n}"
+    },
+    {
+      "case_id": "simple-01-gen",
+      "mode": "generation",
+      "category": "role_direction",
+      "outcome": "needs_review",
+      "strict_outcome": "needs_review",
+      "elapsed_ms": 3735,
+      "input_tokens": 91,
+      "output_tokens": 20,
+      "billed_microunits": null,
+      "adapted": "{\n  \"paraphrase\": \"Hugo received the violin from Evan.\"\n}"
+    },
+    {
+      "case_id": "simple-01-rec",
+      "mode": "recognition",
+      "category": "role_direction",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2625,
+      "input_tokens": 115,
+      "output_tokens": 11,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"D\"\n}"
+    },
+    {
+      "case_id": "simple-02-gen",
+      "mode": "generation",
+      "category": "negation",
+      "outcome": "needs_review",
+      "strict_outcome": "needs_review",
+      "elapsed_ms": 3203,
+      "input_tokens": 92,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\"paraphrase\": \"Basil failed to locate the kettle.\"}"
+    },
+    {
+      "case_id": "simple-02-rec",
+      "mode": "recognition",
+      "category": "negation",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2703,
+      "input_tokens": 117,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"C\"\n}"
+    },
+    {
+      "case_id": "simple-03-gen",
+      "mode": "generation",
+      "category": "lexical",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 3391,
+      "input_tokens": 90,
+      "output_tokens": 18,
+      "billed_microunits": null,
+      "adapted": "{\n  \"paraphrase\": \"Basil fixed the camera.\"\n}"
+    },
+    {
+      "case_id": "simple-03-rec",
+      "mode": "recognition",
+      "category": "lexical",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2735,
+      "input_tokens": 109,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"B\"\n}"
+    },
+    {
+      "case_id": "simple-04-gen",
+      "mode": "generation",
+      "category": "role_direction",
+      "outcome": "needs_review",
+      "strict_outcome": "needs_review",
+      "elapsed_ms": 3172,
+      "input_tokens": 91,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\"paraphrase\": \"Basil received the kettle from Gwen.\"}"
+    },
+    {
+      "case_id": "simple-04-rec",
+      "mode": "recognition",
+      "category": "role_direction",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2703,
+      "input_tokens": 115,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"A\"\n}"
+    },
+    {
+      "case_id": "simple-05-gen",
+      "mode": "generation",
+      "category": "negation",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 3125,
+      "input_tokens": 92,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\"paraphrase\": \"The radio was not found by Dara.\"}"
+    },
+    {
+      "case_id": "simple-05-rec",
+      "mode": "recognition",
+      "category": "negation",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2718,
+      "input_tokens": 117,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"D\"\n}"
+    }
+  ],
+  "qualified": false,
+  "advisory_only": true,
+  "ollama_deployment": null,
+  "limitations": "Finite reference matches; novel paraphrases need independent review. Templated fixtures do not establish open-ended model quality."
+}

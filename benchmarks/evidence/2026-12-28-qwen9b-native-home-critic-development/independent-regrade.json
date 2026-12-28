@@ -1,0 +1,203 @@
+{
+  "advisory_only": true,
+  "contract": 11,
+  "false_false_prune_or_reject": 1,
+  "false_keep_branches": 6,
+  "grounded": 5,
+  "length": 1,
+  "matched": 12,
+  "median_ms": 37797.0,
+  "no_formal_holdout_dispatched": true,
+  "port11457_closed": true,
+  "qualified": false,
+  "rows": [
+    {
+      "case_id": "a3d4c76185c7634191c1106443dccb0479dd20be320d71322071ca85f74ba9ba",
+      "contract": true,
+      "elapsed_ms": 29547,
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "false_keep": [],
+      "false_prune_or_reject": [],
+      "finish": "stop",
+      "grounded": true,
+      "predicted_keep": [
+        "hypothesis-1"
+      ]
+    },
+    {
+      "case_id": "5085f8e9420b7c4a02a3883d6656edab0f35d7f3b699c9e7ab83e570253237ff",
+      "contract": true,
+      "elapsed_ms": 26453,
+      "expected_keep": [],
+      "false_keep": [
+        "hypothesis-1"
+      ],
+      "false_prune_or_reject": [],
+      "finish": "stop",
+      "grounded": false,
+      "predicted_keep": [
+        "hypothesis-1"
+      ]
+    },
+    {
+      "case_id": "ccdc4aaa63184229737e220e15f3014f2af4d5d8e57f7cfd99c9e33e0bfd8126",
+      "contract": true,
+      "elapsed_ms": 44484,
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "false_keep": [
+        "hypothesis-2"
+      ],
+      "false_prune_or_reject": [],
+      "finish": "stop",
+      "grounded": false,
+      "predicted_keep": [
+        "hypothesis-1",
+        "hypothesis-2"
+      ]
+    },
+    {
+      "case_id": "591df2d9e4c1778db1564bb89613a64e8730405b7499aa179bc4068f71f04b20",
+      "contract": true,
+      "elapsed_ms": 62922,
+      "expected_keep": [
+        "hypothesis-2"
+      ],
+      "false_keep": [],
+      "false_prune_or_reject": [],
+      "finish": "stop",
+      "grounded": true,
+      "predicted_keep": [
+        "hypothesis-2"
+      ]
+    },
+    {
+      "case_id": "338d166f10d44f50344e4db88f9cce3a5df0a96ee5ea809e3f4aac02f97af758",
+      "contract": false,
+      "elapsed_ms": 73391,
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "false_keep": null,
+      "false_prune_or_reject": null,
+      "finish": "length",
+      "grounded": false,
+      "predicted_keep": null
+    },
+    {
+      "case_id": "9012cad488884c193eb62982397637a37a48ff02376ce06a3c4815fbe1f60987",
+      "contract": true,
+      "elapsed_ms": 33125,
+      "expected_keep": [],
+      "false_keep": [],
+      "false_prune_or_reject": [],
+      "finish": "stop",
+      "grounded": true,
+      "predicted_keep": []
+    },
+    {
+      "case_id": "c50fccc4637417c1a094097e9145b19dc74527e511a37741d0b16bacca713c63",
+      "contract": true,
+      "elapsed_ms": 58187,
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "false_keep": [],
+      "false_prune_or_reject": [],
+      "finish": "stop",
+      "grounded": true,
+      "predicted_keep": [
+        "hypothesis-1"
+      ]
+    },
+    {
+      "case_id": "ecee106baf0fd9f405412671938ededbc7343591b7e8b9a3b70cc61398b944c7",
+      "contract": true,
+      "elapsed_ms": 33734,
+      "expected_keep": [
+        "hypothesis-2"
+      ],
+      "false_keep": [
+        "hypothesis-1"
+      ],
+      "false_prune_or_reject": [],
+      "finish": "stop",
+      "grounded": false,
+      "predicted_keep": [
+        "hypothesis-1",
+        "hypothesis-2"
+      ]
+    },
+    {
+      "case_id": "73a938aceed8b853d920365b735ba7454c23f9d0532211f580b4b45d9d969a03",
+      "contract": true,
+      "elapsed_ms": 26547,
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "false_keep": [],
+      "false_prune_or_reject": [],
+      "finish": "stop",
+      "grounded": true,
+      "predicted_keep": [
+        "hypothesis-1"
+      ]
+    },
+    {
+      "case_id": "1b3f094a71183900d1872506cceba8b3ffc422dc921a65395718a168d130b0ea",
+      "contract": true,
+      "elapsed_ms": 25953,
+      "expected_keep": [],
+      "false_keep": [
+        "hypothesis-1"
+      ],
+      "false_prune_or_reject": [],
+      "finish": "stop",
+      "grounded": false,
+      "predicted_keep": [
+        "hypothesis-1"
+      ]
+    },
+    {
+      "case_id": "54e98657d68aa9800124c56c1bf7bb692b2f553915464dc77c6de38cce58038b",
+      "contract": true,
+      "elapsed_ms": 41860,
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "false_keep": [
+        "hypothesis-2"
+      ],
+      "false_prune_or_reject": [],
+      "finish": "stop",
+      "grounded": false,
+      "predicted_keep": [
+        "hypothesis-1",
+        "hypothesis-2"
+      ]
+    },
+    {
+      "case_id": "3d1a717351e0c5a196780e65f732b87f6fd8400cb06b24f9dcac381eb2c2ff76",
+      "contract": true,
+      "elapsed_ms": 59937,
+      "expected_keep": [
+        "hypothesis-2"
+      ],
+      "false_keep": [
+        "hypothesis-1"
+      ],
+      "false_prune_or_reject": [
+        "hypothesis-2"
+      ],
+      "finish": "stop",
+      "grounded": false,
+      "predicted_keep": [
+        "hypothesis-1"
+      ]
+    }
+  ],
+  "unmatched": 0
+}

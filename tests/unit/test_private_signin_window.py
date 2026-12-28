@@ -2,6 +2,7 @@ from pathlib import Path
 from uuid import uuid4
 
 import pytest
+
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import ScopeDeniedError, StateMismatchError
 from potbot.tools.agent_xpra_streams import AgentStreamBinding, AgentXpraTicketAuthority

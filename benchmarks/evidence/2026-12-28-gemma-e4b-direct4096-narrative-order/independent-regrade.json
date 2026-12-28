@@ -1,0 +1,122 @@
+{
+  "advisory_only": true,
+  "correct": 9,
+  "extended_untouched": 9,
+  "independent_strict_permutation_check": true,
+  "median_ms": 2531,
+  "owned_server_unloaded": true,
+  "port11457_closed": true,
+  "qualified": false,
+  "rows": [
+    {
+      "case_id": "order-simple-0",
+      "elapsed_ms": 3390,
+      "order": [
+        "B",
+        "A",
+        "C"
+      ],
+      "precedence_valid": true,
+      "tier": "simple"
+    },
+    {
+      "case_id": "order-simple-1",
+      "elapsed_ms": 2344,
+      "order": [
+        "B",
+        "C",
+        "A"
+      ],
+      "precedence_valid": true,
+      "tier": "simple"
+    },
+    {
+      "case_id": "order-simple-2",
+      "elapsed_ms": 2422,
+      "order": [
+        "C",
+        "B",
+        "A"
+      ],
+      "precedence_valid": true,
+      "tier": "simple"
+    },
+    {
+      "case_id": "order-standard-0",
+      "elapsed_ms": 2641,
+      "order": [
+        "D",
+        "A",
+        "B",
+        "C"
+      ],
+      "precedence_valid": true,
+      "tier": "standard"
+    },
+    {
+      "case_id": "order-standard-1",
+      "elapsed_ms": 2469,
+      "order": [
+        "A",
+        "C",
+        "B",
+        "D"
+      ],
+      "precedence_valid": true,
+      "tier": "standard"
+    },
+    {
+      "case_id": "order-standard-2",
+      "elapsed_ms": 2531,
+      "order": [
+        "B",
+        "A",
+        "C",
+        "D"
+      ],
+      "precedence_valid": true,
+      "tier": "standard"
+    },
+    {
+      "case_id": "order-complex-0",
+      "elapsed_ms": 2547,
+      "order": [
+        "C",
+        "B",
+        "A",
+        "D",
+        "E"
+      ],
+      "precedence_valid": true,
+      "tier": "complex"
+    },
+    {
+      "case_id": "order-complex-1",
+      "elapsed_ms": 2609,
+      "order": [
+        "A",
+        "C",
+        "E",
+        "D",
+        "B"
+      ],
+      "precedence_valid": true,
+      "tier": "complex"
+    },
+    {
+      "case_id": "order-complex-2",
+      "elapsed_ms": 2500,
+      "order": [
+        "B",
+        "C",
+        "A",
+        "E",
+        "D"
+      ],
+      "precedence_valid": true,
+      "tier": "complex"
+    }
+  ],
+  "terminal": 9,
+  "unmatched": 0
+}

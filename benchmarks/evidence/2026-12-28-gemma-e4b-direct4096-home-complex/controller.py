@@ -1,0 +1,111 @@
+import ctypes,json,hashlib,os,shutil,socket,subprocess,time,dataclasses,sys
+from pathlib import Path
+import httpx
+from potbot.evaluation.agentic_model_bench import ModelTarget,Generation
+from potbot.evaluation.paraphrase_benchmark import run_screen,ENTAILMENT
+from potbot.evaluation.lexical_confusion_probes import lexical_cases,LEXICAL
+from potbot.evaluation.paraphrase_probes import cases as paraphrase_cases,SCHEMA
+from potbot.evaluation.fork_benchmark import SYSTEM,_packet
+from potbot.models.model_io_adapters import adapt_input,contract_from_shape
+P=Path(__file__).resolve().parent;root=P.parent;repo=Path(r"Z:\GitHub\Potbot");source=repo/'src/potbot'
+model=repo/'models/ollama/blobs/sha256-370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c'
+manifest=repo/'models/ollama/manifests/registry.ollama.ai/library/gemma4/e4b-it-q4_K_M'
+exe=root/'llamacpp-b12977-cuda124-portable/runtime/llama-server.exe'
+alias='gemma4:e4b-it-q4_K_M';port=11457;url=f'http://127.0.0.1:{port}';tier='complex';target=ModelTarget('dragon-gemma4-e4b-partial-cuda20-home-complex',alias,'loopback_openai',('synthesis',),'sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c',base_url=url+'/v1',max_output_tokens=96,tier='small')
+def sha(p):
+ h=hashlib.sha256()
+ with p.open('rb') as stream:
+  while chunk:=stream.read(4*1024*1024):h.update(chunk)
+ return h.hexdigest()
+def save(n,x):
+ p=P/n;q=p.with_suffix('.tmp');q.write_text(json.dumps(x,sort_keys=True,indent=2)+'\n',encoding='utf8');os.replace(q,p);return sha(p)
+def ram():
+ x=(ctypes.c_ulonglong*8)();x[0]=64;assert ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(x));return x[2]
+def freeport(p):
+ with socket.socket() as s:s.settimeout(.25);return s.connect_ex(('127.0.0.1',p))!=0
+def gpu():
+ r=subprocess.check_output(['nvidia-smi','--query-gpu=memory.free,memory.used,utilization.gpu,temperature.gpu','--format=csv,noheader,nounits'],text=True,timeout=8,creationflags=subprocess.CREATE_NO_WINDOW).strip()
+ f,u,util,temp=map(float,r.split(','));return dict(free_mib=f,used_mib=u,util=util,temp=temp)
+resident=False
+def guard():
+ v=gpu();floor=1500 if resident else 5000
+ if v['free_mib']<floor or v['temp']>=78 or v['util']>=85:print('GPU_GUARD',time.time(),v,'resident',resident,flush=True);return False
+
+ if ram()<(12 if resident else 19.5)*2**30 or shutil.disk_usage('C:/').free<=10*2**30 or shutil.disk_usage('Z:/').free<=.30*2**30: print('RESOURCE_GUARD',time.time(),ram(),shutil.disk_usage('C:/').free,shutil.disk_usage('Z:/').free,flush=True);return False
+ with httpx.Client(trust_env=False,timeout=3) as c:
+  for x in (11438,11439,11441,11453,11455):
+   if freeport(x):continue
+   try:r=c.get(f'http://127.0.0.1:{x}/api/ps');r.raise_for_status();models=r.json()['models']
+   except Exception:print('ENDPOINT_GUARD_ERROR',time.time(),x,flush=True);return False
+   if models:print('ENDPOINT_BUSY_GUARD',time.time(),x,flush=True);return False
+ return True
+
+import re,statistics,collections
+from potbot.evaluation.home_free_text_bench import stage_cases,grade_batch
+from potbot.evaluation.home_free_text_dev_v21 import audit as audit21,manifest as manifest21
+
+from potbot.evaluation.home_free_text_bench import local_manifest
+from potbot.models.ollama_generation_profile import LocalGenerationProfile
+refs={x.id:x for x in stage_cases(split='screen',level='complex')};assert len(refs)==12
+qwen=json.loads((root/'run532-qwen9b-direct4096-Home-standard-screen-proof-parser-corrected/separate-scoring-references.json').read_text());assert not {x['id'] for x in qwen}&set(refs)
+head=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip()
+profile=LocalGenerationProfile(4096,2,20,False,839,256,180,'gemma4-native-chat-v1',.29)
+budget=local_manifest(model=alias,manifest_sha256='dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c',profile=profile,source_revision=head,split='screen',level='complex',requested_output_tokens=256,total_token_budget=8192)
+assert budget['all_requests_fit'];by={x['case_id']:x for x in budget['plan']}
+frozen=[];references=[]
+for c in refs.values():
+ packet=c.packet('ollama/'+alias);q=by[c.id];assert packet.identity==q['packet_sha256'] and q['max_output_tokens']==256
+ req=dict(model=alias,messages=[dict(role='system',content=packet.system),dict(role='user',content=packet.user)],temperature=0,seed=839,max_tokens=256,stream=False,cache_prompt=False,chat_template_kwargs={'enable_thinking':False})
+ frozen.append(dict(case_id=c.id,packet_sha256=packet.identity,body=req,request_sha256=hashlib.sha256(json.dumps(req,sort_keys=True).encode()).hexdigest()));references.append(dict(id=c.id,family=c.family,mode=c.mode,reference=c.reference,accepted=c.accepted))
+cmd=[str(exe),'-m',str(model),'--alias',alias,'--host','127.0.0.1','--port',str(port),'--device','CUDA0','-ngl','20','--fit','off','-lv','4','--offline','--no-webui','-t','2','-tb','2','-c','4096','-np','1','--jinja','--reasoning','off']
+config=dict(source_revision=head,input_sha256=save('frozen-inputs.json',frozen),reference_sha256=save('separate-scoring-references.json',references),budget=budget,argv=cmd,model_sha256='370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c',model_size_bytes=5493439296,source_wrapper_sha256='df5980f196b410171c6c71f2b2b18c7a07f07656bf783a4dfeeac15c5fbd531b',runner_binary_sha256=sha(exe),runner_impl_sha256=sha(exe.parent/'llama-server-impl.dll'),embedded_chat_template_sha256='0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5',template_proof='embedded canonical Gemma4 template enable_thinking default false; verify actual rendered prompt no think control before dispatch',normal_guard=dict(cold_ram_gib=19.5,resident_ram_gib=12,cold_gpu_mib=5000,resident_gpu_mib=1500,prior_native20_gpu_bytes=1879268392,gguf_last20_layer_mib=1175.8287353515625,reason='new direct partial20 and large CPU-resident model; conservative cold reserve'),v21_manifest=manifest21('screen','complex'),role='synthesizer',suite='home-free-text-bounded-synthesis-v1',advisory_only=True,qualified=False,controller_sha256=sha(Path(__file__)))
+pin=save('execution-plan.json',config);print('FROZEN_GEMMA_HOME',pin,flush=True)
+if not (freeport(3100) and freeport(port) and guard()):
+ save('predispatch-stop.json',dict(epoch=time.time(),ram=ram(),gpu=gpu(),dispatch_count=0,reason='initial guard'));raise SystemExit(0)
+assert sha(model)==config['model_sha256'] and model.stat().st_size==config['model_size_bytes'] and sha(manifest)==config['source_wrapper_sha256']
+def emit(obj):
+ with (P/'journal.jsonl').open('a',encoding='utf8') as f:f.write(json.dumps(obj,sort_keys=True,allow_nan=False)+'\n');f.flush();os.fsync(f.fileno())
+rows=[];stop=None
+with (P/'server.log').open('w',encoding='utf8') as log,httpx.Client(trust_env=False,timeout=180) as c:
+ if not (guard() and freeport(3100) and freeport(port)):
+  save('predispatch-stop.json',dict(epoch=time.time(),ram=ram(),gpu=gpu(),dispatch_count=0,reason='final pre-load guard'));raise SystemExit(0)
+ baseline=gpu();save('cold-preflight.json',dict(epoch=time.time(),gpu=baseline,ram=ram(),C_free=shutil.disk_usage('C:/').free,Z_free=shutil.disk_usage('Z:/').free))
+ proc=subprocess.Popen(cmd,stdout=log,stderr=log,cwd=exe.parent,creationflags=subprocess.CREATE_NO_WINDOW)
+ try:
+  save('server.json',dict(pid=proc.pid,ram=ram()));start=time.monotonic()
+  while time.monotonic()-start<180:
+   if proc.poll() is not None:raise RuntimeError('server exited')
+   try:
+    if c.get(url+'/health',timeout=1).json().get('status')=='ok':break
+   except Exception:pass
+   time.sleep(.5)
+  else:raise TimeoutError('cold load')
+  txt=(P/'server.log').read_text(encoding='utf8',errors='replace');pairs=re.findall(r'offloaded ([0-9]+)/([0-9]+) layers',txt,re.I);v=gpu()
+  save('cold-start.json',dict(seconds=time.monotonic()-start,ram=ram(),gpu=v,offloaded_layers=pairs))
+  assert pairs and all(int(a)==20 and int(b)>20 for a,b in pairs) and v['used_mib']-baseline['used_mib']>=900 and v['free_mib']>=1500
+  resident=True;assert guard()
+  # Non-inference template render; exact compiler system/user and no thinking control token.
+  t_req=dict(messages=frozen[0]['body']['messages'],chat_template_kwargs={'enable_thinking':False})
+  t_resp=c.post(url+'/apply-template',json=t_req,timeout=15);t_resp.raise_for_status();rendered=t_resp.json();text_prompt=rendered.get('prompt');assert isinstance(text_prompt,str)
+  assert all(x['content'].strip() in text_prompt for x in t_req['messages']) and '<|think|>' not in text_prompt and '<|channel>thought' not in text_prompt
+  assert '<|turn>model' in text_prompt;save('native-template-proof.json',dict(rendered_prompt=text_prompt,response=rendered,request=t_req,nonthinking_control_verified=True,prompt_sha256=hashlib.sha256(text_prompt.encode()).hexdigest()))
+  print('READY_HOME',pairs,v,ram()/2**30,flush=True)
+  for f in frozen:
+   if not (guard() and freeport(3100)):
+    stop=dict(reason='resident guard',epoch=time.time(),gpu=gpu(),ram=ram());break
+   cid=f['case_id'];emit(dict(phase='possibly_dispatched',case_id=cid,execution_pin=pin,request_sha256=f['request_sha256'],packet_sha256=f['packet_sha256'],epoch=time.time(),ram=ram(),gpu=gpu()))
+   t=time.monotonic()
+   try:
+    response=c.post(url+'/v1/chat/completions',json=f['body']);response.raise_for_status();raw_response=response.json();choice=raw_response['choices'][0];assert raw_response['model']==alias and isinstance(choice['message']['content'],str) and not choice['message'].get('reasoning_content')
+   except Exception as e:
+    stop=dict(reason='uncertain dispatch',case_id=cid,error=repr(e));break
+   raw=choice['message']['content'];finish=choice['finish_reason']; assert finish in ('stop','length')
+   v1=refs[cid].accepts(raw,finish);v21=audit21('screen','complex',cid,raw,finish)
+   row=dict(phase='terminal',case_id=cid,execution_pin=pin,request_sha256=f['request_sha256'],packet_sha256=f['packet_sha256'],raw_response=raw_response,raw=raw,finish=finish,v1_pass=v1,v21_advisory=v21,elapsed_ms=round((time.monotonic()-t)*1000),epoch=time.time(),ram=ram(),gpu=gpu())
+   emit(row);rows.append(row);print('TERMINAL',len(rows),cid[:12],v1,v21['advisory_status'],finish,row['elapsed_ms'],flush=True)
+ finally:
+  proc.terminate()
+  try:proc.wait(timeout=10)
+  except subprocess.TimeoutExpired:proc.kill();proc.wait()
+report=dict(v1=grade_batch(split='screen',level='complex',responses={x['case_id']:(x['raw'],x['finish']) for x in rows}),v21_advisory=dict(collections.Counter(x['v21_advisory']['advisory_status'] for x in rows)),terminal=len(rows),remain=12-len(rows),stop=stop,owned_server_unloaded=True,advisory_only=True,qualified=False,holdout_untouched=53)
+save('report.json',report);print('REPORT',report,flush=True)

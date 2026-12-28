@@ -1,0 +1,8 @@
+{
+  "inference_sha256": "29ac82479ff851d271472d9b926681b7bc42eb30ff0b3169f8e97a0d14247b00",
+  "gold_sha256": "fb73d44a982055c18a00bea181d4923337fb2faf4cefa792d55bba947dd3534b",
+  "archive_sha256": "762e6c67ef802cf746cc73deb6e3fd439ca90dce83feede7b6bf4f12ba31f093",
+  "source_revision": "d99b7a655cb4e21df6b2846f6dcc0058d2fb103d",
+  "historical_archive_overlap": 0,
+  "qualification_eligible": false
+}

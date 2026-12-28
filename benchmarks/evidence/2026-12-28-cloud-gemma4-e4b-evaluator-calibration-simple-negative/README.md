@@ -1,0 +1,3 @@
+# Gemma4 E4B evaluator calibration simple negative screen
+
+Exact restored pinned CPU model and b11600 native hard nonthinking JSON-object profile; actual authored `potbot-evaluator-calibration-v1` simple 15-control screen, distinct from earlier entailment source families and without consuming prior generated texts or reference answers in prompts. All 15 one-time receipts terminal `stop`. **12/15** correct, 3 wrong, all reverse-only (0/3); remaining four relations 3/3 each; no uncertain or false-equivalent. No stronger tier or formal holdout consumed. Repeated direction weakness supports stopping evaluation specialization, no promotion. Raw requests, responses, exact source controls and original grade retained; author-fixture development only, no human calibration.

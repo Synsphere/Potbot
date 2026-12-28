@@ -1,0 +1,12 @@
+{"epoch": 1798440226.877091, "delay": 0, "gpu": {"free_mib": 3828.0, "used_mib": 4122.0, "util": 0.0, "temp": 39.58}, "ram": 17767190528, "unexpected": [], "owner_alive": true}
+{"epoch": 1798440228.3445039, "delay": 0, "gpu": {"free_mib": 3828.0, "used_mib": 4122.0, "util": 0.0, "temp": 39.72}, "ram": 17771798528, "unexpected": [], "owner_alive": true}
+{"epoch": 1798440230.043401, "delay": 0, "gpu": {"free_mib": 3828.0, "used_mib": 4122.0, "util": 0.0, "temp": 39.03}, "ram": 17769877504, "unexpected": [], "owner_alive": true}
+{"epoch": 1798440234.7442403, "delay": 0, "gpu": {"free_mib": 3806.0, "used_mib": 4144.0, "util": 8.0, "temp": 41.04}, "ram": 17553879040, "unexpected": [], "owner_alive": true}
+{"epoch": 1798440238.943101, "delay": 0, "gpu": {"free_mib": 3762.0, "used_mib": 4188.0, "util": 32.0, "temp": 39.94}, "ram": 17540767744, "unexpected": [], "owner_alive": true}
+{"epoch": 1798440243.0581446, "delay": 0, "gpu": {"free_mib": 3762.0, "used_mib": 4188.0, "util": 19.0, "temp": 40.57}, "ram": 17544171520, "unexpected": [], "owner_alive": true}
+{"epoch": 1798440247.121247, "delay": 0, "gpu": {"free_mib": 3762.0, "used_mib": 4188.0, "util": 3.0, "temp": 41.34}, "ram": 17562296320, "unexpected": [], "owner_alive": true}
+{"epoch": 1798440251.7793665, "delay": 0, "gpu": {"free_mib": 3762.0, "used_mib": 4188.0, "util": 17.0, "temp": 40.74}, "ram": 17554239488, "unexpected": [], "owner_alive": true}
+{"epoch": 1798440255.8952162, "delay": 0, "gpu": {"free_mib": 3762.0, "used_mib": 4188.0, "util": 10.0, "temp": 41.65}, "ram": 17544163328, "unexpected": [], "owner_alive": true}
+{"epoch": 1798440259.8555691, "delay": 0, "gpu": {"free_mib": 3762.0, "used_mib": 4188.0, "util": 16.0, "temp": 42.7}, "ram": 17549950976, "unexpected": [], "owner_alive": true}
+{"epoch": 1798440263.9621198, "delay": 0, "gpu": {"free_mib": 3762.0, "used_mib": 4188.0, "util": 15.0, "temp": 41.84}, "ram": 17548328960, "unexpected": [], "owner_alive": true}
+{"epoch": 1798440267.814318, "delay": 0, "gpu": {"free_mib": 3762.0, "used_mib": 4188.0, "util": 8.0, "temp": 42.28}, "ram": 17548361728, "unexpected": [], "owner_alive": true}

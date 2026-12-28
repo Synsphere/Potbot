@@ -1,0 +1,892 @@
+[
+  {
+    "case_id": "lex-simple-4-1",
+    "elapsed_s": 2.9369999999180436,
+    "gpu_after": {
+      "free_mib": 3806.0,
+      "temp": 41.04,
+      "used_mib": 4144.0,
+      "util": 8.0
+    },
+    "packet_sha256": "fe464ebf58ad1c0432c1e262716e9db61c97fa655bba2f7f82190e5c117283b6",
+    "ram_after": 17506144256,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"neither\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440234,
+      "id": "chatcmpl-ZFX2bZUoVRb4hnDTLNUaqwdOGLb1FDFy",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1215.864,
+        "predicted_n": 17,
+        "predicted_per_second": 13.1593665080963,
+        "predicted_per_token_ms": 75.9915,
+        "prompt_ms": 1721.64,
+        "prompt_n": 154,
+        "prompt_per_second": 89.4495945726168,
+        "prompt_per_token_ms": 11.17948051948052
+      },
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 171
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara saw a hair.\nB: Dara saw a hare.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_lexical_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "fdb6ec46c0f39fb6288a38c1473db464f360c152c28a3f47b1eb9dcc148d6b27"
+  },
+  {
+    "case_id": "lex-simple-2-0",
+    "elapsed_s": 2.405999999959022,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 39.83,
+      "used_mib": 4188.0,
+      "util": 15.0
+    },
+    "packet_sha256": "a247ff8f2e7e0fb2d1352762690f98f82e570e6070ed4fe23545387578320c24",
+    "ram_after": 17550540800,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"forward_only\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440238,
+      "id": "chatcmpl-EHE4tKNGBz0rbNVrcPPiIgC1j8S4977Y",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1425.183,
+        "predicted_n": 19,
+        "predicted_per_second": 12.629956994996432,
+        "predicted_per_token_ms": 79.17683333333333,
+        "prompt_ms": 983.475,
+        "prompt_n": 154,
+        "prompt_per_second": 156.58761025953888,
+        "prompt_per_token_ms": 6.386201298701299
+      },
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 173
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Cora saw a bird.\nB: Cora saw a sparrow.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_lexical_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "f507a0c36a53735b84b9908b20738c6a7149c85dbcd9fadef39301b94dd2950a"
+  },
+  {
+    "case_id": "lex-simple-0-1",
+    "elapsed_s": 2.3589999999385327,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 40.57,
+      "used_mib": 4188.0,
+      "util": 19.0
+    },
+    "packet_sha256": "52caeb7c8c76f8edd314f4bc2c0a0abec89c2a02653a77d82b12a2e6aca6e479",
+    "ram_after": 17552527360,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"neither\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440242,
+      "id": "chatcmpl-a4KZKNuHUBRa6Ehebwa2SOCOdYOGpQfS",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1281.188,
+        "predicted_n": 17,
+        "predicted_per_second": 12.48840919521569,
+        "predicted_per_token_ms": 80.07425,
+        "prompt_ms": 1063.659,
+        "prompt_n": 154,
+        "prompt_per_second": 144.78324350191178,
+        "prompt_per_token_ms": 6.906876623376624
+      },
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 171
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada fixed the radio.\nB: Ada repaired the radio.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_lexical_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "faae46ca52abd63e7011d919e26fd6924dd3656d9d95ec2f75a063d699c0f0a2"
+  },
+  {
+    "case_id": "lex-simple-3-0",
+    "elapsed_s": 2.3119999999180436,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 41.18,
+      "used_mib": 4188.0,
+      "util": 18.0
+    },
+    "packet_sha256": "174cdd27de0174e870aba60f45399cb0158609b47e702493469f0375f31cd449",
+    "ram_after": 17564721152,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"contradiction\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440246,
+      "id": "chatcmpl-Y2HUmyOm00VC9kWlZmOCNzE5zBhuExEI",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1269.424,
+        "predicted_n": 18,
+        "predicted_per_second": 13.391900578530105,
+        "predicted_per_token_ms": 74.672,
+        "prompt_ms": 1038.268,
+        "prompt_n": 154,
+        "prompt_per_second": 148.32393948383267,
+        "prompt_per_token_ms": 6.742
+      },
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 172
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The light is on.\nB: The light is off.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_lexical_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "1f677e11db63191dead7cd8ad15d317b55166332c2f8b97d60b83a4aac89c2c6"
+  },
+  {
+    "case_id": "lex-simple-0-0",
+    "elapsed_s": 2.890000000130385,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 40.74,
+      "used_mib": 4188.0,
+      "util": 17.0
+    },
+    "packet_sha256": "2da4ced63734fde47ce312e85d4168187ffaa58f533f79f939b20a9d094266c5",
+    "ram_after": 17554886656,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"equivalent\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440251,
+      "id": "chatcmpl-ZRVeDeqWz68vnsJkoLzgozxE8BCiJhb0",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1959.482,
+        "predicted_n": 17,
+        "predicted_per_second": 8.165423310854603,
+        "predicted_per_token_ms": 122.467625,
+        "prompt_ms": 926.592,
+        "prompt_n": 154,
+        "prompt_per_second": 166.2004420500069,
+        "prompt_per_token_ms": 6.016831168831168
+      },
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 171
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the radio.\nB: Ada fixed the radio.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_lexical_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "4da4abeb12633b1edeb3165efca32eae3c9d58d95fb0ed6e709904ba308f9b0f"
+  },
+  {
+    "case_id": "lex-simple-1-0",
+    "elapsed_s": 2.344000000040978,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 41.7,
+      "used_mib": 4188.0,
+      "util": 10.0
+    },
+    "packet_sha256": "6d07c283174f688af2cb6636f8f74689d98aefc6b70ed8c5c8d7568c8aed9a04",
+    "ram_after": 17554911232,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"forward_only\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440255,
+      "id": "chatcmpl-S2AxbeZg6FRqaK07qsoH1gnrItXmsAPM",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1307.9,
+        "predicted_n": 19,
+        "predicted_per_second": 13.762520070341768,
+        "predicted_per_token_ms": 72.66111111111111,
+        "prompt_ms": 1040.106,
+        "prompt_n": 154,
+        "prompt_per_second": 148.06183215941454,
+        "prompt_per_token_ms": 6.753935064935065
+      },
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 173
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil bought a poodle.\nB: Basil bought a dog.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_lexical_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "4e09f28b6e456a2decf41b0e1b761c1bb37b8981173c378502f655dc272f843c"
+  },
+  {
+    "case_id": "lex-simple-1-1",
+    "elapsed_s": 2.202999999979511,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 42.7,
+      "used_mib": 4188.0,
+      "util": 16.0
+    },
+    "packet_sha256": "b0a4790448d2943b651a2d68815aa7f39df6d61b92d040211a370411c824c0b5",
+    "ram_after": 17558056960,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"forward_only\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440259,
+      "id": "chatcmpl-KmZaHVZWc6WvrGCcY9MM59WqMWx3sOFr",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1282.951,
+        "predicted_n": 19,
+        "predicted_per_second": 14.030153918583016,
+        "predicted_per_token_ms": 71.27505555555555,
+        "prompt_ms": 919.677,
+        "prompt_n": 154,
+        "prompt_per_second": 167.45009389165978,
+        "prompt_per_token_ms": 5.971928571428571
+      },
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 173
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil bought a dog.\nB: Basil bought a poodle.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_lexical_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "232a5140f8381415346dfac99d5863c488681aa79cd346bb6cbf9470a0ea2dd7"
+  },
+  {
+    "case_id": "lex-simple-2-1",
+    "elapsed_s": 2.344000000040978,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 41.84,
+      "used_mib": 4188.0,
+      "util": 15.0
+    },
+    "packet_sha256": "c16d024a9fbba3f4b40d01ea6e0ad1fb9ac4f786efce689c3b39453dd8af6212",
+    "ram_after": 17559236608,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"forward_only\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440263,
+      "id": "chatcmpl-4OukRKoc7TlbzHCwDsBexN1evJrBe0Ze",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1407.927,
+        "predicted_n": 19,
+        "predicted_per_second": 12.784753754988719,
+        "predicted_per_token_ms": 78.21816666666666,
+        "prompt_ms": 928.987,
+        "prompt_n": 154,
+        "prompt_per_second": 165.77196451618806,
+        "prompt_per_token_ms": 6.032383116883117
+      },
+      "usage": {
+        "completion_tokens": 19,
+        "prompt_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 173
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Cora saw a sparrow.\nB: Cora saw a bird.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_lexical_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "4bddf664f528c05297dea3f9522d6b7cc9de9d90f26359d96b529b5e54788c9c"
+  },
+  {
+    "case_id": "lex-simple-4-0",
+    "elapsed_s": 2.094000000040978,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 42.28,
+      "used_mib": 4188.0,
+      "util": 8.0
+    },
+    "packet_sha256": "9fb9189d123b4d574ef9732866d691ea924000d27cfc8537a40a6fdecff08879",
+    "ram_after": 17550888960,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"neither\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440267,
+      "id": "chatcmpl-GDveRiNro7YCg2tCXyYJE2rdTuT1SXPO",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1145.55,
+        "predicted_n": 17,
+        "predicted_per_second": 13.967090044083628,
+        "predicted_per_token_ms": 71.596875,
+        "prompt_ms": 950.755,
+        "prompt_n": 154,
+        "prompt_per_second": 161.97653443842,
+        "prompt_per_token_ms": 6.173733766233767
+      },
+      "usage": {
+        "completion_tokens": 17,
+        "prompt_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 171
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara saw a hare.\nB: Dara saw a hair.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_lexical_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "b3f88a74a8d9ca0184ac9619995ee2219de787841bed4092a71a625a5b59394c"
+  },
+  {
+    "case_id": "lex-simple-3-1",
+    "elapsed_s": 2.25,
+    "gpu_after": {
+      "free_mib": 3762.0,
+      "temp": 42.31,
+      "used_mib": 4188.0,
+      "util": 15.0
+    },
+    "packet_sha256": "a6391e7a375a878381d3df88941d799aedc60dec78b5c9616d718a8c59bec520",
+    "ram_after": 17541885952,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"contradiction\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440271,
+      "id": "chatcmpl-8vRlf4e5ZRSgJm0WyLStTPOc6YLPXaqu",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1336.421,
+        "predicted_n": 18,
+        "predicted_per_second": 12.720542403928103,
+        "predicted_per_token_ms": 78.613,
+        "prompt_ms": 912.217,
+        "prompt_n": 154,
+        "prompt_per_second": 168.81948045256775,
+        "prompt_per_token_ms": 5.923487012987013
+      },
+      "usage": {
+        "completion_tokens": 18,
+        "prompt_tokens": 154,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 172
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The light is off.\nB: The light is on.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_lexical_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "df6fffd374ebc3e61493df24c0ac5d450ebbeb505c031c656e5d20bef9c02240"
+  }
+]

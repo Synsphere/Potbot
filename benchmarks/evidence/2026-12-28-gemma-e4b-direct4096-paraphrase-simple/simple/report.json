@@ -1,0 +1,206 @@
+{
+  "schema": "potbot-paraphrase-screen-v1",
+  "fixture_sha256": "184eae112beef852f075a0f7bec9b8631d16db1aa1014b0e49db6208f5fafe5a",
+  "identity": "56772661f06d6cbac3fa5cce76f49f8ff8d2126d7f1ec642d634daa4d41d5992",
+  "suite_sha256": "df5f5c32853693a9e0eccbc97c65f1835ba1298f2fd41f6196dbe1b9c23a4bc9",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-gemma4-e4b-partial-cuda20-paraphrase-simple",
+    "max_output_tokens": 256,
+    "model": "gemma4:e4b-it-q4_K_M",
+    "provider": null,
+    "revision": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  },
+  "profile": "raw-v1",
+  "tier": "simple",
+  "split": "screen",
+  "scored": 12,
+  "horizon": 12,
+  "remaining": 0,
+  "held_cases": [],
+  "modes": {
+    "generation": {
+      "planned": 6,
+      "scored": 6,
+      "outcomes": {
+        "correct": 4,
+        "meaning_changed": 0,
+        "copied": 0,
+        "invalid_format": 0,
+        "needs_review": 2
+      },
+      "known_correct_fraction_of_scored": 0.6666666666666666,
+      "unreviewed_fraction_of_scored": 0.3333333333333333,
+      "elapsed_ms_total": 17890
+    },
+    "recognition": {
+      "planned": 6,
+      "scored": 6,
+      "outcomes": {
+        "correct": 6,
+        "meaning_changed": 0,
+        "copied": 0,
+        "invalid_format": 0,
+        "needs_review": 0
+      },
+      "known_correct_fraction_of_scored": 1.0,
+      "unreviewed_fraction_of_scored": 0.0,
+      "elapsed_ms_total": 12452
+    }
+  },
+  "grades": [
+    {
+      "case_id": "simple-00-gen",
+      "mode": "generation",
+      "category": "lexical",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 3141,
+      "input_tokens": 83,
+      "output_tokens": 24,
+      "billed_microunits": null,
+      "adapted": "{\n  \"paraphrase\": \"The lantern was fixed by Ada.\"\n}"
+    },
+    {
+      "case_id": "simple-00-rec",
+      "mode": "recognition",
+      "category": "lexical",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2140,
+      "input_tokens": 104,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"A\"\n}"
+    },
+    {
+      "case_id": "simple-01-gen",
+      "mode": "generation",
+      "category": "role_direction",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 3203,
+      "input_tokens": 84,
+      "output_tokens": 26,
+      "billed_microunits": null,
+      "adapted": "{\n  \"paraphrase\": \"The violin was lent to Hugo by Evan.\"\n}"
+    },
+    {
+      "case_id": "simple-01-rec",
+      "mode": "recognition",
+      "category": "role_direction",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2000,
+      "input_tokens": 111,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"D\"\n}"
+    },
+    {
+      "case_id": "simple-02-gen",
+      "mode": "generation",
+      "category": "negation",
+      "outcome": "needs_review",
+      "strict_outcome": "needs_review",
+      "elapsed_ms": 2890,
+      "input_tokens": 85,
+      "output_tokens": 25,
+      "billed_microunits": null,
+      "adapted": "{\n  \"paraphrase\": \"The kettle was not located by Basil.\"\n}"
+    },
+    {
+      "case_id": "simple-02-rec",
+      "mode": "recognition",
+      "category": "negation",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2046,
+      "input_tokens": 113,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"C\"\n}"
+    },
+    {
+      "case_id": "simple-03-gen",
+      "mode": "generation",
+      "category": "lexical",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2734,
+      "input_tokens": 83,
+      "output_tokens": 24,
+      "billed_microunits": null,
+      "adapted": "{\n  \"paraphrase\": \"The camera was fixed by Basil.\"\n}"
+    },
+    {
+      "case_id": "simple-03-rec",
+      "mode": "recognition",
+      "category": "lexical",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2187,
+      "input_tokens": 104,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"B\"\n}"
+    },
+    {
+      "case_id": "simple-04-gen",
+      "mode": "generation",
+      "category": "role_direction",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 3047,
+      "input_tokens": 84,
+      "output_tokens": 26,
+      "billed_microunits": null,
+      "adapted": "{\n  \"paraphrase\": \"The kettle was lent to Basil by Gwen.\"\n}"
+    },
+    {
+      "case_id": "simple-04-rec",
+      "mode": "recognition",
+      "category": "role_direction",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2016,
+      "input_tokens": 111,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"A\"\n}"
+    },
+    {
+      "case_id": "simple-05-gen",
+      "mode": "generation",
+      "category": "negation",
+      "outcome": "needs_review",
+      "strict_outcome": "needs_review",
+      "elapsed_ms": 2875,
+      "input_tokens": 85,
+      "output_tokens": 25,
+      "billed_microunits": null,
+      "adapted": "{\n  \"paraphrase\": \"The radio was not located by Dara.\"\n}"
+    },
+    {
+      "case_id": "simple-05-rec",
+      "mode": "recognition",
+      "category": "negation",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2063,
+      "input_tokens": 113,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"D\"\n}"
+    }
+  ],
+  "qualified": false,
+  "advisory_only": true,
+  "ollama_deployment": null,
+  "limitations": "Finite reference matches; novel paraphrases need independent review. Templated fixtures do not establish open-ended model quality."
+}

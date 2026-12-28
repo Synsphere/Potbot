@@ -1,0 +1,437 @@
+[
+  {
+    "packet": {
+      "identity": "1154b026d52ce3b0c144916aabd329112aa0324c7b7e17f88cc8d31f66ac42c4",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Hugo unlocked the cabinet.\nB: Hugo did not unlock the cabinet."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Hugo did not unlock the cabinet.",
+      "case_id": "nli-simple-4-contradiction",
+      "category": "family-4",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Hugo unlocked the cabinet.\nB: Hugo did not unlock the cabinet.",
+      "relation": "contradiction",
+      "source": "Hugo unlocked the cabinet."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "742835b5c91d89f2f0f27bf08c1896ef17c1890bf4a57b6a49b126548fb0f83c",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Gwen washed the cup.\nB: The cup was washed by Gwen."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The cup was washed by Gwen.",
+      "case_id": "nli-simple-5-equivalent",
+      "category": "family-5",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Gwen washed the cup.\nB: The cup was washed by Gwen.",
+      "relation": "equivalent",
+      "source": "Gwen washed the cup."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "9b00df6b9ffadc02d1f2c93166522c10ced821559e421123e50583382ed01b8d",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Fern painted the gate.\nB: Fern did not paint the gate."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Fern did not paint the gate.",
+      "case_id": "nli-simple-3-contradiction",
+      "category": "family-3",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Fern painted the gate.\nB: Fern did not paint the gate.",
+      "relation": "contradiction",
+      "source": "Fern painted the gate."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "ed446d9dc0824605149c7253968ec8d19d6e50871a0a2211d3aec0c2f91ca1aa",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Hugo unlocked the cabinet.\nB: Someone unlocked the cabinet."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Someone unlocked the cabinet.",
+      "case_id": "nli-simple-4-forward_only",
+      "category": "family-4",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Hugo unlocked the cabinet.\nB: Someone unlocked the cabinet.",
+      "relation": "forward_only",
+      "source": "Hugo unlocked the cabinet."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "3677db43b9560d9653e01a8c1397a96d2d1927e1e7d81501fc857934aa3122ba",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Gwen washed the cup.\nB: Gwen washed the cup with soap."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Gwen washed the cup with soap.",
+      "case_id": "nli-simple-5-reverse_only",
+      "category": "family-5",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Gwen washed the cup.\nB: Gwen washed the cup with soap.",
+      "relation": "reverse_only",
+      "source": "Gwen washed the cup."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "812441802e382cb7d09c2f3e6548e4e9076518d3945e58a177423656f34a419f",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Hugo unlocked the cabinet.\nB: The cabinet was unlocked by Hugo."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The cabinet was unlocked by Hugo.",
+      "case_id": "nli-simple-4-equivalent",
+      "category": "family-4",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Hugo unlocked the cabinet.\nB: The cabinet was unlocked by Hugo.",
+      "relation": "equivalent",
+      "source": "Hugo unlocked the cabinet."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "b942b46a797aff9f99b56157242ddba3ee48b4730f3ed6081d9edef18adf8160",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Fern painted the gate.\nB: Someone painted the gate."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Someone painted the gate.",
+      "case_id": "nli-simple-3-forward_only",
+      "category": "family-3",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Fern painted the gate.\nB: Someone painted the gate.",
+      "relation": "forward_only",
+      "source": "Fern painted the gate."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "d73d0c14211966a0b86c95fc5c88317d3d78f4077bd64fa5bd4728194588a3d0",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Hugo unlocked the cabinet.\nB: Hugo unlocked the cabinet with a brass key."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Hugo unlocked the cabinet with a brass key.",
+      "case_id": "nli-simple-4-reverse_only",
+      "category": "family-4",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Hugo unlocked the cabinet.\nB: Hugo unlocked the cabinet with a brass key.",
+      "relation": "reverse_only",
+      "source": "Hugo unlocked the cabinet."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "60e5ea3676dfc22a95985e0566eebeb82d02140bee4ec2e23be874445c25f817",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Gwen washed the cup.\nB: Gwen did not wash the cup."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Gwen did not wash the cup.",
+      "case_id": "nli-simple-5-contradiction",
+      "category": "family-5",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Gwen washed the cup.\nB: Gwen did not wash the cup.",
+      "relation": "contradiction",
+      "source": "Gwen washed the cup."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "6fcd5af8a27d3af2329fa738b84c4ee8082e93edbe47cca0122bf39d8060d8b6",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Hugo unlocked the cabinet.\nB: Hugo walks to work."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Hugo walks to work.",
+      "case_id": "nli-simple-4-neither",
+      "category": "family-4",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Hugo unlocked the cabinet.\nB: Hugo walks to work.",
+      "relation": "neither",
+      "source": "Hugo unlocked the cabinet."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "3baa34b2d072591477fc7151f937268dfdb51b034c79b0c2b35e1b5bb817c584",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Gwen washed the cup.\nB: Someone washed the cup."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Someone washed the cup.",
+      "case_id": "nli-simple-5-forward_only",
+      "category": "family-5",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Gwen washed the cup.\nB: Someone washed the cup.",
+      "relation": "forward_only",
+      "source": "Gwen washed the cup."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "ccbf9a58aa48924219b0147b6b65f6d675bc46f089057bad6d5f2e6aefad3564",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Gwen washed the cup.\nB: Gwen wears glasses."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Gwen wears glasses.",
+      "case_id": "nli-simple-5-neither",
+      "category": "family-5",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Gwen washed the cup.\nB: Gwen wears glasses.",
+      "relation": "neither",
+      "source": "Gwen washed the cup."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "4ae1f504cfebd92b60e4149f38736210b21c195ee85485fbdf09b6e530b65a3b",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Fern painted the gate.\nB: The gate was painted by Fern."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The gate was painted by Fern.",
+      "case_id": "nli-simple-3-equivalent",
+      "category": "family-3",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Fern painted the gate.\nB: The gate was painted by Fern.",
+      "relation": "equivalent",
+      "source": "Fern painted the gate."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "3f90b0929ef81be71a69b564ddc3c56882261c60cf7bf4a6277e80bdd3001830",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Fern painted the gate.\nB: Fern has a radio."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Fern has a radio.",
+      "case_id": "nli-simple-3-neither",
+      "category": "family-3",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Fern painted the gate.\nB: Fern has a radio.",
+      "relation": "neither",
+      "source": "Fern painted the gate."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "aa014bde92bc0c2b6165416e4e88140dee03819b8b3e96256297182ab2f36656",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Fern painted the gate.\nB: Fern painted the gate blue."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Fern painted the gate blue.",
+      "case_id": "nli-simple-3-reverse_only",
+      "category": "family-3",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Fern painted the gate.\nB: Fern painted the gate blue.",
+      "relation": "reverse_only",
+      "source": "Fern painted the gate."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  }
+]

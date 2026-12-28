@@ -1,0 +1,437 @@
+[
+  {
+    "packet": {
+      "identity": "e9e744efa0654bb9e8a59a491a5523f91751acde4d86b6ed3bb9bb459199b6e8",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Basil lent Cora a red book."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Basil lent Cora a red book.",
+      "case_id": "nli-simple-1-reverse_only",
+      "category": "family-1",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Basil lent Cora a red book.",
+      "relation": "reverse_only",
+      "source": "Basil lent Cora a book."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "39a396dc0312ad2ce296a8fde7e952eebed55a9b94ae76bc1babcf14e14f0c17",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Cora bought a lamp."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Cora bought a lamp.",
+      "case_id": "nli-simple-1-neither",
+      "category": "family-1",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Cora bought a lamp.",
+      "relation": "neither",
+      "source": "Basil lent Cora a book."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "25e9a07a6fb9b7aeaed12a2b8555a6049b5e35bde5c09395889e853667912da4",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: Dara found the key under a rug."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Dara found the key under a rug.",
+      "case_id": "nli-simple-2-reverse_only",
+      "category": "family-2",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: Dara found the key under a rug.",
+      "relation": "reverse_only",
+      "source": "Dara found the key."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "0f89e9c6b7f5afe76a3967bd1d9a64b48d0db195c04223e5dc7258d6ff001057",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Ada owns a bicycle."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Ada owns a bicycle.",
+      "case_id": "nli-simple-0-neither",
+      "category": "family-0",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Ada owns a bicycle.",
+      "relation": "neither",
+      "source": "Ada repaired the clock."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "42eebe370f0152b609ef62084ab059063a5ed480a4948d67c1c916804ee70456",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Ada fixed the clock."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Ada fixed the clock.",
+      "case_id": "nli-simple-0-equivalent",
+      "category": "family-0",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Ada fixed the clock.",
+      "relation": "equivalent",
+      "source": "Ada repaired the clock."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "3b7de3f7def3aebead07746e18116427a618b92cf80fedd33986802032868c5b",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: Dara did not find the key."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Dara did not find the key.",
+      "case_id": "nli-simple-2-contradiction",
+      "category": "family-2",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: Dara did not find the key.",
+      "relation": "contradiction",
+      "source": "Dara found the key."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "fba3535cb808a76782f6a5ee6b80c4ae38f11792c0554e4ebeaadbcdadecef6d",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: Someone found the key."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Someone found the key.",
+      "case_id": "nli-simple-2-forward_only",
+      "category": "family-2",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: Someone found the key.",
+      "relation": "forward_only",
+      "source": "Dara found the key."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "f0e23be847d30352c33dacc0646e2665eff638b24ed0610955450f07c3f3c882",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Basil lent someone a book."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Basil lent someone a book.",
+      "case_id": "nli-simple-1-forward_only",
+      "category": "family-1",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Basil lent someone a book.",
+      "relation": "forward_only",
+      "source": "Basil lent Cora a book."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "6643e71ff7b5a5306e730a222c721dc54ee669912ec2c8af466da873bf61b150",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Cora borrowed a book from Basil."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Cora borrowed a book from Basil.",
+      "case_id": "nli-simple-1-equivalent",
+      "category": "family-1",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Cora borrowed a book from Basil.",
+      "relation": "equivalent",
+      "source": "Basil lent Cora a book."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "e836480d2519d14c0b9fc1b14c6d7e01fa84a936ade79d9ad76d395261bebf50",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: The key was found by Dara."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The key was found by Dara.",
+      "case_id": "nli-simple-2-equivalent",
+      "category": "family-2",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: The key was found by Dara.",
+      "relation": "equivalent",
+      "source": "Dara found the key."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "a9314bbcd8517bbff63396a42764cc4631ce7c53626f2d21722ee018af20f403",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Basil did not lend Cora a book."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Basil did not lend Cora a book.",
+      "case_id": "nli-simple-1-contradiction",
+      "category": "family-1",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Basil did not lend Cora a book.",
+      "relation": "contradiction",
+      "source": "Basil lent Cora a book."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "6f04668f6c6969d23cb821dd9d2ee69c6445e1b25011ad92d6f27a0e34852cb1",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Ada repaired the clock on Monday."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Ada repaired the clock on Monday.",
+      "case_id": "nli-simple-0-reverse_only",
+      "category": "family-0",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Ada repaired the clock on Monday.",
+      "relation": "reverse_only",
+      "source": "Ada repaired the clock."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "7bd3e995cf4d4b08637ae71976c563fdfeec30f8894fe823e8b617642d38756d",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Someone repaired the clock."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Someone repaired the clock.",
+      "case_id": "nli-simple-0-forward_only",
+      "category": "family-0",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Someone repaired the clock.",
+      "relation": "forward_only",
+      "source": "Ada repaired the clock."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "490c0a4a425adadc0f6009abddcf12d563ea088acc6fd965684aa047cfb40895",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Ada did not repair the clock."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Ada did not repair the clock.",
+      "case_id": "nli-simple-0-contradiction",
+      "category": "family-0",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Ada did not repair the clock.",
+      "relation": "contradiction",
+      "source": "Ada repaired the clock."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "4304e885d1e547de5edb682e94fa88f7ff81eca4f3c7ed19eadb6dd15b07438f",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: Dara likes apples."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "Dara likes apples.",
+      "case_id": "nli-simple-2-neither",
+      "category": "family-2",
+      "mode": "entailment",
+      "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: Dara likes apples.",
+      "relation": "neither",
+      "source": "Dara found the key."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  }
+]

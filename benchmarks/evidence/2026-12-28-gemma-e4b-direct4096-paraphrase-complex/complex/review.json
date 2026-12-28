@@ -1,0 +1,35 @@
+{
+  "schema": "potbot-paraphrase-screen-v1-review",
+  "items": [
+    {
+      "review_id": "9db7b04b3baa959aeaf487ac169402326a07bf1cbe7141368302eb9dd698cf39",
+      "source": "Gwen will open the cabinet only if Basil returns the compass.",
+      "candidate": "The cabinet will be opened by Gwen solely upon Basil's return of the compass."
+    },
+    {
+      "review_id": "b4a4b89f08863708d2acab309a3498f05efde08d0205ea8080fb777828230b8c",
+      "source": "Gwen reported that Basil might have lost the bicycle.",
+      "candidate": "Gwen stated that Basil could possibly have misplaced the bicycle."
+    },
+    {
+      "review_id": "a607c59a90d19d78c53852482cba0a5666b93fa7f5c631ca53399f8c57d9410b",
+      "source": "All 3 crates except the blue one were inspected by Dara.",
+      "candidate": "Dara inspected all 3 crates, excluding the blue one."
+    },
+    {
+      "review_id": "347dfff66eb3724a1d28b32fb8c28e689726ac56eaf55387cf6d506827907582",
+      "source": "Hugo will open the cabinet only if Evan returns the lantern.",
+      "candidate": "The cabinet will be opened by Hugo solely upon Evan's return of the lantern."
+    },
+    {
+      "review_id": "9e5981aef47e5a1cbaf5c35685e295d72e2764a98486abd097cbb1b7f9282cd5",
+      "source": "Dara reported that Hugo might have lost the kettle.",
+      "candidate": "Hugo possibly misplaced the kettle, according to Dara's report."
+    },
+    {
+      "review_id": "f111d120feafee4f16c5c640a2d5a581afdc996bca8c76ad640be73de7c3fbd6",
+      "source": "All 2 crates except the blue one were inspected by Fern.",
+      "candidate": "Fern inspected every crate, excluding the blue one, out of the total of two."
+    }
+  ]
+}

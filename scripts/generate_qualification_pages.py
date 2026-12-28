@@ -86,8 +86,10 @@ def public_matrix(catalogue: Path, revision: str) -> dict[str, Any]:
         cells.append(
             {
                 "role": cell["role"],
-                "role_label": cell.get("role_label") or (
-                    "Free text synthesis (legacy scoped)" if cell["role"] == "free_text_synthesis"
+                "role_label": cell.get("role_label")
+                or (
+                    "Free text synthesis (legacy scoped)"
+                    if cell["role"] == "free_text_synthesis"
                     else label(cell["role"])
                 ),
                 "role_kind": "existing_model_role"
@@ -99,10 +101,23 @@ def public_matrix(catalogue: Path, revision: str) -> dict[str, Any]:
                 "target": cell["target"],
                 "status": cell["status"],
                 "eligible": cell.get("eligible", True),
-                **({k: cell[k] for k in (
-                    "suite", "mode", "unit", "scope", "formal_status", "planned_cases",
-                    "development_evidence", "production_qualified",
-                )} if cell.get("scope_kind") == "benchmark_scope" else {}),
+                **(
+                    {
+                        k: cell[k]
+                        for k in (
+                            "suite",
+                            "mode",
+                            "unit",
+                            "scope",
+                            "formal_status",
+                            "planned_cases",
+                            "development_evidence",
+                            "production_qualified",
+                        )
+                    }
+                    if cell.get("scope_kind") == "benchmark_scope"
+                    else {}
+                ),
                 "qualifications": qualifications,
                 "deployment_availability": "not_checked",
                 "live_admission": "separate_required",
@@ -120,13 +135,21 @@ def public_matrix(catalogue: Path, revision: str) -> dict[str, Any]:
         "cell_count": expanded["cell_count"],
         "covered_cells": expanded["cells_with_scoped_qualification"],
         "gaps": expanded["gaps"],
-        **{key: expanded[key] for key in (
-            "eligible_cell_count", "excluded_cell_count", "excluded_by_status",
-            "legacy_expanded_coverage", "advisory_cells", "new_scope_eligible_cells",
-            "new_scope_strict_qualified_cells", "new_scope_unqualified_cells",
-            "new_scope_without_advisory_cells",
-            "production_admission_checked",
-        )},
+        **{
+            key: expanded[key]
+            for key in (
+                "eligible_cell_count",
+                "excluded_cell_count",
+                "excluded_by_status",
+                "legacy_expanded_coverage",
+                "advisory_cells",
+                "new_scope_eligible_cells",
+                "new_scope_strict_qualified_cells",
+                "new_scope_unqualified_cells",
+                "new_scope_without_advisory_cells",
+                "production_admission_checked",
+            )
+        },
         "qualified_configurations": len(records),
         "existing_roles_coverage": {
             "covered": original["cells_with_scoped_qualification"],
@@ -186,41 +209,69 @@ def render_cell(cell: dict[str, Any], revision: str) -> str:
         entries = f'<p class="gap-text">{esc(scope_status.replace("_", " ").capitalize())}; excluded from eligible coverage.</p>'
     if cell["role_kind"] == "benchmark_scope":
         entries += f'<p class="gap-text">{esc(cell["scope"])}</p>'
-        entries += f'<p class="scope-meta"><code>{esc(cell["suite"])}</code> &middot; {esc(cell["mode"])}'
+        entries += (
+            f'<p class="scope-meta"><code>{esc(cell["suite"])}</code> &middot; {esc(cell["mode"])}'
+        )
         if cell["unit"] is not None:
-            entries += f' &middot; {esc(cell["unit"])}'
-        entries += '</p>'
+            entries += f" &middot; {esc(cell['unit'])}"
+        entries += "</p>"
         if eligible:
             entries += f'<p class="scope-meta">Formal evidence: {esc(cell["formal_status"].replace("_", " "))}</p>'
         counts = cell["planned_cases"]
-        public_counts = ", ".join(f"{k.replace('_', ' ')}: {v}" for k, v in counts.items()
-                                  if type(v) is int)
+        public_counts = ", ".join(
+            f"{k.replace('_', ' ')}: {v}" for k, v in counts.items() if type(v) is int
+        )
         if public_counts:
             entries += f'<p class="scope-meta">Planned: {esc(public_counts)}</p>'
         evidence = cell["development_evidence"]
         if evidence:
             path = evidence["source_path"]
-            detail = ", ".join(f"{k.replace('_', ' ')}: {evidence[k]}" for k in
-                               ("false_equivalent", "abstained", "needs_review", "invalid_evidence_answers")
-                               if k in evidence)
+            detail = ", ".join(
+                f"{k.replace('_', ' ')}: {evidence[k]}"
+                for k in (
+                    "false_equivalent",
+                    "abstained",
+                    "needs_review",
+                    "invalid_evidence_answers",
+                )
+                if k in evidence
+            )
             entries += (
                 f'<p class="scope-meta"><strong>Advisory {evidence["correct"]}/{evidence["scored"]}</strong>'
-                f' scored ({evidence["scored"]}/{evidence["planned"]} planned); {esc(evidence["model"])}.'
-                f' {esc(evidence["method"])}. {esc(detail)} '
+                f" scored ({evidence['scored']}/{evidence['planned']} planned); {esc(evidence['model'])}."
+                f" {esc(evidence['method'])}. {esc(detail)} "
                 f'<a href="https://github.com/Synsphere/Potbot/blob/{esc(revision)}/{esc(path)}">Evidence index</a></p>'
             )
     searchable = " ".join(
-        [cell["role"], cell["role_label"], cell["difficulty_label"], cell.get("scope", ""),
-         cell.get("suite", ""), (cell.get("development_evidence") or {}).get("model", "")]
+        [
+            cell["role"],
+            cell["role_label"],
+            cell["difficulty_label"],
+            cell.get("scope", ""),
+            cell.get("suite", ""),
+            (cell.get("development_evidence") or {}).get("model", ""),
+        ]
         + [" ".join((q["model"], q["specialization"], q["scope"])) for q in cell["qualifications"]]
     ).lower()
-    status = ("qualified" if qualified else
-              "excluded" if not eligible else
-              "advisory" if scope_status == "advisory_only" else "gap")
-    badge = (f'{len(cell["qualifications"])} qualified configuration'
-             f'{"s" if len(cell["qualifications"]) != 1 else ""}' if qualified else
-             {"excluded": scope_status.replace("_", " "), "advisory": "Advisory only",
-              "gap": "Unqualified"}[status])
+    status = (
+        "qualified"
+        if qualified
+        else "excluded"
+        if not eligible
+        else "advisory"
+        if scope_status == "advisory_only"
+        else "gap"
+    )
+    badge = (
+        f"{len(cell['qualifications'])} qualified configuration"
+        f"{'s' if len(cell['qualifications']) != 1 else ''}"
+        if qualified
+        else {
+            "excluded": scope_status.replace("_", " "),
+            "advisory": "Advisory only",
+            "gap": "Unqualified",
+        }[status]
+    )
     return f"""
       <td class="matrix-cell {status}" data-cell data-difficulty="{esc(cell["difficulty"])}"
           data-status="{status}" data-open="{str(eligible and not qualified).lower()}" data-search="{esc(searchable)}">
@@ -240,7 +291,8 @@ def render_html(payload: dict[str, Any]) -> str:
         kind = (
             "Existing model role"
             if role["role_kind"] == "existing_model_role"
-            else "Implemented benchmark scope" if role["role_kind"] == "benchmark_scope"
+            else "Implemented benchmark scope"
+            if role["role_kind"] == "benchmark_scope"
             else "Legacy audit speciality"
         )
         qualified = sum(bool(cell["qualifications"]) for cell in cells)

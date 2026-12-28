@@ -1,0 +1,254 @@
+[
+  {
+    "case_id": "standard-00-gen",
+    "packet": {
+      "identity": "20ce35586c8a7775a7f6c02b74af84db282e4eb6ef4e98847f909c93fd117c30",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil needs at least 6 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "standard-00-rec",
+    "packet": {
+      "identity": "33def860f964c04d3a1cedecb8cf7dc18b102827a4305acb0485abfa3a651c37",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil needs at least 6 batteries.\nA: Basil needs 6 or more batteries.\nB: Basil needs exactly 6 batteries.\nC: Basil needs at most 6 batteries.\nD: Basil needs at least 7 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "standard-01-gen",
+    "packet": {
+      "identity": "a96165ac7215be91cbd54af6b95e51a9440d22898a86aa7528b0b081af9a8cb0",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo cleaned the bicycle before Dara tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "standard-01-rec",
+    "packet": {
+      "identity": "3778c406f93959f40ae5af9436fa36eb49f89072c7a88ed2b107d6b0eb40776c",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the bicycle before Dara tested it.\nA: Dara tested the bicycle before Hugo cleaned it.\nB: Hugo cleaned and tested the bicycle.\nC: Hugo tested the bicycle after Dara cleaned it.\nD: Dara tested the bicycle after Hugo cleaned it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "standard-02-gen",
+    "packet": {
+      "identity": "32b63ef94549c5a7f640aa3801a47864226f496c86982b40b0f2602bf395d18c",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara may inspect the clock, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "standard-02-rec",
+    "packet": {
+      "identity": "d4c1804b971db789073a1c4642fa972a723d0dbda765a45c07095e9af70ecbf9",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara may inspect the clock, but is not required to.\nA: Dara must not inspect the clock.\nB: Evan may inspect the clock, but is not required to.\nC: Dara has permission, but no obligation, to inspect the clock.\nD: Dara must inspect the clock."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "standard-03-gen",
+    "packet": {
+      "identity": "082231065ae2f8192e495c5486ac9ee628af2e679db1b3ffccd0e8b3e0857fec",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil needs at least 2 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "standard-03-rec",
+    "packet": {
+      "identity": "397629c07bb2c4fb91f4c2bca3fd2969a4509c0af62f6abef5fcd7f3fd53d222",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil needs at least 2 batteries.\nA: Basil needs at least 3 batteries.\nB: Basil needs 2 or more batteries.\nC: Basil needs exactly 2 batteries.\nD: Basil needs at most 2 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "standard-04-gen",
+    "packet": {
+      "identity": "a587285c20ecf71fa18ee7b0549561bea9bbfff3853a03e575b5aa2789ad3bd0",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo cleaned the clock before Cora tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "standard-04-rec",
+    "packet": {
+      "identity": "ae454d165c518791cb391faf21037ac4c1b176a191a19c6d8f6c5ca3719e0a67",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the clock before Cora tested it.\nA: Cora tested the clock after Hugo cleaned it.\nB: Cora tested the clock before Hugo cleaned it.\nC: Hugo cleaned and tested the clock.\nD: Hugo tested the clock after Cora cleaned it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "standard-05-gen",
+    "packet": {
+      "identity": "46e34e3cd1dfd5891a00746745c56e4fe33fdde1760a3aaa7893e61bef29dd47",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo may inspect the bicycle, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "standard-05-rec",
+    "packet": {
+      "identity": "bcdbee6061ce3bc1a7ca11a5cf35526d5af11b1e7d55a3663783ef4f40ef809e",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the bicycle, but is not required to.\nA: Hugo must inspect the bicycle.\nB: Hugo must not inspect the bicycle.\nC: Ada may inspect the bicycle, but is not required to.\nD: Hugo has permission, but no obligation, to inspect the bicycle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  }
+]

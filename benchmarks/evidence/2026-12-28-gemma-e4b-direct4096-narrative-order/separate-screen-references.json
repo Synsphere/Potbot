@@ -1,0 +1,246 @@
+[
+  {
+    "answer_key": "order",
+    "case_id": "order-simple-0",
+    "category": "partial_order",
+    "edges": [
+      [
+        "B",
+        "A"
+      ],
+      [
+        "A",
+        "C"
+      ]
+    ],
+    "labels": [
+      "A",
+      "B",
+      "C"
+    ],
+    "mode": "ordering",
+    "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Ada dried the cup after washing it, then put it away.\nEvents:\nA: Ada dried the cup\nB: Ada washed the cup\nC: Ada put the cup away",
+    "source": "Ada dried the cup after washing it, then put it away."
+  },
+  {
+    "answer_key": "order",
+    "case_id": "order-simple-1",
+    "category": "partial_order",
+    "edges": [
+      [
+        "B",
+        "A"
+      ]
+    ],
+    "labels": [
+      "A",
+      "B",
+      "C"
+    ],
+    "mode": "ordering",
+    "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The bell rang before the gate opened. Nothing fixes the cat's nap relative to either.\nEvents:\nA: The gate opened\nB: The bell rang\nC: The cat slept",
+    "source": "The bell rang before the gate opened. Nothing fixes the cat's nap relative to either."
+  },
+  {
+    "answer_key": "order",
+    "case_id": "order-simple-2",
+    "category": "partial_order",
+    "edges": [
+      [
+        "C",
+        "B"
+      ],
+      [
+        "B",
+        "A"
+      ]
+    ],
+    "labels": [
+      "A",
+      "B",
+      "C"
+    ],
+    "mode": "ordering",
+    "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Cora read the letter before sealing it, and posted it after sealing it.\nEvents:\nA: Cora posted the letter\nB: Cora sealed the letter\nC: Cora read the letter",
+    "source": "Cora read the letter before sealing it, and posted it after sealing it."
+  },
+  {
+    "answer_key": "order",
+    "case_id": "order-standard-0",
+    "category": "partial_order",
+    "edges": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "D",
+        "B"
+      ]
+    ],
+    "labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "mode": "ordering",
+    "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The warning flashed after the engine started and before it stopped. The inspector arrived before the warning.\nEvents:\nA: The engine started\nB: The warning flashed\nC: The engine stopped\nD: The inspector arrived",
+    "source": "The warning flashed after the engine started and before it stopped. The inspector arrived before the warning."
+  },
+  {
+    "answer_key": "order",
+    "case_id": "order-standard-1",
+    "category": "partial_order",
+    "edges": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "mode": "ordering",
+    "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The dog barked before running. The door opened before the phone rang. No other relative times are known.\nEvents:\nA: The dog barked\nB: The dog ran\nC: The door opened\nD: The phone rang",
+    "source": "The dog barked before running. The door opened before the phone rang. No other relative times are known."
+  },
+  {
+    "answer_key": "order",
+    "case_id": "order-standard-2",
+    "category": "partial_order",
+    "edges": [
+      [
+        "B",
+        "A"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "C",
+        "D"
+      ]
+    ],
+    "labels": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "mode": "ordering",
+    "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The box was opened after delivery; inspection came next, and the report was sent after inspection.\nEvents:\nA: The box was opened\nB: The package arrived\nC: The item was inspected\nD: The report was sent",
+    "source": "The box was opened after delivery; inspection came next, and the report was sent after inspection."
+  },
+  {
+    "answer_key": "order",
+    "case_id": "order-complex-0",
+    "category": "partial_order",
+    "edges": [
+      [
+        "C",
+        "B"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "D",
+        "E"
+      ],
+      [
+        "C",
+        "A"
+      ]
+    ],
+    "labels": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "mode": "ordering",
+    "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The alarm preceded the panel check. The valve opened only after that check. The pump stopped after the valve opened. The log was updated after the alarm, with no further timing known.\nEvents:\nA: The log was updated\nB: The engineer checked the panel\nC: The alarm sounded\nD: The valve opened\nE: The pump stopped",
+    "source": "The alarm preceded the panel check. The valve opened only after that check. The pump stopped after the valve opened. The log was updated after the alarm, with no further timing known."
+  },
+  {
+    "answer_key": "order",
+    "case_id": "order-complex-1",
+    "category": "partial_order",
+    "edges": [
+      [
+        "C",
+        "D"
+      ],
+      [
+        "E",
+        "D"
+      ],
+      [
+        "A",
+        "D"
+      ],
+      [
+        "D",
+        "B"
+      ]
+    ],
+    "labels": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "mode": "ordering",
+    "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Packing and invoice printing were both completed before loading. The truck arrived before loading and departed afterwards. No order among packing, printing and arrival is specified.\nEvents:\nA: The truck arrived\nB: The truck departed\nC: The parcel was packed\nD: The parcel was loaded\nE: The invoice was printed",
+    "source": "Packing and invoice printing were both completed before loading. The truck arrived before loading and departed afterwards. No order among packing, printing and arrival is specified."
+  },
+  {
+    "answer_key": "order",
+    "case_id": "order-complex-2",
+    "category": "partial_order",
+    "edges": [
+      [
+        "B",
+        "E"
+      ],
+      [
+        "C",
+        "E"
+      ],
+      [
+        "E",
+        "D"
+      ],
+      [
+        "A",
+        "D"
+      ]
+    ],
+    "labels": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "mode": "ordering",
+    "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The gate opened after the key was found and after the snail saw the gate. The cart moved after the gate opened; the bell rang before the cart moved. No other constraints are stated.\nEvents:\nA: The bell rang\nB: The bat found a key\nC: The snail saw a gate\nD: The cart moved\nE: The gate opened",
+    "source": "The gate opened after the key was found and after the snail saw the gate. The cart moved after the gate opened; the bell rang before the cart moved. No other constraints are stated."
+  }
+]

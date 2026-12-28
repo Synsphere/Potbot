@@ -263,27 +263,38 @@ def coverage(rows: Sequence[dict[str, Any]], *, expanded: bool = False) -> dict[
         "cells_with_scoped_qualification": len(covered),
         "gaps": len(open_cells),
         "gaps_by_difficulty": {
-            level: sum(c["difficulty"] == level for c in open_cells)
-            for level in POLICY
+            level: sum(c["difficulty"] == level for c in open_cells) for level in POLICY
         },
-        **({
-            "eligible_cell_count": len(eligible),
-            "excluded_cell_count": len(cells) - len(eligible),
-            "excluded_by_status": {
-                status: sum(c["status"] == status for c in cells)
-                for status in ("not_applicable", "unreachable", "draft_not_tiered")
-            },
-            "legacy_expanded_coverage": {
-                "covered": sum(c["status"] == "scoped_offline_qualification" for c in legacy_cells),
-                "total": len(legacy_cells),
-            },
-            "advisory_cells": sum(c["status"] == "advisory_only" for c in eligible),
-            "new_scope_eligible_cells": sum(c.get("scope_kind") == "benchmark_scope" for c in eligible),
-            "new_scope_strict_qualified_cells": 0,
-            "new_scope_unqualified_cells": sum(c.get("scope_kind") == "benchmark_scope" for c in open_cells),
-            "new_scope_without_advisory_cells": sum(c["status"] == "unqualified" for c in eligible),
-            "production_admission_checked": False,
-        } if expanded else {}),
+        **(
+            {
+                "eligible_cell_count": len(eligible),
+                "excluded_cell_count": len(cells) - len(eligible),
+                "excluded_by_status": {
+                    status: sum(c["status"] == status for c in cells)
+                    for status in ("not_applicable", "unreachable", "draft_not_tiered")
+                },
+                "legacy_expanded_coverage": {
+                    "covered": sum(
+                        c["status"] == "scoped_offline_qualification" for c in legacy_cells
+                    ),
+                    "total": len(legacy_cells),
+                },
+                "advisory_cells": sum(c["status"] == "advisory_only" for c in eligible),
+                "new_scope_eligible_cells": sum(
+                    c.get("scope_kind") == "benchmark_scope" for c in eligible
+                ),
+                "new_scope_strict_qualified_cells": 0,
+                "new_scope_unqualified_cells": sum(
+                    c.get("scope_kind") == "benchmark_scope" for c in open_cells
+                ),
+                "new_scope_without_advisory_cells": sum(
+                    c["status"] == "unqualified" for c in eligible
+                ),
+                "production_admission_checked": False,
+            }
+            if expanded
+            else {}
+        ),
         "unmapped_qualifications": unmapped,
         "note": "Offline evidence of a scoped contract is not a broad role grant.",
     }

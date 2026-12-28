@@ -18,7 +18,9 @@ def test_paraphrase_controls(tier):
         for gen, rec in zip(group[::2], group[1::2], strict=True):
             assert gen.source == rec.source
             assert gen.mode == "generation" and rec.mode == "recognition"
-            assert {normalize(p) for p in gen.positives}.isdisjoint(normalize(p) for p in gen.negatives)
+            assert {normalize(p) for p in gen.positives}.isdisjoint(
+                normalize(p) for p in gen.negatives
+            )
             for p in gen.positives:
                 assert gen.outcome(json.dumps({"paraphrase": p})) == "correct"
                 assert p not in gen.prompt

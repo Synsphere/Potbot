@@ -1,0 +1,89 @@
+{
+  "advisory_only": true,
+  "blind_packet_sha256": "6afe83b8af641be806cfdfafd44d63cf6518bea1ad4594127d08968c66872db2",
+  "extended_untouched": 72,
+  "generation_authored_correct": 0,
+  "generation_needs_blind_review": 6,
+  "median_ms": 2727.0,
+  "owned_server_unloaded": true,
+  "port11457_closed": true,
+  "private_index_sealed": true,
+  "qualified": false,
+  "recognition_correct": 6,
+  "rows": [
+    {
+      "case_id": "standard-00-gen",
+      "elapsed_ms": 3844,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-00-rec",
+      "elapsed_ms": 2485,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-01-gen",
+      "elapsed_ms": 3500,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-01-rec",
+      "elapsed_ms": 2203,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-02-gen",
+      "elapsed_ms": 3656,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-02-rec",
+      "elapsed_ms": 2094,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-03-gen",
+      "elapsed_ms": 3094,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-03-rec",
+      "elapsed_ms": 2203,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-04-gen",
+      "elapsed_ms": 2969,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-04-rec",
+      "elapsed_ms": 2031,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-05-gen",
+      "elapsed_ms": 3875,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-05-rec",
+      "elapsed_ms": 2110,
+      "mode": "recognition",
+      "outcome": "correct"
+    }
+  ],
+  "terminal": 12,
+  "unmatched": 0
+}

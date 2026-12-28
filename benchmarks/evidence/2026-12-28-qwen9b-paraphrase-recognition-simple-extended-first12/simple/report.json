@@ -1,0 +1,192 @@
+{
+  "schema": "potbot-paraphrase-recognition-subset-advisory-v1",
+  "fixture_sha256": "483c03136e1d468d3a09121eb7c4198f36f3c76315b7fd599b1ada326d52d70d",
+  "identity": "5f68b92363dc89f5c94d093e6f382a9a9fc402ef503378a1e9a0649531affc76",
+  "suite_sha256": "03a993620ce89e68c2af8c7c72141c0e3751a13e49c26f465338c528cb38268e",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-qwen9b-partial-cuda16-paraphrase-recognition-simple",
+    "max_output_tokens": 256,
+    "model": "qwen3.5:9b-q4_K_M",
+    "provider": null,
+    "revision": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  },
+  "profile": "raw-v1",
+  "tier": "simple",
+  "split": "extended",
+  "scored": 12,
+  "horizon": 36,
+  "remaining": 24,
+  "held_cases": [],
+  "modes": {
+    "recognition": {
+      "planned": 36,
+      "scored": 12,
+      "outcomes": {
+        "correct": 12,
+        "meaning_changed": 0,
+        "copied": 0,
+        "invalid_format": 0,
+        "needs_review": 0
+      },
+      "known_correct_fraction_of_scored": 1.0,
+      "unreviewed_fraction_of_scored": 0.0,
+      "elapsed_ms_total": 34607
+    }
+  },
+  "grades": [
+    {
+      "case_id": "simple-06-rec",
+      "mode": "recognition",
+      "category": "lexical",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 4250,
+      "input_tokens": 108,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"C\"\n}"
+    },
+    {
+      "case_id": "simple-07-rec",
+      "mode": "recognition",
+      "category": "role_direction",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 3062,
+      "input_tokens": 115,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"B\"\n}"
+    },
+    {
+      "case_id": "simple-08-rec",
+      "mode": "recognition",
+      "category": "negation",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2828,
+      "input_tokens": 117,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"A\"\n}"
+    },
+    {
+      "case_id": "simple-09-rec",
+      "mode": "recognition",
+      "category": "lexical",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2765,
+      "input_tokens": 108,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"D\"\n}"
+    },
+    {
+      "case_id": "simple-10-rec",
+      "mode": "recognition",
+      "category": "role_direction",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2703,
+      "input_tokens": 115,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"C\"\n}"
+    },
+    {
+      "case_id": "simple-11-rec",
+      "mode": "recognition",
+      "category": "negation",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2703,
+      "input_tokens": 117,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"B\"\n}"
+    },
+    {
+      "case_id": "simple-12-rec",
+      "mode": "recognition",
+      "category": "lexical",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2672,
+      "input_tokens": 108,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"A\"\n}"
+    },
+    {
+      "case_id": "simple-13-rec",
+      "mode": "recognition",
+      "category": "role_direction",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2750,
+      "input_tokens": 120,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"D\"\n}"
+    },
+    {
+      "case_id": "simple-14-rec",
+      "mode": "recognition",
+      "category": "negation",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2703,
+      "input_tokens": 117,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"C\"\n}"
+    },
+    {
+      "case_id": "simple-15-rec",
+      "mode": "recognition",
+      "category": "lexical",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2703,
+      "input_tokens": 108,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"B\"\n}"
+    },
+    {
+      "case_id": "simple-16-rec",
+      "mode": "recognition",
+      "category": "role_direction",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2734,
+      "input_tokens": 115,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"A\"\n}"
+    },
+    {
+      "case_id": "simple-17-rec",
+      "mode": "recognition",
+      "category": "negation",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2734,
+      "input_tokens": 121,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"D\"\n}"
+    }
+  ],
+  "qualified": false,
+  "advisory_only": true,
+  "ollama_deployment": null,
+  "limitations": "Finite reference matches; novel paraphrases need independent review. Templated fixtures do not establish open-ended model quality."
+}

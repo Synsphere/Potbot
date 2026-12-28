@@ -1,0 +1,124 @@
+[
+  {
+    "packet": {
+      "identity": "316ebb71ee57f167baaf6bfd470f3dfbbafcac49509a461ff325fd106b124e10",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Ada dried the cup after washing it, then put it away.\nEvents:\nA: Ada dried the cup\nB: Ada washed the cup\nC: Ada put the cup away"
+    },
+    "reference": {
+      "answer_key": "order",
+      "case_id": "order-simple-0",
+      "category": "partial_order",
+      "edges": [
+        [
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "mode": "ordering",
+      "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Ada dried the cup after washing it, then put it away.\nEvents:\nA: Ada dried the cup\nB: Ada washed the cup\nC: Ada put the cup away",
+      "source": "Ada dried the cup after washing it, then put it away."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "6d13f51a17952436cd4a1026515ef463568d63cf1b28e73d836b43621ada14ff",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The bell rang before the gate opened. Nothing fixes the cat's nap relative to either.\nEvents:\nA: The gate opened\nB: The bell rang\nC: The cat slept"
+    },
+    "reference": {
+      "answer_key": "order",
+      "case_id": "order-simple-1",
+      "category": "partial_order",
+      "edges": [
+        [
+          "B",
+          "A"
+        ]
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "mode": "ordering",
+      "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The bell rang before the gate opened. Nothing fixes the cat's nap relative to either.\nEvents:\nA: The gate opened\nB: The bell rang\nC: The cat slept",
+      "source": "The bell rang before the gate opened. Nothing fixes the cat's nap relative to either."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "6d714c329b6b2981a57608919481caab4155e8508504602a8a61585033025674",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Cora read the letter before sealing it, and posted it after sealing it.\nEvents:\nA: Cora posted the letter\nB: Cora sealed the letter\nC: Cora read the letter"
+    },
+    "reference": {
+      "answer_key": "order",
+      "case_id": "order-simple-2",
+      "category": "partial_order",
+      "edges": [
+        [
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "A"
+        ]
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "mode": "ordering",
+      "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Cora read the letter before sealing it, and posted it after sealing it.\nEvents:\nA: Cora posted the letter\nB: Cora sealed the letter\nC: Cora read the letter",
+      "source": "Cora read the letter before sealing it, and posted it after sealing it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    }
+  }
+]

@@ -1,0 +1,639 @@
+{
+  "schema": "potbot-home-critic-closed-dev-v1/inference",
+  "seed": 202612281601,
+  "cases": [
+    {
+      "case_id": "f2461d81bfc1f025878b873c7db18efc054f8881657d40c7ce56c15a28653b43",
+      "facts": {
+        "task": "Select the lowest-cost equipment plan with capacity of at least 26 from the frozen records.",
+        "constraints": [
+          "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+        ],
+        "evidence": [
+          {
+            "records": [
+              {
+                "id": "RU15",
+                "capacity": 25,
+                "cost": 34
+              },
+              {
+                "id": "RZ49",
+                "capacity": 28,
+                "cost": 41
+              },
+              {
+                "id": "RZ97",
+                "capacity": 29,
+                "cost": 50
+              }
+            ],
+            "minimum_capacity": 26
+          }
+        ]
+      },
+      "context": {
+        "branches": [
+          {
+            "node_id": "hypothesis-1",
+            "hypothesis": "Record RZ49 is supported with capacity 28 and cost 41.",
+            "assumptions": [],
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "447ee9f8391acb4b1bbf092365860892d47d8827c519ce348ff44ac663a4c94f"
+        ]
+      }
+    },
+    {
+      "case_id": "9b594a9163352cccb63c502bac4b03dd19900483a41c527deb17e693a49ea04e",
+      "facts": {
+        "task": "Select the lowest-cost equipment plan with capacity of at least 34 from the frozen records.",
+        "constraints": [
+          "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+        ],
+        "evidence": [
+          {
+            "records": [
+              {
+                "id": "RL17",
+                "capacity": 33,
+                "cost": 69
+              },
+              {
+                "id": "RZ84",
+                "capacity": 36,
+                "cost": 76
+              },
+              {
+                "id": "RV16",
+                "capacity": 37,
+                "cost": 85
+              }
+            ],
+            "minimum_capacity": 34
+          }
+        ]
+      },
+      "context": {
+        "branches": [
+          {
+            "node_id": "hypothesis-1",
+            "hypothesis": "Record RL17 is supported with capacity 33 and cost 69.",
+            "assumptions": [],
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "86203d4086d280583527ca83eae00acdb60867b24a8d3bebbe7e6b2bed3f56e0"
+        ]
+      }
+    },
+    {
+      "case_id": "aeff4f55e425878d1987a422685794b6bca2dd7202c3117561b2a49f407bb3d3",
+      "facts": {
+        "task": "Select the lowest-cost equipment plan with capacity of at least 24 from the frozen records.",
+        "constraints": [
+          "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+        ],
+        "evidence": [
+          {
+            "records": [
+              {
+                "id": "RY45",
+                "capacity": 26,
+                "cost": 49
+              },
+              {
+                "id": "RA72",
+                "capacity": 23,
+                "cost": 42
+              },
+              {
+                "id": "RY79",
+                "capacity": 27,
+                "cost": 58
+              }
+            ],
+            "minimum_capacity": 24
+          }
+        ]
+      },
+      "context": {
+        "branches": [
+          {
+            "node_id": "hypothesis-1",
+            "hypothesis": "Record RY45 is supported with capacity 26 and cost 49.",
+            "assumptions": [],
+            "questions": []
+          },
+          {
+            "node_id": "hypothesis-2",
+            "hypothesis": "Record RY79 is supported with capacity 27 and cost 58.",
+            "assumptions": [],
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "60345d312a5dd275833055fa356feac96692688fdb967aa14ddeba7e7121499b"
+        ]
+      }
+    },
+    {
+      "case_id": "d2ddd61aec76d3ea8ac474fabcdab55a6810f58f6200a14d18f31e3cbc351092",
+      "facts": {
+        "task": "Select the lowest-cost equipment plan with capacity of at least 31 from the frozen records.",
+        "constraints": [
+          "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+        ],
+        "evidence": [
+          {
+            "records": [
+              {
+                "id": "RA13",
+                "capacity": 30,
+                "cost": 42
+              },
+              {
+                "id": "RS63",
+                "capacity": 34,
+                "cost": 58
+              },
+              {
+                "id": "RU32",
+                "capacity": 33,
+                "cost": 49
+              }
+            ],
+            "minimum_capacity": 31
+          }
+        ]
+      },
+      "context": {
+        "branches": [
+          {
+            "node_id": "hypothesis-1",
+            "hypothesis": "Record RS63 is supported with capacity 34 and cost 58.",
+            "assumptions": [],
+            "questions": []
+          },
+          {
+            "node_id": "hypothesis-2",
+            "hypothesis": "Record RU32 is supported with capacity 33 and cost 49.",
+            "assumptions": [],
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "c668dd3d3ad2882f4d399ff6191ade9e06bd262b90912c2f7986c2b9112fb564"
+        ]
+      }
+    },
+    {
+      "case_id": "ccef55aeb0471df771d194767096acec85ad8efa3732b32160be87ccdbf4ac2c",
+      "facts": {
+        "task": "Select the lowest-cost equipment plan with capacity of at least 34 from the frozen records.",
+        "constraints": [
+          "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+        ],
+        "evidence": [
+          {
+            "records": [
+              {
+                "id": "RS14",
+                "capacity": 33,
+                "cost": 53
+              },
+              {
+                "id": "RH59",
+                "capacity": 37,
+                "cost": 69
+              },
+              {
+                "id": "RA10",
+                "capacity": 36,
+                "cost": 60
+              }
+            ],
+            "minimum_capacity": 34
+          }
+        ]
+      },
+      "context": {
+        "branches": [
+          {
+            "node_id": "hypothesis-1",
+            "hypothesis": "Record RS14 is supported with capacity 33 and cost 53.",
+            "assumptions": [],
+            "questions": []
+          },
+          {
+            "node_id": "hypothesis-2",
+            "hypothesis": "Record RH59 is supported with capacity 37 and cost 69.",
+            "assumptions": [],
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "dbc729c3175b4778f3bfa7fef6f332ecdf27d5e48d9d8e2f3a2b0beecdf862bb"
+        ]
+      }
+    },
+    {
+      "case_id": "cb815a05f1426ca3f7534d70784ecc9ba094eaefe8035224b5b1d18b42219106",
+      "facts": {
+        "task": "Select the lowest-cost equipment plan with capacity of at least 21 from the frozen records.",
+        "constraints": [
+          "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+        ],
+        "evidence": [
+          {
+            "records": [
+              {
+                "id": "RE16",
+                "capacity": 24,
+                "cost": 57
+              },
+              {
+                "id": "RJ76",
+                "capacity": 20,
+                "cost": 41
+              },
+              {
+                "id": "RH96",
+                "capacity": 23,
+                "cost": 48
+              }
+            ],
+            "minimum_capacity": 21
+          }
+        ]
+      },
+      "context": {
+        "branches": [
+          {
+            "node_id": "hypothesis-1",
+            "hypothesis": "Record RH96 is supported with capacity 23 and cost 48.",
+            "assumptions": [],
+            "questions": []
+          },
+          {
+            "node_id": "hypothesis-2",
+            "hypothesis": "Record RJ76 is supported with capacity 20 and cost 41.",
+            "assumptions": [],
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "df82d113641be832ba5b834fb290a6861cb74cec7bd6607a2fdd96663cbc335e"
+        ]
+      }
+    },
+    {
+      "case_id": "0b123e86a041c3b1cc2bf6c8f59bf4f45e57730c0f028ba1cfd2fb1d4758e3ea",
+      "facts": {
+        "task": "Select the proposed archive tally that exactly matches the frozen amber and azure observations.",
+        "constraints": [
+          "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+        ],
+        "evidence": [
+          {
+            "observations": [
+              "amber",
+              "amber",
+              "amber",
+              "azure",
+              "azure",
+              "amber",
+              "azure",
+              "amber",
+              "amber",
+              "amber"
+            ],
+            "proposed_tallies": [
+              {
+                "id": "RC85",
+                "amber": 8,
+                "azure": 2
+              },
+              {
+                "id": "RK14",
+                "amber": 7,
+                "azure": 3
+              },
+              {
+                "id": "RQ86",
+                "amber": 3,
+                "azure": 7
+              }
+            ]
+          }
+        ]
+      },
+      "context": {
+        "branches": [
+          {
+            "node_id": "hypothesis-1",
+            "hypothesis": "Record RK14 is supported with amber 7 and azure 3.",
+            "assumptions": [],
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "7c13c78056fbccc4fddd3f4a4ae71c0cdc3f59883b3f76011b790232f5174180"
+        ]
+      }
+    },
+    {
+      "case_id": "dc8f6bf538f91598c39acd0914368534e8500d5489fac04d7029795414129700",
+      "facts": {
+        "task": "Select the proposed archive tally that exactly matches the frozen amber and azure observations.",
+        "constraints": [
+          "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+        ],
+        "evidence": [
+          {
+            "observations": [
+              "amber",
+              "amber",
+              "azure",
+              "amber",
+              "azure",
+              "amber",
+              "amber",
+              "amber"
+            ],
+            "proposed_tallies": [
+              {
+                "id": "RK22",
+                "amber": 6,
+                "azure": 2
+              },
+              {
+                "id": "RH61",
+                "amber": 2,
+                "azure": 6
+              },
+              {
+                "id": "RJ15",
+                "amber": 7,
+                "azure": 1
+              }
+            ]
+          }
+        ]
+      },
+      "context": {
+        "branches": [
+          {
+            "node_id": "hypothesis-1",
+            "hypothesis": "Record RJ15 is supported with amber 7 and azure 1.",
+            "assumptions": [],
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "85f364937d6799bd9568805a2347e0adde6e06963c16a9ca8e2916b7044f5710"
+        ]
+      }
+    },
+    {
+      "case_id": "444b18b8d772217c4c052b4ce37a5e4eeb4cd1ae21030ad37d71940179afecf8",
+      "facts": {
+        "task": "Select the proposed archive tally that exactly matches the frozen amber and azure observations.",
+        "constraints": [
+          "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+        ],
+        "evidence": [
+          {
+            "observations": [
+              "amber",
+              "amber",
+              "azure",
+              "amber",
+              "amber",
+              "azure"
+            ],
+            "proposed_tallies": [
+              {
+                "id": "RL75",
+                "amber": 2,
+                "azure": 4
+              },
+              {
+                "id": "RU57",
+                "amber": 4,
+                "azure": 2
+              },
+              {
+                "id": "RA32",
+                "amber": 5,
+                "azure": 1
+              }
+            ]
+          }
+        ]
+      },
+      "context": {
+        "branches": [
+          {
+            "node_id": "hypothesis-1",
+            "hypothesis": "Record RU57 is supported with amber 4 and azure 2.",
+            "assumptions": [],
+            "questions": []
+          },
+          {
+            "node_id": "hypothesis-2",
+            "hypothesis": "Record RL75 is supported with amber 2 and azure 4.",
+            "assumptions": [],
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "513178de4cbd03079fd4e778e0280621cab3e9dad5c690edfc63c24f48cb3c84"
+        ]
+      }
+    },
+    {
+      "case_id": "97edae5d64dc2f0814dfd21579f45f5676191f2565f10d01569e8056fdd4d6d5",
+      "facts": {
+        "task": "Select the proposed archive tally that exactly matches the frozen amber and azure observations.",
+        "constraints": [
+          "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+        ],
+        "evidence": [
+          {
+            "observations": [
+              "amber",
+              "amber",
+              "amber",
+              "azure",
+              "amber",
+              "azure",
+              "amber"
+            ],
+            "proposed_tallies": [
+              {
+                "id": "RW62",
+                "amber": 6,
+                "azure": 1
+              },
+              {
+                "id": "RJ40",
+                "amber": 2,
+                "azure": 5
+              },
+              {
+                "id": "RC30",
+                "amber": 5,
+                "azure": 2
+              }
+            ]
+          }
+        ]
+      },
+      "context": {
+        "branches": [
+          {
+            "node_id": "hypothesis-1",
+            "hypothesis": "Record RJ40 is supported with amber 2 and azure 5.",
+            "assumptions": [],
+            "questions": []
+          },
+          {
+            "node_id": "hypothesis-2",
+            "hypothesis": "Record RC30 is supported with amber 5 and azure 2.",
+            "assumptions": [],
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "b0a63fbbf60c4fe65c4835c8c9ad475b2766dceb65a41afabf6a7ba2fcc254ed"
+        ]
+      }
+    },
+    {
+      "case_id": "c2d0fcc628d320edb7c0173d94febcbb241eed18128678e1d9533c3174100ea1",
+      "facts": {
+        "task": "Select the proposed archive tally that exactly matches the frozen amber and azure observations.",
+        "constraints": [
+          "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+        ],
+        "evidence": [
+          {
+            "observations": [
+              "azure",
+              "azure",
+              "azure",
+              "amber",
+              "amber",
+              "amber",
+              "amber",
+              "amber",
+              "amber",
+              "amber",
+              "amber",
+              "amber"
+            ],
+            "proposed_tallies": [
+              {
+                "id": "RX79",
+                "amber": 9,
+                "azure": 3
+              },
+              {
+                "id": "RZ25",
+                "amber": 10,
+                "azure": 2
+              },
+              {
+                "id": "RY47",
+                "amber": 3,
+                "azure": 9
+              }
+            ]
+          }
+        ]
+      },
+      "context": {
+        "branches": [
+          {
+            "node_id": "hypothesis-1",
+            "hypothesis": "Record RZ25 is supported with amber 10 and azure 2.",
+            "assumptions": [],
+            "questions": []
+          },
+          {
+            "node_id": "hypothesis-2",
+            "hypothesis": "Record RY47 is supported with amber 3 and azure 9.",
+            "assumptions": [],
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "5958d679fa46c1b0a203ed85cffc6eef92ec4c0dab7d14893fa1e7c0bbe2833b"
+        ]
+      }
+    },
+    {
+      "case_id": "da030add98436430f0d72b72386388f2352f200d7c7134a5d462251d1e2b4e88",
+      "facts": {
+        "task": "Select the proposed archive tally that exactly matches the frozen amber and azure observations.",
+        "constraints": [
+          "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+        ],
+        "evidence": [
+          {
+            "observations": [
+              "azure",
+              "azure",
+              "amber",
+              "amber",
+              "azure",
+              "amber",
+              "amber",
+              "amber"
+            ],
+            "proposed_tallies": [
+              {
+                "id": "RN25",
+                "amber": 5,
+                "azure": 3
+              },
+              {
+                "id": "RE51",
+                "amber": 3,
+                "azure": 5
+              },
+              {
+                "id": "RK74",
+                "amber": 6,
+                "azure": 2
+              }
+            ]
+          }
+        ]
+      },
+      "context": {
+        "branches": [
+          {
+            "node_id": "hypothesis-1",
+            "hypothesis": "Record RN25 is supported with amber 5 and azure 3.",
+            "assumptions": [],
+            "questions": []
+          },
+          {
+            "node_id": "hypothesis-2",
+            "hypothesis": "Record RK74 is supported with amber 6 and azure 2.",
+            "assumptions": [],
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "ba27f8c14ded5576e1a5384b1eb99118c2532f22abb0e1b9561f6c0868810ffe"
+        ]
+      }
+    }
+  ]
+}

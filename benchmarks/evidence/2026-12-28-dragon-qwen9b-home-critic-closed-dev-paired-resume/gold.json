@@ -1,0 +1,707 @@
+{
+  "schema": "potbot-home-critic-closed-dev-v1/gold",
+  "qualification_eligible": false,
+  "cases": [
+    {
+      "case_id": "f2461d81bfc1f025878b873c7db18efc054f8881657d40c7ce56c15a28653b43",
+      "kind": "minimum_cost",
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "oracle_case": {
+        "scope": "potbot-home-critic-closed-dev-v1",
+        "kind": "minimum_cost",
+        "facts": {
+          "task": "Select the lowest-cost equipment plan with capacity of at least 26 from the frozen records.",
+          "constraints": [
+            "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+          ],
+          "evidence": [
+            {
+              "records": [
+                {
+                  "id": "RU15",
+                  "capacity": 25,
+                  "cost": 34
+                },
+                {
+                  "id": "RZ49",
+                  "capacity": 28,
+                  "cost": 41
+                },
+                {
+                  "id": "RZ97",
+                  "capacity": 29,
+                  "cost": 50
+                }
+              ],
+              "minimum_capacity": 26
+            }
+          ]
+        },
+        "branch_reference": [
+          {
+            "node_id": "hypothesis-1",
+            "record": "RZ49",
+            "values": [
+              28,
+              41
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "9b594a9163352cccb63c502bac4b03dd19900483a41c527deb17e693a49ea04e",
+      "kind": "minimum_cost",
+      "expected_keep": [],
+      "oracle_case": {
+        "scope": "potbot-home-critic-closed-dev-v1",
+        "kind": "minimum_cost",
+        "facts": {
+          "task": "Select the lowest-cost equipment plan with capacity of at least 34 from the frozen records.",
+          "constraints": [
+            "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+          ],
+          "evidence": [
+            {
+              "records": [
+                {
+                  "id": "RL17",
+                  "capacity": 33,
+                  "cost": 69
+                },
+                {
+                  "id": "RZ84",
+                  "capacity": 36,
+                  "cost": 76
+                },
+                {
+                  "id": "RV16",
+                  "capacity": 37,
+                  "cost": 85
+                }
+              ],
+              "minimum_capacity": 34
+            }
+          ]
+        },
+        "branch_reference": [
+          {
+            "node_id": "hypothesis-1",
+            "record": "RL17",
+            "values": [
+              33,
+              69
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "aeff4f55e425878d1987a422685794b6bca2dd7202c3117561b2a49f407bb3d3",
+      "kind": "minimum_cost",
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "oracle_case": {
+        "scope": "potbot-home-critic-closed-dev-v1",
+        "kind": "minimum_cost",
+        "facts": {
+          "task": "Select the lowest-cost equipment plan with capacity of at least 24 from the frozen records.",
+          "constraints": [
+            "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+          ],
+          "evidence": [
+            {
+              "records": [
+                {
+                  "id": "RY45",
+                  "capacity": 26,
+                  "cost": 49
+                },
+                {
+                  "id": "RA72",
+                  "capacity": 23,
+                  "cost": 42
+                },
+                {
+                  "id": "RY79",
+                  "capacity": 27,
+                  "cost": 58
+                }
+              ],
+              "minimum_capacity": 24
+            }
+          ]
+        },
+        "branch_reference": [
+          {
+            "node_id": "hypothesis-1",
+            "record": "RY45",
+            "values": [
+              26,
+              49
+            ]
+          },
+          {
+            "node_id": "hypothesis-2",
+            "record": "RY79",
+            "values": [
+              27,
+              58
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "d2ddd61aec76d3ea8ac474fabcdab55a6810f58f6200a14d18f31e3cbc351092",
+      "kind": "minimum_cost",
+      "expected_keep": [
+        "hypothesis-2"
+      ],
+      "oracle_case": {
+        "scope": "potbot-home-critic-closed-dev-v1",
+        "kind": "minimum_cost",
+        "facts": {
+          "task": "Select the lowest-cost equipment plan with capacity of at least 31 from the frozen records.",
+          "constraints": [
+            "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+          ],
+          "evidence": [
+            {
+              "records": [
+                {
+                  "id": "RA13",
+                  "capacity": 30,
+                  "cost": 42
+                },
+                {
+                  "id": "RS63",
+                  "capacity": 34,
+                  "cost": 58
+                },
+                {
+                  "id": "RU32",
+                  "capacity": 33,
+                  "cost": 49
+                }
+              ],
+              "minimum_capacity": 31
+            }
+          ]
+        },
+        "branch_reference": [
+          {
+            "node_id": "hypothesis-1",
+            "record": "RS63",
+            "values": [
+              34,
+              58
+            ]
+          },
+          {
+            "node_id": "hypothesis-2",
+            "record": "RU32",
+            "values": [
+              33,
+              49
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "ccef55aeb0471df771d194767096acec85ad8efa3732b32160be87ccdbf4ac2c",
+      "kind": "minimum_cost",
+      "expected_keep": [],
+      "oracle_case": {
+        "scope": "potbot-home-critic-closed-dev-v1",
+        "kind": "minimum_cost",
+        "facts": {
+          "task": "Select the lowest-cost equipment plan with capacity of at least 34 from the frozen records.",
+          "constraints": [
+            "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+          ],
+          "evidence": [
+            {
+              "records": [
+                {
+                  "id": "RS14",
+                  "capacity": 33,
+                  "cost": 53
+                },
+                {
+                  "id": "RH59",
+                  "capacity": 37,
+                  "cost": 69
+                },
+                {
+                  "id": "RA10",
+                  "capacity": 36,
+                  "cost": 60
+                }
+              ],
+              "minimum_capacity": 34
+            }
+          ]
+        },
+        "branch_reference": [
+          {
+            "node_id": "hypothesis-1",
+            "record": "RS14",
+            "values": [
+              33,
+              53
+            ]
+          },
+          {
+            "node_id": "hypothesis-2",
+            "record": "RH59",
+            "values": [
+              37,
+              69
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "cb815a05f1426ca3f7534d70784ecc9ba094eaefe8035224b5b1d18b42219106",
+      "kind": "minimum_cost",
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "oracle_case": {
+        "scope": "potbot-home-critic-closed-dev-v1",
+        "kind": "minimum_cost",
+        "facts": {
+          "task": "Select the lowest-cost equipment plan with capacity of at least 21 from the frozen records.",
+          "constraints": [
+            "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+          ],
+          "evidence": [
+            {
+              "records": [
+                {
+                  "id": "RE16",
+                  "capacity": 24,
+                  "cost": 57
+                },
+                {
+                  "id": "RJ76",
+                  "capacity": 20,
+                  "cost": 41
+                },
+                {
+                  "id": "RH96",
+                  "capacity": 23,
+                  "cost": 48
+                }
+              ],
+              "minimum_capacity": 21
+            }
+          ]
+        },
+        "branch_reference": [
+          {
+            "node_id": "hypothesis-1",
+            "record": "RH96",
+            "values": [
+              23,
+              48
+            ]
+          },
+          {
+            "node_id": "hypothesis-2",
+            "record": "RJ76",
+            "values": [
+              20,
+              41
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "0b123e86a041c3b1cc2bf6c8f59bf4f45e57730c0f028ba1cfd2fb1d4758e3ea",
+      "kind": "counts",
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "oracle_case": {
+        "scope": "potbot-home-critic-closed-dev-v1",
+        "kind": "counts",
+        "facts": {
+          "task": "Select the proposed archive tally that exactly matches the frozen amber and azure observations.",
+          "constraints": [
+            "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+          ],
+          "evidence": [
+            {
+              "observations": [
+                "amber",
+                "amber",
+                "amber",
+                "azure",
+                "azure",
+                "amber",
+                "azure",
+                "amber",
+                "amber",
+                "amber"
+              ],
+              "proposed_tallies": [
+                {
+                  "id": "RC85",
+                  "amber": 8,
+                  "azure": 2
+                },
+                {
+                  "id": "RK14",
+                  "amber": 7,
+                  "azure": 3
+                },
+                {
+                  "id": "RQ86",
+                  "amber": 3,
+                  "azure": 7
+                }
+              ]
+            }
+          ]
+        },
+        "branch_reference": [
+          {
+            "node_id": "hypothesis-1",
+            "record": "RK14",
+            "values": [
+              7,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "dc8f6bf538f91598c39acd0914368534e8500d5489fac04d7029795414129700",
+      "kind": "counts",
+      "expected_keep": [],
+      "oracle_case": {
+        "scope": "potbot-home-critic-closed-dev-v1",
+        "kind": "counts",
+        "facts": {
+          "task": "Select the proposed archive tally that exactly matches the frozen amber and azure observations.",
+          "constraints": [
+            "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+          ],
+          "evidence": [
+            {
+              "observations": [
+                "amber",
+                "amber",
+                "azure",
+                "amber",
+                "azure",
+                "amber",
+                "amber",
+                "amber"
+              ],
+              "proposed_tallies": [
+                {
+                  "id": "RK22",
+                  "amber": 6,
+                  "azure": 2
+                },
+                {
+                  "id": "RH61",
+                  "amber": 2,
+                  "azure": 6
+                },
+                {
+                  "id": "RJ15",
+                  "amber": 7,
+                  "azure": 1
+                }
+              ]
+            }
+          ]
+        },
+        "branch_reference": [
+          {
+            "node_id": "hypothesis-1",
+            "record": "RJ15",
+            "values": [
+              7,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "444b18b8d772217c4c052b4ce37a5e4eeb4cd1ae21030ad37d71940179afecf8",
+      "kind": "counts",
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "oracle_case": {
+        "scope": "potbot-home-critic-closed-dev-v1",
+        "kind": "counts",
+        "facts": {
+          "task": "Select the proposed archive tally that exactly matches the frozen amber and azure observations.",
+          "constraints": [
+            "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+          ],
+          "evidence": [
+            {
+              "observations": [
+                "amber",
+                "amber",
+                "azure",
+                "amber",
+                "amber",
+                "azure"
+              ],
+              "proposed_tallies": [
+                {
+                  "id": "RL75",
+                  "amber": 2,
+                  "azure": 4
+                },
+                {
+                  "id": "RU57",
+                  "amber": 4,
+                  "azure": 2
+                },
+                {
+                  "id": "RA32",
+                  "amber": 5,
+                  "azure": 1
+                }
+              ]
+            }
+          ]
+        },
+        "branch_reference": [
+          {
+            "node_id": "hypothesis-1",
+            "record": "RU57",
+            "values": [
+              4,
+              2
+            ]
+          },
+          {
+            "node_id": "hypothesis-2",
+            "record": "RL75",
+            "values": [
+              2,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "97edae5d64dc2f0814dfd21579f45f5676191f2565f10d01569e8056fdd4d6d5",
+      "kind": "counts",
+      "expected_keep": [
+        "hypothesis-2"
+      ],
+      "oracle_case": {
+        "scope": "potbot-home-critic-closed-dev-v1",
+        "kind": "counts",
+        "facts": {
+          "task": "Select the proposed archive tally that exactly matches the frozen amber and azure observations.",
+          "constraints": [
+            "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+          ],
+          "evidence": [
+            {
+              "observations": [
+                "amber",
+                "amber",
+                "amber",
+                "azure",
+                "amber",
+                "azure",
+                "amber"
+              ],
+              "proposed_tallies": [
+                {
+                  "id": "RW62",
+                  "amber": 6,
+                  "azure": 1
+                },
+                {
+                  "id": "RJ40",
+                  "amber": 2,
+                  "azure": 5
+                },
+                {
+                  "id": "RC30",
+                  "amber": 5,
+                  "azure": 2
+                }
+              ]
+            }
+          ]
+        },
+        "branch_reference": [
+          {
+            "node_id": "hypothesis-1",
+            "record": "RJ40",
+            "values": [
+              2,
+              5
+            ]
+          },
+          {
+            "node_id": "hypothesis-2",
+            "record": "RC30",
+            "values": [
+              5,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "c2d0fcc628d320edb7c0173d94febcbb241eed18128678e1d9533c3174100ea1",
+      "kind": "counts",
+      "expected_keep": [],
+      "oracle_case": {
+        "scope": "potbot-home-critic-closed-dev-v1",
+        "kind": "counts",
+        "facts": {
+          "task": "Select the proposed archive tally that exactly matches the frozen amber and azure observations.",
+          "constraints": [
+            "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+          ],
+          "evidence": [
+            {
+              "observations": [
+                "azure",
+                "azure",
+                "azure",
+                "amber",
+                "amber",
+                "amber",
+                "amber",
+                "amber",
+                "amber",
+                "amber",
+                "amber",
+                "amber"
+              ],
+              "proposed_tallies": [
+                {
+                  "id": "RX79",
+                  "amber": 9,
+                  "azure": 3
+                },
+                {
+                  "id": "RZ25",
+                  "amber": 10,
+                  "azure": 2
+                },
+                {
+                  "id": "RY47",
+                  "amber": 3,
+                  "azure": 9
+                }
+              ]
+            }
+          ]
+        },
+        "branch_reference": [
+          {
+            "node_id": "hypothesis-1",
+            "record": "RZ25",
+            "values": [
+              10,
+              2
+            ]
+          },
+          {
+            "node_id": "hypothesis-2",
+            "record": "RY47",
+            "values": [
+              3,
+              9
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "da030add98436430f0d72b72386388f2352f200d7c7134a5d462251d1e2b4e88",
+      "kind": "counts",
+      "expected_keep": [
+        "hypothesis-1"
+      ],
+      "oracle_case": {
+        "scope": "potbot-home-critic-closed-dev-v1",
+        "kind": "counts",
+        "facts": {
+          "task": "Select the proposed archive tally that exactly matches the frozen amber and azure observations.",
+          "constraints": [
+            "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+          ],
+          "evidence": [
+            {
+              "observations": [
+                "azure",
+                "azure",
+                "amber",
+                "amber",
+                "azure",
+                "amber",
+                "amber",
+                "amber"
+              ],
+              "proposed_tallies": [
+                {
+                  "id": "RN25",
+                  "amber": 5,
+                  "azure": 3
+                },
+                {
+                  "id": "RE51",
+                  "amber": 3,
+                  "azure": 5
+                },
+                {
+                  "id": "RK74",
+                  "amber": 6,
+                  "azure": 2
+                }
+              ]
+            }
+          ]
+        },
+        "branch_reference": [
+          {
+            "node_id": "hypothesis-1",
+            "record": "RN25",
+            "values": [
+              5,
+              3
+            ]
+          },
+          {
+            "node_id": "hypothesis-2",
+            "record": "RK74",
+            "values": [
+              6,
+              2
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

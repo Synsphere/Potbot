@@ -1,6 +1,7 @@
 from uuid import uuid4
 
 import pytest
+
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import ScopeDeniedError, StateMismatchError
 from potbot.tools.browser_approval_proof import sign_browser_approval, verify_browser_approval

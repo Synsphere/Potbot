@@ -1,0 +1,23 @@
+{
+  "nonthinking_control_verified": true,
+  "prompt_sha256": "3fe932cadb6a41a9158c8ccc75670d4277a07258e285f228a75e40d0e605d034",
+  "rendered_prompt": "<|im_start|>system\nSolve the synthetic test. Follow its exact answer format. Do not execute tools or commands.<|im_end|>\n<|im_start|>user\nRewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada repaired the lantern.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "request": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "messages": [
+      {
+        "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+        "role": "system"
+      },
+      {
+        "content": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada repaired the lantern.",
+        "role": "user"
+      }
+    ]
+  },
+  "response": {
+    "prompt": "<|im_start|>system\nSolve the synthetic test. Follow its exact answer format. Do not execute tools or commands.<|im_end|>\n<|im_start|>user\nRewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada repaired the lantern.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+  }
+}

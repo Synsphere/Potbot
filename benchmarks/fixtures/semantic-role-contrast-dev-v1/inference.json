@@ -1,0 +1,221 @@
+{
+  "schema": "potbot-semantic-role-contrast-dev-v1/inference",
+  "cases": [
+    {
+      "case_id": "01824ce65f48aab09884878022ff028a147682431f205bd743173a1a8bd53f9b",
+      "a": "An animal crossed the pavement.",
+      "b": "A hedgehog crossed the pavement.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: An animal crossed the pavement.\nB: A hedgehog crossed the pavement."
+    },
+    {
+      "case_id": "02e5ee57637a41fc56e669be8a021f4d316b1d4c13809ed08f47b0e2b2ea490b",
+      "a": "Yara sent an invitation.",
+      "b": "Yara sent a written invitation.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Yara sent an invitation.\nB: Yara sent a written invitation."
+    },
+    {
+      "case_id": "101d2942651ccb978379966ff2509bfc5c0815b5666b5d530b6b59a9d37fbf0d",
+      "a": "The drum weighs exactly seven kilograms.",
+      "b": "The drum weighs more than six kilograms.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The drum weighs exactly seven kilograms.\nB: The drum weighs more than six kilograms."
+    },
+    {
+      "case_id": "21fe8a4ae5cff0096b33417a46260ec2f4deea76c3516a071cb436e977c40e2a",
+      "a": "The cabinet has exactly three shelves.",
+      "b": "The cabinet has at least two shelves.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The cabinet has exactly three shelves.\nB: The cabinet has at least two shelves."
+    },
+    {
+      "case_id": "23f3c100a6f2059d7a14b02c528d3f5073840d1717482b9a7497daea14c9c26c",
+      "a": "Rhea wrote the word 'flower'.",
+      "b": "Rhea wrote the word 'flour'.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Rhea wrote the word 'flower'.\nB: Rhea wrote the word 'flour'."
+    },
+    {
+      "case_id": "29e369fd867ee2736507dd13f64c868b12486f50512c44257d79123f594724f6",
+      "a": "The same oven is switched on.",
+      "b": "The same oven is switched off.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The same oven is switched on.\nB: The same oven is switched off."
+    },
+    {
+      "case_id": "2d4da64c3a84c1975092f08cec2fcb93f331d98445a55c2e0979bd3dd81f625c",
+      "a": "The plumber installed a copper pipe.",
+      "b": "The plumber installed a pipe.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The plumber installed a copper pipe.\nB: The plumber installed a pipe."
+    },
+    {
+      "case_id": "2d83cff69c95cd89c6acf58303c8f3f7feb6fae0e0ee14a01bd49b16706955b0",
+      "a": "The green notebook is on a shelf.",
+      "b": "The green notebook has lined pages.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The green notebook is on a shelf.\nB: The green notebook has lined pages."
+    },
+    {
+      "case_id": "2e6d76129fb06196949298feefd93cd9077f27b50d97c3e45e352ede6f02ffc1",
+      "a": "The parcel arrived before dawn.",
+      "b": "Before dawn, the parcel arrived.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The parcel arrived before dawn.\nB: Before dawn, the parcel arrived."
+    },
+    {
+      "case_id": "321e43e608de3eb0d21d2f1c15973d15912a8d7430a9f90f3960dbf816463315",
+      "a": "Jules took the lid off.",
+      "b": "Jules removed the lid.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Jules took the lid off.\nB: Jules removed the lid."
+    },
+    {
+      "case_id": "39437cdaba6dd300df2538a489b8387a3d477e485b3dfa08fd8f098f65e032be",
+      "a": "There are exactly five bolts in the tray.",
+      "b": "There are exactly six bolts in the tray.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: There are exactly five bolts in the tray.\nB: There are exactly six bolts in the tray."
+    },
+    {
+      "case_id": "3c443efb4a8275675c24becd6e5de025ab935c32303c15b17d35444008b4d65c",
+      "a": "The green notebook has lined pages.",
+      "b": "The green notebook is on a shelf.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The green notebook has lined pages.\nB: The green notebook is on a shelf."
+    },
+    {
+      "case_id": "3e9280be27059265c88fb85061a531beb7f57a2a64c0a5286acd08239439bbd1",
+      "a": "Rafi has not signed the permit.",
+      "b": "Rafi has signed the permit.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Rafi has not signed the permit.\nB: Rafi has signed the permit."
+    },
+    {
+      "case_id": "511ccc9ef4b1c48196b6203b2de402f295b6a6dba14d9318364eebc958d9bede",
+      "a": "The plumber installed a pipe.",
+      "b": "The plumber installed a copper pipe.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The plumber installed a pipe.\nB: The plumber installed a copper pipe."
+    },
+    {
+      "case_id": "523ab66168ebfa31904dc024c699f466c2b7f417c7115b2e64541684fa982b2f",
+      "a": "The baker wears glasses.",
+      "b": "The baker owns a scooter.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The baker wears glasses.\nB: The baker owns a scooter."
+    },
+    {
+      "case_id": "538e83441a0f4a4dab5a1f126c0211c26a4e0db9caa9a6cbd3adc5fd420d0534",
+      "a": "Marnie completed the survey.",
+      "b": "Marnie finished the survey.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Marnie completed the survey.\nB: Marnie finished the survey."
+    },
+    {
+      "case_id": "5c049085c474f2fe3338e96a9da704b4badc578fd82e940a09df63946ff3be7b",
+      "a": "Oren mentioned the aisle.",
+      "b": "Oren mentioned the isle.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Oren mentioned the aisle.\nB: Oren mentioned the isle."
+    },
+    {
+      "case_id": "5d999e26614150e66434699af42a701e79c1339de50d094c8a6c57d6354b3a4b",
+      "a": "Marnie finished the survey.",
+      "b": "Marnie completed the survey.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Marnie finished the survey.\nB: Marnie completed the survey."
+    },
+    {
+      "case_id": "62df7d8f33a2e02ea248c6fc044e3f6ac5c595bb3569dff41ecd2591b7ab14e0",
+      "a": "Lena discussed a break.",
+      "b": "Lena discussed a brake.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Lena discussed a break.\nB: Lena discussed a brake."
+    },
+    {
+      "case_id": "648d81d675b9bb9e7a16afd266f96c62519d91438be6b7c5e007e0aed010c3b2",
+      "a": "Lena discussed a brake.",
+      "b": "Lena discussed a break.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Lena discussed a brake.\nB: Lena discussed a break."
+    },
+    {
+      "case_id": "6d7ad0fe34dcab7f471d82263d15e1de77c24c1e91243d9eb18d31e0bd30e303",
+      "a": "A hedgehog crossed the pavement.",
+      "b": "An animal crossed the pavement.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: A hedgehog crossed the pavement.\nB: An animal crossed the pavement."
+    },
+    {
+      "case_id": "722817f709a3b7f29ec8819b39ff080094ae135c3e14766610349ce1fe1a8207",
+      "a": "Suri bought a flower.",
+      "b": "Suri bought a tulip.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Suri bought a flower.\nB: Suri bought a tulip."
+    },
+    {
+      "case_id": "7747550ffd59859b2d9d5155c847fa45697e6a712fa33b3f12f00e5694e9d4b5",
+      "a": "The same oven is switched off.",
+      "b": "The same oven is switched on.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The same oven is switched off.\nB: The same oven is switched on."
+    },
+    {
+      "case_id": "8b2cf259bcf3f856f38842c4277d4fc046854b32d58f1fa84dde1fb75b328b0f",
+      "a": "Rafi has signed the permit.",
+      "b": "Rafi has not signed the permit.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Rafi has signed the permit.\nB: Rafi has not signed the permit."
+    },
+    {
+      "case_id": "93c9081d5565fb66209b6557e0fba4133580464f244d6f6f541b843e132ade20",
+      "a": "Yara sent a written invitation.",
+      "b": "Yara sent an invitation.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Yara sent a written invitation.\nB: Yara sent an invitation."
+    },
+    {
+      "case_id": "96590f4c983babd6c493af2dc2ef22092402f4620b5cda71018e436c66bf0dfe",
+      "a": "Before dawn, the parcel arrived.",
+      "b": "The parcel arrived before dawn.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Before dawn, the parcel arrived.\nB: The parcel arrived before dawn."
+    },
+    {
+      "case_id": "a8649f26c0521dbe3f16b8578ae1aa2afb62357344b4286d16c542ac56b7984e",
+      "a": "Jules removed the lid.",
+      "b": "Jules took the lid off.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Jules removed the lid.\nB: Jules took the lid off."
+    },
+    {
+      "case_id": "a90aa562d37fce60cf6f17fa5932e021f5acad09d449dc7e561964cf8549d26b",
+      "a": "Suri bought a tulip.",
+      "b": "Suri bought a flower.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Suri bought a tulip.\nB: Suri bought a flower."
+    },
+    {
+      "case_id": "a9fcafaa0a4c2e9ba2024b606d88be862b38d69c65aa83625970255ef29be4f3",
+      "a": "The baker owns a scooter.",
+      "b": "The baker wears glasses.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The baker owns a scooter.\nB: The baker wears glasses."
+    },
+    {
+      "case_id": "af574a8e6889e89f16502621df1bb152f7f3d3f96afd972759e3fd69c2a0fc9c",
+      "a": "Rhea wrote the word 'flour'.",
+      "b": "Rhea wrote the word 'flower'.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Rhea wrote the word 'flour'.\nB: Rhea wrote the word 'flower'."
+    },
+    {
+      "case_id": "bee9e2baef041fce8a67a530cd0d0099eb7edafe8484b2541e346e88a1471368",
+      "a": "Oren mentioned the isle.",
+      "b": "Oren mentioned the aisle.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Oren mentioned the isle.\nB: Oren mentioned the aisle."
+    },
+    {
+      "case_id": "c6391c564ac405752c9a73f6c54bf87b5b40ff3e5688a753bd5c3642b1a6fddc",
+      "a": "The museum's east wing contains a bench.",
+      "b": "The museum's east wing has four windows.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The museum's east wing contains a bench.\nB: The museum's east wing has four windows."
+    },
+    {
+      "case_id": "d0315168ec1542fd3a3da1806293729ec96d3ac8e7331880d7ec7bfbdd78352f",
+      "a": "The drum weighs more than six kilograms.",
+      "b": "The drum weighs exactly seven kilograms.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The drum weighs more than six kilograms.\nB: The drum weighs exactly seven kilograms."
+    },
+    {
+      "case_id": "d08348b219f6bb29bf88a2345d61e09e3ce9b2aa2f43f6212578c34093715d44",
+      "a": "The cabinet has at least two shelves.",
+      "b": "The cabinet has exactly three shelves.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The cabinet has at least two shelves.\nB: The cabinet has exactly three shelves."
+    },
+    {
+      "case_id": "e4efd95a19429d9d7c49bb5d7a415789e4bef35944a1d00847060e4ba4492127",
+      "a": "The museum's east wing has four windows.",
+      "b": "The museum's east wing contains a bench.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The museum's east wing has four windows.\nB: The museum's east wing contains a bench."
+    },
+    {
+      "case_id": "e84c4df4b5fca56312cada71ae509dceb65a8653356be1d57267a507437760ea",
+      "a": "There are exactly six bolts in the tray.",
+      "b": "There are exactly five bolts in the tray.",
+      "prompt": "Compare propositions A and B in the same situation and time using their stated ordinary literal meanings. Mentioned definite entities are the same referents. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: There are exactly six bolts in the tray.\nB: There are exactly five bolts in the tray."
+    }
+  ]
+}

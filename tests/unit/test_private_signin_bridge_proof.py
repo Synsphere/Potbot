@@ -11,11 +11,11 @@ pytestmark = pytest.mark.skipif(sys.platform != "linux", reason="requires native
 
 def test_bridge_verifies_host_proof_before_preparation(monkeypatch):
     from fastapi.testclient import TestClient
-    from tests.unit.test_private_signin_host_proof import command
 
     from potbot.tools.browser_approval_proof import sign_private_signin_preparation
     from potbot.tools.live_private_signin import LivePrivateSignInPreparation
     from potbot.tools.x11_workspace_server import create_app
+    from tests.unit.test_private_signin_host_proof import command
 
     class Server:
         workspace_id = uuid4()

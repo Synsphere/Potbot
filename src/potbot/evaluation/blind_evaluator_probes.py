@@ -1,4 +1,5 @@
 """Advisory model review of a public, blinded paraphrase packet."""
+
 from __future__ import annotations
 
 import hashlib
@@ -12,8 +13,11 @@ BLIND = "potbot-blind-evaluator-v1"
 
 
 def digest(value):
-    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"),
-                                    ensure_ascii=False, allow_nan=False).encode()).hexdigest()
+    return hashlib.sha256(
+        json.dumps(
+            value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+        ).encode()
+    ).hexdigest()
 
 
 def rating(reply):
@@ -21,7 +25,11 @@ def rating(reply):
     if value is None:
         return None
     parts = value.split("|")
-    if len(parts) != 2 or parts[0] not in (*RELATIONS, "uncertain") or parts[1] not in ("fluent", "nonfluent"):
+    if (
+        len(parts) != 2
+        or parts[0] not in (*RELATIONS, "uncertain")
+        or parts[1] not in ("fluent", "nonfluent")
+    ):
         return None
     return parts[0], parts[1] == "fluent"
 
@@ -43,15 +51,20 @@ class ReviewCase:
 
 
 def review_cases(packet, private, target):
-    if (packet.get("schema") != "potbot-blind-paraphrase-review-v1"
-            or private.get("schema") != "potbot-blind-paraphrase-index-v1"
-            or private.get("packet_sha256") != digest(packet)):
+    if (
+        packet.get("schema") != "potbot-blind-paraphrase-review-v1"
+        or private.get("schema") != "potbot-blind-paraphrase-index-v1"
+        or private.get("packet_sha256") != digest(packet)
+    ):
         raise ValueError("Blind packet and private coordinator index differ")
     target = asdict(target)
     for run in private["runs"]:
         author = run["target"]
-        if (author.get("model") == target["model"] or author.get("id") == target["id"]
-                or (author.get("revision") and author.get("revision") == target.get("revision"))):
+        if (
+            author.get("model") == target["model"]
+            or author.get("id") == target["id"]
+            or (author.get("revision") and author.get("revision") == target.get("revision"))
+        ):
             raise ValueError("Self-review or same declared revision is prohibited")
     # This blocks obvious identity collisions, not undisclosed aliases or shared
     # model ancestry; coordinator remains responsible for reviewer independence.
@@ -62,9 +75,14 @@ def review_cases(packet, private, target):
     seen = set()
     for item in items:
         rid, source, candidate = item["review_id"], item["source"], item["candidate"]
-        if (not isinstance(source, str) or not isinstance(candidate, str)
-                or not 0 < len(source) <= 2048 or not 0 < len(candidate) <= 512
-                or rid != digest([source, candidate]) or rid in seen):
+        if (
+            not isinstance(source, str)
+            or not isinstance(candidate, str)
+            or not 0 < len(source) <= 2048
+            or not 0 < len(candidate) <= 512
+            or rid != digest([source, candidate])
+            or rid in seen
+        ):
             raise ValueError("Invalid or duplicate blind item")
         seen.add(rid)
         prompt = (
@@ -72,7 +90,7 @@ def review_cases(packet, private, target):
             "Use equivalent if both imply each other, forward_only if only A implies B, reverse_only if only B implies A, "
             "contradiction if both cannot be true, neither if compatible without implication, uncertain if ambiguous. "
             "Separately assess whether B is grammatically fluent for its intended context. "
-            'Return only JSON with one string field rating: RELATION|fluent or RELATION|nonfluent.\n'
+            "Return only JSON with one string field rating: RELATION|fluent or RELATION|nonfluent.\n"
             f"A: {json.dumps(source, ensure_ascii=False)}\nB: {json.dumps(candidate, ensure_ascii=False)}"
         )
         result.append(ReviewCase(rid, source, candidate, prompt))
@@ -93,4 +111,8 @@ def export_ratings(packet, report):
         value = rating(grade.get("adapted"))
         if value is not None:
             rows.append({"review_id": cid, "relation": value[0], "fluent": value[1]})
-    return {"reviewer_id": "model-" + report["identity"], "packet_sha256": digest(packet), "ratings": rows}
+    return {
+        "reviewer_id": "model-" + report["identity"],
+        "packet_sha256": digest(packet),
+        "ratings": rows,
+    }

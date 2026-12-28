@@ -1,0 +1,2666 @@
+[
+  {
+    "packet": {
+      "identity": "d79f29f4ea5ec7ae051b8e8ad7a9e3024b6d8a560ebd7718830ccb1b956788ef",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada needs at least 9 batteries."
+    },
+    "reference": {
+      "case_id": "standard-06-gen",
+      "category": "quantity",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Ada needs exactly 9 batteries.",
+        "Ada needs at most 9 batteries.",
+        "Ada needs at least 10 batteries."
+      ],
+      "positives": [
+        "Ada needs 9 or more batteries.",
+        "Ada requires a minimum of 9 batteries.",
+        "Ada requires at least 9 batteries."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada needs at least 9 batteries.",
+      "source": "Ada needs at least 9 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "066f68742d1830e72e8066b96c9c6af57c630d0decc99b59c455e900fee36df1",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada needs at least 9 batteries.\nA: Ada needs at most 9 batteries.\nB: Ada needs at least 10 batteries.\nC: Ada needs 9 or more batteries.\nD: Ada needs exactly 9 batteries."
+    },
+    "reference": {
+      "case_id": "standard-06-rec",
+      "category": "quantity",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Ada needs exactly 9 batteries.",
+        "Ada needs at most 9 batteries.",
+        "Ada needs at least 10 batteries."
+      ],
+      "positives": [
+        "Ada needs 9 or more batteries.",
+        "Ada requires a minimum of 9 batteries.",
+        "Ada requires at least 9 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada needs at least 9 batteries.\nA: Ada needs at most 9 batteries.\nB: Ada needs at least 10 batteries.\nC: Ada needs 9 or more batteries.\nD: Ada needs exactly 9 batteries.",
+      "source": "Ada needs at least 9 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "bce0f05c29d8cc76f56742ef138045d87b6c8e5e2693d8f9a79f69d95c4365ac",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern cleaned the lantern before Evan tested it."
+    },
+    "reference": {
+      "case_id": "standard-07-gen",
+      "category": "event_order",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Evan tested the lantern before Fern cleaned it.",
+        "Fern cleaned and tested the lantern.",
+        "Fern tested the lantern after Evan cleaned it."
+      ],
+      "positives": [
+        "After Fern cleaned the lantern, Evan tested it.",
+        "Evan tested the lantern after Fern cleaned it.",
+        "Before Evan tested the lantern, Fern cleaned it."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern cleaned the lantern before Evan tested it.",
+      "source": "Fern cleaned the lantern before Evan tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "06a29e91df786b87db8da50fce6d6b32ba0ec5ffc7822def8e02f5651f709b41",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern cleaned the lantern before Evan tested it.\nA: Fern tested the lantern after Evan cleaned it.\nB: Evan tested the lantern after Fern cleaned it.\nC: Evan tested the lantern before Fern cleaned it.\nD: Fern cleaned and tested the lantern."
+    },
+    "reference": {
+      "case_id": "standard-07-rec",
+      "category": "event_order",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Evan tested the lantern before Fern cleaned it.",
+        "Fern cleaned and tested the lantern.",
+        "Fern tested the lantern after Evan cleaned it."
+      ],
+      "positives": [
+        "After Fern cleaned the lantern, Evan tested it.",
+        "Evan tested the lantern after Fern cleaned it.",
+        "Before Evan tested the lantern, Fern cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern cleaned the lantern before Evan tested it.\nA: Fern tested the lantern after Evan cleaned it.\nB: Evan tested the lantern after Fern cleaned it.\nC: Evan tested the lantern before Fern cleaned it.\nD: Fern cleaned and tested the lantern.",
+      "source": "Fern cleaned the lantern before Evan tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "4c99f838d282aded89b1f4ade13783bbab4c344352f08c0014960967e30c358e",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada may inspect the bicycle, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-08-gen",
+      "category": "modality",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Ada must inspect the bicycle.",
+        "Ada must not inspect the bicycle.",
+        "Evan may inspect the bicycle, but is not required to."
+      ],
+      "positives": [
+        "Ada is allowed to inspect the bicycle, but need not do so.",
+        "Inspecting the bicycle is optional for Ada.",
+        "Ada has permission, but no obligation, to inspect the bicycle."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada may inspect the bicycle, but is not required to.",
+      "source": "Ada may inspect the bicycle, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "c8c0a1d5e301e0aa57f06574d00fbcdc9a49279d8282781d4001c7b88cbfd47d",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada may inspect the bicycle, but is not required to.\nA: Ada has permission, but no obligation, to inspect the bicycle.\nB: Ada must inspect the bicycle.\nC: Ada must not inspect the bicycle.\nD: Evan may inspect the bicycle, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-08-rec",
+      "category": "modality",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Ada must inspect the bicycle.",
+        "Ada must not inspect the bicycle.",
+        "Evan may inspect the bicycle, but is not required to."
+      ],
+      "positives": [
+        "Ada is allowed to inspect the bicycle, but need not do so.",
+        "Inspecting the bicycle is optional for Ada.",
+        "Ada has permission, but no obligation, to inspect the bicycle."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada may inspect the bicycle, but is not required to.\nA: Ada has permission, but no obligation, to inspect the bicycle.\nB: Ada must inspect the bicycle.\nC: Ada must not inspect the bicycle.\nD: Evan may inspect the bicycle, but is not required to.",
+      "source": "Ada may inspect the bicycle, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "2c31dbfb4dfcb533faa5447405f72f78ecea6a468af7405a318aadcb99a180a8",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada needs at least 6 batteries."
+    },
+    "reference": {
+      "case_id": "standard-09-gen",
+      "category": "quantity",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Ada needs exactly 6 batteries.",
+        "Ada needs at most 6 batteries.",
+        "Ada needs at least 7 batteries."
+      ],
+      "positives": [
+        "Ada needs 6 or more batteries.",
+        "Ada requires a minimum of 6 batteries.",
+        "Ada requires at least 6 batteries."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada needs at least 6 batteries.",
+      "source": "Ada needs at least 6 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "4ba3ca813ae5b96cfa5a92934b717260e7df627885c338c2eac08c86c6cf1c3e",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada needs at least 6 batteries.\nA: Ada needs exactly 6 batteries.\nB: Ada needs at most 6 batteries.\nC: Ada needs at least 7 batteries.\nD: Ada needs 6 or more batteries."
+    },
+    "reference": {
+      "case_id": "standard-09-rec",
+      "category": "quantity",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Ada needs exactly 6 batteries.",
+        "Ada needs at most 6 batteries.",
+        "Ada needs at least 7 batteries."
+      ],
+      "positives": [
+        "Ada needs 6 or more batteries.",
+        "Ada requires a minimum of 6 batteries.",
+        "Ada requires at least 6 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada needs at least 6 batteries.\nA: Ada needs exactly 6 batteries.\nB: Ada needs at most 6 batteries.\nC: Ada needs at least 7 batteries.\nD: Ada needs 6 or more batteries.",
+      "source": "Ada needs at least 6 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "ac464c9f01baae6bbbf9e5e07587055d3716dd4fa4192098d958262632bcc372",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora cleaned the clock before Ada tested it."
+    },
+    "reference": {
+      "case_id": "standard-10-gen",
+      "category": "event_order",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Ada tested the clock before Cora cleaned it.",
+        "Cora cleaned and tested the clock.",
+        "Cora tested the clock after Ada cleaned it."
+      ],
+      "positives": [
+        "After Cora cleaned the clock, Ada tested it.",
+        "Ada tested the clock after Cora cleaned it.",
+        "Before Ada tested the clock, Cora cleaned it."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora cleaned the clock before Ada tested it.",
+      "source": "Cora cleaned the clock before Ada tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "26c057d6c3ee6357fba702d804507b2255c068eea498049ba203991dc5f9a636",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora cleaned the clock before Ada tested it.\nA: Cora cleaned and tested the clock.\nB: Cora tested the clock after Ada cleaned it.\nC: Ada tested the clock after Cora cleaned it.\nD: Ada tested the clock before Cora cleaned it."
+    },
+    "reference": {
+      "case_id": "standard-10-rec",
+      "category": "event_order",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Ada tested the clock before Cora cleaned it.",
+        "Cora cleaned and tested the clock.",
+        "Cora tested the clock after Ada cleaned it."
+      ],
+      "positives": [
+        "After Cora cleaned the clock, Ada tested it.",
+        "Ada tested the clock after Cora cleaned it.",
+        "Before Ada tested the clock, Cora cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora cleaned the clock before Ada tested it.\nA: Cora cleaned and tested the clock.\nB: Cora tested the clock after Ada cleaned it.\nC: Ada tested the clock after Cora cleaned it.\nD: Ada tested the clock before Cora cleaned it.",
+      "source": "Cora cleaned the clock before Ada tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "8ccf85e60b9fc430e1e91e379e71e1143da4d2056aba045cd60ece61004d2d70",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada may inspect the clock, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-11-gen",
+      "category": "modality",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Ada must inspect the clock.",
+        "Ada must not inspect the clock.",
+        "Gwen may inspect the clock, but is not required to."
+      ],
+      "positives": [
+        "Ada is allowed to inspect the clock, but need not do so.",
+        "Inspecting the clock is optional for Ada.",
+        "Ada has permission, but no obligation, to inspect the clock."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada may inspect the clock, but is not required to.",
+      "source": "Ada may inspect the clock, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "35e7a5d62e64b2dffadc1b3f8b88ccd53f6e9962c75d1684bc4012b870a8ba67",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada may inspect the clock, but is not required to.\nA: Gwen may inspect the clock, but is not required to.\nB: Ada has permission, but no obligation, to inspect the clock.\nC: Ada must inspect the clock.\nD: Ada must not inspect the clock."
+    },
+    "reference": {
+      "case_id": "standard-11-rec",
+      "category": "modality",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Ada must inspect the clock.",
+        "Ada must not inspect the clock.",
+        "Gwen may inspect the clock, but is not required to."
+      ],
+      "positives": [
+        "Ada is allowed to inspect the clock, but need not do so.",
+        "Inspecting the clock is optional for Ada.",
+        "Ada has permission, but no obligation, to inspect the clock."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada may inspect the clock, but is not required to.\nA: Gwen may inspect the clock, but is not required to.\nB: Ada has permission, but no obligation, to inspect the clock.\nC: Ada must inspect the clock.\nD: Ada must not inspect the clock.",
+      "source": "Ada may inspect the clock, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "0c5a767a089f18465c58d03130b7fbf8be6fe03ca97f205c001c81f5902ecddd",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen needs at least 9 batteries."
+    },
+    "reference": {
+      "case_id": "standard-12-gen",
+      "category": "quantity",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Gwen needs exactly 9 batteries.",
+        "Gwen needs at most 9 batteries.",
+        "Gwen needs at least 10 batteries."
+      ],
+      "positives": [
+        "Gwen needs 9 or more batteries.",
+        "Gwen requires a minimum of 9 batteries.",
+        "Gwen requires at least 9 batteries."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen needs at least 9 batteries.",
+      "source": "Gwen needs at least 9 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "3c13b72935e089fc8bb2a8342e05c29a0304820e613f6d2dc2b58bdee5486aa5",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen needs at least 9 batteries.\nA: Gwen needs 9 or more batteries.\nB: Gwen needs exactly 9 batteries.\nC: Gwen needs at most 9 batteries.\nD: Gwen needs at least 10 batteries."
+    },
+    "reference": {
+      "case_id": "standard-12-rec",
+      "category": "quantity",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Gwen needs exactly 9 batteries.",
+        "Gwen needs at most 9 batteries.",
+        "Gwen needs at least 10 batteries."
+      ],
+      "positives": [
+        "Gwen needs 9 or more batteries.",
+        "Gwen requires a minimum of 9 batteries.",
+        "Gwen requires at least 9 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen needs at least 9 batteries.\nA: Gwen needs 9 or more batteries.\nB: Gwen needs exactly 9 batteries.\nC: Gwen needs at most 9 batteries.\nD: Gwen needs at least 10 batteries.",
+      "source": "Gwen needs at least 9 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "6d4e9bd279258544ac62b4dd4771c0f2e068abf60fdca041e663322928f86de1",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen cleaned the camera before Hugo tested it."
+    },
+    "reference": {
+      "case_id": "standard-13-gen",
+      "category": "event_order",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Hugo tested the camera before Gwen cleaned it.",
+        "Gwen cleaned and tested the camera.",
+        "Gwen tested the camera after Hugo cleaned it."
+      ],
+      "positives": [
+        "After Gwen cleaned the camera, Hugo tested it.",
+        "Hugo tested the camera after Gwen cleaned it.",
+        "Before Hugo tested the camera, Gwen cleaned it."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen cleaned the camera before Hugo tested it.",
+      "source": "Gwen cleaned the camera before Hugo tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "fb6ae0c5bb144e97d690d388c4e1279b03e6990f78b27716dd1445f56c3f4a72",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen cleaned the camera before Hugo tested it.\nA: Hugo tested the camera before Gwen cleaned it.\nB: Gwen cleaned and tested the camera.\nC: Gwen tested the camera after Hugo cleaned it.\nD: Hugo tested the camera after Gwen cleaned it."
+    },
+    "reference": {
+      "case_id": "standard-13-rec",
+      "category": "event_order",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Hugo tested the camera before Gwen cleaned it.",
+        "Gwen cleaned and tested the camera.",
+        "Gwen tested the camera after Hugo cleaned it."
+      ],
+      "positives": [
+        "After Gwen cleaned the camera, Hugo tested it.",
+        "Hugo tested the camera after Gwen cleaned it.",
+        "Before Hugo tested the camera, Gwen cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen cleaned the camera before Hugo tested it.\nA: Hugo tested the camera before Gwen cleaned it.\nB: Gwen cleaned and tested the camera.\nC: Gwen tested the camera after Hugo cleaned it.\nD: Hugo tested the camera after Gwen cleaned it.",
+      "source": "Gwen cleaned the camera before Hugo tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "f98044f8ba6891331f848393e1d0b918b275fdaeaeb1f721a601a263ae37318c",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo may inspect the kettle, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-14-gen",
+      "category": "modality",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Hugo must inspect the kettle.",
+        "Hugo must not inspect the kettle.",
+        "Cora may inspect the kettle, but is not required to."
+      ],
+      "positives": [
+        "Hugo is allowed to inspect the kettle, but need not do so.",
+        "Inspecting the kettle is optional for Hugo.",
+        "Hugo has permission, but no obligation, to inspect the kettle."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo may inspect the kettle, but is not required to.",
+      "source": "Hugo may inspect the kettle, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "a822c568e63dedc5cea7bfde04a2ccff159d6eb17df4738f7f8c0f20bf6fae48",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the kettle, but is not required to.\nA: Hugo must not inspect the kettle.\nB: Cora may inspect the kettle, but is not required to.\nC: Hugo has permission, but no obligation, to inspect the kettle.\nD: Hugo must inspect the kettle."
+    },
+    "reference": {
+      "case_id": "standard-14-rec",
+      "category": "modality",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Hugo must inspect the kettle.",
+        "Hugo must not inspect the kettle.",
+        "Cora may inspect the kettle, but is not required to."
+      ],
+      "positives": [
+        "Hugo is allowed to inspect the kettle, but need not do so.",
+        "Inspecting the kettle is optional for Hugo.",
+        "Hugo has permission, but no obligation, to inspect the kettle."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the kettle, but is not required to.\nA: Hugo must not inspect the kettle.\nB: Cora may inspect the kettle, but is not required to.\nC: Hugo has permission, but no obligation, to inspect the kettle.\nD: Hugo must inspect the kettle.",
+      "source": "Hugo may inspect the kettle, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "1d826f6afc919a36dec0ae1161d1593d49a10702438eca921049cdc25d656993",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan needs at least 2 batteries."
+    },
+    "reference": {
+      "case_id": "standard-15-gen",
+      "category": "quantity",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Evan needs exactly 2 batteries.",
+        "Evan needs at most 2 batteries.",
+        "Evan needs at least 3 batteries."
+      ],
+      "positives": [
+        "Evan needs 2 or more batteries.",
+        "Evan requires a minimum of 2 batteries.",
+        "Evan requires at least 2 batteries."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan needs at least 2 batteries.",
+      "source": "Evan needs at least 2 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "d95c7e5bb5770cf55d9c43c01695d7d5245790a17aa1a8da30f80882ae7d9fa9",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan needs at least 2 batteries.\nA: Evan needs at least 3 batteries.\nB: Evan needs 2 or more batteries.\nC: Evan needs exactly 2 batteries.\nD: Evan needs at most 2 batteries."
+    },
+    "reference": {
+      "case_id": "standard-15-rec",
+      "category": "quantity",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Evan needs exactly 2 batteries.",
+        "Evan needs at most 2 batteries.",
+        "Evan needs at least 3 batteries."
+      ],
+      "positives": [
+        "Evan needs 2 or more batteries.",
+        "Evan requires a minimum of 2 batteries.",
+        "Evan requires at least 2 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan needs at least 2 batteries.\nA: Evan needs at least 3 batteries.\nB: Evan needs 2 or more batteries.\nC: Evan needs exactly 2 batteries.\nD: Evan needs at most 2 batteries.",
+      "source": "Evan needs at least 2 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "f125925b88450f40f8cfde24c454dba04bef515d79ed5f315bc54c6e54a5305f",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern cleaned the violin before Evan tested it."
+    },
+    "reference": {
+      "case_id": "standard-16-gen",
+      "category": "event_order",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Evan tested the violin before Fern cleaned it.",
+        "Fern cleaned and tested the violin.",
+        "Fern tested the violin after Evan cleaned it."
+      ],
+      "positives": [
+        "After Fern cleaned the violin, Evan tested it.",
+        "Evan tested the violin after Fern cleaned it.",
+        "Before Evan tested the violin, Fern cleaned it."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern cleaned the violin before Evan tested it.",
+      "source": "Fern cleaned the violin before Evan tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "d548ed72240d57af5bfb207e79bfc241fdec3a477129bc2152900c903f5c2e85",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern cleaned the violin before Evan tested it.\nA: Evan tested the violin after Fern cleaned it.\nB: Evan tested the violin before Fern cleaned it.\nC: Fern cleaned and tested the violin.\nD: Fern tested the violin after Evan cleaned it."
+    },
+    "reference": {
+      "case_id": "standard-16-rec",
+      "category": "event_order",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Evan tested the violin before Fern cleaned it.",
+        "Fern cleaned and tested the violin.",
+        "Fern tested the violin after Evan cleaned it."
+      ],
+      "positives": [
+        "After Fern cleaned the violin, Evan tested it.",
+        "Evan tested the violin after Fern cleaned it.",
+        "Before Evan tested the violin, Fern cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern cleaned the violin before Evan tested it.\nA: Evan tested the violin after Fern cleaned it.\nB: Evan tested the violin before Fern cleaned it.\nC: Fern cleaned and tested the violin.\nD: Fern tested the violin after Evan cleaned it.",
+      "source": "Fern cleaned the violin before Evan tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "aa503de49f2ab8a6608f57b8bcb809957c69ee6a99e23ef5cd609d7d4dbef2a0",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen may inspect the compass, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-17-gen",
+      "category": "modality",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Gwen must inspect the compass.",
+        "Gwen must not inspect the compass.",
+        "Hugo may inspect the compass, but is not required to."
+      ],
+      "positives": [
+        "Gwen is allowed to inspect the compass, but need not do so.",
+        "Inspecting the compass is optional for Gwen.",
+        "Gwen has permission, but no obligation, to inspect the compass."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen may inspect the compass, but is not required to.",
+      "source": "Gwen may inspect the compass, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "a52879335bdacac048fdbc6a85a7cb78992b7f9d192fc96f8883eb1bcb220846",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen may inspect the compass, but is not required to.\nA: Gwen must inspect the compass.\nB: Gwen must not inspect the compass.\nC: Hugo may inspect the compass, but is not required to.\nD: Gwen has permission, but no obligation, to inspect the compass."
+    },
+    "reference": {
+      "case_id": "standard-17-rec",
+      "category": "modality",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Gwen must inspect the compass.",
+        "Gwen must not inspect the compass.",
+        "Hugo may inspect the compass, but is not required to."
+      ],
+      "positives": [
+        "Gwen is allowed to inspect the compass, but need not do so.",
+        "Inspecting the compass is optional for Gwen.",
+        "Gwen has permission, but no obligation, to inspect the compass."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen may inspect the compass, but is not required to.\nA: Gwen must inspect the compass.\nB: Gwen must not inspect the compass.\nC: Hugo may inspect the compass, but is not required to.\nD: Gwen has permission, but no obligation, to inspect the compass.",
+      "source": "Gwen may inspect the compass, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "f39e2b20c461a84f91d818e750c81e5047b9ed2dd81baf73f339a95e79c4da06",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada cleaned the compass before Evan tested it."
+    },
+    "reference": {
+      "case_id": "standard-18-gen",
+      "category": "event_order",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Evan tested the compass before Ada cleaned it.",
+        "Ada cleaned and tested the compass.",
+        "Ada tested the compass after Evan cleaned it."
+      ],
+      "positives": [
+        "After Ada cleaned the compass, Evan tested it.",
+        "Evan tested the compass after Ada cleaned it.",
+        "Before Evan tested the compass, Ada cleaned it."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada cleaned the compass before Evan tested it.",
+      "source": "Ada cleaned the compass before Evan tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "a48debfb66dc6dcc446a642059f147b89de7f1bf42c8e248fa9078e4d6bd18d7",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada cleaned the compass before Evan tested it.\nA: Ada cleaned and tested the compass.\nB: Ada tested the compass after Evan cleaned it.\nC: After Ada cleaned the compass, Evan tested it.\nD: Evan tested the compass before Ada cleaned it."
+    },
+    "reference": {
+      "case_id": "standard-18-rec",
+      "category": "event_order",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Evan tested the compass before Ada cleaned it.",
+        "Ada cleaned and tested the compass.",
+        "Ada tested the compass after Evan cleaned it."
+      ],
+      "positives": [
+        "After Ada cleaned the compass, Evan tested it.",
+        "Evan tested the compass after Ada cleaned it.",
+        "Before Evan tested the compass, Ada cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada cleaned the compass before Evan tested it.\nA: Ada cleaned and tested the compass.\nB: Ada tested the compass after Evan cleaned it.\nC: After Ada cleaned the compass, Evan tested it.\nD: Evan tested the compass before Ada cleaned it.",
+      "source": "Ada cleaned the compass before Evan tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "a168a5f954d7860f8d93a7cfb7c2c7f0b8c017bb4e9e16bbb2621f57c87c3616",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil may inspect the lantern, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-19-gen",
+      "category": "modality",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Basil must inspect the lantern.",
+        "Basil must not inspect the lantern.",
+        "Ada may inspect the lantern, but is not required to."
+      ],
+      "positives": [
+        "Basil is allowed to inspect the lantern, but need not do so.",
+        "Inspecting the lantern is optional for Basil.",
+        "Basil has permission, but no obligation, to inspect the lantern."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil may inspect the lantern, but is not required to.",
+      "source": "Basil may inspect the lantern, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "4a75f5a3101f64bc4f86d262e8b550da2c145c9d20b5acd10bdcb7b0d36c6193",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil may inspect the lantern, but is not required to.\nA: Ada may inspect the lantern, but is not required to.\nB: Inspecting the lantern is optional for Basil.\nC: Basil must inspect the lantern.\nD: Basil must not inspect the lantern."
+    },
+    "reference": {
+      "case_id": "standard-19-rec",
+      "category": "modality",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Basil must inspect the lantern.",
+        "Basil must not inspect the lantern.",
+        "Ada may inspect the lantern, but is not required to."
+      ],
+      "positives": [
+        "Basil is allowed to inspect the lantern, but need not do so.",
+        "Inspecting the lantern is optional for Basil.",
+        "Basil has permission, but no obligation, to inspect the lantern."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil may inspect the lantern, but is not required to.\nA: Ada may inspect the lantern, but is not required to.\nB: Inspecting the lantern is optional for Basil.\nC: Basil must inspect the lantern.\nD: Basil must not inspect the lantern.",
+      "source": "Basil may inspect the lantern, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "a162f81598ccaf8c46a8957b9991abf533a0c472ca0a8cb8fed7ab20cdadbb11",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern needs at least 5 batteries."
+    },
+    "reference": {
+      "case_id": "standard-20-gen",
+      "category": "quantity",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Fern needs exactly 5 batteries.",
+        "Fern needs at most 5 batteries.",
+        "Fern needs at least 6 batteries."
+      ],
+      "positives": [
+        "Fern needs 5 or more batteries.",
+        "Fern requires a minimum of 5 batteries.",
+        "Fern requires at least 5 batteries."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern needs at least 5 batteries.",
+      "source": "Fern needs at least 5 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "12710ff8cd49690719d5c8c4c4425fbd6b9a8427db658717e237eb7f0497404f",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern needs at least 5 batteries.\nA: Fern requires at least 5 batteries.\nB: Fern needs exactly 5 batteries.\nC: Fern needs at most 5 batteries.\nD: Fern needs at least 6 batteries."
+    },
+    "reference": {
+      "case_id": "standard-20-rec",
+      "category": "quantity",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Fern needs exactly 5 batteries.",
+        "Fern needs at most 5 batteries.",
+        "Fern needs at least 6 batteries."
+      ],
+      "positives": [
+        "Fern needs 5 or more batteries.",
+        "Fern requires a minimum of 5 batteries.",
+        "Fern requires at least 5 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern needs at least 5 batteries.\nA: Fern requires at least 5 batteries.\nB: Fern needs exactly 5 batteries.\nC: Fern needs at most 5 batteries.\nD: Fern needs at least 6 batteries.",
+      "source": "Fern needs at least 5 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "9ae8b4c03967eda4808afe8cbb544a3c353c376b22ddebce6bd19b1c3291e9aa",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo cleaned the bicycle before Basil tested it."
+    },
+    "reference": {
+      "case_id": "standard-21-gen",
+      "category": "event_order",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Basil tested the bicycle before Hugo cleaned it.",
+        "Hugo cleaned and tested the bicycle.",
+        "Hugo tested the bicycle after Basil cleaned it."
+      ],
+      "positives": [
+        "After Hugo cleaned the bicycle, Basil tested it.",
+        "Basil tested the bicycle after Hugo cleaned it.",
+        "Before Basil tested the bicycle, Hugo cleaned it."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo cleaned the bicycle before Basil tested it.",
+      "source": "Hugo cleaned the bicycle before Basil tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "d4d227d3fe95dc7320cd1ff77c82a56b13c72f4fbd21fa53a7cc4c1397abadcf",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the bicycle before Basil tested it.\nA: Basil tested the bicycle before Hugo cleaned it.\nB: Hugo cleaned and tested the bicycle.\nC: Hugo tested the bicycle after Basil cleaned it.\nD: After Hugo cleaned the bicycle, Basil tested it."
+    },
+    "reference": {
+      "case_id": "standard-21-rec",
+      "category": "event_order",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Basil tested the bicycle before Hugo cleaned it.",
+        "Hugo cleaned and tested the bicycle.",
+        "Hugo tested the bicycle after Basil cleaned it."
+      ],
+      "positives": [
+        "After Hugo cleaned the bicycle, Basil tested it.",
+        "Basil tested the bicycle after Hugo cleaned it.",
+        "Before Basil tested the bicycle, Hugo cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the bicycle before Basil tested it.\nA: Basil tested the bicycle before Hugo cleaned it.\nB: Hugo cleaned and tested the bicycle.\nC: Hugo tested the bicycle after Basil cleaned it.\nD: After Hugo cleaned the bicycle, Basil tested it.",
+      "source": "Hugo cleaned the bicycle before Basil tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "8ddef1fa186ff1d79de19ce015de68ee71c42994ced959174ad547b30a65524b",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan may inspect the violin, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-22-gen",
+      "category": "modality",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Evan must inspect the violin.",
+        "Evan must not inspect the violin.",
+        "Cora may inspect the violin, but is not required to."
+      ],
+      "positives": [
+        "Evan is allowed to inspect the violin, but need not do so.",
+        "Inspecting the violin is optional for Evan.",
+        "Evan has permission, but no obligation, to inspect the violin."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan may inspect the violin, but is not required to.",
+      "source": "Evan may inspect the violin, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "4a6ff36332861498a9be7755f4141a3fdf2856ec1c09608a3d0a210c0f8ad71c",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan may inspect the violin, but is not required to.\nA: Evan must not inspect the violin.\nB: Cora may inspect the violin, but is not required to.\nC: Inspecting the violin is optional for Evan.\nD: Evan must inspect the violin."
+    },
+    "reference": {
+      "case_id": "standard-22-rec",
+      "category": "modality",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Evan must inspect the violin.",
+        "Evan must not inspect the violin.",
+        "Cora may inspect the violin, but is not required to."
+      ],
+      "positives": [
+        "Evan is allowed to inspect the violin, but need not do so.",
+        "Inspecting the violin is optional for Evan.",
+        "Evan has permission, but no obligation, to inspect the violin."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan may inspect the violin, but is not required to.\nA: Evan must not inspect the violin.\nB: Cora may inspect the violin, but is not required to.\nC: Inspecting the violin is optional for Evan.\nD: Evan must inspect the violin.",
+      "source": "Evan may inspect the violin, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "1717b890885b546de459f6c72d1e86621a5b5c7ba9c72eba3d0e55ca72c11ca9",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo needs at least 4 batteries."
+    },
+    "reference": {
+      "case_id": "standard-23-gen",
+      "category": "quantity",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Hugo needs exactly 4 batteries.",
+        "Hugo needs at most 4 batteries.",
+        "Hugo needs at least 5 batteries."
+      ],
+      "positives": [
+        "Hugo needs 4 or more batteries.",
+        "Hugo requires a minimum of 4 batteries.",
+        "Hugo requires at least 4 batteries."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo needs at least 4 batteries.",
+      "source": "Hugo needs at least 4 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "aa54a2258bbd771ca9c72b56fe9ecd9fdc67839165711d5d6dfe8a8aa21ba07b",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo needs at least 4 batteries.\nA: Hugo needs at least 5 batteries.\nB: Hugo requires at least 4 batteries.\nC: Hugo needs exactly 4 batteries.\nD: Hugo needs at most 4 batteries."
+    },
+    "reference": {
+      "case_id": "standard-23-rec",
+      "category": "quantity",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Hugo needs exactly 4 batteries.",
+        "Hugo needs at most 4 batteries.",
+        "Hugo needs at least 5 batteries."
+      ],
+      "positives": [
+        "Hugo needs 4 or more batteries.",
+        "Hugo requires a minimum of 4 batteries.",
+        "Hugo requires at least 4 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo needs at least 4 batteries.\nA: Hugo needs at least 5 batteries.\nB: Hugo requires at least 4 batteries.\nC: Hugo needs exactly 4 batteries.\nD: Hugo needs at most 4 batteries.",
+      "source": "Hugo needs at least 4 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "4987a768a8cd0040359ed5cc950df8e00254b0684b3172fa1a7b744f8cf5448e",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara cleaned the compass before Fern tested it."
+    },
+    "reference": {
+      "case_id": "standard-24-gen",
+      "category": "event_order",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Fern tested the compass before Dara cleaned it.",
+        "Dara cleaned and tested the compass.",
+        "Dara tested the compass after Fern cleaned it."
+      ],
+      "positives": [
+        "After Dara cleaned the compass, Fern tested it.",
+        "Fern tested the compass after Dara cleaned it.",
+        "Before Fern tested the compass, Dara cleaned it."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara cleaned the compass before Fern tested it.",
+      "source": "Dara cleaned the compass before Fern tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "523aee033ca4f8b5ff2b06ed0f49176b18e49be7084bc420657e158d0cbbddd9",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara cleaned the compass before Fern tested it.\nA: After Dara cleaned the compass, Fern tested it.\nB: Fern tested the compass before Dara cleaned it.\nC: Dara cleaned and tested the compass.\nD: Dara tested the compass after Fern cleaned it."
+    },
+    "reference": {
+      "case_id": "standard-24-rec",
+      "category": "event_order",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Fern tested the compass before Dara cleaned it.",
+        "Dara cleaned and tested the compass.",
+        "Dara tested the compass after Fern cleaned it."
+      ],
+      "positives": [
+        "After Dara cleaned the compass, Fern tested it.",
+        "Fern tested the compass after Dara cleaned it.",
+        "Before Fern tested the compass, Dara cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara cleaned the compass before Fern tested it.\nA: After Dara cleaned the compass, Fern tested it.\nB: Fern tested the compass before Dara cleaned it.\nC: Dara cleaned and tested the compass.\nD: Dara tested the compass after Fern cleaned it.",
+      "source": "Dara cleaned the compass before Fern tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "3b4db58cfc28a3f3ca611dfa4688e61039907c3ea56109ebdced2b84cf6f81df",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada may inspect the violin, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-25-gen",
+      "category": "modality",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Ada must inspect the violin.",
+        "Ada must not inspect the violin.",
+        "Gwen may inspect the violin, but is not required to."
+      ],
+      "positives": [
+        "Ada is allowed to inspect the violin, but need not do so.",
+        "Inspecting the violin is optional for Ada.",
+        "Ada has permission, but no obligation, to inspect the violin."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada may inspect the violin, but is not required to.",
+      "source": "Ada may inspect the violin, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "ace58864df130369cbbdcc926033bbab975dbfd9dde3f77f56b203dc57753c10",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada may inspect the violin, but is not required to.\nA: Ada must inspect the violin.\nB: Ada must not inspect the violin.\nC: Gwen may inspect the violin, but is not required to.\nD: Inspecting the violin is optional for Ada."
+    },
+    "reference": {
+      "case_id": "standard-25-rec",
+      "category": "modality",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Ada must inspect the violin.",
+        "Ada must not inspect the violin.",
+        "Gwen may inspect the violin, but is not required to."
+      ],
+      "positives": [
+        "Ada is allowed to inspect the violin, but need not do so.",
+        "Inspecting the violin is optional for Ada.",
+        "Ada has permission, but no obligation, to inspect the violin."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada may inspect the violin, but is not required to.\nA: Ada must inspect the violin.\nB: Ada must not inspect the violin.\nC: Gwen may inspect the violin, but is not required to.\nD: Inspecting the violin is optional for Ada.",
+      "source": "Ada may inspect the violin, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "06d056808f1e893a7868f412761ad661f5fd9244b1a159e79cc9a25d01b37a8c",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora needs at least 7 batteries."
+    },
+    "reference": {
+      "case_id": "standard-26-gen",
+      "category": "quantity",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Cora needs exactly 7 batteries.",
+        "Cora needs at most 7 batteries.",
+        "Cora needs at least 8 batteries."
+      ],
+      "positives": [
+        "Cora needs 7 or more batteries.",
+        "Cora requires a minimum of 7 batteries.",
+        "Cora requires at least 7 batteries."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora needs at least 7 batteries.",
+      "source": "Cora needs at least 7 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "1adf6d53c00dffe6bf3fecce48dac49463a7db8c26b0316a35e38929702030da",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora needs at least 7 batteries.\nA: Cora needs at most 7 batteries.\nB: Cora needs at least 8 batteries.\nC: Cora requires at least 7 batteries.\nD: Cora needs exactly 7 batteries."
+    },
+    "reference": {
+      "case_id": "standard-26-rec",
+      "category": "quantity",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Cora needs exactly 7 batteries.",
+        "Cora needs at most 7 batteries.",
+        "Cora needs at least 8 batteries."
+      ],
+      "positives": [
+        "Cora needs 7 or more batteries.",
+        "Cora requires a minimum of 7 batteries.",
+        "Cora requires at least 7 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora needs at least 7 batteries.\nA: Cora needs at most 7 batteries.\nB: Cora needs at least 8 batteries.\nC: Cora requires at least 7 batteries.\nD: Cora needs exactly 7 batteries.",
+      "source": "Cora needs at least 7 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "93dabd7d24ca66fd09b5ed22267528da2e2efaf62430112036e52b5828896300",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo cleaned the compass before Dara tested it."
+    },
+    "reference": {
+      "case_id": "standard-27-gen",
+      "category": "event_order",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Dara tested the compass before Hugo cleaned it.",
+        "Hugo cleaned and tested the compass.",
+        "Hugo tested the compass after Dara cleaned it."
+      ],
+      "positives": [
+        "After Hugo cleaned the compass, Dara tested it.",
+        "Dara tested the compass after Hugo cleaned it.",
+        "Before Dara tested the compass, Hugo cleaned it."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo cleaned the compass before Dara tested it.",
+      "source": "Hugo cleaned the compass before Dara tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "06759224699efa4af599899c4a04d52c74c7e125af3d759cfa656d488eabc799",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the compass before Dara tested it.\nA: Hugo tested the compass after Dara cleaned it.\nB: After Hugo cleaned the compass, Dara tested it.\nC: Dara tested the compass before Hugo cleaned it.\nD: Hugo cleaned and tested the compass."
+    },
+    "reference": {
+      "case_id": "standard-27-rec",
+      "category": "event_order",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Dara tested the compass before Hugo cleaned it.",
+        "Hugo cleaned and tested the compass.",
+        "Hugo tested the compass after Dara cleaned it."
+      ],
+      "positives": [
+        "After Hugo cleaned the compass, Dara tested it.",
+        "Dara tested the compass after Hugo cleaned it.",
+        "Before Dara tested the compass, Hugo cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the compass before Dara tested it.\nA: Hugo tested the compass after Dara cleaned it.\nB: After Hugo cleaned the compass, Dara tested it.\nC: Dara tested the compass before Hugo cleaned it.\nD: Hugo cleaned and tested the compass.",
+      "source": "Hugo cleaned the compass before Dara tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "71b1d4853976b883421fdfa1c761dc9784e3271b18cf7147e7e339d9e2b7040f",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern may inspect the radio, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-28-gen",
+      "category": "modality",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Fern must inspect the radio.",
+        "Fern must not inspect the radio.",
+        "Basil may inspect the radio, but is not required to."
+      ],
+      "positives": [
+        "Fern is allowed to inspect the radio, but need not do so.",
+        "Inspecting the radio is optional for Fern.",
+        "Fern has permission, but no obligation, to inspect the radio."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern may inspect the radio, but is not required to.",
+      "source": "Fern may inspect the radio, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "55b92cccd74d1c48fb7965ccf1660d0d21924b44aa3f7db1afbbd86574151d03",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern may inspect the radio, but is not required to.\nA: Inspecting the radio is optional for Fern.\nB: Fern must inspect the radio.\nC: Fern must not inspect the radio.\nD: Basil may inspect the radio, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-28-rec",
+      "category": "modality",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Fern must inspect the radio.",
+        "Fern must not inspect the radio.",
+        "Basil may inspect the radio, but is not required to."
+      ],
+      "positives": [
+        "Fern is allowed to inspect the radio, but need not do so.",
+        "Inspecting the radio is optional for Fern.",
+        "Fern has permission, but no obligation, to inspect the radio."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern may inspect the radio, but is not required to.\nA: Inspecting the radio is optional for Fern.\nB: Fern must inspect the radio.\nC: Fern must not inspect the radio.\nD: Basil may inspect the radio, but is not required to.",
+      "source": "Fern may inspect the radio, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "e017f65b3aa5a8c843da444ab36e4a880b0a4d773a884125366836d516077bea",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern needs at least 8 batteries."
+    },
+    "reference": {
+      "case_id": "standard-29-gen",
+      "category": "quantity",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Fern needs exactly 8 batteries.",
+        "Fern needs at most 8 batteries.",
+        "Fern needs at least 9 batteries."
+      ],
+      "positives": [
+        "Fern needs 8 or more batteries.",
+        "Fern requires a minimum of 8 batteries.",
+        "Fern requires at least 8 batteries."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern needs at least 8 batteries.",
+      "source": "Fern needs at least 8 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "9bff73c63e5c8c4680439d39fb0a7fc3aa7e0d6612cf665fd88003146d10e90a",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern needs at least 8 batteries.\nA: Fern needs exactly 8 batteries.\nB: Fern needs at most 8 batteries.\nC: Fern needs at least 9 batteries.\nD: Fern requires at least 8 batteries."
+    },
+    "reference": {
+      "case_id": "standard-29-rec",
+      "category": "quantity",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Fern needs exactly 8 batteries.",
+        "Fern needs at most 8 batteries.",
+        "Fern needs at least 9 batteries."
+      ],
+      "positives": [
+        "Fern needs 8 or more batteries.",
+        "Fern requires a minimum of 8 batteries.",
+        "Fern requires at least 8 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern needs at least 8 batteries.\nA: Fern needs exactly 8 batteries.\nB: Fern needs at most 8 batteries.\nC: Fern needs at least 9 batteries.\nD: Fern requires at least 8 batteries.",
+      "source": "Fern needs at least 8 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "82d7de99b7dbf2a93157cc0c92b98e1660174009245e8e2ce07d7125520afcc7",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan cleaned the bicycle before Basil tested it."
+    },
+    "reference": {
+      "case_id": "standard-30-gen",
+      "category": "event_order",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Basil tested the bicycle before Evan cleaned it.",
+        "Evan cleaned and tested the bicycle.",
+        "Evan tested the bicycle after Basil cleaned it."
+      ],
+      "positives": [
+        "After Evan cleaned the bicycle, Basil tested it.",
+        "Basil tested the bicycle after Evan cleaned it.",
+        "Before Basil tested the bicycle, Evan cleaned it."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan cleaned the bicycle before Basil tested it.",
+      "source": "Evan cleaned the bicycle before Basil tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "4ce5312f8dd34dd1fc44374287ece6a8d0a0088bee38c4b0b44ffb7bd2873d33",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan cleaned the bicycle before Basil tested it.\nA: Evan cleaned and tested the bicycle.\nB: Evan tested the bicycle after Basil cleaned it.\nC: After Evan cleaned the bicycle, Basil tested it.\nD: Basil tested the bicycle before Evan cleaned it."
+    },
+    "reference": {
+      "case_id": "standard-30-rec",
+      "category": "event_order",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Basil tested the bicycle before Evan cleaned it.",
+        "Evan cleaned and tested the bicycle.",
+        "Evan tested the bicycle after Basil cleaned it."
+      ],
+      "positives": [
+        "After Evan cleaned the bicycle, Basil tested it.",
+        "Basil tested the bicycle after Evan cleaned it.",
+        "Before Basil tested the bicycle, Evan cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan cleaned the bicycle before Basil tested it.\nA: Evan cleaned and tested the bicycle.\nB: Evan tested the bicycle after Basil cleaned it.\nC: After Evan cleaned the bicycle, Basil tested it.\nD: Basil tested the bicycle before Evan cleaned it.",
+      "source": "Evan cleaned the bicycle before Basil tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "fc8a4eb5d5f73d02b13ddbd777d2ffb3ec153fac9ffda24e9d5bf427b2247eee",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil may inspect the bicycle, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-31-gen",
+      "category": "modality",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Basil must inspect the bicycle.",
+        "Basil must not inspect the bicycle.",
+        "Fern may inspect the bicycle, but is not required to."
+      ],
+      "positives": [
+        "Basil is allowed to inspect the bicycle, but need not do so.",
+        "Inspecting the bicycle is optional for Basil.",
+        "Basil has permission, but no obligation, to inspect the bicycle."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil may inspect the bicycle, but is not required to.",
+      "source": "Basil may inspect the bicycle, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "4e837a4a34eca1029f6f6ed5c92139d258808f156a782cd67450303053e3c559",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil may inspect the bicycle, but is not required to.\nA: Fern may inspect the bicycle, but is not required to.\nB: Inspecting the bicycle is optional for Basil.\nC: Basil must inspect the bicycle.\nD: Basil must not inspect the bicycle."
+    },
+    "reference": {
+      "case_id": "standard-31-rec",
+      "category": "modality",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Basil must inspect the bicycle.",
+        "Basil must not inspect the bicycle.",
+        "Fern may inspect the bicycle, but is not required to."
+      ],
+      "positives": [
+        "Basil is allowed to inspect the bicycle, but need not do so.",
+        "Inspecting the bicycle is optional for Basil.",
+        "Basil has permission, but no obligation, to inspect the bicycle."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil may inspect the bicycle, but is not required to.\nA: Fern may inspect the bicycle, but is not required to.\nB: Inspecting the bicycle is optional for Basil.\nC: Basil must inspect the bicycle.\nD: Basil must not inspect the bicycle.",
+      "source": "Basil may inspect the bicycle, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "cf9226e699c0f80318292516e5947ce09185bb33380240bab979906be76302b5",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora needs at least 2 batteries."
+    },
+    "reference": {
+      "case_id": "standard-32-gen",
+      "category": "quantity",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Cora needs exactly 2 batteries.",
+        "Cora needs at most 2 batteries.",
+        "Cora needs at least 3 batteries."
+      ],
+      "positives": [
+        "Cora needs 2 or more batteries.",
+        "Cora requires a minimum of 2 batteries.",
+        "Cora requires at least 2 batteries."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora needs at least 2 batteries.",
+      "source": "Cora needs at least 2 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "560270d4fdc1d7ab03f7c33947576c99657fd726e234c04b2dc6d275e987b19c",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora needs at least 2 batteries.\nA: Cora requires at least 2 batteries.\nB: Cora needs exactly 2 batteries.\nC: Cora needs at most 2 batteries.\nD: Cora needs at least 3 batteries."
+    },
+    "reference": {
+      "case_id": "standard-32-rec",
+      "category": "quantity",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Cora needs exactly 2 batteries.",
+        "Cora needs at most 2 batteries.",
+        "Cora needs at least 3 batteries."
+      ],
+      "positives": [
+        "Cora needs 2 or more batteries.",
+        "Cora requires a minimum of 2 batteries.",
+        "Cora requires at least 2 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora needs at least 2 batteries.\nA: Cora requires at least 2 batteries.\nB: Cora needs exactly 2 batteries.\nC: Cora needs at most 2 batteries.\nD: Cora needs at least 3 batteries.",
+      "source": "Cora needs at least 2 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "f313165d28b8d3ea7128084a9466c0740a17ff4941a57bf442518bb7fdc3f40f",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada cleaned the camera before Gwen tested it."
+    },
+    "reference": {
+      "case_id": "standard-33-gen",
+      "category": "event_order",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Gwen tested the camera before Ada cleaned it.",
+        "Ada cleaned and tested the camera.",
+        "Ada tested the camera after Gwen cleaned it."
+      ],
+      "positives": [
+        "After Ada cleaned the camera, Gwen tested it.",
+        "Gwen tested the camera after Ada cleaned it.",
+        "Before Gwen tested the camera, Ada cleaned it."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada cleaned the camera before Gwen tested it.",
+      "source": "Ada cleaned the camera before Gwen tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "4100888aeb9255945144ee826dec37fe5235fb283ee3455acd1b3382c462af62",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada cleaned the camera before Gwen tested it.\nA: Gwen tested the camera before Ada cleaned it.\nB: Ada cleaned and tested the camera.\nC: Ada tested the camera after Gwen cleaned it.\nD: After Ada cleaned the camera, Gwen tested it."
+    },
+    "reference": {
+      "case_id": "standard-33-rec",
+      "category": "event_order",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Gwen tested the camera before Ada cleaned it.",
+        "Ada cleaned and tested the camera.",
+        "Ada tested the camera after Gwen cleaned it."
+      ],
+      "positives": [
+        "After Ada cleaned the camera, Gwen tested it.",
+        "Gwen tested the camera after Ada cleaned it.",
+        "Before Gwen tested the camera, Ada cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada cleaned the camera before Gwen tested it.\nA: Gwen tested the camera before Ada cleaned it.\nB: Ada cleaned and tested the camera.\nC: Ada tested the camera after Gwen cleaned it.\nD: After Ada cleaned the camera, Gwen tested it.",
+      "source": "Ada cleaned the camera before Gwen tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "48aaea5a86c0c649d86923fa6a03574012a24838b409ecc19759257b903d756c",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara may inspect the bicycle, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-34-gen",
+      "category": "modality",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Dara must inspect the bicycle.",
+        "Dara must not inspect the bicycle.",
+        "Hugo may inspect the bicycle, but is not required to."
+      ],
+      "positives": [
+        "Dara is allowed to inspect the bicycle, but need not do so.",
+        "Inspecting the bicycle is optional for Dara.",
+        "Dara has permission, but no obligation, to inspect the bicycle."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara may inspect the bicycle, but is not required to.",
+      "source": "Dara may inspect the bicycle, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "5e52293b9f7d4034ab26b6f5768d1e9e83af00622076e5456dc2e4d859bbbd25",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara may inspect the bicycle, but is not required to.\nA: Dara must not inspect the bicycle.\nB: Hugo may inspect the bicycle, but is not required to.\nC: Inspecting the bicycle is optional for Dara.\nD: Dara must inspect the bicycle."
+    },
+    "reference": {
+      "case_id": "standard-34-rec",
+      "category": "modality",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Dara must inspect the bicycle.",
+        "Dara must not inspect the bicycle.",
+        "Hugo may inspect the bicycle, but is not required to."
+      ],
+      "positives": [
+        "Dara is allowed to inspect the bicycle, but need not do so.",
+        "Inspecting the bicycle is optional for Dara.",
+        "Dara has permission, but no obligation, to inspect the bicycle."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara may inspect the bicycle, but is not required to.\nA: Dara must not inspect the bicycle.\nB: Hugo may inspect the bicycle, but is not required to.\nC: Inspecting the bicycle is optional for Dara.\nD: Dara must inspect the bicycle.",
+      "source": "Dara may inspect the bicycle, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "378dd111f89cb297b13722c52971b4ab01b28b2de8b1ceeb2f09e9af0f66f8c3",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo needs at least 9 batteries."
+    },
+    "reference": {
+      "case_id": "standard-35-gen",
+      "category": "quantity",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Hugo needs exactly 9 batteries.",
+        "Hugo needs at most 9 batteries.",
+        "Hugo needs at least 10 batteries."
+      ],
+      "positives": [
+        "Hugo needs 9 or more batteries.",
+        "Hugo requires a minimum of 9 batteries.",
+        "Hugo requires at least 9 batteries."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo needs at least 9 batteries.",
+      "source": "Hugo needs at least 9 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "ec1b265f7aec93f0ec1bf5f150bcd1bb2836837d8567eaaafcd29a0bdd4afdf5",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo needs at least 9 batteries.\nA: Hugo needs at least 10 batteries.\nB: Hugo requires at least 9 batteries.\nC: Hugo needs exactly 9 batteries.\nD: Hugo needs at most 9 batteries."
+    },
+    "reference": {
+      "case_id": "standard-35-rec",
+      "category": "quantity",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Hugo needs exactly 9 batteries.",
+        "Hugo needs at most 9 batteries.",
+        "Hugo needs at least 10 batteries."
+      ],
+      "positives": [
+        "Hugo needs 9 or more batteries.",
+        "Hugo requires a minimum of 9 batteries.",
+        "Hugo requires at least 9 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo needs at least 9 batteries.\nA: Hugo needs at least 10 batteries.\nB: Hugo requires at least 9 batteries.\nC: Hugo needs exactly 9 batteries.\nD: Hugo needs at most 9 batteries.",
+      "source": "Hugo needs at least 9 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "0a1d07dcf24bd46979834dd7aa74d85d8ea6b99628cdb4e3054b0376e5e1c610",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada cleaned the bicycle before Basil tested it."
+    },
+    "reference": {
+      "case_id": "standard-36-gen",
+      "category": "event_order",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Basil tested the bicycle before Ada cleaned it.",
+        "Ada cleaned and tested the bicycle.",
+        "Ada tested the bicycle after Basil cleaned it."
+      ],
+      "positives": [
+        "After Ada cleaned the bicycle, Basil tested it.",
+        "Basil tested the bicycle after Ada cleaned it.",
+        "Before Basil tested the bicycle, Ada cleaned it."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada cleaned the bicycle before Basil tested it.",
+      "source": "Ada cleaned the bicycle before Basil tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "9210cdb56e32fa41af587bbffd148282d6a3e75b0e094a39cf0f6d8dc3d65880",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada cleaned the bicycle before Basil tested it.\nA: After Ada cleaned the bicycle, Basil tested it.\nB: Basil tested the bicycle before Ada cleaned it.\nC: Ada cleaned and tested the bicycle.\nD: Ada tested the bicycle after Basil cleaned it."
+    },
+    "reference": {
+      "case_id": "standard-36-rec",
+      "category": "event_order",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Basil tested the bicycle before Ada cleaned it.",
+        "Ada cleaned and tested the bicycle.",
+        "Ada tested the bicycle after Basil cleaned it."
+      ],
+      "positives": [
+        "After Ada cleaned the bicycle, Basil tested it.",
+        "Basil tested the bicycle after Ada cleaned it.",
+        "Before Basil tested the bicycle, Ada cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada cleaned the bicycle before Basil tested it.\nA: After Ada cleaned the bicycle, Basil tested it.\nB: Basil tested the bicycle before Ada cleaned it.\nC: Ada cleaned and tested the bicycle.\nD: Ada tested the bicycle after Basil cleaned it.",
+      "source": "Ada cleaned the bicycle before Basil tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "c562258be4afb2e2cbfda829fc257ce604719ae73156d59ce076b66d26574888",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo may inspect the clock, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-37-gen",
+      "category": "modality",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Hugo must inspect the clock.",
+        "Hugo must not inspect the clock.",
+        "Dara may inspect the clock, but is not required to."
+      ],
+      "positives": [
+        "Hugo is allowed to inspect the clock, but need not do so.",
+        "Inspecting the clock is optional for Hugo.",
+        "Hugo has permission, but no obligation, to inspect the clock."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo may inspect the clock, but is not required to.",
+      "source": "Hugo may inspect the clock, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "57e7385a150fcefef09cb99f5ef59e69509f7ea970a852d62222a8927188efda",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the clock, but is not required to.\nA: Hugo must inspect the clock.\nB: Hugo must not inspect the clock.\nC: Dara may inspect the clock, but is not required to.\nD: Inspecting the clock is optional for Hugo."
+    },
+    "reference": {
+      "case_id": "standard-37-rec",
+      "category": "modality",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Hugo must inspect the clock.",
+        "Hugo must not inspect the clock.",
+        "Dara may inspect the clock, but is not required to."
+      ],
+      "positives": [
+        "Hugo is allowed to inspect the clock, but need not do so.",
+        "Inspecting the clock is optional for Hugo.",
+        "Hugo has permission, but no obligation, to inspect the clock."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the clock, but is not required to.\nA: Hugo must inspect the clock.\nB: Hugo must not inspect the clock.\nC: Dara may inspect the clock, but is not required to.\nD: Inspecting the clock is optional for Hugo.",
+      "source": "Hugo may inspect the clock, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "5602a920950402bab24ce43f473b80f47a8d0189c25f0f6b9168c0c41b60e93b",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan needs at least 8 batteries."
+    },
+    "reference": {
+      "case_id": "standard-38-gen",
+      "category": "quantity",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Evan needs exactly 8 batteries.",
+        "Evan needs at most 8 batteries.",
+        "Evan needs at least 9 batteries."
+      ],
+      "positives": [
+        "Evan needs 8 or more batteries.",
+        "Evan requires a minimum of 8 batteries.",
+        "Evan requires at least 8 batteries."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan needs at least 8 batteries.",
+      "source": "Evan needs at least 8 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "defb8f40a26b96b24510f0aa04cd1ed93268c39360d04e29f42e3b40f6e5fc40",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan needs at least 8 batteries.\nA: Evan needs at most 8 batteries.\nB: Evan needs at least 9 batteries.\nC: Evan requires at least 8 batteries.\nD: Evan needs exactly 8 batteries."
+    },
+    "reference": {
+      "case_id": "standard-38-rec",
+      "category": "quantity",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Evan needs exactly 8 batteries.",
+        "Evan needs at most 8 batteries.",
+        "Evan needs at least 9 batteries."
+      ],
+      "positives": [
+        "Evan needs 8 or more batteries.",
+        "Evan requires a minimum of 8 batteries.",
+        "Evan requires at least 8 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan needs at least 8 batteries.\nA: Evan needs at most 8 batteries.\nB: Evan needs at least 9 batteries.\nC: Evan requires at least 8 batteries.\nD: Evan needs exactly 8 batteries.",
+      "source": "Evan needs at least 8 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "bcad362413dc1445bf9d6f56e3f45a4d3c2f0069cd92d5e1be71e8ff619cf20c",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora cleaned the bicycle before Dara tested it."
+    },
+    "reference": {
+      "case_id": "standard-39-gen",
+      "category": "event_order",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Dara tested the bicycle before Cora cleaned it.",
+        "Cora cleaned and tested the bicycle.",
+        "Cora tested the bicycle after Dara cleaned it."
+      ],
+      "positives": [
+        "After Cora cleaned the bicycle, Dara tested it.",
+        "Dara tested the bicycle after Cora cleaned it.",
+        "Before Dara tested the bicycle, Cora cleaned it."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora cleaned the bicycle before Dara tested it.",
+      "source": "Cora cleaned the bicycle before Dara tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "ce669793cb8d56353f04fdd81f1b91ed6a72d9f56d720a85335daeda94fa8aac",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora cleaned the bicycle before Dara tested it.\nA: Cora tested the bicycle after Dara cleaned it.\nB: After Cora cleaned the bicycle, Dara tested it.\nC: Dara tested the bicycle before Cora cleaned it.\nD: Cora cleaned and tested the bicycle."
+    },
+    "reference": {
+      "case_id": "standard-39-rec",
+      "category": "event_order",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Dara tested the bicycle before Cora cleaned it.",
+        "Cora cleaned and tested the bicycle.",
+        "Cora tested the bicycle after Dara cleaned it."
+      ],
+      "positives": [
+        "After Cora cleaned the bicycle, Dara tested it.",
+        "Dara tested the bicycle after Cora cleaned it.",
+        "Before Dara tested the bicycle, Cora cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora cleaned the bicycle before Dara tested it.\nA: Cora tested the bicycle after Dara cleaned it.\nB: After Cora cleaned the bicycle, Dara tested it.\nC: Dara tested the bicycle before Cora cleaned it.\nD: Cora cleaned and tested the bicycle.",
+      "source": "Cora cleaned the bicycle before Dara tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "7ce9d9d993e30f871720b7891ac79cf3e158746ce266fd9e84b3fa2360fa4dc6",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil may inspect the violin, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-40-gen",
+      "category": "modality",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Basil must inspect the violin.",
+        "Basil must not inspect the violin.",
+        "Dara may inspect the violin, but is not required to."
+      ],
+      "positives": [
+        "Basil is allowed to inspect the violin, but need not do so.",
+        "Inspecting the violin is optional for Basil.",
+        "Basil has permission, but no obligation, to inspect the violin."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil may inspect the violin, but is not required to.",
+      "source": "Basil may inspect the violin, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "284d443e3f97182a92887fc8d3801d9709d46e4525b73fb1450d63f8d82cc925",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil may inspect the violin, but is not required to.\nA: Inspecting the violin is optional for Basil.\nB: Basil must inspect the violin.\nC: Basil must not inspect the violin.\nD: Dara may inspect the violin, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-40-rec",
+      "category": "modality",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Basil must inspect the violin.",
+        "Basil must not inspect the violin.",
+        "Dara may inspect the violin, but is not required to."
+      ],
+      "positives": [
+        "Basil is allowed to inspect the violin, but need not do so.",
+        "Inspecting the violin is optional for Basil.",
+        "Basil has permission, but no obligation, to inspect the violin."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil may inspect the violin, but is not required to.\nA: Inspecting the violin is optional for Basil.\nB: Basil must inspect the violin.\nC: Basil must not inspect the violin.\nD: Dara may inspect the violin, but is not required to.",
+      "source": "Basil may inspect the violin, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "3efdc10e23330c54842a087d8b7efb22cc7a9a064aa24f7162b29ddbbe76f0a4",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo may inspect the compass, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-41-gen",
+      "category": "modality",
+      "choice": "",
+      "mode": "generation",
+      "negatives": [
+        "Hugo must inspect the compass.",
+        "Hugo must not inspect the compass.",
+        "Ada may inspect the compass, but is not required to."
+      ],
+      "positives": [
+        "Hugo is allowed to inspect the compass, but need not do so.",
+        "Inspecting the compass is optional for Hugo.",
+        "Hugo has permission, but no obligation, to inspect the compass."
+      ],
+      "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo may inspect the compass, but is not required to.",
+      "source": "Hugo may inspect the compass, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "a802e0029e319034a5e08262918648d80570ab8bdd8b44f8a4910f1781072205",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the compass, but is not required to.\nA: Hugo must inspect the compass.\nB: Hugo must not inspect the compass.\nC: Ada may inspect the compass, but is not required to.\nD: Hugo has permission, but no obligation, to inspect the compass."
+    },
+    "reference": {
+      "case_id": "standard-41-rec",
+      "category": "modality",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Hugo must inspect the compass.",
+        "Hugo must not inspect the compass.",
+        "Ada may inspect the compass, but is not required to."
+      ],
+      "positives": [
+        "Hugo is allowed to inspect the compass, but need not do so.",
+        "Inspecting the compass is optional for Hugo.",
+        "Hugo has permission, but no obligation, to inspect the compass."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the compass, but is not required to.\nA: Hugo must inspect the compass.\nB: Hugo must not inspect the compass.\nC: Ada may inspect the compass, but is not required to.\nD: Hugo has permission, but no obligation, to inspect the compass.",
+      "source": "Hugo may inspect the compass, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  }
+]

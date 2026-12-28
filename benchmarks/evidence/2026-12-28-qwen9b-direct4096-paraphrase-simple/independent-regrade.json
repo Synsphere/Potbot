@@ -1,0 +1,87 @@
+{
+  "advisory_only": true,
+  "extended_untouched": 72,
+  "generation_authored_correct": 3,
+  "generation_needs_review": 3,
+  "matched": 12,
+  "median_ms": 3054.5,
+  "port11457_closed": true,
+  "private_index_sealed": true,
+  "qualified": false,
+  "recognition_correct": 6,
+  "rows": [
+    {
+      "case_id": "simple-00-gen",
+      "elapsed_ms": 3766,
+      "mode": "generation",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-00-rec",
+      "elapsed_ms": 2984,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-01-gen",
+      "elapsed_ms": 3735,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "simple-01-rec",
+      "elapsed_ms": 2625,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-02-gen",
+      "elapsed_ms": 3203,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "simple-02-rec",
+      "elapsed_ms": 2703,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-03-gen",
+      "elapsed_ms": 3391,
+      "mode": "generation",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-03-rec",
+      "elapsed_ms": 2735,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-04-gen",
+      "elapsed_ms": 3172,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "simple-04-rec",
+      "elapsed_ms": 2703,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-05-gen",
+      "elapsed_ms": 3125,
+      "mode": "generation",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-05-rec",
+      "elapsed_ms": 2718,
+      "mode": "recognition",
+      "outcome": "correct"
+    }
+  ],
+  "unmatched": 0
+}

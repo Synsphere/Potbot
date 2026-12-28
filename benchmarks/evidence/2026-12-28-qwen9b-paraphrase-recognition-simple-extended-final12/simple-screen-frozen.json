@@ -1,0 +1,224 @@
+[
+  {
+    "packet": {
+      "identity": "dd494471d6c008cab07d00ca7abc08dc48757a549febf27e4aee8a1ed23ab8ce",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada repaired the lantern.\nA: Ada fixed the lantern.\nB: Ada replaced the lantern.\nC: Dara repaired the lantern.\nD: Ada broke the lantern."
+    },
+    "reference": {
+      "case_id": "simple-00-rec",
+      "category": "lexical",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Ada replaced the lantern.",
+        "Dara repaired the lantern.",
+        "Ada broke the lantern."
+      ],
+      "positives": [
+        "Ada fixed the lantern.",
+        "The lantern was repaired by Ada.",
+        "The lantern was fixed by Ada."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada repaired the lantern.\nA: Ada fixed the lantern.\nB: Ada replaced the lantern.\nC: Dara repaired the lantern.\nD: Ada broke the lantern.",
+      "source": "Ada repaired the lantern."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "803946e1a389cbe26de7e4ef5681d0211c1b8182e84e9c6a9cc920b0fee114b9",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan lent Hugo the violin.\nA: Hugo lent Evan the violin.\nB: Evan gave Hugo the violin.\nC: Hugo bought the violin from Evan.\nD: Evan lent the violin to Hugo."
+    },
+    "reference": {
+      "case_id": "simple-01-rec",
+      "category": "role_direction",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Hugo lent Evan the violin.",
+        "Evan gave Hugo the violin.",
+        "Hugo bought the violin from Evan."
+      ],
+      "positives": [
+        "Hugo borrowed the violin from Evan.",
+        "Evan lent the violin to Hugo.",
+        "The violin was lent to Hugo by Evan."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan lent Hugo the violin.\nA: Hugo lent Evan the violin.\nB: Evan gave Hugo the violin.\nC: Hugo bought the violin from Evan.\nD: Evan lent the violin to Hugo.",
+      "source": "Evan lent Hugo the violin."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "5c743d6a8c1aabac210092620e1eb08f19eec9c763af22618fa53988120764df",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil did not find the kettle.\nA: Basil did not lose the kettle.\nB: Fern did not find the kettle.\nC: The kettle was not found by Basil.\nD: Basil found the kettle."
+    },
+    "reference": {
+      "case_id": "simple-02-rec",
+      "category": "negation",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Basil found the kettle.",
+        "Basil did not lose the kettle.",
+        "Fern did not find the kettle."
+      ],
+      "positives": [
+        "Basil failed to find the kettle.",
+        "Basil was unsuccessful in finding the kettle.",
+        "The kettle was not found by Basil."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil did not find the kettle.\nA: Basil did not lose the kettle.\nB: Fern did not find the kettle.\nC: The kettle was not found by Basil.\nD: Basil found the kettle.",
+      "source": "Basil did not find the kettle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "de1671085b73ac7f1be848ba45c9c9f95c12c5726f22fc393c0f2dd5a9313d0b",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil repaired the camera.\nA: Basil broke the camera.\nB: Basil fixed the camera.\nC: Basil replaced the camera.\nD: Cora repaired the camera."
+    },
+    "reference": {
+      "case_id": "simple-03-rec",
+      "category": "lexical",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Basil replaced the camera.",
+        "Cora repaired the camera.",
+        "Basil broke the camera."
+      ],
+      "positives": [
+        "Basil fixed the camera.",
+        "The camera was repaired by Basil.",
+        "The camera was fixed by Basil."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil repaired the camera.\nA: Basil broke the camera.\nB: Basil fixed the camera.\nC: Basil replaced the camera.\nD: Cora repaired the camera.",
+      "source": "Basil repaired the camera."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "e6336eb9917e7d4ebf35227087566e6f5172a30ee6525b01e25d1e173d0484d4",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen lent Basil the kettle.\nA: Gwen lent the kettle to Basil.\nB: Basil lent Gwen the kettle.\nC: Gwen gave Basil the kettle.\nD: Basil bought the kettle from Gwen."
+    },
+    "reference": {
+      "case_id": "simple-04-rec",
+      "category": "role_direction",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Basil lent Gwen the kettle.",
+        "Gwen gave Basil the kettle.",
+        "Basil bought the kettle from Gwen."
+      ],
+      "positives": [
+        "Basil borrowed the kettle from Gwen.",
+        "Gwen lent the kettle to Basil.",
+        "The kettle was lent to Basil by Gwen."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen lent Basil the kettle.\nA: Gwen lent the kettle to Basil.\nB: Basil lent Gwen the kettle.\nC: Gwen gave Basil the kettle.\nD: Basil bought the kettle from Gwen.",
+      "source": "Gwen lent Basil the kettle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "bdf15d013a4583e224607a648f60068c913f2b79e70dd063446491840f08f1d7",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara did not find the radio.\nA: Dara found the radio.\nB: Dara did not lose the radio.\nC: Hugo did not find the radio.\nD: The radio was not found by Dara."
+    },
+    "reference": {
+      "case_id": "simple-05-rec",
+      "category": "negation",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Dara found the radio.",
+        "Dara did not lose the radio.",
+        "Hugo did not find the radio."
+      ],
+      "positives": [
+        "Dara failed to find the radio.",
+        "Dara was unsuccessful in finding the radio.",
+        "The radio was not found by Dara."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara did not find the radio.\nA: Dara found the radio.\nB: Dara did not lose the radio.\nC: Hugo did not find the radio.\nD: The radio was not found by Dara.",
+      "source": "Dara did not find the radio."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  }
+]

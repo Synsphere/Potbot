@@ -1,0 +1,85 @@
+{
+  "schema": "potbot-narrative-order-v1",
+  "fixture_sha256": "a71e75bad233c920358433e3fc08c0cb2be5c8aba589987ee3eff625260bf084",
+  "identity": "bab5591d58bddf3fa00b8ae42bdf0ac855e244952a59d062dd6f4d565b829cd5",
+  "suite_sha256": "afaad9cb82563eca18e5b4e3d5240c3720766a21dd103b715f7faff155deb1fd",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-qwen9b-partial-cuda16-narrative",
+    "max_output_tokens": 256,
+    "model": "qwen3.5:9b-q4_K_M",
+    "provider": null,
+    "revision": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  },
+  "profile": "raw-v1",
+  "tier": "simple",
+  "split": "screen",
+  "scored": 3,
+  "horizon": 3,
+  "remaining": 0,
+  "held_cases": [],
+  "modes": {
+    "ordering": {
+      "planned": 3,
+      "scored": 3,
+      "outcomes": {
+        "correct": 3,
+        "meaning_changed": 0,
+        "copied": 0,
+        "invalid_format": 0,
+        "needs_review": 0
+      },
+      "known_correct_fraction_of_scored": 1.0,
+      "unreviewed_fraction_of_scored": 0.0,
+      "elapsed_ms_total": 8798,
+      "cases_accepting_multiple_orders": 1
+    }
+  },
+  "grades": [
+    {
+      "case_id": "order-simple-0",
+      "mode": "ordering",
+      "category": "partial_order",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 3860,
+      "input_tokens": 129,
+      "output_tokens": 9,
+      "billed_microunits": null,
+      "adapted": "{\"order\": \"B A C\"}"
+    },
+    {
+      "case_id": "order-simple-1",
+      "mode": "ordering",
+      "category": "partial_order",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2516,
+      "input_tokens": 130,
+      "output_tokens": 9,
+      "billed_microunits": null,
+      "adapted": "{\"order\": \"B A C\"}"
+    },
+    {
+      "case_id": "order-simple-2",
+      "mode": "ordering",
+      "category": "partial_order",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2422,
+      "input_tokens": 134,
+      "output_tokens": 9,
+      "billed_microunits": null,
+      "adapted": "{\"order\": \"C B A\"}"
+    }
+  ],
+  "qualified": false,
+  "advisory_only": true,
+  "ollama_deployment": null,
+  "limitations": "Finite reference matches; novel paraphrases need independent review. Templated fixtures do not establish open-ended model quality."
+}

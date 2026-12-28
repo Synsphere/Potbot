@@ -1,0 +1,137 @@
+{
+  "cases": [
+    {
+      "id": "order-complex-0",
+      "input_sha256": "2c6707f525cb8f4bcd14d000f868f4702378f1b91b142f1fac61a1cbba69d0ba",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-complex-0",
+        "category": "partial_order",
+        "edges": [
+          [
+            "C",
+            "B"
+          ],
+          [
+            "B",
+            "D"
+          ],
+          [
+            "D",
+            "E"
+          ],
+          [
+            "C",
+            "A"
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The alarm preceded the panel check. The valve opened only after that check. The pump stopped after the valve opened. The log was updated after the alarm, with no further timing known.\nEvents:\nA: The log was updated\nB: The engineer checked the panel\nC: The alarm sounded\nD: The valve opened\nE: The pump stopped",
+        "source": "The alarm preceded the panel check. The valve opened only after that check. The pump stopped after the valve opened. The log was updated after the alarm, with no further timing known."
+      }
+    },
+    {
+      "id": "order-complex-1",
+      "input_sha256": "7378052bbb47327f72cc88ba6c4b905788c3f1647a9d397ded605ef093f4b680",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-complex-1",
+        "category": "partial_order",
+        "edges": [
+          [
+            "C",
+            "D"
+          ],
+          [
+            "E",
+            "D"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "D",
+            "B"
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Packing and invoice printing were both completed before loading. The truck arrived before loading and departed afterwards. No order among packing, printing and arrival is specified.\nEvents:\nA: The truck arrived\nB: The truck departed\nC: The parcel was packed\nD: The parcel was loaded\nE: The invoice was printed",
+        "source": "Packing and invoice printing were both completed before loading. The truck arrived before loading and departed afterwards. No order among packing, printing and arrival is specified."
+      }
+    },
+    {
+      "id": "order-complex-2",
+      "input_sha256": "3e29b153b82a64445ea674e88935b6406d99b1f5942dd7a68a1874b6f59ffa87",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-complex-2",
+        "category": "partial_order",
+        "edges": [
+          [
+            "B",
+            "E"
+          ],
+          [
+            "C",
+            "E"
+          ],
+          [
+            "E",
+            "D"
+          ],
+          [
+            "A",
+            "D"
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The gate opened after the key was found and after the snail saw the gate. The cart moved after the gate opened; the bell rang before the cart moved. No other constraints are stated.\nEvents:\nA: The bell rang\nB: The bat found a key\nC: The snail saw a gate\nD: The cart moved\nE: The gate opened",
+        "source": "The gate opened after the key was found and after the snail saw the gate. The cart moved after the gate opened; the bell rang before the cart moved. No other constraints are stated."
+      }
+    }
+  ],
+  "difficulty": "complex",
+  "execution_pin": "b968fb58421534d23e0b26ecaaeb442c770b2674821575bde68da0191eecf747",
+  "fixture": "potbot-narrative-order-v1",
+  "plan_sha256": "20c130622080bc20f9af5e65346b3a10a31bfcdb4ef238016b95c99d2c2832d3",
+  "profile": "raw-v1",
+  "role": "synthesis",
+  "split": "screen",
+  "suite": "potbot-narrative-order-v1",
+  "suite_sha256": "baa90fd404f0873057ecbdb9c8f7505571752b929bac13c8ca6de5d5f450d9ed",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-qwen9b-partial-cuda16-narrative",
+    "max_output_tokens": 256,
+    "model": "qwen3.5:9b-q4_K_M",
+    "provider": null,
+    "revision": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  }
+}

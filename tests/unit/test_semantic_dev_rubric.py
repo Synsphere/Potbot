@@ -1,4 +1,5 @@
 """The opt-in development audit cannot alter historical scores or qualification."""
+
 from __future__ import annotations
 
 import hashlib
@@ -27,9 +28,15 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def digest(value: object) -> str:
-    return hashlib.sha256(json.dumps(
-        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False,
-    ).encode("utf-8")).hexdigest()
+    return hashlib.sha256(
+        json.dumps(
+            value,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+            allow_nan=False,
+        ).encode("utf-8")
+    ).hexdigest()
 
 
 class SemanticDevRubricTests(unittest.TestCase):
@@ -37,15 +44,28 @@ class SemanticDevRubricTests(unittest.TestCase):
         """Canonical full manifests at da3e6d4, not a sample of selected cases."""
         fixtures = (
             (cases, 252, "43aefc989b3a7c746d3c46c7797e4c0180b9de1dccf760117bafb0c275ed6daa"),
-            (entailment_cases, 90, "25d897e7ad9e41a966c1cd19ef2cb5add5012e1f764c7314989cac749055a63d"),
+            (
+                entailment_cases,
+                90,
+                "25d897e7ad9e41a966c1cd19ef2cb5add5012e1f764c7314989cac749055a63d",
+            ),
             (lexical_cases, 60, "8f150d22ac1cca9028228fe8c05977b83832250a660f5ac573d5341b70cf1846"),
-            (calibration_cases, 90, "1f8a3a51d1a0ceba08574c28d037bf6167df18dbaa6e7b8591b425871ceec4f5"),
-            (narrative_cases, 18, "c4d5519362a8509cb8324e6a670a0f1cf6458c5fb1577318c2104a1344fd2851"),
+            (
+                calibration_cases,
+                90,
+                "1f8a3a51d1a0ceba08574c28d037bf6167df18dbaa6e7b8591b425871ceec4f5",
+            ),
+            (
+                narrative_cases,
+                18,
+                "c4d5519362a8509cb8324e6a670a0f1cf6458c5fb1577318c2104a1344fd2851",
+            ),
         )
         for factory, count, expected in fixtures:
             with self.subTest(factory=factory.__name__):
-                rows = [asdict(c) for t in TIERS for s in ("screen", "extended")
-                        for c in factory(t, s)]
+                rows = [
+                    asdict(c) for t in TIERS for s in ("screen", "extended") for c in factory(t, s)
+                ]
                 self.assertEqual(len(rows), count)
                 self.assertEqual(digest(rows), expected)
 
@@ -62,7 +82,9 @@ class SemanticDevRubricTests(unittest.TestCase):
             with self.subTest(name=name):
                 p = ROOT / "src" / "potbot" / "evaluation" / name
                 # Normalize CRLF checkout conversion, but no non-newline changes.
-                self.assertEqual(hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest(), sha)
+                self.assertEqual(
+                    hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest(), sha
+                )
 
     def test_manifest_and_blind_packet_pending_only(self) -> None:
         m = manifest()
@@ -74,7 +96,9 @@ class SemanticDevRubricTests(unittest.TestCase):
         self.assertFalse(m["training_eligible"])
         packet = blind_review_packet()
         self.assertEqual(packet["manifest_sha256"], m["manifest_sha256"])
-        self.assertEqual(len(packet["items"]), len(DRAFT_CASES) + sum(map(len, DRAFT_VARIANTS.values())))
+        self.assertEqual(
+            len(packet["items"]), len(DRAFT_CASES) + sum(map(len, DRAFT_VARIANTS.values()))
+        )
         self.assertEqual(len({row["case_id"] for row in packet["items"]}), len(packet["items"]))
         for row in packet["items"]:
             self.assertEqual(set(row), {"case_id", "context", "source", "candidate", "prompt"})
@@ -87,38 +111,92 @@ class SemanticDevRubricTests(unittest.TestCase):
                 with self.subTest(case=cid, variant=v):
                     result = audit_reply(cid, json.dumps({"paraphrase": v}))
                     self.assertEqual(result["legacy_outcome"], "needs_review")
-                    self.assertEqual(result["advisory_status"], "draft_variant_match_needs_human_review")
+                    self.assertEqual(
+                        result["advisory_status"], "draft_variant_match_needs_human_review"
+                    )
                     self.assertFalse(result["human_validated"])
                     self.assertFalse(result["qualification_eligible"])
 
     def test_does_not_relabel_semantic_or_format_failures(self) -> None:
         checks = [
-            ("simple-04-gen", '{"paraphrase":"Basil received the kettle from Gwen."}', "needs_review",
-             "novel_needs_human_review"),
-            ("complex-02-gen", '{"paraphrase":"Dara inspected all crates except the blue one."}', "needs_review",
-             "novel_needs_human_review"),
-            ("complex-04-gen", '{"paraphrase":"Dara stated that Hugo could have misplaced the kettle."}',
-             "needs_review", "novel_needs_human_review"),
-            ("standard-02-gen", '{"paraphrase":"Dara might inspect the clock, but is not obligated to."}',
-             "needs_review", "novel_needs_human_review"),
-            ("simple-02-gen", '{"paraphrase":"Basil failed to locate the kettle."}', "needs_review",
-             "novel_needs_human_review"),
-            ("standard-00-gen", '{"paraphrase":"Basil needs exactly 6 batteries."}', "meaning_changed",
-             "legacy_meaning_changed"),
-            ("standard-00-gen", '{"paraphrase":"Basil needs 6 or more batteries."}', "correct",
-             "legacy_correct"),
-            ("standard-00-gen", '{"paraphrase":"Basil needs at least 6 batteries."}', "copied",
-             "legacy_copied"),
-            ("standard-00-gen", 'A: Basil requires at least six batteries.', "invalid_format",
-             "legacy_invalid_format"),
-            ("standard-00-gen", '{"paraphrase":"Basil requires at least six batteries.","x":1}',
-             "invalid_format", "legacy_invalid_format"),
-            ("standard-00-gen", '{"paraphrase":"A","paraphrase":"B"}',
-             "invalid_format", "legacy_invalid_format"),
-            ("lex-standard-1-0", '{"relation":"equivalent"}', "meaning_changed",
-             "legacy_mismatch_flagged_for_human_review"),
-            ("lex-standard-1-0", '{"relation":"uncertain"}', "needs_review",
-             "uncertain_needs_human_review"),
+            (
+                "simple-04-gen",
+                '{"paraphrase":"Basil received the kettle from Gwen."}',
+                "needs_review",
+                "novel_needs_human_review",
+            ),
+            (
+                "complex-02-gen",
+                '{"paraphrase":"Dara inspected all crates except the blue one."}',
+                "needs_review",
+                "novel_needs_human_review",
+            ),
+            (
+                "complex-04-gen",
+                '{"paraphrase":"Dara stated that Hugo could have misplaced the kettle."}',
+                "needs_review",
+                "novel_needs_human_review",
+            ),
+            (
+                "standard-02-gen",
+                '{"paraphrase":"Dara might inspect the clock, but is not obligated to."}',
+                "needs_review",
+                "novel_needs_human_review",
+            ),
+            (
+                "simple-02-gen",
+                '{"paraphrase":"Basil failed to locate the kettle."}',
+                "needs_review",
+                "novel_needs_human_review",
+            ),
+            (
+                "standard-00-gen",
+                '{"paraphrase":"Basil needs exactly 6 batteries."}',
+                "meaning_changed",
+                "legacy_meaning_changed",
+            ),
+            (
+                "standard-00-gen",
+                '{"paraphrase":"Basil needs 6 or more batteries."}',
+                "correct",
+                "legacy_correct",
+            ),
+            (
+                "standard-00-gen",
+                '{"paraphrase":"Basil needs at least 6 batteries."}',
+                "copied",
+                "legacy_copied",
+            ),
+            (
+                "standard-00-gen",
+                "A: Basil requires at least six batteries.",
+                "invalid_format",
+                "legacy_invalid_format",
+            ),
+            (
+                "standard-00-gen",
+                '{"paraphrase":"Basil requires at least six batteries.","x":1}',
+                "invalid_format",
+                "legacy_invalid_format",
+            ),
+            (
+                "standard-00-gen",
+                '{"paraphrase":"A","paraphrase":"B"}',
+                "invalid_format",
+                "legacy_invalid_format",
+            ),
+            (
+                "lex-standard-1-0",
+                '{"relation":"equivalent"}',
+                "meaning_changed",
+                "legacy_mismatch_flagged_for_human_review",
+            ),
+            (
+                "lex-standard-1-0",
+                '{"relation":"uncertain"}',
+                "needs_review",
+                "uncertain_needs_human_review",
+            ),
         ]
         for cid, reply, old, status in checks:
             with self.subTest(case=cid, reply=reply):
@@ -135,7 +213,9 @@ class SemanticDevRubricTests(unittest.TestCase):
                 result = audit_reply(case.case_id, response)
                 self.assertIsNone(result["legacy_outcome"])
                 self.assertFalse(result["human_validated"])
-                self.assertEqual(result["advisory_status"], "draft_reference_match_needs_human_review")
+                self.assertEqual(
+                    result["advisory_status"], "draft_reference_match_needs_human_review"
+                )
                 other = "neither" if case.provisional_relation != "neither" else "equivalent"
                 self.assertEqual(
                     audit_reply(case.case_id, json.dumps({"relation": other}))["advisory_status"],
@@ -161,14 +241,32 @@ class SemanticDevRubricTests(unittest.TestCase):
             (["manifest"], None),
             (["blind"], None),
             (["prompt", "complex-02-gen"], None),
-            (["audit", "standard-00-gen"], '{"paraphrase":"Basil requires at least six batteries."}'),
+            (
+                ["audit", "standard-00-gen"],
+                '{"paraphrase":"Basil requires at least six batteries."}',
+            ),
         ]:
             with self.subTest(args=args):
-                done = subprocess.run(command + args, input=stdin, text=True, capture_output=True,
-                                      env=env, cwd=ROOT, check=True, timeout=20)
+                done = subprocess.run(
+                    command + args,
+                    input=stdin,
+                    text=True,
+                    capture_output=True,
+                    env=env,
+                    cwd=ROOT,
+                    check=True,
+                    timeout=20,
+                )
                 self.assertFalse(json.loads(done.stdout)["qualification_eligible"])
-        bad = subprocess.run(command + ["audit", "bad-id"], input="{}", text=True,
-                             capture_output=True, env=env, cwd=ROOT, timeout=20)
+        bad = subprocess.run(
+            command + ["audit", "bad-id"],
+            input="{}",
+            text=True,
+            capture_output=True,
+            env=env,
+            cwd=ROOT,
+            timeout=20,
+        )
         self.assertNotEqual(bad.returncode, 0)
         self.assertIn("Unknown semantic case ID", bad.stderr)
 

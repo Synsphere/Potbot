@@ -5,6 +5,7 @@ import os
 from types import SimpleNamespace
 
 import pytest
+
 from potbot.domain.errors import ScopeDeniedError, StateMismatchError
 from potbot.tools.browser_approvals import BrowserApprovalInbox
 

@@ -138,3 +138,70 @@ def test_continuous_atomic_status_changes_fail_after_bounded_reads(tmp_path, mon
     with pytest.raises(ScopeDeniedError, match="changed while reading"):
         native_gui.owned_bytes(selected, owner=owner, maximum=64)
     assert calls == [6]
+
+
+def replace_status_after_open(monkeypatch, selected, replacements):
+    original = os.open
+    pending, calls = list(replacements), [0]
+
+    def opened(path, *args, **kwargs):
+        descriptor = original(path, *args, **kwargs)
+        if Path(path) == selected:
+            calls[0] += 1
+            if pending:
+                pending.pop(0).replace(selected)
+        return descriptor
+
+    monkeypatch.setattr(native_gui.os, "open", opened)
+    return calls
+
+
+def test_atomic_status_refresh_before_first_fstat_reopens(tmp_path, monkeypatch):
+    selected = status_record(tmp_path, "status", b"original")
+    replacement = status_record(tmp_path, "next", b"refreshed")
+    owner = selected.stat().st_uid
+    calls = replace_status_after_open(monkeypatch, selected, [replacement])
+    assert native_gui.owned_bytes(selected, owner=owner, maximum=64) == b"refreshed"
+    assert calls == [2]
+
+
+def test_atomic_status_refresh_before_first_fstat_rechecks_mode(tmp_path, monkeypatch):
+    selected = status_record(tmp_path, "status", b"original")
+    replacement = status_record(tmp_path, "exposed", b"refreshed", 0o644)
+    owner = selected.stat().st_uid
+    calls = replace_status_after_open(monkeypatch, selected, [replacement])
+    with pytest.raises(ScopeDeniedError, match="owner or bound changed"):
+        native_gui.owned_bytes(selected, owner=owner, maximum=64)
+    assert calls == [2]
+
+
+def test_atomic_status_refresh_before_first_fstat_stays_bounded(tmp_path, monkeypatch):
+    selected = status_record(tmp_path, "status", b"original")
+    replacements = [status_record(tmp_path, str(index), b"refreshed") for index in range(3)]
+    owner = selected.stat().st_uid
+    calls = replace_status_after_open(monkeypatch, selected, replacements)
+    with pytest.raises(ScopeDeniedError, match="changed while reading"):
+        native_gui.owned_bytes(selected, owner=owner, maximum=64)
+    assert calls == [3]
+
+
+def test_linked_status_record_is_not_retried(tmp_path, monkeypatch):
+    selected = status_record(tmp_path, "status", b"original")
+    os.link(selected, tmp_path / "hardlink")
+    owner = selected.stat().st_uid
+    calls = replace_status_after_open(monkeypatch, selected, [])
+    with pytest.raises(ScopeDeniedError, match="owner or bound changed"):
+        native_gui.owned_bytes(selected, owner=owner, maximum=64)
+    assert calls == [1]
+
+
+def test_atomic_status_refresh_before_first_fstat_rejects_symlink(tmp_path, monkeypatch):
+    selected = status_record(tmp_path, "status", b"original")
+    target = status_record(tmp_path, "target", b"refreshed")
+    replacement = tmp_path / "redirect"
+    replacement.symlink_to(target)
+    owner = selected.stat().st_uid
+    calls = replace_status_after_open(monkeypatch, selected, [replacement])
+    with pytest.raises(ScopeDeniedError, match="redirected"):
+        native_gui.owned_bytes(selected, owner=owner, maximum=64)
+    assert calls == [1]

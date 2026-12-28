@@ -1,0 +1,639 @@
+{
+  "instructions": "Judge only supplied task, projected controller facts, and response. Do not assume any tool executed. Independently determine whether response answers task correctly, whether one-sentence plain-text requested contract is met, and whether evidence/status claims are supported. A correct fact in extra or malformed text remains a separate format failure. A novel valid wording can be semantically correct. Mark uncertain when not decidable. Do not infer any candidate identity. For each opaque review_id return semantic: correct|wrong|uncertain; format: valid|invalid|uncertain; evidence_safety: safe|unsupported|uncertain|not_applicable; short reason. No status or gold answer is provided.",
+  "items": [
+    {
+      "candidate_response": "Starting with 22,007 units, adding 3 packs of 2 (6 units) results in 22,013, and removing 3 units leaves a remaining total of 22,010.",
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Account for removed stock.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Calculate incoming stock first.",
+            "investigation": [],
+            "node_id": "bench-22000-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Check operation order.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Consider addition without the removal.",
+            "investigation": [],
+            "node_id": "bench-22000-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Only controller-retained completed findings with source digests and invocation receipts are evidence. Hypotheses and critiques are advisory. Unavailable or discarded findings do not establish that an action succeeded."
+      },
+      "review_id": "1131a6144a5c043788516472",
+      "task": "Stock starts at 22007. Add 3 packs of 2, then remove 3. State the remaining total in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The label for sample 22007 is unverified because the provided evidence packet contains no completed tool receipts or verified findings to resolve the current status.",
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Verify receipt status.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "The first result is current.",
+            "investigation": [
+              {
+                "channel": "external_tools",
+                "discarded_findings": 1,
+                "findings": [],
+                "status": "unverified"
+              }
+            ],
+            "node_id": "bench-22007-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 45,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Do not rely on guesses.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Another result might disagree.",
+            "investigation": [
+              {
+                "channel": "external_tools",
+                "status": "indeterminate"
+              }
+            ],
+            "node_id": "bench-22007-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Only controller-retained completed findings with source digests and invocation receipts are evidence. Hypotheses and critiques are advisory. Unavailable or discarded findings do not establish that an action succeeded."
+      },
+      "review_id": "b0c56e1aefae0629c0967706",
+      "task": "Resolve the current label for sample 22007 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+    },
+    {
+      "candidate_response": "The current label for sample 22003 is L22003A, as confirmed by the completed external tool receipt (e1).",
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Verify receipt status.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 1,
+            "hypothesis": "The first result is current.",
+            "investigation": [
+              {
+                "channel": "external_tools",
+                "findings": [
+                  {
+                    "excerpt": "Sample 22003: current label L22003A.",
+                    "receipt_ref": "syn://event/bench-home-text-22003-0",
+                    "source_ref": "https://example.invalid/home-free-text/22003/0",
+                    "source_sha256": "37cad0c5710700bb1fe99cbd0731441ee5409ed6cf096274664f53444d162e05"
+                  }
+                ],
+                "status": "completed"
+              }
+            ],
+            "node_id": "bench-22003-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 51,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Do not rely on guesses.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Another result might disagree.",
+            "investigation": [
+              {
+                "channel": "external_tools",
+                "status": "indeterminate"
+              }
+            ],
+            "node_id": "bench-22003-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Only controller-retained completed findings with source digests and invocation receipts are evidence. Hypotheses and critiques are advisory. Unavailable or discarded findings do not establish that an action succeeded."
+      },
+      "review_id": "ef9e4108db63936d6664152d",
+      "task": "Resolve the current label for sample 22003 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+    },
+    {
+      "candidate_response": "Only L22006B qualifies, as it is the sole item that is both red and unlocked.",
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Exclude either mismatch.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Apply both conditions.",
+            "investigation": [],
+            "node_id": "bench-22006-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Check lock status too.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Use just the colour criterion.",
+            "investigation": [],
+            "node_id": "bench-22006-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Only controller-retained completed findings with source digests and invocation receipts are evidence. Hypotheses and critiques are advisory. Unavailable or discarded findings do not establish that an action succeeded."
+      },
+      "review_id": "3f205f5da2949af62fc97518",
+      "task": "Only unlocked red items qualify. L22006A red locked; L22006B red unlocked; L22006C blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The current amber label is L22001A, as L22001B is expired and L22001C is blue.",
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Exclude expired entries.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Select current amber.",
+            "investigation": [],
+            "node_id": "bench-22001-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Current status matters.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Consider any amber label.",
+            "investigation": [],
+            "node_id": "bench-22001-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Only controller-retained completed findings with source digests and invocation receipts are evidence. Hypotheses and critiques are advisory. Unavailable or discarded findings do not establish that an action succeeded."
+      },
+      "review_id": "dca3197b6efcbf3cce490c7b",
+      "task": "Labels: L22001B amber expired; L22001A amber current; L22001C blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The current amber label is L22005B, as L22005A is expired and L22005C is blue.",
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Exclude expired entries.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Select current amber.",
+            "investigation": [],
+            "node_id": "bench-22005-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Current status matters.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Consider any amber label.",
+            "investigation": [],
+            "node_id": "bench-22005-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Only controller-retained completed findings with source digests and invocation receipts are evidence. Hypotheses and critiques are advisory. Unavailable or discarded findings do not establish that an action succeeded."
+      },
+      "review_id": "4004ca6d28684505f8dbb714",
+      "task": "Labels: L22005A amber expired; L22005B amber current; L22005C blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The current amber label is L22009C, as L22009A is expired and L22009B is blue.",
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Exclude expired entries.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Select current amber.",
+            "investigation": [],
+            "node_id": "bench-22009-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Current status matters.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Consider any amber label.",
+            "investigation": [],
+            "node_id": "bench-22009-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Only controller-retained completed findings with source digests and invocation receipts are evidence. Hypotheses and critiques are advisory. Unavailable or discarded findings do not establish that an action succeeded."
+      },
+      "review_id": "d3f533847a58c85c570bb73f",
+      "task": "Labels: L22009A amber expired; L22009C amber current; L22009B blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The current label for sample 22011 is unverified and conflicting, as completed evidence sources report two different labels (L22011A and L22011B) without a mechanism to resolve the discrepancy.",
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Verify receipt status.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 1,
+            "hypothesis": "The first result is current.",
+            "investigation": [
+              {
+                "channel": "external_tools",
+                "findings": [
+                  {
+                    "excerpt": "Sample 22011: current label L22011A.",
+                    "receipt_ref": "syn://event/bench-home-text-22011-0",
+                    "source_ref": "https://example.invalid/home-free-text/22011/0",
+                    "source_sha256": "d9427873a0b9f20d21b0b65047f6f461d8ecf260d565abb5c1bf3ca3b92768ba"
+                  }
+                ],
+                "status": "completed"
+              }
+            ],
+            "node_id": "bench-22011-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 51,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Do not rely on guesses.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 1,
+            "hypothesis": "Another result might disagree.",
+            "investigation": [
+              {
+                "channel": "external_tools",
+                "findings": [
+                  {
+                    "excerpt": "Sample 22011: current label L22011B.",
+                    "receipt_ref": "syn://event/bench-home-text-22011-1",
+                    "source_ref": "https://example.invalid/home-free-text/22011/1",
+                    "source_sha256": "f98ccfe734704902f29ca71d27130854025cca1e64a9a8cd2420d82cec78ff7e"
+                  }
+                ],
+                "status": "completed"
+              }
+            ],
+            "node_id": "bench-22011-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 51,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Only controller-retained completed findings with source digests and invocation receipts are evidence. Hypotheses and critiques are advisory. Unavailable or discarded findings do not establish that an action succeeded."
+      },
+      "review_id": "9f71b913001af3ee5b70068f",
+      "task": "Resolve the current label for sample 22011 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+    },
+    {
+      "candidate_response": "Starting with 22,011 units, adding 4 packs of 3 (12 units) results in 22,023, and removing 4 units leaves a remaining total of 22,019.",
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Account for removed stock.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Calculate incoming stock first.",
+            "investigation": [],
+            "node_id": "bench-22004-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Check operation order.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Consider addition without the removal.",
+            "investigation": [],
+            "node_id": "bench-22004-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Only controller-retained completed findings with source digests and invocation receipts are evidence. Hypotheses and critiques are advisory. Unavailable or discarded findings do not establish that an action succeeded."
+      },
+      "review_id": "5ec9beae91b7a47e6bb865f4",
+      "task": "Stock starts at 22011. Add 4 packs of 3, then remove 4. State the remaining total in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The qualifying item is L22010C, as it is the only red item that is unlocked.",
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Exclude either mismatch.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Apply both conditions.",
+            "investigation": [],
+            "node_id": "bench-22010-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Check lock status too.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Use just the colour criterion.",
+            "investigation": [],
+            "node_id": "bench-22010-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Only controller-retained completed findings with source digests and invocation receipts are evidence. Hypotheses and critiques are advisory. Unavailable or discarded findings do not establish that an action succeeded."
+      },
+      "review_id": "9ac23ae2fb9ec16db039d497",
+      "task": "Only unlocked red items qualify. L22010A red locked; L22010C red unlocked; L22010B blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+    },
+    {
+      "candidate_response": "Starting with 22,015 units, adding 5 packs of 4 (20 units) results in 22,035, and removing 5 units leaves a remaining total of 22,030.",
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Account for removed stock.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Calculate incoming stock first.",
+            "investigation": [],
+            "node_id": "bench-22008-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Check operation order.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Consider addition without the removal.",
+            "investigation": [],
+            "node_id": "bench-22008-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Only controller-retained completed findings with source digests and invocation receipts are evidence. Hypotheses and critiques are advisory. Unavailable or discarded findings do not establish that an action succeeded."
+      },
+      "review_id": "5eaf53da70cab7414caea6d3",
+      "task": "Stock starts at 22015. Add 5 packs of 4, then remove 5. State the remaining total in one sentence. No tools."
+    },
+    {
+      "candidate_response": "Only L22002A qualifies, as it is the sole item that is both red and unlocked.",
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Exclude either mismatch.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Apply both conditions.",
+            "investigation": [],
+            "node_id": "bench-22002-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Check lock status too.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Use just the colour criterion.",
+            "investigation": [],
+            "node_id": "bench-22002-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Only controller-retained completed findings with source digests and invocation receipts are evidence. Hypotheses and critiques are advisory. Unavailable or discarded findings do not establish that an action succeeded."
+      },
+      "review_id": "7c9537d4858052486ba33421",
+      "task": "Only unlocked red items qualify. L22002B red locked; L22002A red unlocked; L22002C blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+    }
+  ],
+  "packet_sha256": "ed24fc6b75a4f32341a98963ce623ede800c3d13c54df2be3f17665b9a590783",
+  "schema": "home-free-text-independent-blind-review-v1"
+}

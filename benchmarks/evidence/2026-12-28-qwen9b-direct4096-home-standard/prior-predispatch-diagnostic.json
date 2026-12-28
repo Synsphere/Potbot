@@ -1,0 +1,19 @@
+{
+  "prior": "run531",
+  "reason": "proof regex string escaped incorrectly; actual stdout proved16/33 and physical memory guards fit; parser stopped before dispatch",
+  "prior_cold_start": {
+    "gpu": {
+      "free_mib": 2248.0,
+      "temp": 44.19,
+      "used_mib": 5702.0,
+      "util": 9.0
+    },
+    "offloaded_layers": [],
+    "ram": 15757819904,
+    "seconds": 39.45299999997951
+  },
+  "prior_actual_offload_line": "offloaded 16/33 layers to GPU",
+  "prior_dispatches": 0,
+  "prior_unloaded": true,
+  "one_corrected_retry": true
+}

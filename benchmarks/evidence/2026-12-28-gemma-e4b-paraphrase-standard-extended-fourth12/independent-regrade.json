@@ -1,0 +1,88 @@
+{
+  "advisory_only": true,
+  "extended_remaining": 24,
+  "generation_authored_correct_new": 0,
+  "generation_needs_review_new": 6,
+  "matched_new": 12,
+  "median_ms": 2766.0,
+  "port11457_closed": true,
+  "prior_extended_not_replayed": 36,
+  "prior_journal_prefix_identical": true,
+  "qualified": false,
+  "recognition_correct_new": 6,
+  "rows": [
+    {
+      "case_id": "standard-24-gen",
+      "elapsed_ms": 3734,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-24-rec",
+      "elapsed_ms": 2187,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-25-gen",
+      "elapsed_ms": 5344,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-25-rec",
+      "elapsed_ms": 2343,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-26-gen",
+      "elapsed_ms": 3047,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-26-rec",
+      "elapsed_ms": 2485,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-27-gen",
+      "elapsed_ms": 3110,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-27-rec",
+      "elapsed_ms": 2094,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-28-gen",
+      "elapsed_ms": 3875,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-28-rec",
+      "elapsed_ms": 2141,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-29-gen",
+      "elapsed_ms": 3094,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-29-rec",
+      "elapsed_ms": 2062,
+      "mode": "recognition",
+      "outcome": "correct"
+    }
+  ],
+  "unmatched": 0
+}

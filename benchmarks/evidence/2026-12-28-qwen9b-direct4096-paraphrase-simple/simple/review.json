@@ -1,0 +1,20 @@
+{
+  "schema": "potbot-paraphrase-screen-v1-review",
+  "items": [
+    {
+      "review_id": "b1a57d266722283ec137f4784c220cf89854838badc228aee87b26954f325b0e",
+      "source": "Evan lent Hugo the violin.",
+      "candidate": "Hugo received the violin from Evan."
+    },
+    {
+      "review_id": "29449bff210a745fdf392bb64f8429c406017dbd924fa5930d835d050b08dad2",
+      "source": "Basil did not find the kettle.",
+      "candidate": "Basil failed to locate the kettle."
+    },
+    {
+      "review_id": "d9f754b8f1abe06353b3aca583673fe274f366e4a9d1a556c2bc896eff17eb92",
+      "source": "Gwen lent Basil the kettle.",
+      "candidate": "Basil received the kettle from Gwen."
+    }
+  ]
+}

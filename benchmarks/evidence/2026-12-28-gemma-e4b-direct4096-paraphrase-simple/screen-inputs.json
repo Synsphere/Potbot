@@ -1,0 +1,254 @@
+[
+  {
+    "case_id": "simple-00-gen",
+    "packet": {
+      "identity": "aa8ea270abeab369164efee4d69a594c3e56d02bd8f0c1011e4127c5b8162af3",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada repaired the lantern."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    },
+    "tier": "simple"
+  },
+  {
+    "case_id": "simple-00-rec",
+    "packet": {
+      "identity": "a9ad7a887b7cb5891cceb7bdb15355c617c0f14a34c5ab8760d5e190c3629f90",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada repaired the lantern.\nA: Ada fixed the lantern.\nB: Ada replaced the lantern.\nC: Dara repaired the lantern.\nD: Ada broke the lantern."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "simple"
+  },
+  {
+    "case_id": "simple-01-gen",
+    "packet": {
+      "identity": "c9188def123901fe16f783d078b5f3fc5c344bc46fd4ce621e61dc4a6d3b3dd8",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan lent Hugo the violin."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    },
+    "tier": "simple"
+  },
+  {
+    "case_id": "simple-01-rec",
+    "packet": {
+      "identity": "1ab8ed2b7669cdd45b7324781e6ca289dcf463116253f5716c5de0a84be1a305",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan lent Hugo the violin.\nA: Hugo lent Evan the violin.\nB: Evan gave Hugo the violin.\nC: Hugo bought the violin from Evan.\nD: Evan lent the violin to Hugo."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "simple"
+  },
+  {
+    "case_id": "simple-02-gen",
+    "packet": {
+      "identity": "6ac3e78afe76d976c5657e4baa1f9ff4bbdf72c264aad6b2ac5b3e08ef722fc8",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil did not find the kettle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    },
+    "tier": "simple"
+  },
+  {
+    "case_id": "simple-02-rec",
+    "packet": {
+      "identity": "a096baa9832010d5c8e290af9edfde2197a8f9d50f187152b36eba7871bc57e3",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil did not find the kettle.\nA: Basil did not lose the kettle.\nB: Fern did not find the kettle.\nC: The kettle was not found by Basil.\nD: Basil found the kettle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "simple"
+  },
+  {
+    "case_id": "simple-03-gen",
+    "packet": {
+      "identity": "4c27025961e9b0b7a177fed37686311786b2bd74e37503a08971d7740a041ca8",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil repaired the camera."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    },
+    "tier": "simple"
+  },
+  {
+    "case_id": "simple-03-rec",
+    "packet": {
+      "identity": "ae678bf63a315c0085f620258aa91457404684423caff53b40eb45c9c9ea1b7c",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil repaired the camera.\nA: Basil broke the camera.\nB: Basil fixed the camera.\nC: Basil replaced the camera.\nD: Cora repaired the camera."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "simple"
+  },
+  {
+    "case_id": "simple-04-gen",
+    "packet": {
+      "identity": "a29bc6edc8833a68c6376d49c423df4d01f89ee7ee0663808038cbdaddb614dd",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen lent Basil the kettle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    },
+    "tier": "simple"
+  },
+  {
+    "case_id": "simple-04-rec",
+    "packet": {
+      "identity": "6a4d0fa8bc1624450694c094e5e452ca5acd3237eaef9bc5c5a6afb145bc75b8",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen lent Basil the kettle.\nA: Gwen lent the kettle to Basil.\nB: Basil lent Gwen the kettle.\nC: Gwen gave Basil the kettle.\nD: Basil bought the kettle from Gwen."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "simple"
+  },
+  {
+    "case_id": "simple-05-gen",
+    "packet": {
+      "identity": "20c1ea39378bd0a9e8a93d3c209daefbaa34d1e699e6edc524a6e02c6ede0cac",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara did not find the radio."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "paraphrase": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "paraphrase"
+      ],
+      "type": "object"
+    },
+    "tier": "simple"
+  },
+  {
+    "case_id": "simple-05-rec",
+    "packet": {
+      "identity": "a326e4ba2aafd8043c9e206bf38229086ab93697c5fea0a1937a3670a212d14a",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara did not find the radio.\nA: Dara found the radio.\nB: Dara did not lose the radio.\nC: Hugo did not find the radio.\nD: The radio was not found by Dara."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "simple"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "advisory_only": true,
+  "definite_correct_of12": 9,
+  "extended_untouched": 72,
+  "generation_outcomes": {
+    "accepted": 3,
+    "meaning_changed": 2,
+    "unresolved": 1
+  },
+  "qualified": false,
+  "raw_review_sha256": [
+    "ffd2a6efcfdddfee5b33e72cda3630697f77db3f659ed0f265c1eb13c462ba6f",
+    "e6b48a03bdf750ab7d5acacf09f286a275954852c52bb92c38059de2ab16fd4d"
+  ],
+  "recognition_attempted": 6,
+  "recognition_correct": 6
+}

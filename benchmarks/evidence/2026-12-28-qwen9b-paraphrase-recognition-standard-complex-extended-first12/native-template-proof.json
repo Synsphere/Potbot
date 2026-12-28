@@ -1,0 +1,23 @@
+{
+  "nonthinking_control_verified": true,
+  "prompt_sha256": "71d4d917b640da509d9113f7e1414972504e29f58f2158904809339de42a0602",
+  "rendered_prompt": "<|im_start|>system\nSolve the synthetic test. Follow its exact answer format. Do not execute tools or commands.<|im_end|>\n<|im_start|>user\nSelect the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada needs at least 9 batteries.\nA: Ada needs at most 9 batteries.\nB: Ada needs at least 10 batteries.\nC: Ada needs 9 or more batteries.\nD: Ada needs exactly 9 batteries.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "request": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "messages": [
+      {
+        "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+        "role": "system"
+      },
+      {
+        "content": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada needs at least 9 batteries.\nA: Ada needs at most 9 batteries.\nB: Ada needs at least 10 batteries.\nC: Ada needs 9 or more batteries.\nD: Ada needs exactly 9 batteries.",
+        "role": "user"
+      }
+    ]
+  },
+  "response": {
+    "prompt": "<|im_start|>system\nSolve the synthetic test. Follow its exact answer format. Do not execute tools or commands.<|im_end|>\n<|im_start|>user\nSelect the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada needs at least 9 batteries.\nA: Ada needs at most 9 batteries.\nB: Ada needs at least 10 batteries.\nC: Ada needs 9 or more batteries.\nD: Ada needs exactly 9 batteries.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+  }
+}

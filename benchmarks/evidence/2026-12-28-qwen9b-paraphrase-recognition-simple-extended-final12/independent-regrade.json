@@ -1,0 +1,104 @@
+{
+  "advisory_only": true,
+  "correct": 11,
+  "cumulative_easy_recognition_correct": 41,
+  "cumulative_easy_recognition_count": 42,
+  "cumulative_extended_correct": 35,
+  "generation_extended_untouched": 36,
+  "matched": 12,
+  "median_ms": 2734.5,
+  "port11457_closed": true,
+  "prior_extended_not_replayed": 24,
+  "qualified": false,
+  "recognition_extended_untouched": 0,
+  "rows": [
+    {
+      "case_id": "simple-30-rec",
+      "elapsed_ms": 3938,
+      "expected": "C",
+      "observed": "C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-31-rec",
+      "elapsed_ms": 2828,
+      "expected": "B",
+      "observed": "B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-32-rec",
+      "elapsed_ms": 2703,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-33-rec",
+      "elapsed_ms": 2719,
+      "expected": "D",
+      "observed": "B",
+      "outcome": "meaning_changed"
+    },
+    {
+      "case_id": "simple-34-rec",
+      "elapsed_ms": 2813,
+      "expected": "C",
+      "observed": "C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-35-rec",
+      "elapsed_ms": 2781,
+      "expected": "B",
+      "observed": "B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-36-rec",
+      "elapsed_ms": 2719,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-37-rec",
+      "elapsed_ms": 2750,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-38-rec",
+      "elapsed_ms": 2688,
+      "expected": "C",
+      "observed": "C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-39-rec",
+      "elapsed_ms": 2703,
+      "expected": "B",
+      "observed": "B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-40-rec",
+      "elapsed_ms": 2657,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-41-rec",
+      "elapsed_ms": 2844,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    }
+  ],
+  "screen_not_replayed": 6,
+  "shared_error_with_Gemma_simple33": "Both chose B (gave) instead of D (borrowed from), losing loan obligation; exact authored answer retained.",
+  "unmatched": 0,
+  "wrong": 1
+}

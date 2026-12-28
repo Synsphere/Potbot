@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "oid": "67ca3ce54a7118ed74d6fd793b7cc9fd6b2a9f03",
+    "path": "chat_template.jinja",
+    "size": 10504,
+    "type": "file"
+  },
+  "repo": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+  "revision": "dceaf0f52a807b180f4d040f3dbd21941dee3b1e",
+  "scope": "official BF16 model-family chat template; no claim exact upstream weight equivalence to local Ollama GGUF quantization",
+  "sha256": "ab7813c3abdd9cb655905a410728b26c7884eca45ddfab8d9f931553485a7862",
+  "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/blob/dceaf0f52a807b180f4d040f3dbd21941dee3b1e/chat_template.jinja"
+}

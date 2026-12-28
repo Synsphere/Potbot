@@ -29,10 +29,14 @@ def test_lexical_balanced_reversed_and_disjoint(tier):
 
 def test_diagnostics_keeps_unanswered_and_inconsistent_directions():
     probes = {c.case_id: c for c in lexical_cases("simple", "screen")}
-    grades = [{"case_id": c.case_id, "outcome": "correct", "predicted_relation": c.relation}
-              for c in probes.values()]
+    grades = [
+        {"case_id": c.case_id, "outcome": "correct", "predicted_relation": c.relation}
+        for c in probes.values()
+    ]
     out = lexical_diagnostics(probes, grades)
-    assert out["pairs_planned"] == out["pairs_both_correct"] == out["pairs_direction_consistent"] == 5
+    assert (
+        out["pairs_planned"] == out["pairs_both_correct"] == out["pairs_direction_consistent"] == 5
+    )
     assert sum(sum(v.values()) for v in out["categories"].values()) == 10
     directional = next(g for g in grades if g["predicted_relation"] == "forward_only")
     directional.update(outcome="meaning_changed", predicted_relation="reverse_only")

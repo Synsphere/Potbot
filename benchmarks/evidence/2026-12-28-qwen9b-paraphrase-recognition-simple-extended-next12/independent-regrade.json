@@ -1,0 +1,99 @@
+{
+  "advisory_only": true,
+  "correct": 12,
+  "generation_extended_untouched": 36,
+  "matched": 12,
+  "median_ms": 2727.0,
+  "port11457_closed": true,
+  "prior_extended_not_replayed": 12,
+  "qualified": false,
+  "recognition_extended_untouched": 12,
+  "rows": [
+    {
+      "case_id": "simple-18-rec",
+      "elapsed_ms": 3609,
+      "expected": "C",
+      "observed": "C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-19-rec",
+      "elapsed_ms": 2844,
+      "expected": "B",
+      "observed": "B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-20-rec",
+      "elapsed_ms": 2953,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-21-rec",
+      "elapsed_ms": 2906,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-22-rec",
+      "elapsed_ms": 2750,
+      "expected": "C",
+      "observed": "C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-23-rec",
+      "elapsed_ms": 2735,
+      "expected": "B",
+      "observed": "B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-24-rec",
+      "elapsed_ms": 2719,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-25-rec",
+      "elapsed_ms": 2687,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-26-rec",
+      "elapsed_ms": 2719,
+      "expected": "C",
+      "observed": "C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-27-rec",
+      "elapsed_ms": 2704,
+      "expected": "B",
+      "observed": "B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-28-rec",
+      "elapsed_ms": 2656,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-29-rec",
+      "elapsed_ms": 2688,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    }
+  ],
+  "screen_not_replayed": 6,
+  "unmatched": 0
+}

@@ -1,0 +1,11 @@
+{
+  "advisory_only": true,
+  "contract_correct": 3,
+  "grounded_correct": 3,
+  "no_formal_holdout_dispatched": true,
+  "owned_server_unloaded": true,
+  "qualified": false,
+  "remain": 0,
+  "stop": null,
+  "terminal": 3
+}

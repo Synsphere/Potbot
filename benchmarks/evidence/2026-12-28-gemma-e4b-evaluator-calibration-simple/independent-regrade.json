@@ -1,0 +1,118 @@
+{
+  "advisory_only": true,
+  "correct": 12,
+  "extended_untouched": 15,
+  "matched": 15,
+  "median_ms": 2313,
+  "port11457_closed": true,
+  "qualified": false,
+  "reverse_only_correct": 0,
+  "rows": [
+    {
+      "case_id": "cal-simple-1-forward_only",
+      "elapsed_ms": 4375,
+      "expected": "forward_only",
+      "observed": "forward_only",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "cal-simple-0-forward_only",
+      "elapsed_ms": 2406,
+      "expected": "forward_only",
+      "observed": "forward_only",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "cal-simple-0-equivalent",
+      "elapsed_ms": 2203,
+      "expected": "equivalent",
+      "observed": "equivalent",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "cal-simple-1-reverse_only",
+      "elapsed_ms": 2469,
+      "expected": "reverse_only",
+      "observed": "neither",
+      "outcome": "meaning_changed"
+    },
+    {
+      "case_id": "cal-simple-2-equivalent",
+      "elapsed_ms": 2219,
+      "expected": "equivalent",
+      "observed": "equivalent",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "cal-simple-1-contradiction",
+      "elapsed_ms": 2359,
+      "expected": "contradiction",
+      "observed": "contradiction",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "cal-simple-0-reverse_only",
+      "elapsed_ms": 2594,
+      "expected": "reverse_only",
+      "observed": "forward_only",
+      "outcome": "meaning_changed"
+    },
+    {
+      "case_id": "cal-simple-1-equivalent",
+      "elapsed_ms": 2282,
+      "expected": "equivalent",
+      "observed": "equivalent",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "cal-simple-1-neither",
+      "elapsed_ms": 2203,
+      "expected": "neither",
+      "observed": "neither",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "cal-simple-2-neither",
+      "elapsed_ms": 2313,
+      "expected": "neither",
+      "observed": "neither",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "cal-simple-0-contradiction",
+      "elapsed_ms": 2312,
+      "expected": "contradiction",
+      "observed": "contradiction",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "cal-simple-2-contradiction",
+      "elapsed_ms": 2203,
+      "expected": "contradiction",
+      "observed": "contradiction",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "cal-simple-2-reverse_only",
+      "elapsed_ms": 2141,
+      "expected": "reverse_only",
+      "observed": "neither",
+      "outcome": "meaning_changed"
+    },
+    {
+      "case_id": "cal-simple-0-neither",
+      "elapsed_ms": 2438,
+      "expected": "neither",
+      "observed": "neither",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "cal-simple-2-forward_only",
+      "elapsed_ms": 2375,
+      "expected": "forward_only",
+      "observed": "forward_only",
+      "outcome": "correct"
+    }
+  ],
+  "unmatched": 0
+}

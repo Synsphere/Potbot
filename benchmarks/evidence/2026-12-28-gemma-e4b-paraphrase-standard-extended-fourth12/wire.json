@@ -1,0 +1,1070 @@
+[
+  {
+    "case_id": "standard-24-gen",
+    "elapsed_s": 3.7339999999385327,
+    "gpu_after": {
+      "free_mib": 3806.0,
+      "temp": 37.48,
+      "used_mib": 4144.0,
+      "util": 21.0
+    },
+    "packet_sha256": "4987a768a8cd0040359ed5cc950df8e00254b0684b3172fa1a7b744f8cf5448e",
+    "ram_after": 17521217536,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"paraphrase\": \"Prior to Fern testing it, Dara cleaned the compass.\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440577,
+      "id": "chatcmpl-r8GiBhEWfM3lZVukKT6CTYqGbQI60YwB",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 2016.775,
+        "predicted_n": 28,
+        "predicted_per_second": 13.387710577530958,
+        "predicted_per_token_ms": 74.69537037037037,
+        "prompt_ms": 1709.115,
+        "prompt_n": 87,
+        "prompt_per_second": 50.903537795876815,
+        "prompt_per_token_ms": 19.645
+      },
+      "usage": {
+        "completion_tokens": 28,
+        "prompt_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 115
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara cleaned the compass before Fern tested it.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_paraphrase_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "paraphrase": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "paraphrase"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "ed7f23c6e0fe70ed4bc4b58fa2964104c411d056932a6b53817d9e85eb40f832"
+  },
+  {
+    "case_id": "standard-24-rec",
+    "elapsed_s": 2.1870000001508743,
+    "gpu_after": {
+      "free_mib": 3804.0,
+      "temp": 36.49,
+      "used_mib": 4146.0,
+      "util": 19.0
+    },
+    "packet_sha256": "523aee033ca4f8b5ff2b06ed0f49176b18e49be7084bc420657e158d0cbbddd9",
+    "ram_after": 17544699904,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n\"choice\": \"A\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440581,
+      "id": "chatcmpl-7QyI66DzlPxM4CpHGzGTaYx25bXP4Khv",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1178.839,
+        "predicted_n": 16,
+        "predicted_per_second": 12.724383906538554,
+        "predicted_per_token_ms": 78.58926666666666,
+        "prompt_ms": 993.238,
+        "prompt_n": 123,
+        "prompt_per_second": 123.83738842049942,
+        "prompt_per_token_ms": 8.075105691056912
+      },
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 123,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 139
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara cleaned the compass before Fern tested it.\nA: After Dara cleaned the compass, Fern tested it.\nB: Fern tested the compass before Dara cleaned it.\nC: Dara cleaned and tested the compass.\nD: Dara tested the compass after Fern cleaned it.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_paraphrase_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "choice": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "choice"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "b8f5c5aee9ffa2e529e8b509c6636029bfe88d2ef6cb60503340fb5854050339"
+  },
+  {
+    "case_id": "standard-25-gen",
+    "elapsed_s": 5.3439999998081475,
+    "gpu_after": {
+      "free_mib": 3804.0,
+      "temp": 36.52,
+      "used_mib": 4146.0,
+      "util": 29.0
+    },
+    "packet_sha256": "3b4db58cfc28a3f3ca611dfa4688e61039907c3ea56109ebdced2b84cf6f81df",
+    "ram_after": 17521754112,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"paraphrase\": \"While Ada has the option to examine the violin, it is not mandatory for her to do so.\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440588,
+      "id": "chatcmpl-AuT27h0L0v7HEWxlkg0ARgrSFNw191Po",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 3297.038,
+        "predicted_n": 37,
+        "predicted_per_second": 10.918891441348263,
+        "predicted_per_token_ms": 91.5843888888889,
+        "prompt_ms": 2044.407,
+        "prompt_n": 90,
+        "prompt_per_second": 44.022545412924146,
+        "prompt_per_token_ms": 22.715633333333333
+      },
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 127
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada may inspect the violin, but is not required to.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_paraphrase_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "paraphrase": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "paraphrase"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "53e0eb46ec7093ad7bc91704981b30419d33f69b7b38df6569fdea0851516d38"
+  },
+  {
+    "case_id": "standard-25-rec",
+    "elapsed_s": 2.343000000109896,
+    "gpu_after": {
+      "free_mib": 3804.0,
+      "temp": 37.54,
+      "used_mib": 4146.0,
+      "util": 8.0
+    },
+    "packet_sha256": "ace58864df130369cbbdcc926033bbab975dbfd9dde3f77f56b203dc57753c10",
+    "ram_after": 17521262592,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n\"choice\": \"D\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440592,
+      "id": "chatcmpl-dhDCl5aTGdwdykcuB2W2ddBju0gMTeQO",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1072.434,
+        "predicted_n": 16,
+        "predicted_per_second": 13.986874716765788,
+        "predicted_per_token_ms": 71.4956,
+        "prompt_ms": 1257.551,
+        "prompt_n": 125,
+        "prompt_per_second": 99.39954721518252,
+        "prompt_per_token_ms": 10.060407999999999
+      },
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 125,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 141
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada may inspect the violin, but is not required to.\nA: Ada must inspect the violin.\nB: Ada must not inspect the violin.\nC: Gwen may inspect the violin, but is not required to.\nD: Inspecting the violin is optional for Ada.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_paraphrase_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "choice": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "choice"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "de40e8a96c5cfbfe6a4ee7d2d5dd3b8c349579b2a096147be250aa2a5a463b3b"
+  },
+  {
+    "case_id": "standard-26-gen",
+    "elapsed_s": 3.047000000020489,
+    "gpu_after": {
+      "free_mib": 3804.0,
+      "temp": 36.6,
+      "used_mib": 4146.0,
+      "util": 31.0
+    },
+    "packet_sha256": "06d056808f1e893a7868f412761ad661f5fd9244b1a159e79cc9a25d01b37a8c",
+    "ram_after": 17511112704,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"paraphrase\": \"Cora requires no fewer than 7 batteries.\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440597,
+      "id": "chatcmpl-HljOdv1i1OasFntPwzQ0DTQyU4NDYyTH",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 2064.802,
+        "predicted_n": 27,
+        "predicted_per_second": 12.592006400613714,
+        "predicted_per_token_ms": 79.41546153846154,
+        "prompt_ms": 969.628,
+        "prompt_n": 86,
+        "prompt_per_second": 88.69380834711869,
+        "prompt_per_token_ms": 11.274744186046512
+      },
+      "usage": {
+        "completion_tokens": 27,
+        "prompt_tokens": 86,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 113
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora needs at least 7 batteries.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_paraphrase_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "paraphrase": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "paraphrase"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "731fa48418ed9410be499e53e849689ad04ba591b98d0ce25fc3134e80bd8a49"
+  },
+  {
+    "case_id": "standard-26-rec",
+    "elapsed_s": 2.484999999869615,
+    "gpu_after": {
+      "free_mib": 3804.0,
+      "temp": 37.48,
+      "used_mib": 4146.0,
+      "util": 10.0
+    },
+    "packet_sha256": "1adf6d53c00dffe6bf3fecce48dac49463a7db8c26b0316a35e38929702030da",
+    "ram_after": 17526591488,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n\"choice\": \"C\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440602,
+      "id": "chatcmpl-6JIWDAr4qNX7ARe9Cfb5YyKwJqCWBcZx",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1091.494,
+        "predicted_n": 16,
+        "predicted_per_second": 13.742631658992172,
+        "predicted_per_token_ms": 72.76626666666667,
+        "prompt_ms": 1377.402,
+        "prompt_n": 118,
+        "prompt_per_second": 85.6685266901021,
+        "prompt_per_token_ms": 11.672898305084747
+      },
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 118,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 134
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora needs at least 7 batteries.\nA: Cora needs at most 7 batteries.\nB: Cora needs at least 8 batteries.\nC: Cora requires at least 7 batteries.\nD: Cora needs exactly 7 batteries.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_paraphrase_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "choice": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "choice"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "e2df5f20d5eb9f064cd6f286ab5f54123fb6f7aa1c0d1e49b928ff03dafa1ca9"
+  },
+  {
+    "case_id": "standard-27-gen",
+    "elapsed_s": 3.109999999869615,
+    "gpu_after": {
+      "free_mib": 3804.0,
+      "temp": 36.85,
+      "used_mib": 4146.0,
+      "util": 34.0
+    },
+    "packet_sha256": "93dabd7d24ca66fd09b5ed22267528da2e2efaf62430112036e52b5828896300",
+    "ram_after": 17526415360,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"paraphrase\": \"Prior to Dara testing it, Hugo cleaned the compass.\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440606,
+      "id": "chatcmpl-4ooQo2F7VMYWth3CvB64oAXFkH2xWAfq",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 2146.222,
+        "predicted_n": 28,
+        "predicted_per_second": 12.580245659582278,
+        "predicted_per_token_ms": 79.48970370370371,
+        "prompt_ms": 954.715,
+        "prompt_n": 87,
+        "prompt_per_second": 91.12667131028631,
+        "prompt_per_token_ms": 10.973735632183908
+      },
+      "usage": {
+        "completion_tokens": 28,
+        "prompt_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 115
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo cleaned the compass before Dara tested it.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_paraphrase_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "paraphrase": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "paraphrase"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "98728f1579f3eba078ae7ff6f131c1bea8390a2e57f937c4b30b0bcb386a515c"
+  },
+  {
+    "case_id": "standard-27-rec",
+    "elapsed_s": 2.094000000040978,
+    "gpu_after": {
+      "free_mib": 3804.0,
+      "temp": 37.57,
+      "used_mib": 4146.0,
+      "util": 18.0
+    },
+    "packet_sha256": "06759224699efa4af599899c4a04d52c74c7e125af3d759cfa656d488eabc799",
+    "ram_after": 17524400128,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n\"choice\": \"B\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440610,
+      "id": "chatcmpl-CjsPTqT3sVUniwHSiregvCC6tXkqVZ6S",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1083.464,
+        "predicted_n": 16,
+        "predicted_per_second": 13.844483988392785,
+        "predicted_per_token_ms": 72.23093333333333,
+        "prompt_ms": 1000.827,
+        "prompt_n": 123,
+        "prompt_per_second": 122.89836305375455,
+        "prompt_per_token_ms": 8.13680487804878
+      },
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 123,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 139
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the compass before Dara tested it.\nA: Hugo tested the compass after Dara cleaned it.\nB: After Hugo cleaned the compass, Dara tested it.\nC: Dara tested the compass before Hugo cleaned it.\nD: Hugo cleaned and tested the compass.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_paraphrase_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "choice": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "choice"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "762e7f1aa66ca5f75d1d3404a2d2ffa05568debc9a26fdf01a9b629783ece443"
+  },
+  {
+    "case_id": "standard-28-gen",
+    "elapsed_s": 3.875,
+    "gpu_after": {
+      "free_mib": 3800.0,
+      "temp": 36.71,
+      "used_mib": 4150.0,
+      "util": 20.0
+    },
+    "packet_sha256": "71b1d4853976b883421fdfa1c761dc9784e3271b18cf7147e7e339d9e2b7040f",
+    "ram_after": 17498701824,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"paraphrase\": \"Fern has the option to examine the radio, yet it is not mandatory for her to do so.\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440616,
+      "id": "chatcmpl-fW41xEk7F8Kxpf6GA5hlo0Z5eqkNmf2s",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 2925.375,
+        "predicted_n": 37,
+        "predicted_per_second": 12.306114600692219,
+        "predicted_per_token_ms": 81.26041666666667,
+        "prompt_ms": 939.142,
+        "prompt_n": 90,
+        "prompt_per_second": 95.83215317811363,
+        "prompt_per_token_ms": 10.434911111111111
+      },
+      "usage": {
+        "completion_tokens": 37,
+        "prompt_tokens": 90,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 127
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern may inspect the radio, but is not required to.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_paraphrase_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "paraphrase": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "paraphrase"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "754210fa941cf61e333b364a600ae80054ada481e2036e9af840c50dc9333cff"
+  },
+  {
+    "case_id": "standard-28-rec",
+    "elapsed_s": 2.1410000000614673,
+    "gpu_after": {
+      "free_mib": 3804.0,
+      "temp": 38.25,
+      "used_mib": 4146.0,
+      "util": 9.0
+    },
+    "packet_sha256": "55b92cccd74d1c48fb7965ccf1660d0d21924b44aa3f7db1afbbd86574151d03",
+    "ram_after": 17485201408,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n\"choice\": \"A\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440620,
+      "id": "chatcmpl-I89YnfI8D6mLJ63jJ4nzmAHSPlxSLCxa",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1121.001,
+        "predicted_n": 16,
+        "predicted_per_second": 13.380897965300655,
+        "predicted_per_token_ms": 74.7334,
+        "prompt_ms": 1009.042,
+        "prompt_n": 125,
+        "prompt_per_second": 123.87987814184147,
+        "prompt_per_token_ms": 8.072336
+      },
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 125,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 141
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern may inspect the radio, but is not required to.\nA: Inspecting the radio is optional for Fern.\nB: Fern must inspect the radio.\nC: Fern must not inspect the radio.\nD: Basil may inspect the radio, but is not required to.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_paraphrase_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "choice": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "choice"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "c32595c406c37b85f141a4034c8d505f05247a48d9a39e2df90696122e87fc66"
+  },
+  {
+    "case_id": "standard-29-gen",
+    "elapsed_s": 3.094000000040978,
+    "gpu_after": {
+      "free_mib": 3804.0,
+      "temp": 36.74,
+      "used_mib": 4146.0,
+      "util": 19.0
+    },
+    "packet_sha256": "e017f65b3aa5a8c843da444ab36e4a880b0a4d773a884125366836d516077bea",
+    "ram_after": 17500119040,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"paraphrase\": \"A minimum of 8 batteries is required by Fern.\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440625,
+      "id": "chatcmpl-Vu3t5Jsaz43q0hwlqEj91JB0dkJ4CCmh",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 2156.779,
+        "predicted_n": 28,
+        "predicted_per_second": 12.51866788391393,
+        "predicted_per_token_ms": 79.8807037037037,
+        "prompt_ms": 915.296,
+        "prompt_n": 86,
+        "prompt_per_second": 93.95867566339194,
+        "prompt_per_token_ms": 10.642976744186047
+      },
+      "usage": {
+        "completion_tokens": 28,
+        "prompt_tokens": 86,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 114
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern needs at least 8 batteries.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_paraphrase_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "paraphrase": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "paraphrase"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "36ecc5a433181847995fd3a843b48974efdd02c04edb8a2292320e41e815bf26"
+  },
+  {
+    "case_id": "standard-29-rec",
+    "elapsed_s": 2.0620000001508743,
+    "gpu_after": {
+      "free_mib": 3804.0,
+      "temp": 37.59,
+      "used_mib": 4146.0,
+      "util": 8.0
+    },
+    "packet_sha256": "9bff73c63e5c8c4680439d39fb0a7fc3aa7e0d6612cf665fd88003146d10e90a",
+    "ram_after": 17492992000,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n\"choice\": \"D\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798440628,
+      "id": "chatcmpl-dezvRJezLkkxVkrO29KVCMfJdLYUAoPt",
+      "model": "gemma4:e4b-it-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1072.234,
+        "predicted_n": 16,
+        "predicted_per_second": 13.989483638832569,
+        "predicted_per_token_ms": 71.48226666666666,
+        "prompt_ms": 987.308,
+        "prompt_n": 118,
+        "prompt_per_second": 119.516908604002,
+        "prompt_per_token_ms": 8.367016949152543
+      },
+      "usage": {
+        "completion_tokens": 16,
+        "prompt_tokens": 118,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 134
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern needs at least 8 batteries.\nA: Fern needs exactly 8 batteries.\nB: Fern needs at most 8 batteries.\nC: Fern needs at least 9 batteries.\nD: Fern requires at least 8 batteries.",
+          "role": "user"
+        }
+      ],
+      "model": "gemma4:e4b-it-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_paraphrase_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "choice": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "choice"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "eca540d46b127436507afbeb24d0fc68a4e604453ffb55c8ef66e91bc8721e92"
+  }
+]

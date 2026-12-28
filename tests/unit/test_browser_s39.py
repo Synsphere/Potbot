@@ -7,6 +7,7 @@ import json
 import ssl
 
 import pytest
+
 from potbot.tools.browser_https_routes import (
     EgressDenied,
     RoutedResponse,

@@ -5,6 +5,7 @@ import struct
 from types import SimpleNamespace
 
 import pytest
+
 from potbot.tools import xpra_seamless as module
 
 

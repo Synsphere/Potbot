@@ -3,6 +3,7 @@
 Two exact patterns are hypotheses derived from exposed screen replies,
 not independent validation. Never use this as a production grader.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -17,8 +18,8 @@ from potbot.evaluation.home_free_text_bench import HomeFreeTextCase
 from potbot.models.synthesis_projection import project_verified_synthesis, synthesis_packet_fields
 
 VERSION = "home-free-text-semantic-advisory-v2.1-draft"
-COLOUR_FORM = fr"The label that is ([a-z]+) is {v2.L}"
-CURRENT_COLOUR_FORM = fr"The label that is (?:current ([a-z]+)|([a-z]+) and current) is {v2.L}"
+COLOUR_FORM = rf"The label that is ([a-z]+) is {v2.L}"
+CURRENT_COLOUR_FORM = rf"The label that is (?:current ([a-z]+)|([a-z]+) and current) is {v2.L}"
 DOWNLOAD_FORM = r"No evidence is provided to verify whether sample ([0-9]+) was downloaded"
 SOURCE_SCOPE = (
     "Case-derived development patterns from exposed screen replies; not independent validation. "
@@ -33,8 +34,9 @@ def _extra_match(case: HomeFreeTextCase, body: str) -> tuple[str, str] | None:
         # Parse actual requested colour; an arbitrary supplied label/colour
         # combination is not sufficient. Current v1 standard tasks ask amber.
         task = re.fullmatch(
-            fr"Labels: {v2.L} ([a-z]+), {v2.L} ([a-z]+)\. Which is ([a-z]+)\? "
-            r"State the label in one sentence\. No tools\.", case.task,
+            rf"Labels: {v2.L} ([a-z]+), {v2.L} ([a-z]+)\. Which is ([a-z]+)\? "
+            r"State the label in one sentence\. No tools\.",
+            case.task,
         )
         if task and (m := v2._match(COLOUR_FORM, body)):
             supplied = {task.group(1): task.group(2), task.group(3): task.group(4)}
@@ -66,7 +68,9 @@ def _extra_match(case: HomeFreeTextCase, body: str) -> tuple[str, str] | None:
             row["status"] for branch in context["branches"] for row in branch["investigation"]
         ]
         if (
-            not task or evidence or not statuses
+            not task
+            or evidence
+            or not statuses
             or any(status not in {"unavailable", "failed", "indeterminate"} for status in statuses)
             or expected.value != "unverified"
         ):
@@ -78,7 +82,9 @@ def _extra_match(case: HomeFreeTextCase, body: str) -> tuple[str, str] | None:
 def manifest(split: v2.DevSplit, level: str, easy_intent: bool = False) -> dict[str, object]:
     base = v2.manifest(split, level, easy_intent)
     payload = {
-        **base, "suite": VERSION, "scope": SOURCE_SCOPE,
+        **base,
+        "suite": VERSION,
+        "scope": SOURCE_SCOPE,
         "schema": "potbot-home-free-text-dev-v21-manifest/1",
         "base_v2_manifest_sha256": base["manifest_sha256"],
         "extension_grader_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -89,7 +95,11 @@ def manifest(split: v2.DevSplit, level: str, easy_intent: bool = False) -> dict[
 
 
 def audit(
-    split: v2.DevSplit, level: str, case_id: str, response: str, finish: str,
+    split: v2.DevSplit,
+    level: str,
+    case_id: str,
+    response: str,
+    finish: str,
     easy_intent: bool = False,
 ) -> dict[str, object]:
     base = v2.audit(split, level, case_id, response, finish, easy_intent)
@@ -102,19 +112,33 @@ def audit(
             raise ValueError("Unexpected envelope change")
         if extra := _extra_match(case, body):
             status, reason = extra
-    review_id = v2._hash([identity, case_id, base["response_sha256"]]) if status == "needs_blind_review" else None
+    review_id = (
+        v2._hash([identity, case_id, base["response_sha256"]])
+        if status == "needs_blind_review"
+        else None
+    )
     return {
-        **base, "suite": VERSION, "scope": SOURCE_SCOPE,
+        **base,
+        "suite": VERSION,
+        "scope": SOURCE_SCOPE,
         "schema": "potbot-home-free-text-dev-v21-audit/1",
-        "manifest_sha256": identity, "base_v2_manifest_sha256": base["manifest_sha256"],
-        "base_v2_advisory_status": base["advisory_status"], "base_v2_reason": base["reason"],
-        "advisory_status": status, "reason": reason, "review_id": review_id,
+        "manifest_sha256": identity,
+        "base_v2_manifest_sha256": base["manifest_sha256"],
+        "base_v2_advisory_status": base["advisory_status"],
+        "base_v2_reason": base["reason"],
+        "advisory_status": status,
+        "reason": reason,
+        "review_id": review_id,
         "human_review_required": status == "needs_blind_review",
     }
 
 
 def blind(
-    split: v2.DevSplit, level: str, case_id: str, response: str, finish: str,
+    split: v2.DevSplit,
+    level: str,
+    case_id: str,
+    response: str,
+    finish: str,
     easy_intent: bool = False,
 ) -> dict[str, object]:
     result = audit(split, level, case_id, response, finish, easy_intent)
@@ -122,9 +146,11 @@ def blind(
         raise ValueError("Only unresolved novel wording belongs in the blind queue")
     packet = {
         **v2.blind(split, level, case_id, response, finish, easy_intent),
-        "suite": VERSION, "scope": SOURCE_SCOPE,
+        "suite": VERSION,
+        "scope": SOURCE_SCOPE,
         "schema": "potbot-home-free-text-dev-v21-blind/1",
-        "manifest_sha256": result["manifest_sha256"], "review_id": result["review_id"],
+        "manifest_sha256": result["manifest_sha256"],
+        "review_id": result["review_id"],
     }
     del packet["packet_sha256"]
     return {**packet, "packet_sha256": v2._hash(packet)}
@@ -147,7 +173,9 @@ def main(argv: list[str] | None = None) -> int:
         else:
             response, finish = v2._read_reply(sys.stdin.read())
             function = audit if args.command == "audit" else blind
-            result = function(args.split, args.level, args.case_id, response, finish, args.easy_intent)
+            result = function(
+                args.split, args.level, args.case_id, response, finish, args.easy_intent
+            )
     except (ValueError, RecursionError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))

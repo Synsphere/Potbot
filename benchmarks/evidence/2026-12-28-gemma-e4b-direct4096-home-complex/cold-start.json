@@ -1,0 +1,16 @@
+{
+  "gpu": {
+    "free_mib": 3830.0,
+    "temp": 36.21,
+    "used_mib": 4120.0,
+    "util": 1.0
+  },
+  "offloaded_layers": [
+    [
+      "20",
+      "43"
+    ]
+  ],
+  "ram": 17816584192,
+  "seconds": 27.5
+}

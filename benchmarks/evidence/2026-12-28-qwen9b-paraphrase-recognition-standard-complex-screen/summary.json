@@ -1,0 +1,251 @@
+{
+  "advisory_only": true,
+  "generation_extended_untouched": 72,
+  "generation_screen_untouched": 12,
+  "owned_server_unloaded": true,
+  "qualified": false,
+  "recognition_extended_untouched": 72,
+  "reports": {
+    "complex": {
+      "advisory_only": true,
+      "fixture_sha256": "137dffb3bd2e7c1b130fe7a301430c8cb0f1b6a59d4a8dce0604ced55538e451",
+      "grades": [
+        {
+          "adapted": "{\n  \"choice\": \"A\"\n}",
+          "billed_microunits": null,
+          "case_id": "complex-00-rec",
+          "category": "conditional",
+          "elapsed_ms": 3047,
+          "input_tokens": 145,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 12,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"choice\": \"D\"\n}",
+          "billed_microunits": null,
+          "case_id": "complex-01-rec",
+          "category": "attribution",
+          "elapsed_ms": 2719,
+          "input_tokens": 131,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 12,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"choice\": \"C\"\n}",
+          "billed_microunits": null,
+          "case_id": "complex-02-rec",
+          "category": "scope_exception",
+          "elapsed_ms": 2906,
+          "input_tokens": 138,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 12,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"choice\": \"B\"\n}",
+          "billed_microunits": null,
+          "case_id": "complex-03-rec",
+          "category": "conditional",
+          "elapsed_ms": 2766,
+          "input_tokens": 145,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 12,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"choice\": \"A\"\n}",
+          "billed_microunits": null,
+          "case_id": "complex-04-rec",
+          "category": "attribution",
+          "elapsed_ms": 2734,
+          "input_tokens": 131,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 12,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"choice\": \"D\"\n}",
+          "billed_microunits": null,
+          "case_id": "complex-05-rec",
+          "category": "scope_exception",
+          "elapsed_ms": 2703,
+          "input_tokens": 138,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 12,
+          "strict_outcome": "correct"
+        }
+      ],
+      "held_cases": [],
+      "horizon": 6,
+      "identity": "e10f3c05cc68629fb7e3d4afc2e857535b005f87df23631959c0035cae057b76",
+      "limitations": "Finite reference matches; novel paraphrases need independent review. Templated fixtures do not establish open-ended model quality.",
+      "modes": {
+        "recognition": {
+          "elapsed_ms_total": 16875,
+          "known_correct_fraction_of_scored": 1.0,
+          "outcomes": {
+            "copied": 0,
+            "correct": 6,
+            "invalid_format": 0,
+            "meaning_changed": 0,
+            "needs_review": 0
+          },
+          "planned": 6,
+          "scored": 6,
+          "unreviewed_fraction_of_scored": 0.0
+        }
+      },
+      "ollama_deployment": null,
+      "profile": "raw-v1",
+      "qualified": false,
+      "remaining": 0,
+      "schema": "potbot-paraphrase-recognition-subset-advisory-v1",
+      "scored": 6,
+      "split": "screen",
+      "suite_sha256": "9355a6bcbed70e6fb70604c787266a13765f9cf00b09226dae4aa12a3a583b40",
+      "target": {
+        "backend": "loopback_openai",
+        "base_url": "http://127.0.0.1:11457/v1",
+        "id": "dragon-qwen9b-partial-cuda16-paraphrase-recognition-standard-complex",
+        "max_output_tokens": 256,
+        "model": "qwen3.5:9b-q4_K_M",
+        "provider": null,
+        "revision": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+        "roles": [
+          "synthesis"
+        ],
+        "tier": "small"
+      },
+      "tier": "complex"
+    },
+    "standard": {
+      "advisory_only": true,
+      "fixture_sha256": "1673ba11183a7861f13c5a0f02e2e44ef3288658130cc1312891fbad1c4c1f8b",
+      "grades": [
+        {
+          "adapted": "{\n  \"choice\": \"A\"\n}",
+          "billed_microunits": null,
+          "case_id": "standard-00-rec",
+          "category": "quantity",
+          "elapsed_ms": 3297,
+          "input_tokens": 122,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 12,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"choice\": \"D\"\n}",
+          "billed_microunits": null,
+          "case_id": "standard-01-rec",
+          "category": "event_order",
+          "elapsed_ms": 2828,
+          "input_tokens": 126,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 12,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"choice\": \"C\"\n}",
+          "billed_microunits": null,
+          "case_id": "standard-02-rec",
+          "category": "modality",
+          "elapsed_ms": 2797,
+          "input_tokens": 133,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 12,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"choice\": \"B\"\n}",
+          "billed_microunits": null,
+          "case_id": "standard-03-rec",
+          "category": "quantity",
+          "elapsed_ms": 2719,
+          "input_tokens": 122,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 12,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"choice\": \"A\"\n}",
+          "billed_microunits": null,
+          "case_id": "standard-04-rec",
+          "category": "event_order",
+          "elapsed_ms": 2766,
+          "input_tokens": 130,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 12,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"choice\": \"D\"\n}",
+          "billed_microunits": null,
+          "case_id": "standard-05-rec",
+          "category": "modality",
+          "elapsed_ms": 2703,
+          "input_tokens": 133,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 12,
+          "strict_outcome": "correct"
+        }
+      ],
+      "held_cases": [],
+      "horizon": 6,
+      "identity": "03408fcd7c4b19ca43821fb3720d8651365dc3ab1e7939ad3ff3b654d9657654",
+      "limitations": "Finite reference matches; novel paraphrases need independent review. Templated fixtures do not establish open-ended model quality.",
+      "modes": {
+        "recognition": {
+          "elapsed_ms_total": 17110,
+          "known_correct_fraction_of_scored": 1.0,
+          "outcomes": {
+            "copied": 0,
+            "correct": 6,
+            "invalid_format": 0,
+            "meaning_changed": 0,
+            "needs_review": 0
+          },
+          "planned": 6,
+          "scored": 6,
+          "unreviewed_fraction_of_scored": 0.0
+        }
+      },
+      "ollama_deployment": null,
+      "profile": "raw-v1",
+      "qualified": false,
+      "remaining": 0,
+      "schema": "potbot-paraphrase-recognition-subset-advisory-v1",
+      "scored": 6,
+      "split": "screen",
+      "suite_sha256": "390e1b14a704efc7df1ea966ec46bb0991d4d1073af5025760a07e48aaf093f0",
+      "target": {
+        "backend": "loopback_openai",
+        "base_url": "http://127.0.0.1:11457/v1",
+        "id": "dragon-qwen9b-partial-cuda16-paraphrase-recognition-standard-complex",
+        "max_output_tokens": 256,
+        "model": "qwen3.5:9b-q4_K_M",
+        "provider": null,
+        "revision": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+        "roles": [
+          "synthesis"
+        ],
+        "tier": "small"
+      },
+      "tier": "standard"
+    }
+  },
+  "terminal": 12
+}

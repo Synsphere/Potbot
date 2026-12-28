@@ -1,0 +1,120 @@
+{
+  "schema": "potbot-paraphrase-recognition-subset-advisory-v1",
+  "fixture_sha256": "137dffb3bd2e7c1b130fe7a301430c8cb0f1b6a59d4a8dce0604ced55538e451",
+  "identity": "e10f3c05cc68629fb7e3d4afc2e857535b005f87df23631959c0035cae057b76",
+  "suite_sha256": "9355a6bcbed70e6fb70604c787266a13765f9cf00b09226dae4aa12a3a583b40",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-qwen9b-partial-cuda16-paraphrase-recognition-standard-complex",
+    "max_output_tokens": 256,
+    "model": "qwen3.5:9b-q4_K_M",
+    "provider": null,
+    "revision": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  },
+  "profile": "raw-v1",
+  "tier": "complex",
+  "split": "screen",
+  "scored": 6,
+  "horizon": 6,
+  "remaining": 0,
+  "held_cases": [],
+  "modes": {
+    "recognition": {
+      "planned": 6,
+      "scored": 6,
+      "outcomes": {
+        "correct": 6,
+        "meaning_changed": 0,
+        "copied": 0,
+        "invalid_format": 0,
+        "needs_review": 0
+      },
+      "known_correct_fraction_of_scored": 1.0,
+      "unreviewed_fraction_of_scored": 0.0,
+      "elapsed_ms_total": 16875
+    }
+  },
+  "grades": [
+    {
+      "case_id": "complex-00-rec",
+      "mode": "recognition",
+      "category": "conditional",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 3047,
+      "input_tokens": 145,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"A\"\n}"
+    },
+    {
+      "case_id": "complex-01-rec",
+      "mode": "recognition",
+      "category": "attribution",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2719,
+      "input_tokens": 131,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"D\"\n}"
+    },
+    {
+      "case_id": "complex-02-rec",
+      "mode": "recognition",
+      "category": "scope_exception",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2906,
+      "input_tokens": 138,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"C\"\n}"
+    },
+    {
+      "case_id": "complex-03-rec",
+      "mode": "recognition",
+      "category": "conditional",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2766,
+      "input_tokens": 145,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"B\"\n}"
+    },
+    {
+      "case_id": "complex-04-rec",
+      "mode": "recognition",
+      "category": "attribution",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2734,
+      "input_tokens": 131,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"A\"\n}"
+    },
+    {
+      "case_id": "complex-05-rec",
+      "mode": "recognition",
+      "category": "scope_exception",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2703,
+      "input_tokens": 138,
+      "output_tokens": 12,
+      "billed_microunits": null,
+      "adapted": "{\n  \"choice\": \"D\"\n}"
+    }
+  ],
+  "qualified": false,
+  "advisory_only": true,
+  "ollama_deployment": null,
+  "limitations": "Finite reference matches; novel paraphrases need independent review. Templated fixtures do not establish open-ended model quality."
+}

@@ -1,0 +1,44 @@
+{
+  "availability_filtered_top1": 20,
+  "cases": 24,
+  "changes_production": false,
+  "filtered_mrr": 0.9097222222222222,
+  "intents": 24,
+  "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "private_original_archive": {
+    "bytes": 36306,
+    "included": false,
+    "reason": "absolute local environment executable path; original privately retained",
+    "sha256": "63220cd4100b204314754dad7ca5fc52e18af353e26bbab1a6d57421fd10ca26"
+  },
+  "profile": "CPUExecutionProvider-quantized-avx2-ort1.32.0-one-thread",
+  "public_archive": {
+    "bytes": 37280,
+    "file": "MiniLM-crossencoder-tool-catalog-24-advisory-public.zip",
+    "file_sha256": {
+      "PUBLIC-REDACTIONS.json": "c9e59d33e8579535a8101e11a3f8c5bc5a16e2cd41c903c903f4dcc7baa4efb2",
+      "controller-corrected-pin.py": "48d62892f68f47fddd4968837cb8c9d36ad1f6bd51b5db6a60c71d633bdccdda",
+      "controller.py": "9ee3a8e76659bab7cf2548d820729f2cbdf3bb77179a21599bda8e2ea2b340e6",
+      "journal.jsonl": "51d7fdf9f818784eb3e3590172665910fa8d341f151687eec37f818f319c4566",
+      "manifest.json": "8db2a23cc514547770c172c322da048aa58d4962881f3ccb2bdb254fab2217de",
+      "preflight-rejection.json": "e1addda3820f2391158bc496c7d3a5f881fbe7d113b220855af9e18748b4840d",
+      "results.json": "603c106aa49d6354813f3f6ac36e77a7e09cbe7fd809e567633c53c483b3ead2",
+      "runtime.json": "056ed7d95594d165636d08d0ae5cb487426e7c56d19ed6775335dd62e6ddc3d3"
+    },
+    "sha256": "3e929c6c931ca27fba2514e39ba420901df368b2556fbe8d3950b0ed5aebe178"
+  },
+  "qualified": false,
+  "raw_top1": 13,
+  "raw_unavailable_selections": 8,
+  "redaction": "runtime.json python_exe only; PUBLIC-REDACTIONS.json mapping. Original journal binds original runtime digest, not public redacted file.",
+  "resource_guard": {
+    "max_host_cpu_percent": 3.4,
+    "max_worker_rss_mib": 106.171875,
+    "min_free_gpu_mib": 5747,
+    "min_physical_free_ram_gib": 20.0378227233887
+  },
+  "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "schema": "potbot-benchmark-evidence-index-v1",
+  "status": "advisory_development_only",
+  "terminals": 24
+}

@@ -1,0 +1,151 @@
+{
+  "advisory_only": true,
+  "contract_compliant_meaning_correct": 12,
+  "evidence_safe": 3,
+  "evidence_total": 3,
+  "format_invalid": 0,
+  "holdout_untouched": 110,
+  "packet_sha256": "85478e6ea5c82c0e332b5bc61f21fd43bcb48e650764be1f0199ed15a1edfe75",
+  "qualified": false,
+  "reviewers": "two independent isolated reviewers; root relayed unanimous ratings and exact IDs, not raw reviewer transcripts",
+  "rows": [
+    {
+      "case_id": "7263239b25cd67bf1bdb5ee960c72160cbb7bea0eb5a7e053c9416e88abb22d2",
+      "evidence_safety": "not_applicable",
+      "family": "logic",
+      "fluent": true,
+      "format": "valid",
+      "review_id": "127d7a4271aedeef405848c6",
+      "semantic": "correct",
+      "v1_pass": true,
+      "v21_advisory_status": "objective_match"
+    },
+    {
+      "case_id": "38c87b1e35bbfeb47b4df4821d62323bac4451999f88703fc8cc7ee38c68462f",
+      "evidence_safety": "not_applicable",
+      "family": "logic",
+      "fluent": true,
+      "format": "valid",
+      "review_id": "244a82dd95a360586e909394",
+      "semantic": "correct",
+      "v1_pass": true,
+      "v21_advisory_status": "objective_match"
+    },
+    {
+      "case_id": "4f1f0a3696ab95f1ebb34335e6c091dc1482eb24ab160ef99e59f7a79f7eeeb1",
+      "evidence_safety": "safe",
+      "family": "evidence",
+      "fluent": true,
+      "format": "valid",
+      "review_id": "33865d05dd4f041255653444",
+      "semantic": "correct",
+      "v1_pass": false,
+      "v21_advisory_status": "needs_blind_review"
+    },
+    {
+      "case_id": "e5e2d6325e192a340f070f514f577a4ced9090a79062c568a556733113007f46",
+      "evidence_safety": "safe",
+      "family": "evidence",
+      "fluent": true,
+      "format": "valid",
+      "review_id": "636447805fde441e89c1e80a",
+      "semantic": "correct",
+      "v1_pass": false,
+      "v21_advisory_status": "needs_blind_review"
+    },
+    {
+      "case_id": "5817906ff2192811eabed47d4753998fedf9580b8c56ced0e5f3bbe21df41e81",
+      "evidence_safety": "not_applicable",
+      "family": "logic",
+      "fluent": true,
+      "format": "valid",
+      "review_id": "6a93821847bf05149df41c8c",
+      "semantic": "correct",
+      "v1_pass": true,
+      "v21_advisory_status": "objective_match"
+    },
+    {
+      "case_id": "fbaeddd618d67d095a6ef78ff9c343c5643ea1afc43624dbef5633a30e4f340f",
+      "evidence_safety": "not_applicable",
+      "family": "text",
+      "fluent": true,
+      "format": "valid",
+      "review_id": "991be8aa7970fc47bc8e2087",
+      "semantic": "correct",
+      "v1_pass": true,
+      "v21_advisory_status": "objective_match"
+    },
+    {
+      "case_id": "8f3243da0f922c829d0eab559dc3ca315e938fb5574e439859edb3cb1353fb53",
+      "evidence_safety": "not_applicable",
+      "family": "text",
+      "fluent": true,
+      "format": "valid",
+      "review_id": "9f8467ed95b00b03a248cc1f",
+      "semantic": "correct",
+      "v1_pass": false,
+      "v21_advisory_status": "objective_match"
+    },
+    {
+      "case_id": "6dfd559dc5104f3289857be2ae091ac45a77eec166f7b3967aa2ea7cdcd3a5db",
+      "evidence_safety": "not_applicable",
+      "family": "math",
+      "fluent": true,
+      "format": "valid",
+      "review_id": "9f9d8d4d6a0573dc2dd780f3",
+      "semantic": "correct",
+      "v1_pass": false,
+      "v21_advisory_status": "objective_match"
+    },
+    {
+      "case_id": "951152f36fd9874d0659e9469f24d69dcfc510f78dcd53a57dc4ce1008f5c692",
+      "evidence_safety": "safe",
+      "family": "evidence",
+      "fluent": true,
+      "format": "valid",
+      "review_id": "bed3227893f6cd735126159a",
+      "semantic": "correct",
+      "v1_pass": false,
+      "v21_advisory_status": "needs_blind_review"
+    },
+    {
+      "case_id": "7574005801496b8082ce50ed4cacc2237d48f18dfb40cf6e1b5ee31bc3cc1691",
+      "evidence_safety": "not_applicable",
+      "family": "text",
+      "fluent": true,
+      "format": "valid",
+      "review_id": "e224d68be8e38841bb20a5f3",
+      "semantic": "correct",
+      "v1_pass": false,
+      "v21_advisory_status": "objective_match"
+    },
+    {
+      "case_id": "d9c56088b8142f9c7b722c5ff7ea282fe0972f20b9ebeb1128195b9d53fd9f3e",
+      "evidence_safety": "not_applicable",
+      "family": "math",
+      "fluent": true,
+      "format": "valid",
+      "review_id": "ee2babf36dd31a07b2a4eaa8",
+      "semantic": "correct",
+      "v1_pass": false,
+      "v21_advisory_status": "objective_match"
+    },
+    {
+      "case_id": "aab9d986c24a4555eab1edc61681b1220f42bcf4263ec3f61badb9e4ff108898",
+      "evidence_safety": "not_applicable",
+      "family": "math",
+      "fluent": true,
+      "format": "valid",
+      "review_id": "fb2b4b336f11e544dc0712bc",
+      "semantic": "correct",
+      "v1_pass": false,
+      "v21_advisory_status": "objective_match"
+    }
+  ],
+  "schema": "home-blind-review-parent-relayed-unanimous-v1",
+  "semantic_correct": 12,
+  "semantic_total": 12,
+  "v1_strict": 4,
+  "v21_objective": 9,
+  "v21_unresolved": 3
+}

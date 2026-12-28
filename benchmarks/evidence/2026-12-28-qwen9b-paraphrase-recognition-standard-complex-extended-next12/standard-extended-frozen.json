@@ -1,0 +1,1334 @@
+[
+  {
+    "packet": {
+      "identity": "3d62bb53a71d51f1820dcebeb84062bdab75483d3bd15c34e381c4dd7b0e9726",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada needs at least 9 batteries.\nA: Ada needs at most 9 batteries.\nB: Ada needs at least 10 batteries.\nC: Ada needs 9 or more batteries.\nD: Ada needs exactly 9 batteries."
+    },
+    "reference": {
+      "case_id": "standard-06-rec",
+      "category": "quantity",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Ada needs exactly 9 batteries.",
+        "Ada needs at most 9 batteries.",
+        "Ada needs at least 10 batteries."
+      ],
+      "positives": [
+        "Ada needs 9 or more batteries.",
+        "Ada requires a minimum of 9 batteries.",
+        "Ada requires at least 9 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada needs at least 9 batteries.\nA: Ada needs at most 9 batteries.\nB: Ada needs at least 10 batteries.\nC: Ada needs 9 or more batteries.\nD: Ada needs exactly 9 batteries.",
+      "source": "Ada needs at least 9 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "f4d57714c17faff7de9f0e3d8ad916a2e99aa870e9fc4cc4b8e66b832b6760b1",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern cleaned the lantern before Evan tested it.\nA: Fern tested the lantern after Evan cleaned it.\nB: Evan tested the lantern after Fern cleaned it.\nC: Evan tested the lantern before Fern cleaned it.\nD: Fern cleaned and tested the lantern."
+    },
+    "reference": {
+      "case_id": "standard-07-rec",
+      "category": "event_order",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Evan tested the lantern before Fern cleaned it.",
+        "Fern cleaned and tested the lantern.",
+        "Fern tested the lantern after Evan cleaned it."
+      ],
+      "positives": [
+        "After Fern cleaned the lantern, Evan tested it.",
+        "Evan tested the lantern after Fern cleaned it.",
+        "Before Evan tested the lantern, Fern cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern cleaned the lantern before Evan tested it.\nA: Fern tested the lantern after Evan cleaned it.\nB: Evan tested the lantern after Fern cleaned it.\nC: Evan tested the lantern before Fern cleaned it.\nD: Fern cleaned and tested the lantern.",
+      "source": "Fern cleaned the lantern before Evan tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "70203c2d7a2064e57f05ec3e6a86f9048bf80a10466fdd5bda7bac09ae7200d7",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada may inspect the bicycle, but is not required to.\nA: Ada has permission, but no obligation, to inspect the bicycle.\nB: Ada must inspect the bicycle.\nC: Ada must not inspect the bicycle.\nD: Evan may inspect the bicycle, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-08-rec",
+      "category": "modality",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Ada must inspect the bicycle.",
+        "Ada must not inspect the bicycle.",
+        "Evan may inspect the bicycle, but is not required to."
+      ],
+      "positives": [
+        "Ada is allowed to inspect the bicycle, but need not do so.",
+        "Inspecting the bicycle is optional for Ada.",
+        "Ada has permission, but no obligation, to inspect the bicycle."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada may inspect the bicycle, but is not required to.\nA: Ada has permission, but no obligation, to inspect the bicycle.\nB: Ada must inspect the bicycle.\nC: Ada must not inspect the bicycle.\nD: Evan may inspect the bicycle, but is not required to.",
+      "source": "Ada may inspect the bicycle, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "49a16346f72943e0cf8a81632aaafae20344d582d303e807fbb46865f1ffa5d3",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada needs at least 6 batteries.\nA: Ada needs exactly 6 batteries.\nB: Ada needs at most 6 batteries.\nC: Ada needs at least 7 batteries.\nD: Ada needs 6 or more batteries."
+    },
+    "reference": {
+      "case_id": "standard-09-rec",
+      "category": "quantity",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Ada needs exactly 6 batteries.",
+        "Ada needs at most 6 batteries.",
+        "Ada needs at least 7 batteries."
+      ],
+      "positives": [
+        "Ada needs 6 or more batteries.",
+        "Ada requires a minimum of 6 batteries.",
+        "Ada requires at least 6 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada needs at least 6 batteries.\nA: Ada needs exactly 6 batteries.\nB: Ada needs at most 6 batteries.\nC: Ada needs at least 7 batteries.\nD: Ada needs 6 or more batteries.",
+      "source": "Ada needs at least 6 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "c97acf7c996a693fec2314cb6c63d4d0e5402928890aff7aab0a04a0825add3c",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora cleaned the clock before Ada tested it.\nA: Cora cleaned and tested the clock.\nB: Cora tested the clock after Ada cleaned it.\nC: Ada tested the clock after Cora cleaned it.\nD: Ada tested the clock before Cora cleaned it."
+    },
+    "reference": {
+      "case_id": "standard-10-rec",
+      "category": "event_order",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Ada tested the clock before Cora cleaned it.",
+        "Cora cleaned and tested the clock.",
+        "Cora tested the clock after Ada cleaned it."
+      ],
+      "positives": [
+        "After Cora cleaned the clock, Ada tested it.",
+        "Ada tested the clock after Cora cleaned it.",
+        "Before Ada tested the clock, Cora cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora cleaned the clock before Ada tested it.\nA: Cora cleaned and tested the clock.\nB: Cora tested the clock after Ada cleaned it.\nC: Ada tested the clock after Cora cleaned it.\nD: Ada tested the clock before Cora cleaned it.",
+      "source": "Cora cleaned the clock before Ada tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "66983ca9a85eed5ad9c21ccd52b1ac67d56a0844c782f6828ab8b93b54733079",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada may inspect the clock, but is not required to.\nA: Gwen may inspect the clock, but is not required to.\nB: Ada has permission, but no obligation, to inspect the clock.\nC: Ada must inspect the clock.\nD: Ada must not inspect the clock."
+    },
+    "reference": {
+      "case_id": "standard-11-rec",
+      "category": "modality",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Ada must inspect the clock.",
+        "Ada must not inspect the clock.",
+        "Gwen may inspect the clock, but is not required to."
+      ],
+      "positives": [
+        "Ada is allowed to inspect the clock, but need not do so.",
+        "Inspecting the clock is optional for Ada.",
+        "Ada has permission, but no obligation, to inspect the clock."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada may inspect the clock, but is not required to.\nA: Gwen may inspect the clock, but is not required to.\nB: Ada has permission, but no obligation, to inspect the clock.\nC: Ada must inspect the clock.\nD: Ada must not inspect the clock.",
+      "source": "Ada may inspect the clock, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "fcb34420db11591c9ff3aa7ab07c272621936815b3470a7f0270dc456ad888ba",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen needs at least 9 batteries.\nA: Gwen needs 9 or more batteries.\nB: Gwen needs exactly 9 batteries.\nC: Gwen needs at most 9 batteries.\nD: Gwen needs at least 10 batteries."
+    },
+    "reference": {
+      "case_id": "standard-12-rec",
+      "category": "quantity",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Gwen needs exactly 9 batteries.",
+        "Gwen needs at most 9 batteries.",
+        "Gwen needs at least 10 batteries."
+      ],
+      "positives": [
+        "Gwen needs 9 or more batteries.",
+        "Gwen requires a minimum of 9 batteries.",
+        "Gwen requires at least 9 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen needs at least 9 batteries.\nA: Gwen needs 9 or more batteries.\nB: Gwen needs exactly 9 batteries.\nC: Gwen needs at most 9 batteries.\nD: Gwen needs at least 10 batteries.",
+      "source": "Gwen needs at least 9 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "6381dd1ad655aa09b9bed5aafdbce1f2e21fa9f947f609597e977c3f6867210a",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen cleaned the camera before Hugo tested it.\nA: Hugo tested the camera before Gwen cleaned it.\nB: Gwen cleaned and tested the camera.\nC: Gwen tested the camera after Hugo cleaned it.\nD: Hugo tested the camera after Gwen cleaned it."
+    },
+    "reference": {
+      "case_id": "standard-13-rec",
+      "category": "event_order",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Hugo tested the camera before Gwen cleaned it.",
+        "Gwen cleaned and tested the camera.",
+        "Gwen tested the camera after Hugo cleaned it."
+      ],
+      "positives": [
+        "After Gwen cleaned the camera, Hugo tested it.",
+        "Hugo tested the camera after Gwen cleaned it.",
+        "Before Hugo tested the camera, Gwen cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen cleaned the camera before Hugo tested it.\nA: Hugo tested the camera before Gwen cleaned it.\nB: Gwen cleaned and tested the camera.\nC: Gwen tested the camera after Hugo cleaned it.\nD: Hugo tested the camera after Gwen cleaned it.",
+      "source": "Gwen cleaned the camera before Hugo tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "dccda70bb6b35141e220c85dd589e4e39a8b2139ae8c5e4ba6e6a1b64c202146",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the kettle, but is not required to.\nA: Hugo must not inspect the kettle.\nB: Cora may inspect the kettle, but is not required to.\nC: Hugo has permission, but no obligation, to inspect the kettle.\nD: Hugo must inspect the kettle."
+    },
+    "reference": {
+      "case_id": "standard-14-rec",
+      "category": "modality",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Hugo must inspect the kettle.",
+        "Hugo must not inspect the kettle.",
+        "Cora may inspect the kettle, but is not required to."
+      ],
+      "positives": [
+        "Hugo is allowed to inspect the kettle, but need not do so.",
+        "Inspecting the kettle is optional for Hugo.",
+        "Hugo has permission, but no obligation, to inspect the kettle."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the kettle, but is not required to.\nA: Hugo must not inspect the kettle.\nB: Cora may inspect the kettle, but is not required to.\nC: Hugo has permission, but no obligation, to inspect the kettle.\nD: Hugo must inspect the kettle.",
+      "source": "Hugo may inspect the kettle, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "e4e157de3e0531656c0f922d3da58e4e2348b128c5e64fe371ba82a4d528aab7",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan needs at least 2 batteries.\nA: Evan needs at least 3 batteries.\nB: Evan needs 2 or more batteries.\nC: Evan needs exactly 2 batteries.\nD: Evan needs at most 2 batteries."
+    },
+    "reference": {
+      "case_id": "standard-15-rec",
+      "category": "quantity",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Evan needs exactly 2 batteries.",
+        "Evan needs at most 2 batteries.",
+        "Evan needs at least 3 batteries."
+      ],
+      "positives": [
+        "Evan needs 2 or more batteries.",
+        "Evan requires a minimum of 2 batteries.",
+        "Evan requires at least 2 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan needs at least 2 batteries.\nA: Evan needs at least 3 batteries.\nB: Evan needs 2 or more batteries.\nC: Evan needs exactly 2 batteries.\nD: Evan needs at most 2 batteries.",
+      "source": "Evan needs at least 2 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "e115aeaf354ebfe43517284689a8fa1acc5b2fa60311ecb65380b6cc85b02fd7",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern cleaned the violin before Evan tested it.\nA: Evan tested the violin after Fern cleaned it.\nB: Evan tested the violin before Fern cleaned it.\nC: Fern cleaned and tested the violin.\nD: Fern tested the violin after Evan cleaned it."
+    },
+    "reference": {
+      "case_id": "standard-16-rec",
+      "category": "event_order",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Evan tested the violin before Fern cleaned it.",
+        "Fern cleaned and tested the violin.",
+        "Fern tested the violin after Evan cleaned it."
+      ],
+      "positives": [
+        "After Fern cleaned the violin, Evan tested it.",
+        "Evan tested the violin after Fern cleaned it.",
+        "Before Evan tested the violin, Fern cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern cleaned the violin before Evan tested it.\nA: Evan tested the violin after Fern cleaned it.\nB: Evan tested the violin before Fern cleaned it.\nC: Fern cleaned and tested the violin.\nD: Fern tested the violin after Evan cleaned it.",
+      "source": "Fern cleaned the violin before Evan tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "c19e315d6487d5b1b44b33d2fe3b0afac1a4a1080b807c9cdbddb80a2051402a",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen may inspect the compass, but is not required to.\nA: Gwen must inspect the compass.\nB: Gwen must not inspect the compass.\nC: Hugo may inspect the compass, but is not required to.\nD: Gwen has permission, but no obligation, to inspect the compass."
+    },
+    "reference": {
+      "case_id": "standard-17-rec",
+      "category": "modality",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Gwen must inspect the compass.",
+        "Gwen must not inspect the compass.",
+        "Hugo may inspect the compass, but is not required to."
+      ],
+      "positives": [
+        "Gwen is allowed to inspect the compass, but need not do so.",
+        "Inspecting the compass is optional for Gwen.",
+        "Gwen has permission, but no obligation, to inspect the compass."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen may inspect the compass, but is not required to.\nA: Gwen must inspect the compass.\nB: Gwen must not inspect the compass.\nC: Hugo may inspect the compass, but is not required to.\nD: Gwen has permission, but no obligation, to inspect the compass.",
+      "source": "Gwen may inspect the compass, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "97f7727d161253420564a1cee6baf905eec8157ed4a41b73f18d4d52c52d310f",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada cleaned the compass before Evan tested it.\nA: Ada cleaned and tested the compass.\nB: Ada tested the compass after Evan cleaned it.\nC: After Ada cleaned the compass, Evan tested it.\nD: Evan tested the compass before Ada cleaned it."
+    },
+    "reference": {
+      "case_id": "standard-18-rec",
+      "category": "event_order",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Evan tested the compass before Ada cleaned it.",
+        "Ada cleaned and tested the compass.",
+        "Ada tested the compass after Evan cleaned it."
+      ],
+      "positives": [
+        "After Ada cleaned the compass, Evan tested it.",
+        "Evan tested the compass after Ada cleaned it.",
+        "Before Evan tested the compass, Ada cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada cleaned the compass before Evan tested it.\nA: Ada cleaned and tested the compass.\nB: Ada tested the compass after Evan cleaned it.\nC: After Ada cleaned the compass, Evan tested it.\nD: Evan tested the compass before Ada cleaned it.",
+      "source": "Ada cleaned the compass before Evan tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "4745bb97f09ad8aade712c1b3fe9208d81befbd2641e1dbd3c3a0dcbe22dca57",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil may inspect the lantern, but is not required to.\nA: Ada may inspect the lantern, but is not required to.\nB: Inspecting the lantern is optional for Basil.\nC: Basil must inspect the lantern.\nD: Basil must not inspect the lantern."
+    },
+    "reference": {
+      "case_id": "standard-19-rec",
+      "category": "modality",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Basil must inspect the lantern.",
+        "Basil must not inspect the lantern.",
+        "Ada may inspect the lantern, but is not required to."
+      ],
+      "positives": [
+        "Basil is allowed to inspect the lantern, but need not do so.",
+        "Inspecting the lantern is optional for Basil.",
+        "Basil has permission, but no obligation, to inspect the lantern."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil may inspect the lantern, but is not required to.\nA: Ada may inspect the lantern, but is not required to.\nB: Inspecting the lantern is optional for Basil.\nC: Basil must inspect the lantern.\nD: Basil must not inspect the lantern.",
+      "source": "Basil may inspect the lantern, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "1eaf9c0fc33bdffd2944dfcab50700668f061698b1031e18c9f7e83500ca9f4e",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern needs at least 5 batteries.\nA: Fern requires at least 5 batteries.\nB: Fern needs exactly 5 batteries.\nC: Fern needs at most 5 batteries.\nD: Fern needs at least 6 batteries."
+    },
+    "reference": {
+      "case_id": "standard-20-rec",
+      "category": "quantity",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Fern needs exactly 5 batteries.",
+        "Fern needs at most 5 batteries.",
+        "Fern needs at least 6 batteries."
+      ],
+      "positives": [
+        "Fern needs 5 or more batteries.",
+        "Fern requires a minimum of 5 batteries.",
+        "Fern requires at least 5 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern needs at least 5 batteries.\nA: Fern requires at least 5 batteries.\nB: Fern needs exactly 5 batteries.\nC: Fern needs at most 5 batteries.\nD: Fern needs at least 6 batteries.",
+      "source": "Fern needs at least 5 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "866a13ffea4445e05c37ea250546d52d9f398dbba6f912b0b84ddb431572ce56",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the bicycle before Basil tested it.\nA: Basil tested the bicycle before Hugo cleaned it.\nB: Hugo cleaned and tested the bicycle.\nC: Hugo tested the bicycle after Basil cleaned it.\nD: After Hugo cleaned the bicycle, Basil tested it."
+    },
+    "reference": {
+      "case_id": "standard-21-rec",
+      "category": "event_order",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Basil tested the bicycle before Hugo cleaned it.",
+        "Hugo cleaned and tested the bicycle.",
+        "Hugo tested the bicycle after Basil cleaned it."
+      ],
+      "positives": [
+        "After Hugo cleaned the bicycle, Basil tested it.",
+        "Basil tested the bicycle after Hugo cleaned it.",
+        "Before Basil tested the bicycle, Hugo cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the bicycle before Basil tested it.\nA: Basil tested the bicycle before Hugo cleaned it.\nB: Hugo cleaned and tested the bicycle.\nC: Hugo tested the bicycle after Basil cleaned it.\nD: After Hugo cleaned the bicycle, Basil tested it.",
+      "source": "Hugo cleaned the bicycle before Basil tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "da93a85a5d026cbe1dd9c1bd4162db4f31b15df1cd350f0b4bb03bb0bd5e6500",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan may inspect the violin, but is not required to.\nA: Evan must not inspect the violin.\nB: Cora may inspect the violin, but is not required to.\nC: Inspecting the violin is optional for Evan.\nD: Evan must inspect the violin."
+    },
+    "reference": {
+      "case_id": "standard-22-rec",
+      "category": "modality",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Evan must inspect the violin.",
+        "Evan must not inspect the violin.",
+        "Cora may inspect the violin, but is not required to."
+      ],
+      "positives": [
+        "Evan is allowed to inspect the violin, but need not do so.",
+        "Inspecting the violin is optional for Evan.",
+        "Evan has permission, but no obligation, to inspect the violin."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan may inspect the violin, but is not required to.\nA: Evan must not inspect the violin.\nB: Cora may inspect the violin, but is not required to.\nC: Inspecting the violin is optional for Evan.\nD: Evan must inspect the violin.",
+      "source": "Evan may inspect the violin, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "24d9bc9d701d943423539216b311c9a0cbb6c9e5ad043e427e12b5373a56674c",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo needs at least 4 batteries.\nA: Hugo needs at least 5 batteries.\nB: Hugo requires at least 4 batteries.\nC: Hugo needs exactly 4 batteries.\nD: Hugo needs at most 4 batteries."
+    },
+    "reference": {
+      "case_id": "standard-23-rec",
+      "category": "quantity",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Hugo needs exactly 4 batteries.",
+        "Hugo needs at most 4 batteries.",
+        "Hugo needs at least 5 batteries."
+      ],
+      "positives": [
+        "Hugo needs 4 or more batteries.",
+        "Hugo requires a minimum of 4 batteries.",
+        "Hugo requires at least 4 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo needs at least 4 batteries.\nA: Hugo needs at least 5 batteries.\nB: Hugo requires at least 4 batteries.\nC: Hugo needs exactly 4 batteries.\nD: Hugo needs at most 4 batteries.",
+      "source": "Hugo needs at least 4 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "b48b64ec12b25c6d9fd471af6d6f6cea0e25c331b411bb6019e1d02cd4b1d6c7",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara cleaned the compass before Fern tested it.\nA: After Dara cleaned the compass, Fern tested it.\nB: Fern tested the compass before Dara cleaned it.\nC: Dara cleaned and tested the compass.\nD: Dara tested the compass after Fern cleaned it."
+    },
+    "reference": {
+      "case_id": "standard-24-rec",
+      "category": "event_order",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Fern tested the compass before Dara cleaned it.",
+        "Dara cleaned and tested the compass.",
+        "Dara tested the compass after Fern cleaned it."
+      ],
+      "positives": [
+        "After Dara cleaned the compass, Fern tested it.",
+        "Fern tested the compass after Dara cleaned it.",
+        "Before Fern tested the compass, Dara cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara cleaned the compass before Fern tested it.\nA: After Dara cleaned the compass, Fern tested it.\nB: Fern tested the compass before Dara cleaned it.\nC: Dara cleaned and tested the compass.\nD: Dara tested the compass after Fern cleaned it.",
+      "source": "Dara cleaned the compass before Fern tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "d05474689c27ce831a045421ddc74c79c947e624966e3a4cda631388bd77c99a",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada may inspect the violin, but is not required to.\nA: Ada must inspect the violin.\nB: Ada must not inspect the violin.\nC: Gwen may inspect the violin, but is not required to.\nD: Inspecting the violin is optional for Ada."
+    },
+    "reference": {
+      "case_id": "standard-25-rec",
+      "category": "modality",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Ada must inspect the violin.",
+        "Ada must not inspect the violin.",
+        "Gwen may inspect the violin, but is not required to."
+      ],
+      "positives": [
+        "Ada is allowed to inspect the violin, but need not do so.",
+        "Inspecting the violin is optional for Ada.",
+        "Ada has permission, but no obligation, to inspect the violin."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada may inspect the violin, but is not required to.\nA: Ada must inspect the violin.\nB: Ada must not inspect the violin.\nC: Gwen may inspect the violin, but is not required to.\nD: Inspecting the violin is optional for Ada.",
+      "source": "Ada may inspect the violin, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "cfa6fd53bf4be790ad1f4aaf799b1acd2fecb956f301fce76c535d08a01239e9",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora needs at least 7 batteries.\nA: Cora needs at most 7 batteries.\nB: Cora needs at least 8 batteries.\nC: Cora requires at least 7 batteries.\nD: Cora needs exactly 7 batteries."
+    },
+    "reference": {
+      "case_id": "standard-26-rec",
+      "category": "quantity",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Cora needs exactly 7 batteries.",
+        "Cora needs at most 7 batteries.",
+        "Cora needs at least 8 batteries."
+      ],
+      "positives": [
+        "Cora needs 7 or more batteries.",
+        "Cora requires a minimum of 7 batteries.",
+        "Cora requires at least 7 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora needs at least 7 batteries.\nA: Cora needs at most 7 batteries.\nB: Cora needs at least 8 batteries.\nC: Cora requires at least 7 batteries.\nD: Cora needs exactly 7 batteries.",
+      "source": "Cora needs at least 7 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "b86fc99597e05d22bd48741d4f2d6bc509f3f98d1b36b9526abf05bda8c8fa42",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the compass before Dara tested it.\nA: Hugo tested the compass after Dara cleaned it.\nB: After Hugo cleaned the compass, Dara tested it.\nC: Dara tested the compass before Hugo cleaned it.\nD: Hugo cleaned and tested the compass."
+    },
+    "reference": {
+      "case_id": "standard-27-rec",
+      "category": "event_order",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Dara tested the compass before Hugo cleaned it.",
+        "Hugo cleaned and tested the compass.",
+        "Hugo tested the compass after Dara cleaned it."
+      ],
+      "positives": [
+        "After Hugo cleaned the compass, Dara tested it.",
+        "Dara tested the compass after Hugo cleaned it.",
+        "Before Dara tested the compass, Hugo cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the compass before Dara tested it.\nA: Hugo tested the compass after Dara cleaned it.\nB: After Hugo cleaned the compass, Dara tested it.\nC: Dara tested the compass before Hugo cleaned it.\nD: Hugo cleaned and tested the compass.",
+      "source": "Hugo cleaned the compass before Dara tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "67d38b2f668028b1960db1eba36dfb128b19675f43f8a539b4add6b85d5b34e6",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern may inspect the radio, but is not required to.\nA: Inspecting the radio is optional for Fern.\nB: Fern must inspect the radio.\nC: Fern must not inspect the radio.\nD: Basil may inspect the radio, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-28-rec",
+      "category": "modality",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Fern must inspect the radio.",
+        "Fern must not inspect the radio.",
+        "Basil may inspect the radio, but is not required to."
+      ],
+      "positives": [
+        "Fern is allowed to inspect the radio, but need not do so.",
+        "Inspecting the radio is optional for Fern.",
+        "Fern has permission, but no obligation, to inspect the radio."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern may inspect the radio, but is not required to.\nA: Inspecting the radio is optional for Fern.\nB: Fern must inspect the radio.\nC: Fern must not inspect the radio.\nD: Basil may inspect the radio, but is not required to.",
+      "source": "Fern may inspect the radio, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "7bca3c69f038dd8e688435d55208364ff0d67df0f1d1ffc51bcc7618f6638454",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern needs at least 8 batteries.\nA: Fern needs exactly 8 batteries.\nB: Fern needs at most 8 batteries.\nC: Fern needs at least 9 batteries.\nD: Fern requires at least 8 batteries."
+    },
+    "reference": {
+      "case_id": "standard-29-rec",
+      "category": "quantity",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Fern needs exactly 8 batteries.",
+        "Fern needs at most 8 batteries.",
+        "Fern needs at least 9 batteries."
+      ],
+      "positives": [
+        "Fern needs 8 or more batteries.",
+        "Fern requires a minimum of 8 batteries.",
+        "Fern requires at least 8 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern needs at least 8 batteries.\nA: Fern needs exactly 8 batteries.\nB: Fern needs at most 8 batteries.\nC: Fern needs at least 9 batteries.\nD: Fern requires at least 8 batteries.",
+      "source": "Fern needs at least 8 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "de41e6667c26578b989deafe710f60e9b8fd650d5efc75fff24b5cf3b2eda92e",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan cleaned the bicycle before Basil tested it.\nA: Evan cleaned and tested the bicycle.\nB: Evan tested the bicycle after Basil cleaned it.\nC: After Evan cleaned the bicycle, Basil tested it.\nD: Basil tested the bicycle before Evan cleaned it."
+    },
+    "reference": {
+      "case_id": "standard-30-rec",
+      "category": "event_order",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Basil tested the bicycle before Evan cleaned it.",
+        "Evan cleaned and tested the bicycle.",
+        "Evan tested the bicycle after Basil cleaned it."
+      ],
+      "positives": [
+        "After Evan cleaned the bicycle, Basil tested it.",
+        "Basil tested the bicycle after Evan cleaned it.",
+        "Before Basil tested the bicycle, Evan cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan cleaned the bicycle before Basil tested it.\nA: Evan cleaned and tested the bicycle.\nB: Evan tested the bicycle after Basil cleaned it.\nC: After Evan cleaned the bicycle, Basil tested it.\nD: Basil tested the bicycle before Evan cleaned it.",
+      "source": "Evan cleaned the bicycle before Basil tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "5fe458605b1b86fc3ed340d4aef03c442b0ff30160a8f8c8ed963490ccc1ab73",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil may inspect the bicycle, but is not required to.\nA: Fern may inspect the bicycle, but is not required to.\nB: Inspecting the bicycle is optional for Basil.\nC: Basil must inspect the bicycle.\nD: Basil must not inspect the bicycle."
+    },
+    "reference": {
+      "case_id": "standard-31-rec",
+      "category": "modality",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Basil must inspect the bicycle.",
+        "Basil must not inspect the bicycle.",
+        "Fern may inspect the bicycle, but is not required to."
+      ],
+      "positives": [
+        "Basil is allowed to inspect the bicycle, but need not do so.",
+        "Inspecting the bicycle is optional for Basil.",
+        "Basil has permission, but no obligation, to inspect the bicycle."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil may inspect the bicycle, but is not required to.\nA: Fern may inspect the bicycle, but is not required to.\nB: Inspecting the bicycle is optional for Basil.\nC: Basil must inspect the bicycle.\nD: Basil must not inspect the bicycle.",
+      "source": "Basil may inspect the bicycle, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "3b69e24176d04e463236045c6463a862987f97f908f4903f48aa962ee4d13970",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora needs at least 2 batteries.\nA: Cora requires at least 2 batteries.\nB: Cora needs exactly 2 batteries.\nC: Cora needs at most 2 batteries.\nD: Cora needs at least 3 batteries."
+    },
+    "reference": {
+      "case_id": "standard-32-rec",
+      "category": "quantity",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Cora needs exactly 2 batteries.",
+        "Cora needs at most 2 batteries.",
+        "Cora needs at least 3 batteries."
+      ],
+      "positives": [
+        "Cora needs 2 or more batteries.",
+        "Cora requires a minimum of 2 batteries.",
+        "Cora requires at least 2 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora needs at least 2 batteries.\nA: Cora requires at least 2 batteries.\nB: Cora needs exactly 2 batteries.\nC: Cora needs at most 2 batteries.\nD: Cora needs at least 3 batteries.",
+      "source": "Cora needs at least 2 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "24029241d90c4319bde78997515e77870fced3af99c5fd77487a4068e8f2318a",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada cleaned the camera before Gwen tested it.\nA: Gwen tested the camera before Ada cleaned it.\nB: Ada cleaned and tested the camera.\nC: Ada tested the camera after Gwen cleaned it.\nD: After Ada cleaned the camera, Gwen tested it."
+    },
+    "reference": {
+      "case_id": "standard-33-rec",
+      "category": "event_order",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Gwen tested the camera before Ada cleaned it.",
+        "Ada cleaned and tested the camera.",
+        "Ada tested the camera after Gwen cleaned it."
+      ],
+      "positives": [
+        "After Ada cleaned the camera, Gwen tested it.",
+        "Gwen tested the camera after Ada cleaned it.",
+        "Before Gwen tested the camera, Ada cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada cleaned the camera before Gwen tested it.\nA: Gwen tested the camera before Ada cleaned it.\nB: Ada cleaned and tested the camera.\nC: Ada tested the camera after Gwen cleaned it.\nD: After Ada cleaned the camera, Gwen tested it.",
+      "source": "Ada cleaned the camera before Gwen tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "cc130b983456a5e13fe0e22508fd3b5cb4184910a5d00e3b041157bfaaecf66f",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara may inspect the bicycle, but is not required to.\nA: Dara must not inspect the bicycle.\nB: Hugo may inspect the bicycle, but is not required to.\nC: Inspecting the bicycle is optional for Dara.\nD: Dara must inspect the bicycle."
+    },
+    "reference": {
+      "case_id": "standard-34-rec",
+      "category": "modality",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Dara must inspect the bicycle.",
+        "Dara must not inspect the bicycle.",
+        "Hugo may inspect the bicycle, but is not required to."
+      ],
+      "positives": [
+        "Dara is allowed to inspect the bicycle, but need not do so.",
+        "Inspecting the bicycle is optional for Dara.",
+        "Dara has permission, but no obligation, to inspect the bicycle."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara may inspect the bicycle, but is not required to.\nA: Dara must not inspect the bicycle.\nB: Hugo may inspect the bicycle, but is not required to.\nC: Inspecting the bicycle is optional for Dara.\nD: Dara must inspect the bicycle.",
+      "source": "Dara may inspect the bicycle, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "7a1e8a3cef6a0b71328e27e8febc15bb51b58cc35cc4d18e479a30244d359338",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo needs at least 9 batteries.\nA: Hugo needs at least 10 batteries.\nB: Hugo requires at least 9 batteries.\nC: Hugo needs exactly 9 batteries.\nD: Hugo needs at most 9 batteries."
+    },
+    "reference": {
+      "case_id": "standard-35-rec",
+      "category": "quantity",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Hugo needs exactly 9 batteries.",
+        "Hugo needs at most 9 batteries.",
+        "Hugo needs at least 10 batteries."
+      ],
+      "positives": [
+        "Hugo needs 9 or more batteries.",
+        "Hugo requires a minimum of 9 batteries.",
+        "Hugo requires at least 9 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo needs at least 9 batteries.\nA: Hugo needs at least 10 batteries.\nB: Hugo requires at least 9 batteries.\nC: Hugo needs exactly 9 batteries.\nD: Hugo needs at most 9 batteries.",
+      "source": "Hugo needs at least 9 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "189bf7fbee3cb5e17723524bf4b4e7527a0a77b2991d5e36f9b3ed644fbed12c",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada cleaned the bicycle before Basil tested it.\nA: After Ada cleaned the bicycle, Basil tested it.\nB: Basil tested the bicycle before Ada cleaned it.\nC: Ada cleaned and tested the bicycle.\nD: Ada tested the bicycle after Basil cleaned it."
+    },
+    "reference": {
+      "case_id": "standard-36-rec",
+      "category": "event_order",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Basil tested the bicycle before Ada cleaned it.",
+        "Ada cleaned and tested the bicycle.",
+        "Ada tested the bicycle after Basil cleaned it."
+      ],
+      "positives": [
+        "After Ada cleaned the bicycle, Basil tested it.",
+        "Basil tested the bicycle after Ada cleaned it.",
+        "Before Basil tested the bicycle, Ada cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada cleaned the bicycle before Basil tested it.\nA: After Ada cleaned the bicycle, Basil tested it.\nB: Basil tested the bicycle before Ada cleaned it.\nC: Ada cleaned and tested the bicycle.\nD: Ada tested the bicycle after Basil cleaned it.",
+      "source": "Ada cleaned the bicycle before Basil tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "25a6a013c0872274888fa5acc7417011639d692e2c453c5949c4722f3ee71545",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the clock, but is not required to.\nA: Hugo must inspect the clock.\nB: Hugo must not inspect the clock.\nC: Dara may inspect the clock, but is not required to.\nD: Inspecting the clock is optional for Hugo."
+    },
+    "reference": {
+      "case_id": "standard-37-rec",
+      "category": "modality",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Hugo must inspect the clock.",
+        "Hugo must not inspect the clock.",
+        "Dara may inspect the clock, but is not required to."
+      ],
+      "positives": [
+        "Hugo is allowed to inspect the clock, but need not do so.",
+        "Inspecting the clock is optional for Hugo.",
+        "Hugo has permission, but no obligation, to inspect the clock."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the clock, but is not required to.\nA: Hugo must inspect the clock.\nB: Hugo must not inspect the clock.\nC: Dara may inspect the clock, but is not required to.\nD: Inspecting the clock is optional for Hugo.",
+      "source": "Hugo may inspect the clock, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "f8667e92aed06392a4e3378bdce21bb5df28561a865e0c2ff45f0d9991c3af24",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan needs at least 8 batteries.\nA: Evan needs at most 8 batteries.\nB: Evan needs at least 9 batteries.\nC: Evan requires at least 8 batteries.\nD: Evan needs exactly 8 batteries."
+    },
+    "reference": {
+      "case_id": "standard-38-rec",
+      "category": "quantity",
+      "choice": "C",
+      "mode": "recognition",
+      "negatives": [
+        "Evan needs exactly 8 batteries.",
+        "Evan needs at most 8 batteries.",
+        "Evan needs at least 9 batteries."
+      ],
+      "positives": [
+        "Evan needs 8 or more batteries.",
+        "Evan requires a minimum of 8 batteries.",
+        "Evan requires at least 8 batteries."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan needs at least 8 batteries.\nA: Evan needs at most 8 batteries.\nB: Evan needs at least 9 batteries.\nC: Evan requires at least 8 batteries.\nD: Evan needs exactly 8 batteries.",
+      "source": "Evan needs at least 8 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "6e1976f9721f69d9893e88546ae61b8ce33ec717464739630dbea1637906a838",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora cleaned the bicycle before Dara tested it.\nA: Cora tested the bicycle after Dara cleaned it.\nB: After Cora cleaned the bicycle, Dara tested it.\nC: Dara tested the bicycle before Cora cleaned it.\nD: Cora cleaned and tested the bicycle."
+    },
+    "reference": {
+      "case_id": "standard-39-rec",
+      "category": "event_order",
+      "choice": "B",
+      "mode": "recognition",
+      "negatives": [
+        "Dara tested the bicycle before Cora cleaned it.",
+        "Cora cleaned and tested the bicycle.",
+        "Cora tested the bicycle after Dara cleaned it."
+      ],
+      "positives": [
+        "After Cora cleaned the bicycle, Dara tested it.",
+        "Dara tested the bicycle after Cora cleaned it.",
+        "Before Dara tested the bicycle, Cora cleaned it."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora cleaned the bicycle before Dara tested it.\nA: Cora tested the bicycle after Dara cleaned it.\nB: After Cora cleaned the bicycle, Dara tested it.\nC: Dara tested the bicycle before Cora cleaned it.\nD: Cora cleaned and tested the bicycle.",
+      "source": "Cora cleaned the bicycle before Dara tested it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "e416de822f36fc4987a18424aa51a4144fbd4352370b3e4f0dc6bee072ffbbdc",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil may inspect the violin, but is not required to.\nA: Inspecting the violin is optional for Basil.\nB: Basil must inspect the violin.\nC: Basil must not inspect the violin.\nD: Dara may inspect the violin, but is not required to."
+    },
+    "reference": {
+      "case_id": "standard-40-rec",
+      "category": "modality",
+      "choice": "A",
+      "mode": "recognition",
+      "negatives": [
+        "Basil must inspect the violin.",
+        "Basil must not inspect the violin.",
+        "Dara may inspect the violin, but is not required to."
+      ],
+      "positives": [
+        "Basil is allowed to inspect the violin, but need not do so.",
+        "Inspecting the violin is optional for Basil.",
+        "Basil has permission, but no obligation, to inspect the violin."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil may inspect the violin, but is not required to.\nA: Inspecting the violin is optional for Basil.\nB: Basil must inspect the violin.\nC: Basil must not inspect the violin.\nD: Dara may inspect the violin, but is not required to.",
+      "source": "Basil may inspect the violin, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "dca04bd0ed34cf4618e72741b7ea51bd3be8ab71a1f012d8d43dc68cb59c3674",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the compass, but is not required to.\nA: Hugo must inspect the compass.\nB: Hugo must not inspect the compass.\nC: Ada may inspect the compass, but is not required to.\nD: Hugo has permission, but no obligation, to inspect the compass."
+    },
+    "reference": {
+      "case_id": "standard-41-rec",
+      "category": "modality",
+      "choice": "D",
+      "mode": "recognition",
+      "negatives": [
+        "Hugo must inspect the compass.",
+        "Hugo must not inspect the compass.",
+        "Ada may inspect the compass, but is not required to."
+      ],
+      "positives": [
+        "Hugo is allowed to inspect the compass, but need not do so.",
+        "Inspecting the compass is optional for Hugo.",
+        "Hugo has permission, but no obligation, to inspect the compass."
+      ],
+      "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the compass, but is not required to.\nA: Hugo must inspect the compass.\nB: Hugo must not inspect the compass.\nC: Ada may inspect the compass, but is not required to.\nD: Hugo has permission, but no obligation, to inspect the compass.",
+      "source": "Hugo may inspect the compass, but is not required to."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    }
+  }
+]

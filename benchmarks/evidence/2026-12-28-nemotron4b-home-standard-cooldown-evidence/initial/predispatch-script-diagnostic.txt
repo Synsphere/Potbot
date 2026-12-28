@@ -1,0 +1,1 @@
+Initial source string generation syntax error before controller write/compile, no model load or dispatch. Corrected literal template suffix with chr(10) before actual plan.

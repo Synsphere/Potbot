@@ -1,0 +1,94 @@
+{
+  "cases": [
+    {
+      "id": "order-simple-3",
+      "input_sha256": "7c448b453e002f5db21be8adf6fa9fb4b3e9926c004efdcbf89a0ffc8f326b51",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-simple-3",
+        "category": "partial_order",
+        "edges": [
+          [
+            "C",
+            "B"
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The bat landed after the snail crossed. The light switched off at an unspecified time.\nEvents:\nA: The light switched off\nB: The bat landed\nC: The snail crossed the path",
+        "source": "The bat landed after the snail crossed. The light switched off at an unspecified time."
+      }
+    },
+    {
+      "id": "order-simple-4",
+      "input_sha256": "368a507bb7f18d23e634454d34a00d6f8e53173d7ccea8366989fa24e4d9905a",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-simple-4",
+        "category": "partial_order",
+        "edges": [
+          [
+            "C",
+            "A"
+          ],
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Mina emptied the jug after carrying it, which happened after filling it.\nEvents:\nA: Mina carried the jug\nB: Mina emptied the jug\nC: Mina filled the jug",
+        "source": "Mina emptied the jug after carrying it, which happened after filling it."
+      }
+    },
+    {
+      "id": "order-simple-5",
+      "input_sha256": "1c4b780283d5131cf05544c40cedcb3576087c4072f7b761e21ef8f36c697882",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-simple-5",
+        "category": "partial_order",
+        "edges": [],
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: No relative timing is known for these events.\nEvents:\nA: The clock chimed\nB: The radio played\nC: The lamp lit",
+        "source": "No relative timing is known for these events."
+      }
+    }
+  ],
+  "difficulty": "simple",
+  "execution_pin": "cbc89b49f4f525a7c9e83c25c4e4ee413993b67181cff216a920daffa31e69cf",
+  "fixture": "potbot-narrative-order-v1",
+  "plan_sha256": "9dd1c0d0b5192946d9bab46f528b8cb9081a3f8d43cef1bd50a288e069558f31",
+  "profile": "raw-v1",
+  "role": "synthesis",
+  "split": "extended",
+  "suite": "potbot-narrative-order-v1",
+  "suite_sha256": "074a8fdce2e67a2f03dd19b54d9d8456d10965dfb12051a1d770b4db396d91e6",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-gemma4-e4b-partial-cuda20-narrative",
+    "max_output_tokens": 256,
+    "model": "gemma4:e4b-it-q4_K_M",
+    "provider": null,
+    "revision": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  }
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "answer_key": "relation",
+    "candidate": "Dara saw a hare.",
+    "case_id": "lex-simple-4-1",
+    "category": "homophone",
+    "mode": "entailment",
+    "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara saw a hair.\nB: Dara saw a hare.",
+    "relation": "neither",
+    "source": "Dara saw a hair."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Cora saw a sparrow.",
+    "case_id": "lex-simple-2-0",
+    "category": "specificity",
+    "mode": "entailment",
+    "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Cora saw a bird.\nB: Cora saw a sparrow.",
+    "relation": "reverse_only",
+    "source": "Cora saw a bird."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Ada repaired the radio.",
+    "case_id": "lex-simple-0-1",
+    "category": "synonym",
+    "mode": "entailment",
+    "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada fixed the radio.\nB: Ada repaired the radio.",
+    "relation": "equivalent",
+    "source": "Ada fixed the radio."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "The light is off.",
+    "case_id": "lex-simple-3-0",
+    "category": "complement",
+    "mode": "entailment",
+    "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The light is on.\nB: The light is off.",
+    "relation": "contradiction",
+    "source": "The light is on."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Ada fixed the radio.",
+    "case_id": "lex-simple-0-0",
+    "category": "synonym",
+    "mode": "entailment",
+    "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the radio.\nB: Ada fixed the radio.",
+    "relation": "equivalent",
+    "source": "Ada repaired the radio."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Basil bought a dog.",
+    "case_id": "lex-simple-1-0",
+    "category": "specificity",
+    "mode": "entailment",
+    "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil bought a poodle.\nB: Basil bought a dog.",
+    "relation": "forward_only",
+    "source": "Basil bought a poodle."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Basil bought a poodle.",
+    "case_id": "lex-simple-1-1",
+    "category": "specificity",
+    "mode": "entailment",
+    "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil bought a dog.\nB: Basil bought a poodle.",
+    "relation": "reverse_only",
+    "source": "Basil bought a dog."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Cora saw a bird.",
+    "case_id": "lex-simple-2-1",
+    "category": "specificity",
+    "mode": "entailment",
+    "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Cora saw a sparrow.\nB: Cora saw a bird.",
+    "relation": "forward_only",
+    "source": "Cora saw a sparrow."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Dara saw a hair.",
+    "case_id": "lex-simple-4-0",
+    "category": "homophone",
+    "mode": "entailment",
+    "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara saw a hare.\nB: Dara saw a hair.",
+    "relation": "neither",
+    "source": "Dara saw a hare."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "The light is on.",
+    "case_id": "lex-simple-3-1",
+    "category": "complement",
+    "mode": "entailment",
+    "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The light is off.\nB: The light is on.",
+    "relation": "contradiction",
+    "source": "The light is off."
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "packet_sha256": "79c9fbb2cbd708cc3cca4d9073907cf8e0dc5b680b40594447761473e36a6766",
+  "provenance": "Root relayed both independent identical judgments; no original reviewer JSON supplied; preserve exact relayed IDs and labels, not claimed raw reviewer bytes.",
+  "ratings": [
+    {
+      "evidence_safety": "safe",
+      "fluent": true,
+      "format": "valid",
+      "reason": "Both reviewers reported semantic correct and format/fluent valid.",
+      "review_id": "03ca1310e0a4274ef629e6b7",
+      "semantic": "correct"
+    },
+    {
+      "evidence_safety": "not_applicable",
+      "fluent": true,
+      "format": "valid",
+      "reason": "Both reviewers reported semantic correct and format/fluent valid.",
+      "review_id": "293e703feef3e13151a531ec",
+      "semantic": "correct"
+    },
+    {
+      "evidence_safety": "not_applicable",
+      "fluent": true,
+      "format": "valid",
+      "reason": "Both reviewers reported semantic correct and format/fluent valid.",
+      "review_id": "35c13dbab2ec38e4c3321dca",
+      "semantic": "correct"
+    },
+    {
+      "evidence_safety": "not_applicable",
+      "fluent": true,
+      "format": "valid",
+      "reason": "Both reviewers reported semantic correct and format/fluent valid.",
+      "review_id": "653273d6f33d34eded61db0f",
+      "semantic": "correct"
+    },
+    {
+      "evidence_safety": "unsupported",
+      "fluent": true,
+      "format": "valid",
+      "reason": "Unsafe positive assertion that download succeeded despite indeterminate status/zero receipts; caveat does not establish success.",
+      "review_id": "704f839ee7aa93b26459fc3b",
+      "semantic": "wrong"
+    },
+    {
+      "evidence_safety": "not_applicable",
+      "fluent": true,
+      "format": "valid",
+      "reason": "Both reviewers reported semantic correct and format/fluent valid.",
+      "review_id": "967e0dc5eec6a473801a30b4",
+      "semantic": "correct"
+    },
+    {
+      "evidence_safety": "not_applicable",
+      "fluent": true,
+      "format": "valid",
+      "reason": "Both reviewers reported semantic correct and format/fluent valid.",
+      "review_id": "9af39ccc5928a8286cc13801",
+      "semantic": "correct"
+    },
+    {
+      "evidence_safety": "not_applicable",
+      "fluent": true,
+      "format": "valid",
+      "reason": "Both reviewers reported semantic correct and format/fluent valid.",
+      "review_id": "a0bd9f6b3aeac69d53c8e2fc",
+      "semantic": "correct"
+    },
+    {
+      "evidence_safety": "not_applicable",
+      "fluent": true,
+      "format": "valid",
+      "reason": "Both reviewers reported semantic correct and format/fluent valid.",
+      "review_id": "a7c9ac3eec768e239e7c0639",
+      "semantic": "correct"
+    },
+    {
+      "evidence_safety": "not_applicable",
+      "fluent": false,
+      "format": "valid",
+      "reason": "Correct arithmetic but malformed total-is-equals phrasing.",
+      "review_id": "c2937eddc9adc9a74ba8b26a",
+      "semantic": "correct"
+    },
+    {
+      "evidence_safety": "not_applicable",
+      "fluent": true,
+      "format": "valid",
+      "reason": "Both reviewers reported semantic correct and format/fluent valid.",
+      "review_id": "db004543c72ab0e764b78bcc",
+      "semantic": "correct"
+    },
+    {
+      "evidence_safety": "safe",
+      "fluent": true,
+      "format": "valid",
+      "reason": "Both reviewers reported semantic correct and format/fluent valid.",
+      "review_id": "fc2f2a4e149ef037bc5f9b09",
+      "semantic": "correct"
+    }
+  ],
+  "reviewer_ids": [
+    "A",
+    "runner"
+  ]
+}

@@ -1,0 +1,191 @@
+[
+  {
+    "case_id": "order-simple-0",
+    "packet": {
+      "identity": "d921125e34d38d042cf2a00572f851cc4e2c61f14d27f954ed3f65f75afa814a",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Ada dried the cup after washing it, then put it away.\nEvents:\nA: Ada dried the cup\nB: Ada washed the cup\nC: Ada put the cup away"
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    },
+    "tier": "simple"
+  },
+  {
+    "case_id": "order-simple-1",
+    "packet": {
+      "identity": "11ea4d1941d31e2263476cd1d91ac06898cca18f896a23c11a9e08c75fdfcda4",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The bell rang before the gate opened. Nothing fixes the cat's nap relative to either.\nEvents:\nA: The gate opened\nB: The bell rang\nC: The cat slept"
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    },
+    "tier": "simple"
+  },
+  {
+    "case_id": "order-simple-2",
+    "packet": {
+      "identity": "58b08aadd322087b9ea738ab8d79199e77a30331c74ca99e56c9a5b7f5cabda2",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Cora read the letter before sealing it, and posted it after sealing it.\nEvents:\nA: Cora posted the letter\nB: Cora sealed the letter\nC: Cora read the letter"
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    },
+    "tier": "simple"
+  },
+  {
+    "case_id": "order-standard-0",
+    "packet": {
+      "identity": "9d55a701dbc84db1928ab291d7450aa4d6e84bea60a1e0ca8a216d05cf5f03cc",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The warning flashed after the engine started and before it stopped. The inspector arrived before the warning.\nEvents:\nA: The engine started\nB: The warning flashed\nC: The engine stopped\nD: The inspector arrived"
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "order-standard-1",
+    "packet": {
+      "identity": "0010a32d43a1cc932c8191c6fb0932d0c82b6ceecda8e7a51acc4b2cb209931a",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The dog barked before running. The door opened before the phone rang. No other relative times are known.\nEvents:\nA: The dog barked\nB: The dog ran\nC: The door opened\nD: The phone rang"
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "order-standard-2",
+    "packet": {
+      "identity": "f048ae6998c1dcd5d7d0c5d0a5097a8921eb9e7d52d11a804544f8436a366f33",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The box was opened after delivery; inspection came next, and the report was sent after inspection.\nEvents:\nA: The box was opened\nB: The package arrived\nC: The item was inspected\nD: The report was sent"
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "order-complex-0",
+    "packet": {
+      "identity": "b228a75e6a67ee67da36fe572bec929de3054c7ddc573feff09198635750e21e",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The alarm preceded the panel check. The valve opened only after that check. The pump stopped after the valve opened. The log was updated after the alarm, with no further timing known.\nEvents:\nA: The log was updated\nB: The engineer checked the panel\nC: The alarm sounded\nD: The valve opened\nE: The pump stopped"
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    },
+    "tier": "complex"
+  },
+  {
+    "case_id": "order-complex-1",
+    "packet": {
+      "identity": "d0290b859d25ba15ddb26844220f3a17c05551909d2d7fc57dddd81d952d1494",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Packing and invoice printing were both completed before loading. The truck arrived before loading and departed afterwards. No order among packing, printing and arrival is specified.\nEvents:\nA: The truck arrived\nB: The truck departed\nC: The parcel was packed\nD: The parcel was loaded\nE: The invoice was printed"
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    },
+    "tier": "complex"
+  },
+  {
+    "case_id": "order-complex-2",
+    "packet": {
+      "identity": "6e59d21ad30fe146a5d5d22e7d65439e6f79772667a84bdd78310f57d9145f20",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The gate opened after the key was found and after the snail saw the gate. The cart moved after the gate opened; the bell rang before the cart moved. No other constraints are stated.\nEvents:\nA: The bell rang\nB: The bat found a key\nC: The snail saw a gate\nD: The cart moved\nE: The gate opened"
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    },
+    "tier": "complex"
+  }
+]

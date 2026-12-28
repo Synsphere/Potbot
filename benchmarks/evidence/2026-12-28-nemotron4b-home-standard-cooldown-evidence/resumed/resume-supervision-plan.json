@@ -1,0 +1,34 @@
+{
+  "cooldown_delays_seconds": [
+    0,
+    2,
+    4,
+    8,
+    8
+  ],
+  "never_dispatched_ids": [
+    "8f3243da0f922c829d0eab559dc3ca315e938fb5574e439859edb3cb1353fb53",
+    "7263239b25cd67bf1bdb5ee960c72160cbb7bea0eb5a7e053c9416e88abb22d2",
+    "4f1f0a3696ab95f1ebb34335e6c091dc1482eb24ab160ef99e59f7a79f7eeeb1",
+    "d9c56088b8142f9c7b722c5ff7ea282fe0972f20b9ebeb1128195b9d53fd9f3e",
+    "fbaeddd618d67d095a6ef78ff9c343c5643ea1afc43624dbef5633a30e4f340f",
+    "5817906ff2192811eabed47d4753998fedf9580b8c56ced0e5f3bbe21df41e81",
+    "951152f36fd9874d0659e9469f24d69dcfc510f78dcd53a57dc4ce1008f5c692",
+    "6dfd559dc5104f3289857be2ae091ac45a77eec166f7b3967aa2ea7cdcd3a5db",
+    "7574005801496b8082ce50ed4cacc2237d48f18dfb40cf6e1b5ee31bc3cc1691",
+    "38c87b1e35bbfeb47b4df4821d62323bac4451999f88703fc8cc7ee38c68462f",
+    "e5e2d6325e192a340f070f514f577a4ced9090a79062c568a556733113007f46"
+  ],
+  "normal_guard": {
+    "cold_gpu_mib": 5000,
+    "cold_ram_gib": 16.0,
+    "prior_direct_full_cuda2048_gpu_delta_mib": 2783,
+    "reason": "new4096 full_cuda, conservative normal cold RAM and VRAM",
+    "resident_gpu_mib": 1500,
+    "resident_ram_gib": 12
+  },
+  "original_execution_pin": "f5fc1c1391a03d25a5c51670c0512cafdb5ba47a69cc6ebe52aaa4c4fd4eae08",
+  "original_journal_sha256": "8a3a78ea6ac18facfd120063497f1b72981039c2a0dee747dbddd7a222f3fe0c",
+  "original_stop_sha256": "a17990eeebdd0b651f3a7eb4193b94f5573ca77f94f5eb7b786efd4d09cc120a",
+  "supervision_controller_sha256": "ac162365568740c73346425ab13b151cbff27ac4b87d258821f9a4022ba4ebf8"
+}

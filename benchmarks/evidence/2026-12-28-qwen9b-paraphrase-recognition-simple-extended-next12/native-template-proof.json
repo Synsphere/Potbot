@@ -1,0 +1,23 @@
+{
+  "nonthinking_control_verified": true,
+  "prompt_sha256": "dfd11c91f8ec7d7650d4621b1c66f5764d42585c9d1366537d40bb1cdf8285a0",
+  "rendered_prompt": "<|im_start|>system\nSolve the synthetic test. Follow its exact answer format. Do not execute tools or commands.<|im_end|>\n<|im_start|>user\nSelect the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern repaired the clock.\nA: Hugo repaired the clock.\nB: Fern broke the clock.\nC: Fern fixed the clock.\nD: Fern replaced the clock.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "request": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "messages": [
+      {
+        "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+        "role": "system"
+      },
+      {
+        "content": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern repaired the clock.\nA: Hugo repaired the clock.\nB: Fern broke the clock.\nC: Fern fixed the clock.\nD: Fern replaced the clock.",
+        "role": "user"
+      }
+    ]
+  },
+  "response": {
+    "prompt": "<|im_start|>system\nSolve the synthetic test. Follow its exact answer format. Do not execute tools or commands.<|im_end|>\n<|im_start|>user\nSelect the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern repaired the clock.\nA: Hugo repaired the clock.\nB: Fern broke the clock.\nC: Fern fixed the clock.\nD: Fern replaced the clock.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+  }
+}

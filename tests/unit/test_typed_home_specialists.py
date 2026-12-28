@@ -4,6 +4,7 @@ import copy
 import hashlib
 
 import pytest
+
 from potbot.domain.errors import InvalidInputError, StateMismatchError
 from potbot.domain.serialization import content_hash
 from potbot.evaluation.home_stage_bench import grade_stage, stage_cases

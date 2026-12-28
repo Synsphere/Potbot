@@ -5,6 +5,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
+
 from potbot.tools import xpra_app_sessions as sessions
 from potbot.tools.worker_telemetry import WorkerMonitorSession
 

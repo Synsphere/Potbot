@@ -10,6 +10,7 @@ from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
+
 from potbot.domain.errors import CapabilityUnavailableError
 from potbot.tools import connection_backoff as backoff
 from potbot.tools import scoped_launcher as launcher

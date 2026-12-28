@@ -1,0 +1,1337 @@
+[
+  {
+    "case_id": "nli-simple-1-reverse_only",
+    "elapsed_s": 3.672000000020489,
+    "gpu_after": {
+      "free_mib": 2724.0,
+      "temp": 45.1,
+      "used_mib": 5226.0,
+      "util": 12.0
+    },
+    "packet_sha256": "e9e744efa0654bb9e8a59a491a5523f91751acde4d86b6ed3bb9bb459199b6e8",
+    "ram_after": 16077221888,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\"relation\": \"forward_only\"}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798437925,
+      "id": "chatcmpl-fwqaUL7rJSvGKZE4sZqf9NS7egVd6CCS",
+      "model": "qwen3.5:9b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 802.421,
+        "predicted_n": 8,
+        "predicted_per_second": 8.72360020487998,
+        "predicted_per_token_ms": 114.63157142857143,
+        "prompt_ms": 2871.365,
+        "prompt_n": 135,
+        "prompt_per_second": 47.015966273880196,
+        "prompt_per_token_ms": 21.269370370370368
+      },
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 135,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 143
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Basil lent Cora a red book.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_entailment_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "03a5853c55d4f79cda0388288cc885ecff7dcf1f0cd48836e83e7eaae3dec42e"
+  },
+  {
+    "case_id": "nli-simple-1-neither",
+    "elapsed_s": 2.969000000040978,
+    "gpu_after": {
+      "free_mib": 2720.0,
+      "temp": 44.85,
+      "used_mib": 5230.0,
+      "util": 11.0
+    },
+    "packet_sha256": "39a396dc0312ad2ce296a8fde7e952eebed55a9b94ae76bc1babcf14e14f0c17",
+    "ram_after": 16084500480,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"neither\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798437930,
+      "id": "chatcmpl-vZiEosHdVWvYHOkUp7AtcGD7gujdpsNc",
+      "model": "qwen3.5:9b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1335.308,
+        "predicted_n": 13,
+        "predicted_per_second": 8.986690711056925,
+        "predicted_per_token_ms": 111.27566666666667,
+        "prompt_ms": 1620.291,
+        "prompt_n": 133,
+        "prompt_per_second": 82.08402070986014,
+        "prompt_per_token_ms": 12.18263909774436
+      },
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 133,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 146
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Cora bought a lamp.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_entailment_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "170d398d17a27b43f15f787a85504e0ac3dc16d57d255764dd7d581ad5da3ad0"
+  },
+  {
+    "case_id": "nli-simple-2-reverse_only",
+    "elapsed_s": 2.969000000040978,
+    "gpu_after": {
+      "free_mib": 2694.0,
+      "temp": 45.26,
+      "used_mib": 5256.0,
+      "util": 2.0
+    },
+    "packet_sha256": "25e9a07a6fb9b7aeaed12a2b8555a6049b5e35bde5c09395889e853667912da4",
+    "ram_after": 16053637120,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"forward_only\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798437935,
+      "id": "chatcmpl-mEcJ1xI6i3tD1nt6I7SjXdrcgC7aWZPU",
+      "model": "qwen3.5:9b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1325.885,
+        "predicted_n": 13,
+        "predicted_per_second": 9.050558683445397,
+        "predicted_per_token_ms": 110.49041666666666,
+        "prompt_ms": 1648.126,
+        "prompt_n": 133,
+        "prompt_per_second": 80.69771364568001,
+        "prompt_per_token_ms": 12.391924812030075
+      },
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 133,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 146
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: Dara found the key under a rug.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_entailment_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "447c7c4ecd3e315b161c64a79ebb6382eeb370c4ce1a8d414a2c75d87154ae6a"
+  },
+  {
+    "case_id": "nli-simple-0-neither",
+    "elapsed_s": 2.469000000040978,
+    "gpu_after": {
+      "free_mib": 2694.0,
+      "temp": 45.15,
+      "used_mib": 5256.0,
+      "util": 5.0
+    },
+    "packet_sha256": "0f89e9c6b7f5afe76a3967bd1d9a64b48d0db195c04223e5dc7258d6ff001057",
+    "ram_after": 16079380480,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\"relation\": \"neither\"}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798437939,
+      "id": "chatcmpl-BHAItONvXoZODJup7ZegMAUPJoNZzkwY",
+      "model": "qwen3.5:9b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 786.936,
+        "predicted_n": 8,
+        "predicted_per_second": 8.895259589089836,
+        "predicted_per_token_ms": 112.41942857142858,
+        "prompt_ms": 1679.507,
+        "prompt_n": 130,
+        "prompt_per_second": 77.40366667123149,
+        "prompt_per_token_ms": 12.919284615384615
+      },
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 130,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 138
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Ada owns a bicycle.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_entailment_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "366b10bd8a93f5483e5308533ee12eaa52695ba5cac91e44375255940589bcd6"
+  },
+  {
+    "case_id": "nli-simple-0-equivalent",
+    "elapsed_s": 2.9060000001918525,
+    "gpu_after": {
+      "free_mib": 2694.0,
+      "temp": 44.27,
+      "used_mib": 5256.0,
+      "util": 12.0
+    },
+    "packet_sha256": "42eebe370f0152b609ef62084ab059063a5ed480a4948d67c1c916804ee70456",
+    "ram_after": 16072814592,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"equivalent\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798437943,
+      "id": "chatcmpl-UlnsiUWfM4PJdccHsoM0QF32XAWXMybI",
+      "model": "qwen3.5:9b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1410.347,
+        "predicted_n": 13,
+        "predicted_per_second": 8.508544351141953,
+        "predicted_per_token_ms": 117.52891666666666,
+        "prompt_ms": 1496.054,
+        "prompt_n": 130,
+        "prompt_per_second": 86.89525912834698,
+        "prompt_per_token_ms": 11.508107692307693
+      },
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 130,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 143
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Ada fixed the clock.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_entailment_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "b60235206c51dc579fec5cb6ff52a20015cc55390501001fd7ed3278ad6e6ebd"
+  },
+  {
+    "case_id": "nli-simple-2-contradiction",
+    "elapsed_s": 2.968000000109896,
+    "gpu_after": {
+      "free_mib": 2694.0,
+      "temp": 44.21,
+      "used_mib": 5256.0,
+      "util": 8.0
+    },
+    "packet_sha256": "3b7de3f7def3aebead07746e18116427a618b92cf80fedd33986802032868c5b",
+    "ram_after": 16078831616,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"contradiction\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798437948,
+      "id": "chatcmpl-Oztqp8Gk4jiNOburyUgdzC3YNFYb2JKt",
+      "model": "qwen3.5:9b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1447.693,
+        "predicted_n": 14,
+        "predicted_per_second": 8.979804419859736,
+        "predicted_per_token_ms": 111.361,
+        "prompt_ms": 1521.951,
+        "prompt_n": 132,
+        "prompt_per_second": 86.7307817400166,
+        "prompt_per_token_ms": 11.529931818181819
+      },
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 132,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 146
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: Dara did not find the key.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_entailment_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "cbd4b0ef3cbdc8e6dc04e3b39ebdc8a92412f1de1e67d8dc22e2315e5b69e6c5"
+  },
+  {
+    "case_id": "nli-simple-2-forward_only",
+    "elapsed_s": 2.8439999998081475,
+    "gpu_after": {
+      "free_mib": 2694.0,
+      "temp": 44.24,
+      "used_mib": 5256.0,
+      "util": 10.0
+    },
+    "packet_sha256": "fba3535cb808a76782f6a5ee6b80c4ae38f11792c0554e4ebeaadbcdadecef6d",
+    "ram_after": 16069189632,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"forward_only\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798437952,
+      "id": "chatcmpl-2280MESnk9kQSeoeqDtHbX1ZtUbv7Vp0",
+      "model": "qwen3.5:9b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1358.616,
+        "predicted_n": 13,
+        "predicted_per_second": 8.832517797523362,
+        "predicted_per_token_ms": 113.218,
+        "prompt_ms": 1487.805,
+        "prompt_n": 130,
+        "prompt_per_second": 87.37704201827523,
+        "prompt_per_token_ms": 11.444653846153846
+      },
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 130,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 143
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: Someone found the key.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_entailment_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "07118c4a4920f2a36dc22b3ea44f000ad1527c2d59c0d0772b75e0d5a5402c39"
+  },
+  {
+    "case_id": "nli-simple-1-forward_only",
+    "elapsed_s": 2.297000000020489,
+    "gpu_after": {
+      "free_mib": 2694.0,
+      "temp": 43.86,
+      "used_mib": 5256.0,
+      "util": 13.0
+    },
+    "packet_sha256": "f0e23be847d30352c33dacc0646e2665eff638b24ed0610955450f07c3f3c882",
+    "ram_after": 16071921664,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\"relation\": \"forward_only\"}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798437956,
+      "id": "chatcmpl-u0lFrxQeOLbSKxWGZw6tqL8rEU9wyd21",
+      "model": "qwen3.5:9b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 788.489,
+        "predicted_n": 8,
+        "predicted_per_second": 8.877739575314303,
+        "predicted_per_token_ms": 112.64128571428571,
+        "prompt_ms": 1491.635,
+        "prompt_n": 133,
+        "prompt_per_second": 89.16390403818629,
+        "prompt_per_token_ms": 11.215300751879699
+      },
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 133,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 141
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Basil lent someone a book.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_entailment_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "5750340cf791f8c388c2acd4f63aa861f1447b5a28df969017712c57a6cfd5f9"
+  },
+  {
+    "case_id": "nli-simple-1-equivalent",
+    "elapsed_s": 2.844000000040978,
+    "gpu_after": {
+      "free_mib": 2694.0,
+      "temp": 43.05,
+      "used_mib": 5256.0,
+      "util": 12.0
+    },
+    "packet_sha256": "6643e71ff7b5a5306e730a222c721dc54ee669912ec2c8af466da873bf61b150",
+    "ram_after": 16076431360,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"equivalent\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798437961,
+      "id": "chatcmpl-NwQFA4RSO3QL0sAz1l1CcvKmgZGcV6Oq",
+      "model": "qwen3.5:9b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1351.156,
+        "predicted_n": 13,
+        "predicted_per_second": 8.881283878397461,
+        "predicted_per_token_ms": 112.59633333333333,
+        "prompt_ms": 1485.223,
+        "prompt_n": 135,
+        "prompt_per_second": 90.89544129063447,
+        "prompt_per_token_ms": 11.001651851851852
+      },
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 135,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 148
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Cora borrowed a book from Basil.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_entailment_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "f0bfdfeb3716a31614d8a0ead2193c91d89617e73c1cc31d71b05f3f9ee9f279"
+  },
+  {
+    "case_id": "nli-simple-2-equivalent",
+    "elapsed_s": 2.280999999959022,
+    "gpu_after": {
+      "free_mib": 2694.0,
+      "temp": 43.44,
+      "used_mib": 5256.0,
+      "util": 13.0
+    },
+    "packet_sha256": "e836480d2519d14c0b9fc1b14c6d7e01fa84a936ade79d9ad76d395261bebf50",
+    "ram_after": 16076562432,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\"relation\": \"equivalent\"}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798437965,
+      "id": "chatcmpl-Fxe6GlNDMbjRbwEsq2cIJbtayRBBHBub",
+      "model": "qwen3.5:9b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 788.066,
+        "predicted_n": 8,
+        "predicted_per_second": 8.882504764829342,
+        "predicted_per_token_ms": 112.58085714285714,
+        "prompt_ms": 1492.6,
+        "prompt_n": 132,
+        "prompt_per_second": 88.43628567600162,
+        "prompt_per_token_ms": 11.307575757575757
+      },
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 132,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 140
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: The key was found by Dara.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_entailment_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "9dc9c3e3621a37091cc021cabbb9a794a486894b134e04a9b309452ef57f39e6"
+  },
+  {
+    "case_id": "nli-simple-1-contradiction",
+    "elapsed_s": 2.406999999890104,
+    "gpu_after": {
+      "free_mib": 2694.0,
+      "temp": 43.75,
+      "used_mib": 5256.0,
+      "util": 13.0
+    },
+    "packet_sha256": "a9314bbcd8517bbff63396a42764cc4631ce7c53626f2d21722ee018af20f403",
+    "ram_after": 16080191488,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\"relation\": \"contradiction\"}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798437969,
+      "id": "chatcmpl-RNJDk3gvvmdTdL3xmqKQ3XHpYW9MtAFJ",
+      "model": "qwen3.5:9b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 904.274,
+        "predicted_n": 9,
+        "predicted_per_second": 8.846876057478154,
+        "predicted_per_token_ms": 113.03425,
+        "prompt_ms": 1488.321,
+        "prompt_n": 136,
+        "prompt_per_second": 91.37813684010372,
+        "prompt_per_token_ms": 10.943536764705883
+      },
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 136,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 145
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Basil did not lend Cora a book.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_entailment_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "d51004af96baa21166e5ac94d4ff9eee2071a87134a78f5e465a4045c10a96b6"
+  },
+  {
+    "case_id": "nli-simple-0-reverse_only",
+    "elapsed_s": 2.844000000040978,
+    "gpu_after": {
+      "free_mib": 2694.0,
+      "temp": 46.01,
+      "used_mib": 5256.0,
+      "util": 12.0
+    },
+    "packet_sha256": "6f04668f6c6969d23cb821dd9d2ee69c6445e1b25011ad92d6f27a0e34852cb1",
+    "ram_after": 16073965568,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"forward_only\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798437973,
+      "id": "chatcmpl-U8OjDqB6EI1spjAocabXyJtHCLroFT7q",
+      "model": "qwen3.5:9b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1360.943,
+        "predicted_n": 13,
+        "predicted_per_second": 8.817415571408942,
+        "predicted_per_token_ms": 113.41191666666667,
+        "prompt_ms": 1484.925,
+        "prompt_n": 132,
+        "prompt_per_second": 88.89337845345725,
+        "prompt_per_token_ms": 11.249431818181819
+      },
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 132,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 145
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Ada repaired the clock on Monday.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_entailment_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "be54f89a9ce6707853b133e0bf4bb42fff840243421f74d2d1b469c3457c9009"
+  },
+  {
+    "case_id": "nli-simple-0-forward_only",
+    "elapsed_s": 2.280999999959022,
+    "gpu_after": {
+      "free_mib": 2694.0,
+      "temp": 42.25,
+      "used_mib": 5256.0,
+      "util": 13.0
+    },
+    "packet_sha256": "7bd3e995cf4d4b08637ae71976c563fdfeec30f8894fe823e8b617642d38756d",
+    "ram_after": 16080400384,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\"relation\": \"forward_only\"}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798437977,
+      "id": "chatcmpl-PHCDfGMR0j4MSQey0i05ljvxRZvJZl5Z",
+      "model": "qwen3.5:9b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 792.911,
+        "predicted_n": 8,
+        "predicted_per_second": 8.828229145515703,
+        "predicted_per_token_ms": 113.273,
+        "prompt_ms": 1483.276,
+        "prompt_n": 130,
+        "prompt_per_second": 87.6438370202174,
+        "prompt_per_token_ms": 11.409815384615385
+      },
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 130,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 138
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Someone repaired the clock.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_entailment_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "40137a1d557eac8d467e82e08ed62fa3a90cb21082e933364d8828169d88b151"
+  },
+  {
+    "case_id": "nli-simple-0-contradiction",
+    "elapsed_s": 2.9379999998491257,
+    "gpu_after": {
+      "free_mib": 2694.0,
+      "temp": 42.89,
+      "used_mib": 5256.0,
+      "util": 13.0
+    },
+    "packet_sha256": "490c0a4a425adadc0f6009abddcf12d563ea088acc6fd965684aa047cfb40895",
+    "ram_after": 16075014144,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"contradiction\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798437982,
+      "id": "chatcmpl-j1cMRQ7VeOUswgy9oo31zk2Kf1BmJkPx",
+      "model": "qwen3.5:9b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 1464.136,
+        "predicted_n": 14,
+        "predicted_per_second": 8.87895659966014,
+        "predicted_per_token_ms": 112.62584615384615,
+        "prompt_ms": 1468.207,
+        "prompt_n": 132,
+        "prompt_per_second": 89.90557870926918,
+        "prompt_per_token_ms": 11.122780303030304
+      },
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 132,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 146
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Ada did not repair the clock.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_entailment_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "592277925473ec1d11d60c12a259b2869fc14770e9837c74b1c6763cc21d6105"
+  },
+  {
+    "case_id": "nli-simple-2-neither",
+    "elapsed_s": 2.343000000109896,
+    "gpu_after": {
+      "free_mib": 2694.0,
+      "temp": 41.98,
+      "used_mib": 5256.0,
+      "util": 13.0
+    },
+    "packet_sha256": "4304e885d1e547de5edb682e94fa88f7ff81eca4f3c7ed19eadb6dd15b07438f",
+    "ram_after": 16083513344,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\"relation\": \"neither\"}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798437986,
+      "id": "chatcmpl-UunVRyVSk62wB9n24upsAVX72GzuguG8",
+      "model": "qwen3.5:9b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 796.337,
+        "predicted_n": 8,
+        "predicted_per_second": 8.790248349630872,
+        "predicted_per_token_ms": 113.76242857142857,
+        "prompt_ms": 1531.857,
+        "prompt_n": 129,
+        "prompt_per_second": 84.21151582686896,
+        "prompt_per_token_ms": 11.87486046511628
+      },
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 129,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 137
+      }
+    },
+    "request_body": {
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "max_tokens": 256,
+      "messages": [
+        {
+          "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+          "role": "system"
+        },
+        {
+          "content": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: Dara likes apples.",
+          "role": "user"
+        }
+      ],
+      "model": "qwen3.5:9b-q4_K_M",
+      "response_format": {
+        "json_schema": {
+          "name": "public_entailment_answer",
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "relation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "relation"
+            ],
+            "type": "object"
+          },
+          "strict": true
+        },
+        "type": "json_schema"
+      },
+      "seed": 839,
+      "stream": false,
+      "temperature": 0
+    },
+    "request_sha256": "7aa5153495e9daa30bcd8e47409d5ffd7f7d2c4912e729fe67a66694c0a759b6"
+  }
+]

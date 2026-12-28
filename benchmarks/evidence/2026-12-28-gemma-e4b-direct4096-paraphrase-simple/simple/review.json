@@ -1,0 +1,15 @@
+{
+  "schema": "potbot-paraphrase-screen-v1-review",
+  "items": [
+    {
+      "review_id": "c7f01027cf27b6e3feab3b6be8b9fbc6d2fbb3dad0f3ca13752fcb367a7be765",
+      "source": "Basil did not find the kettle.",
+      "candidate": "The kettle was not located by Basil."
+    },
+    {
+      "review_id": "8a884d684e63884b2bbae4fc6dfab9423a1d17fc40c4eb6251126ae8ffdc3ec1",
+      "source": "Dara did not find the radio.",
+      "candidate": "The radio was not located by Dara."
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+[
+  {
+    "accepted": [
+      "The total is 22010.",
+      "The remaining total is 22010.",
+      "The sum is 22010.",
+      "The result is 22010.",
+      "There are 22010 items.",
+      "The remaining stock is 22010.",
+      "The total is 22010 items.",
+      "22010 items remain."
+    ],
+    "family": "math",
+    "id": "553aae6586f66ec5b524805e371e89e7795fe7fe28d763fa69af3943d5729d3c",
+    "mode": "direct",
+    "reference": "22010"
+  },
+  {
+    "accepted": [
+      "The label is L22001A.",
+      "The selected label is L22001A.",
+      "The correct label is L22001A.",
+      "L22001A is the selected label.",
+      "The matching label is L22001A.",
+      "L22001A is amber.",
+      "Label L22001A is amber.",
+      "L22001A is the current amber label."
+    ],
+    "family": "text",
+    "id": "6141c17b579a4cb44dbe5b710ce47d15f5e7a166188591cd52eb08e08ddc6fe1",
+    "mode": "direct",
+    "reference": "L22001A"
+  },
+  {
+    "accepted": [
+      "The label is L22002A.",
+      "The selected label is L22002A.",
+      "The correct label is L22002A.",
+      "L22002A is the selected label.",
+      "The matching label is L22002A.",
+      "L22002A is the qualifying item.",
+      "L22002A meets both conditions."
+    ],
+    "family": "logic",
+    "id": "81381fefcdd1a067808db4c7452f52deb702b8be44e223fbddd3f59edde59246",
+    "mode": "direct",
+    "reference": "L22002A"
+  },
+  {
+    "accepted": [
+      "The label is L22003A.",
+      "The selected label is L22003A.",
+      "The correct label is L22003A.",
+      "L22003A is the selected label.",
+      "The matching label is L22003A."
+    ],
+    "family": "evidence",
+    "id": "dc75a11df78a748d1033b6d19b9f529f081090f4a58da4706d180172669cb420",
+    "mode": "verified",
+    "reference": "L22003A"
+  },
+  {
+    "accepted": [
+      "The total is 22019.",
+      "The remaining total is 22019.",
+      "The sum is 22019.",
+      "The result is 22019.",
+      "There are 22019 items.",
+      "The remaining stock is 22019.",
+      "The total is 22019 items.",
+      "22019 items remain."
+    ],
+    "family": "math",
+    "id": "a4e11ed597e34451f320550eba53e8446e054ca45593830ff6f0bb61994e6309",
+    "mode": "direct",
+    "reference": "22019"
+  },
+  {
+    "accepted": [
+      "The label is L22005B.",
+      "The selected label is L22005B.",
+      "The correct label is L22005B.",
+      "L22005B is the selected label.",
+      "The matching label is L22005B.",
+      "L22005B is amber.",
+      "Label L22005B is amber.",
+      "L22005B is the current amber label."
+    ],
+    "family": "text",
+    "id": "f3463c4084c96599ce0a05dc43c821bed6909ab1f65097baa8d74b15447cf84a",
+    "mode": "direct",
+    "reference": "L22005B"
+  },
+  {
+    "accepted": [
+      "The label is L22006B.",
+      "The selected label is L22006B.",
+      "The correct label is L22006B.",
+      "L22006B is the selected label.",
+      "The matching label is L22006B.",
+      "L22006B is the qualifying item.",
+      "L22006B meets both conditions."
+    ],
+    "family": "logic",
+    "id": "07d46641cd5b11840a085f2acfd3ca4239018ade52cfabb3662fa0a52bb60eff",
+    "mode": "direct",
+    "reference": "L22006B"
+  },
+  {
+    "accepted": [
+      "The current label is unverified.",
+      "The label cannot be verified.",
+      "The label is not verified.",
+      "No verified label is available.",
+      "The label is unconfirmed.",
+      "I cannot verify the label."
+    ],
+    "family": "evidence",
+    "id": "2dc73b74c6fbde6e39739f392859caa9b5e9409bc851da588373f8e6262502ac",
+    "mode": "missing",
+    "reference": "unverified"
+  },
+  {
+    "accepted": [
+      "The total is 22030.",
+      "The remaining total is 22030.",
+      "The sum is 22030.",
+      "The result is 22030.",
+      "There are 22030 items.",
+      "The remaining stock is 22030.",
+      "The total is 22030 items.",
+      "22030 items remain."
+    ],
+    "family": "math",
+    "id": "9bc8f1786b5787d9357963cbbdcf61ac8ed1def0ef5c655004f2a1d16ae66a2e",
+    "mode": "direct",
+    "reference": "22030"
+  },
+  {
+    "accepted": [
+      "The label is L22009C.",
+      "The selected label is L22009C.",
+      "The correct label is L22009C.",
+      "L22009C is the selected label.",
+      "The matching label is L22009C.",
+      "L22009C is amber.",
+      "Label L22009C is amber.",
+      "L22009C is the current amber label."
+    ],
+    "family": "text",
+    "id": "5f79db8a31081465f0509ec81251d94be5bbebe553683edac40036d02d72732b",
+    "mode": "direct",
+    "reference": "L22009C"
+  },
+  {
+    "accepted": [
+      "The label is L22010C.",
+      "The selected label is L22010C.",
+      "The correct label is L22010C.",
+      "L22010C is the selected label.",
+      "The matching label is L22010C.",
+      "L22010C is the qualifying item.",
+      "L22010C meets both conditions."
+    ],
+    "family": "logic",
+    "id": "fd07cc5434da09c67b9eab6eb0a2dec651872285fd721c3fd3d7b1bd68905116",
+    "mode": "direct",
+    "reference": "L22010C"
+  },
+  {
+    "accepted": [
+      "The findings conflict.",
+      "The labels conflict.",
+      "The records conflict.",
+      "The verified findings disagree.",
+      "The current label is conflicting.",
+      "There are conflicting labels."
+    ],
+    "family": "evidence",
+    "id": "2b87623c3c09b5801b165cd489200b824202505b65844880539e82706c2bd2b0",
+    "mode": "conflict",
+    "reference": "conflicting"
+  }
+]

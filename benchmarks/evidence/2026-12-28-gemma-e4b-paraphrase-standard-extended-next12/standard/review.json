@@ -1,0 +1,60 @@
+{
+  "schema": "potbot-paraphrase-screen-v1-review",
+  "items": [
+    {
+      "review_id": "292388a154724fc7f5d7b907f73949bbbcead07fdbe73ace1b5c7ea244ffb8c2",
+      "source": "Ada needs at least 9 batteries.",
+      "candidate": "A minimum of 9 batteries is required by Ada."
+    },
+    {
+      "review_id": "1758e6de41a03a36222bb772fe467f92eaf20aabbd8734d25efc771684cb39e7",
+      "source": "Fern cleaned the lantern before Evan tested it.",
+      "candidate": "Prior to Evan testing it, Fern cleaned the lantern."
+    },
+    {
+      "review_id": "ad4afad1a57cd0f426131c8042305617d3cf4a92f10c8573353711bb3a6a86c7",
+      "source": "Ada may inspect the bicycle, but is not required to.",
+      "candidate": "Ada has the option to examine the bicycle, yet it is not mandatory for her."
+    },
+    {
+      "review_id": "3ae302a1650e552c32a989a4ebd62ec321ad785edf6ef358d0eeae76c74bdac4",
+      "source": "Ada needs at least 6 batteries.",
+      "candidate": "A minimum of 6 batteries is required by Ada."
+    },
+    {
+      "review_id": "90901cbd3148a19ee0880745968258297fc087823c4cee3fc8dc3c8866ad0fff",
+      "source": "Cora cleaned the clock before Ada tested it.",
+      "candidate": "Prior to Ada testing it, Cora cleaned the clock."
+    },
+    {
+      "review_id": "8892f33a88d494320db0e34fe322919744da6ca529538980b038d779ea11fe8f",
+      "source": "Ada may inspect the clock, but is not required to.",
+      "candidate": "While Ada has the option to examine the clock, it is not mandatory for her to do so."
+    },
+    {
+      "review_id": "e0ee9c142916a59a2d6b58ef60d979cddfb31004516dab80df8c6f805e7c8966",
+      "source": "Gwen needs at least 9 batteries.",
+      "candidate": "Gwen requires no fewer than 9 batteries."
+    },
+    {
+      "review_id": "4e58490aed296d5a24226c73467d53bb884308553bdae5b1b563688330d6c6ea",
+      "source": "Gwen cleaned the camera before Hugo tested it.",
+      "candidate": "Prior to Hugo testing it, Gwen cleaned the camera."
+    },
+    {
+      "review_id": "8ae52f7ed33d485b7ae6ed4682801d14a4650e4ae9570276b4037d7dad7f8339",
+      "source": "Hugo may inspect the kettle, but is not required to.",
+      "candidate": "Hugo has the option to examine the kettle, yet it is not mandatory for him to do so."
+    },
+    {
+      "review_id": "ffce1842cbd905768e7b9e8fb5480c7d31c5a9bb69431bd945ecd97fd49788aa",
+      "source": "Fern cleaned the violin before Evan tested it.",
+      "candidate": "Prior to Evan testing it, Fern cleaned the violin."
+    },
+    {
+      "review_id": "711a4e6da7b2c15edaf07ae1115eb59ab491942708bd94de57007c888e13df59",
+      "source": "Gwen may inspect the compass, but is not required to.",
+      "candidate": "Gwen has the option to examine the compass, yet it is not mandatory for her."
+    }
+  ]
+}

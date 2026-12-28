@@ -6,6 +6,7 @@ from pathlib import Path
 from uuid import uuid4
 
 import pytest
+
 from potbot.domain.errors import ScopeDeniedError, StateMismatchError
 from potbot.tools.repository_snapshot import RepositorySnapshot, SnapshotProfile, _entry, _snapshot
 from potbot.tools.wsl_coding_snapshot import stage_verified_controller_snapshot

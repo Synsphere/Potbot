@@ -4,11 +4,11 @@ from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
-from potbot.tools.managed_agent_displays import managed_agent_context, managed_agent_display_spec
 
 from potbot.context import operator_bootstrap
 from potbot.domain.errors import ScopeDeniedError
 from potbot.persistence import database
+from potbot.tools.managed_agent_displays import managed_agent_context, managed_agent_display_spec
 
 
 def test_managed_context_exact_scope(monkeypatch):

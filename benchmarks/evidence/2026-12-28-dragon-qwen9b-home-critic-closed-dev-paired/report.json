@@ -1,0 +1,21 @@
+{
+  "advisory_only": true,
+  "contract_correct": 18,
+  "grounded_correct": 9,
+  "no_formal_holdout_dispatched": true,
+  "owned_server_unloaded": true,
+  "qualified": false,
+  "remain": 3,
+  "stop": {
+    "epoch": 1798475571.9740684,
+    "gpu": {
+      "free_mib": 2595.0,
+      "temp": 37.57,
+      "used_mib": 5355.0,
+      "util": 45.0
+    },
+    "ram": 12860239872,
+    "reason": "resident guard"
+  },
+  "terminal": 21
+}

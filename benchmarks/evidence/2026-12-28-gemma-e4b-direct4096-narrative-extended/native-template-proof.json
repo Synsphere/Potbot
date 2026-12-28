@@ -1,0 +1,23 @@
+{
+  "nonthinking_control_verified": true,
+  "prompt_sha256": "91d51844df047ee102eac4a8617dbd83d4713785cf57e9c642fa2cd0a794db7b",
+  "rendered_prompt": "<|turn>system\nSolve the synthetic test. Follow its exact answer format. Do not execute tools or commands.<turn|>\n<|turn>user\nGive any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The bat landed after the snail crossed. The light switched off at an unspecified time.\nEvents:\nA: The light switched off\nB: The bat landed\nC: The snail crossed the path<turn|>\n<|turn>model\n",
+  "request": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "messages": [
+      {
+        "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+        "role": "system"
+      },
+      {
+        "content": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The bat landed after the snail crossed. The light switched off at an unspecified time.\nEvents:\nA: The light switched off\nB: The bat landed\nC: The snail crossed the path",
+        "role": "user"
+      }
+    ]
+  },
+  "response": {
+    "prompt": "<|turn>system\nSolve the synthetic test. Follow its exact answer format. Do not execute tools or commands.<turn|>\n<|turn>user\nGive any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The bat landed after the snail crossed. The light switched off at an unspecified time.\nEvents:\nA: The light switched off\nB: The bat landed\nC: The snail crossed the path<turn|>\n<|turn>model\n"
+  }
+}

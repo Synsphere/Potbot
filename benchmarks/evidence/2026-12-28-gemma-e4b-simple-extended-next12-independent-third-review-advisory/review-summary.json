@@ -1,0 +1,17 @@
+{
+  "advisory_only": true,
+  "cumulative_extended_attempted": 24,
+  "cumulative_extended_definite": 24,
+  "definite_correct_new": 12,
+  "extended_untouched": 48,
+  "first_claim_not_counted": true,
+  "first_claim_unverified": true,
+  "full_planned_extension": 72,
+  "generation_outcomes_A_third": {
+    "accepted": 6,
+    "unscored": 30
+  },
+  "qualified": false,
+  "recognition_correct_new": 6,
+  "three_verified_row_disagreements": []
+}

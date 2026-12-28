@@ -1,0 +1,236 @@
+{
+  "cases": [
+    {
+      "id": "cal-simple-1-forward_only",
+      "input_sha256": "6b72d06e9226764885bdb579f78f923f66def5183e8d25b13783b492a0d550e5",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "The cup contains water.",
+        "case_id": "cal-simple-1-forward_only",
+        "category": "family-1",
+        "mode": "entailment",
+        "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The cup is completely full of water.\nB: The cup contains water.",
+        "relation": "forward_only",
+        "source": "The cup is completely full of water."
+      }
+    },
+    {
+      "id": "cal-simple-0-forward_only",
+      "input_sha256": "033e1db4cb825032e3b720d19f73b481e7a1370ea96092110464c33ca6cc8a35",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "Nell bought a scarf.",
+        "case_id": "cal-simple-0-forward_only",
+        "category": "family-0",
+        "mode": "entailment",
+        "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Nell bought a red scarf.\nB: Nell bought a scarf.",
+        "relation": "forward_only",
+        "source": "Nell bought a red scarf."
+      }
+    },
+    {
+      "id": "cal-simple-0-equivalent",
+      "input_sha256": "8e20a2bb535f11fc726e34ff31e6b813efd351ab3cf270a526fff4b7f88d67d6",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "Nell purchased a red scarf.",
+        "case_id": "cal-simple-0-equivalent",
+        "category": "family-0",
+        "mode": "entailment",
+        "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Nell bought a red scarf.\nB: Nell purchased a red scarf.",
+        "relation": "equivalent",
+        "source": "Nell bought a red scarf."
+      }
+    },
+    {
+      "id": "cal-simple-1-reverse_only",
+      "input_sha256": "5ba5f1ee7caab13c1edc71259a1fe81303f7543f128176086b1d24a1b7dc135b",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "The blue cup is completely full of water.",
+        "case_id": "cal-simple-1-reverse_only",
+        "category": "family-1",
+        "mode": "entailment",
+        "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The cup is completely full of water.\nB: The blue cup is completely full of water.",
+        "relation": "reverse_only",
+        "source": "The cup is completely full of water."
+      }
+    },
+    {
+      "id": "cal-simple-2-equivalent",
+      "input_sha256": "4a8f548dcea3c5e4eecb36bffc4e56ab6103c43525c36c5de72c46804f616c13",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "The rabbit was chased by a dog.",
+        "case_id": "cal-simple-2-equivalent",
+        "category": "family-2",
+        "mode": "entailment",
+        "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: A dog chased the rabbit.\nB: The rabbit was chased by a dog.",
+        "relation": "equivalent",
+        "source": "A dog chased the rabbit."
+      }
+    },
+    {
+      "id": "cal-simple-1-contradiction",
+      "input_sha256": "a9d9805244c0a2ecf3dfb0a79d2d0d698287bcfe3fd4aae69013d610c5f13414",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "The cup contains no water.",
+        "case_id": "cal-simple-1-contradiction",
+        "category": "family-1",
+        "mode": "entailment",
+        "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The cup is completely full of water.\nB: The cup contains no water.",
+        "relation": "contradiction",
+        "source": "The cup is completely full of water."
+      }
+    },
+    {
+      "id": "cal-simple-0-reverse_only",
+      "input_sha256": "909adebc571af7b152f9df3595ad3ac4e9c572160dc111743130de47785ecc9c",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "Nell bought a red wool scarf.",
+        "case_id": "cal-simple-0-reverse_only",
+        "category": "family-0",
+        "mode": "entailment",
+        "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Nell bought a red scarf.\nB: Nell bought a red wool scarf.",
+        "relation": "reverse_only",
+        "source": "Nell bought a red scarf."
+      }
+    },
+    {
+      "id": "cal-simple-1-equivalent",
+      "input_sha256": "757ba02f572314e9d2f9d6b2cff9357ef12008346336bcc4f7153619bc5470a1",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "The cup is filled to the brim with water.",
+        "case_id": "cal-simple-1-equivalent",
+        "category": "family-1",
+        "mode": "entailment",
+        "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The cup is completely full of water.\nB: The cup is filled to the brim with water.",
+        "relation": "equivalent",
+        "source": "The cup is completely full of water."
+      }
+    },
+    {
+      "id": "cal-simple-1-neither",
+      "input_sha256": "f026e9fada3905bbff637fab7d557cdf602763089acf86441bd12faf13aa3877",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "The cup has a handle.",
+        "case_id": "cal-simple-1-neither",
+        "category": "family-1",
+        "mode": "entailment",
+        "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The cup is completely full of water.\nB: The cup has a handle.",
+        "relation": "neither",
+        "source": "The cup is completely full of water."
+      }
+    },
+    {
+      "id": "cal-simple-2-neither",
+      "input_sha256": "12bafc7caa6cc695505084561f8abee4475281173a532a58c3a92a795f5cf551",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "The rabbit ate grass.",
+        "case_id": "cal-simple-2-neither",
+        "category": "family-2",
+        "mode": "entailment",
+        "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: A dog chased the rabbit.\nB: The rabbit ate grass.",
+        "relation": "neither",
+        "source": "A dog chased the rabbit."
+      }
+    },
+    {
+      "id": "cal-simple-0-contradiction",
+      "input_sha256": "8bc4f7554229e76f3e5fb9e5b5a671d2a2ece9b5b7c6925f816b50de5e8911e4",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "Nell did not buy a red scarf.",
+        "case_id": "cal-simple-0-contradiction",
+        "category": "family-0",
+        "mode": "entailment",
+        "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Nell bought a red scarf.\nB: Nell did not buy a red scarf.",
+        "relation": "contradiction",
+        "source": "Nell bought a red scarf."
+      }
+    },
+    {
+      "id": "cal-simple-2-contradiction",
+      "input_sha256": "ae9872688b15ba962a680e81de8a0939ddd7060b5476d87047eecec420cf584b",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "No dog chased the rabbit.",
+        "case_id": "cal-simple-2-contradiction",
+        "category": "family-2",
+        "mode": "entailment",
+        "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: A dog chased the rabbit.\nB: No dog chased the rabbit.",
+        "relation": "contradiction",
+        "source": "A dog chased the rabbit."
+      }
+    },
+    {
+      "id": "cal-simple-2-reverse_only",
+      "input_sha256": "f4657fcf77ce6b6d6fc97fc8f7464df27ea0266a08eaa8de0ad844b0bb13f868",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "A brown dog chased the rabbit.",
+        "case_id": "cal-simple-2-reverse_only",
+        "category": "family-2",
+        "mode": "entailment",
+        "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: A dog chased the rabbit.\nB: A brown dog chased the rabbit.",
+        "relation": "reverse_only",
+        "source": "A dog chased the rabbit."
+      }
+    },
+    {
+      "id": "cal-simple-0-neither",
+      "input_sha256": "089972dc4171f5dd0906bc2c9b9b0d9ce9d6ddd1ac4bd8963aa91d990efd58dd",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "Nell owns a hat.",
+        "case_id": "cal-simple-0-neither",
+        "category": "family-0",
+        "mode": "entailment",
+        "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Nell bought a red scarf.\nB: Nell owns a hat.",
+        "relation": "neither",
+        "source": "Nell bought a red scarf."
+      }
+    },
+    {
+      "id": "cal-simple-2-forward_only",
+      "input_sha256": "ec93cfa5ede91e43705a02482bc93aa7e565387767d5dbebfbb7ddb73a9d2cac",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "A dog chased an animal.",
+        "case_id": "cal-simple-2-forward_only",
+        "category": "family-2",
+        "mode": "entailment",
+        "prompt": "Compare A and B in the same situation and time, using only stated facts. Assume mentioned definite entities exist and are the same referents; binary states such as open/closed have no intermediate state. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: A dog chased the rabbit.\nB: A dog chased an animal.",
+        "relation": "forward_only",
+        "source": "A dog chased the rabbit."
+      }
+    }
+  ],
+  "difficulty": "simple",
+  "execution_pin": "9d83e70378a4e4a9c4f64531adf99f4861b6cdcacd274e3f966430753582a090",
+  "fixture": "potbot-evaluator-calibration-v1",
+  "plan_sha256": "eac3ea736dc52c20969df592ea99587bb1e1a7d3d171ae03be1e28599ad52aeb",
+  "profile": "raw-v1",
+  "role": "synthesis",
+  "split": "screen",
+  "suite": "potbot-evaluator-calibration-v1",
+  "suite_sha256": "525dcdae0948b4bf137f4cd6adedd3bb63d5b6f8919da6cbfb32ccc434b2f857",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-gemma4-e4b-partial-cuda20-calibration-simple",
+    "max_output_tokens": 256,
+    "model": "gemma4:e4b-it-q4_K_M",
+    "provider": null,
+    "revision": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  }
+}

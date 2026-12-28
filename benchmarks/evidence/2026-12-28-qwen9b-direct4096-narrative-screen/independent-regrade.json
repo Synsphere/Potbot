@@ -1,0 +1,238 @@
+{
+  "advisory_only": true,
+  "correct": 9,
+  "extended_untouched": 9,
+  "matched": 9,
+  "median_ms": 2735,
+  "port11457_closed": true,
+  "qualified": false,
+  "rows": [
+    {
+      "case_id": "order-simple-0",
+      "edges": [
+        [
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "elapsed_ms": 3860,
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "observed": "B A C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "order-simple-1",
+      "edges": [
+        [
+          "B",
+          "A"
+        ]
+      ],
+      "elapsed_ms": 2516,
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "observed": "B A C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "order-simple-2",
+      "edges": [
+        [
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "A"
+        ]
+      ],
+      "elapsed_ms": 2422,
+      "labels": [
+        "A",
+        "B",
+        "C"
+      ],
+      "observed": "C B A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "order-standard-0",
+      "edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "D",
+          "B"
+        ]
+      ],
+      "elapsed_ms": 3250,
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "observed": "D A B C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "order-standard-1",
+      "edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "elapsed_ms": 2687,
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "observed": "A C B D",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "order-standard-2",
+      "edges": [
+        [
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "elapsed_ms": 3047,
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "observed": "B A C D",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "order-complex-0",
+      "edges": [
+        [
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "D",
+          "E"
+        ],
+        [
+          "C",
+          "A"
+        ]
+      ],
+      "elapsed_ms": 2953,
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "observed": "C B D E A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "order-complex-1",
+      "edges": [
+        [
+          "C",
+          "D"
+        ],
+        [
+          "E",
+          "D"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "D",
+          "B"
+        ]
+      ],
+      "elapsed_ms": 2735,
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "observed": "C E A D B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "order-complex-2",
+      "edges": [
+        [
+          "B",
+          "E"
+        ],
+        [
+          "C",
+          "E"
+        ],
+        [
+          "E",
+          "D"
+        ],
+        [
+          "A",
+          "D"
+        ]
+      ],
+      "elapsed_ms": 2640,
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "observed": "B C A E D",
+      "outcome": "correct"
+    }
+  ],
+  "unmatched": 0
+}

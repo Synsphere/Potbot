@@ -1,0 +1,98 @@
+{
+  "advisory_only": true,
+  "correct": 12,
+  "generation_extended_untouched": 36,
+  "matched": 12,
+  "median_ms": 2734.0,
+  "port11457_closed": true,
+  "qualified": false,
+  "recognition_extended_untouched": 24,
+  "rows": [
+    {
+      "case_id": "simple-06-rec",
+      "elapsed_ms": 4250,
+      "expected": "C",
+      "observed": "C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-07-rec",
+      "elapsed_ms": 3062,
+      "expected": "B",
+      "observed": "B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-08-rec",
+      "elapsed_ms": 2828,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-09-rec",
+      "elapsed_ms": 2765,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-10-rec",
+      "elapsed_ms": 2703,
+      "expected": "C",
+      "observed": "C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-11-rec",
+      "elapsed_ms": 2703,
+      "expected": "B",
+      "observed": "B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-12-rec",
+      "elapsed_ms": 2672,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-13-rec",
+      "elapsed_ms": 2750,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-14-rec",
+      "elapsed_ms": 2703,
+      "expected": "C",
+      "observed": "C",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-15-rec",
+      "elapsed_ms": 2703,
+      "expected": "B",
+      "observed": "B",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-16-rec",
+      "elapsed_ms": 2734,
+      "expected": "A",
+      "observed": "A",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "simple-17-rec",
+      "elapsed_ms": 2734,
+      "expected": "D",
+      "observed": "D",
+      "outcome": "correct"
+    }
+  ],
+  "screen_not_replayed": 6,
+  "unmatched": 0
+}

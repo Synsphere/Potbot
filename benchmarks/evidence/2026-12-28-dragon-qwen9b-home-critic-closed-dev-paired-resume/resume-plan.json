@@ -1,0 +1,24 @@
+{
+  "advisory_only": true,
+  "never_dispatched": [
+    {
+      "arm": "B",
+      "case_id": "f2461d81bfc1f025878b873c7db18efc054f8881657d40c7ce56c15a28653b43",
+      "request_sha256": "2cb7b0f1e193639180f0e26035b9b2155dd02bace0b4927263536eb89d0e01f6"
+    },
+    {
+      "arm": "B",
+      "case_id": "ccef55aeb0471df771d194767096acec85ad8efa3732b32160be87ccdbf4ac2c",
+      "request_sha256": "d67f6f78ed68b9934e57bb1c00cf202b2406a5ee4a529ef7ef3b6f8163c99575"
+    },
+    {
+      "arm": "A",
+      "case_id": "ccef55aeb0471df771d194767096acec85ad8efa3732b32160be87ccdbf4ac2c",
+      "request_sha256": "207315e192467a9e7272394e491192aab79067d935f4db00763bfd58307e3317"
+    }
+  ],
+  "normal_guards_unchanged": true,
+  "original_journal_sha256": "c8d3ad7d06d74fee22703c229585220823281cfeb0611069ed868649bbfa81ff",
+  "original_plan_sha256": "30aac0952eeee758e5c04c7d02cde9099138f444429ef52b8ad36b0f672a3bf2",
+  "resume_controller_sha256": "82198e1c0c6c122f49bbbba567de8b03d13f4fafa4ea1a089553cd83de2bf265"
+}

@@ -1,0 +1,7 @@
+# Cloud RoBERTa-base FP32 contextual lexical simple negative
+
+Distinct authentic `potbot-contextual-lexical-v1` role, separate authored simple screen disjoint from evaluator calibration text. Exact same cached official `cross-encoder/nli-roberta-base` FP32 ONNX Apache-2.0 revision `1be0567456f0543475805e758725f151f283705a`, 498,911,192 bytes SHA-256 `50dbf8939f1fdc45ae31fd6c1e6680489c6560b0f5e37b13da0e7979b8384ad0`, pinned ORT1.22.1 CPU and tokenizer/runtime. No new download or threshold adjustment. Actual resident RSS950,164 KiB, anonymous922,612, available8,549,024 KiB, no swap. All20 ordered tokenizer preflight lengths14–17, no truncation.
+
+Ten assigned case rows (five paired source groups, each reversed presentation; not ten independent cases), twenty one-time directional model calls, no cache. Exact preregistered symmetric mapping confidence >=0.70 margin >=0.20. **8/10** correct, 2 wrong,0 abstentions; both homophone presentations falsely equivalent. Synonym2/2, directional specificity4/4, complement2/2. All five source groups direction-consistent, only four both correct. Direction consistency is not correctness; this is authored development evidence. No stronger-tier extension or formal qualification.
+
+Every immutable intent and terminal checkpoint readback verified before the next actual case; all ten unique ACK chains independently regraded, no unmatched. Last terminal 07:32:03 UTC. Archive contains raw orientation logits/probabilities/token IDs, exact source, separate gold and storage acknowledgements, no model weights.

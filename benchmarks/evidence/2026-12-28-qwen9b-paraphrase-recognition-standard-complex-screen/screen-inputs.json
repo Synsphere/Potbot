@@ -1,0 +1,254 @@
+[
+  {
+    "case_id": "standard-00-rec",
+    "packet": {
+      "identity": "fed801c72b28c68faa6482b8f62c09cc67723f916bc6f94f161daba6345bee08",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil needs at least 6 batteries.\nA: Basil needs 6 or more batteries.\nB: Basil needs exactly 6 batteries.\nC: Basil needs at most 6 batteries.\nD: Basil needs at least 7 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "standard-01-rec",
+    "packet": {
+      "identity": "190e6dbff6b6c28b42be67300010c516c42298da787fbb808ed1b3fa77feba93",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the bicycle before Dara tested it.\nA: Dara tested the bicycle before Hugo cleaned it.\nB: Hugo cleaned and tested the bicycle.\nC: Hugo tested the bicycle after Dara cleaned it.\nD: Dara tested the bicycle after Hugo cleaned it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "standard-02-rec",
+    "packet": {
+      "identity": "1e59c35dbb4f6cd5d2749f859c7c7c0ada2624378f5d4ada88a93a73f9980a92",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara may inspect the clock, but is not required to.\nA: Dara must not inspect the clock.\nB: Evan may inspect the clock, but is not required to.\nC: Dara has permission, but no obligation, to inspect the clock.\nD: Dara must inspect the clock."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "standard-03-rec",
+    "packet": {
+      "identity": "6ecc6c0defc25c25a05fa1e8a81814d43937716d1d68d88a2f79251967205e85",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil needs at least 2 batteries.\nA: Basil needs at least 3 batteries.\nB: Basil needs 2 or more batteries.\nC: Basil needs exactly 2 batteries.\nD: Basil needs at most 2 batteries."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "standard-04-rec",
+    "packet": {
+      "identity": "4b664ff10e5566a07aa65409da06f09b160c7c561c4dc798162cbdc429b596c3",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the clock before Cora tested it.\nA: Cora tested the clock after Hugo cleaned it.\nB: Cora tested the clock before Hugo cleaned it.\nC: Hugo cleaned and tested the clock.\nD: Hugo tested the clock after Cora cleaned it."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "standard-05-rec",
+    "packet": {
+      "identity": "aebc0dbb551954de3884e062cd30ea803529ae85e38bc14b71f40d2cf25da693",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the bicycle, but is not required to.\nA: Hugo must inspect the bicycle.\nB: Hugo must not inspect the bicycle.\nC: Ada may inspect the bicycle, but is not required to.\nD: Hugo has permission, but no obligation, to inspect the bicycle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "standard"
+  },
+  {
+    "case_id": "complex-00-rec",
+    "packet": {
+      "identity": "506a17a7080090515b9762d2fbe8aa1fb445f4d33bbb7fc021e2563073f34854",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen will open the cabinet only if Basil returns the compass.\nA: Basil returning the compass is necessary for Gwen to open the cabinet.\nB: If Basil returns the compass, Gwen will open the cabinet.\nC: Gwen will open the cabinet whether or not Basil returns the compass.\nD: Basil will open the cabinet only if Gwen returns the compass."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "complex"
+  },
+  {
+    "case_id": "complex-01-rec",
+    "packet": {
+      "identity": "a728b4ab496a0b8e4d0ebe13af84ac76f41f033b6ace6ec6527f4d51e2a335d6",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen reported that Basil might have lost the bicycle.\nA: Basil definitely lost the bicycle.\nB: Basil reported that Gwen might have lost the bicycle.\nC: Gwen reported that Basil had definitely lost the bicycle.\nD: Gwen said it was possible that Basil had lost the bicycle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "complex"
+  },
+  {
+    "case_id": "complex-02-rec",
+    "packet": {
+      "identity": "58018730ccce2eff5c69648f5d55f2de774b6035c0fab927f37e34c5937fc403",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 3 crates except the blue one were inspected by Dara.\nA: Dara inspected only the blue crate.\nB: Gwen inspected all 3 crates except the blue one.\nC: The blue crate was the only one of the 3 crates not inspected by Dara.\nD: Dara inspected all 3 crates."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "complex"
+  },
+  {
+    "case_id": "complex-03-rec",
+    "packet": {
+      "identity": "40bc415fc758f537567c67c118cd7a00e635067c2716f0cc9bd2f3a3c5bf2be6",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo will open the cabinet only if Evan returns the lantern.\nA: Evan will open the cabinet only if Hugo returns the lantern.\nB: Evan returning the lantern is necessary for Hugo to open the cabinet.\nC: If Evan returns the lantern, Hugo will open the cabinet.\nD: Hugo will open the cabinet whether or not Evan returns the lantern."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "complex"
+  },
+  {
+    "case_id": "complex-04-rec",
+    "packet": {
+      "identity": "274c5c21ea32774380cbeb932f7cca06a769cc57545b96aa1d72e663525aab28",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara reported that Hugo might have lost the kettle.\nA: Dara said it was possible that Hugo had lost the kettle.\nB: Hugo definitely lost the kettle.\nC: Hugo reported that Dara might have lost the kettle.\nD: Dara reported that Hugo had definitely lost the kettle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "complex"
+  },
+  {
+    "case_id": "complex-05-rec",
+    "packet": {
+      "identity": "647e490a2896169b06d776b20075038528b1fe5b15c8b9fe820aef07c1f0413e",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 2 crates except the blue one were inspected by Fern.\nA: Fern inspected all 2 crates.\nB: Fern inspected only the blue crate.\nC: Hugo inspected all 2 crates except the blue one.\nD: The blue crate was the only one of the 2 crates not inspected by Fern."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "choice": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "choice"
+      ],
+      "type": "object"
+    },
+    "tier": "complex"
+  }
+]

@@ -1,0 +1,257 @@
+{
+  "schema": "potbot-semantic-role-contrast-dev-v1/gold",
+  "cases": [
+    {
+      "case_id": "01824ce65f48aab09884878022ff028a147682431f205bd743173a1a8bd53f9b",
+      "family_id": "rcf-016",
+      "category": "specificity_reverse",
+      "direction": 0,
+      "relation": "reverse_only"
+    },
+    {
+      "case_id": "02e5ee57637a41fc56e669be8a021f4d316b1d4c13809ed08f47b0e2b2ea490b",
+      "family_id": "rcf-018",
+      "category": "specificity_reverse",
+      "direction": 0,
+      "relation": "reverse_only"
+    },
+    {
+      "case_id": "101d2942651ccb978379966ff2509bfc5c0815b5666b5d530b6b59a9d37fbf0d",
+      "family_id": "rcf-014",
+      "category": "specificity_forward",
+      "direction": 0,
+      "relation": "forward_only"
+    },
+    {
+      "case_id": "21fe8a4ae5cff0096b33417a46260ec2f4deea76c3516a071cb436e977c40e2a",
+      "family_id": "rcf-017",
+      "category": "specificity_reverse",
+      "direction": 1,
+      "relation": "forward_only"
+    },
+    {
+      "case_id": "23f3c100a6f2059d7a14b02c528d3f5073840d1717482b9a7497daea14c9c26c",
+      "family_id": "rcf-005",
+      "category": "homophone",
+      "direction": 1,
+      "relation": "neither"
+    },
+    {
+      "case_id": "29e369fd867ee2736507dd13f64c868b12486f50512c44257d79123f594724f6",
+      "family_id": "rcf-007",
+      "category": "explicit_contradiction",
+      "direction": 0,
+      "relation": "contradiction"
+    },
+    {
+      "case_id": "2d4da64c3a84c1975092f08cec2fcb93f331d98445a55c2e0979bd3dd81f625c",
+      "family_id": "rcf-015",
+      "category": "specificity_forward",
+      "direction": 0,
+      "relation": "forward_only"
+    },
+    {
+      "case_id": "2d83cff69c95cd89c6acf58303c8f3f7feb6fae0e0ee14a01bd49b16706955b0",
+      "family_id": "rcf-003",
+      "category": "compatible_independent",
+      "direction": 1,
+      "relation": "neither"
+    },
+    {
+      "case_id": "2e6d76129fb06196949298feefd93cd9077f27b50d97c3e45e352ede6f02ffc1",
+      "family_id": "rcf-011",
+      "category": "equivalence_control",
+      "direction": 0,
+      "relation": "equivalent"
+    },
+    {
+      "case_id": "321e43e608de3eb0d21d2f1c15973d15912a8d7430a9f90f3960dbf816463315",
+      "family_id": "rcf-010",
+      "category": "equivalence_control",
+      "direction": 1,
+      "relation": "equivalent"
+    },
+    {
+      "case_id": "39437cdaba6dd300df2538a489b8387a3d477e485b3dfa08fd8f098f65e032be",
+      "family_id": "rcf-008",
+      "category": "explicit_contradiction",
+      "direction": 0,
+      "relation": "contradiction"
+    },
+    {
+      "case_id": "3c443efb4a8275675c24becd6e5de025ab935c32303c15b17d35444008b4d65c",
+      "family_id": "rcf-003",
+      "category": "compatible_independent",
+      "direction": 0,
+      "relation": "neither"
+    },
+    {
+      "case_id": "3e9280be27059265c88fb85061a531beb7f57a2a64c0a5286acd08239439bbd1",
+      "family_id": "rcf-009",
+      "category": "explicit_contradiction",
+      "direction": 1,
+      "relation": "contradiction"
+    },
+    {
+      "case_id": "511ccc9ef4b1c48196b6203b2de402f295b6a6dba14d9318364eebc958d9bede",
+      "family_id": "rcf-015",
+      "category": "specificity_forward",
+      "direction": 1,
+      "relation": "reverse_only"
+    },
+    {
+      "case_id": "523ab66168ebfa31904dc024c699f466c2b7f417c7115b2e64541684fa982b2f",
+      "family_id": "rcf-002",
+      "category": "compatible_independent",
+      "direction": 1,
+      "relation": "neither"
+    },
+    {
+      "case_id": "538e83441a0f4a4dab5a1f126c0211c26a4e0db9caa9a6cbd3adc5fd420d0534",
+      "family_id": "rcf-012",
+      "category": "equivalence_control",
+      "direction": 0,
+      "relation": "equivalent"
+    },
+    {
+      "case_id": "5c049085c474f2fe3338e96a9da704b4badc578fd82e940a09df63946ff3be7b",
+      "family_id": "rcf-004",
+      "category": "homophone",
+      "direction": 0,
+      "relation": "neither"
+    },
+    {
+      "case_id": "5d999e26614150e66434699af42a701e79c1339de50d094c8a6c57d6354b3a4b",
+      "family_id": "rcf-012",
+      "category": "equivalence_control",
+      "direction": 1,
+      "relation": "equivalent"
+    },
+    {
+      "case_id": "62df7d8f33a2e02ea248c6fc044e3f6ac5c595bb3569dff41ecd2591b7ab14e0",
+      "family_id": "rcf-006",
+      "category": "homophone",
+      "direction": 1,
+      "relation": "neither"
+    },
+    {
+      "case_id": "648d81d675b9bb9e7a16afd266f96c62519d91438be6b7c5e007e0aed010c3b2",
+      "family_id": "rcf-006",
+      "category": "homophone",
+      "direction": 0,
+      "relation": "neither"
+    },
+    {
+      "case_id": "6d7ad0fe34dcab7f471d82263d15e1de77c24c1e91243d9eb18d31e0bd30e303",
+      "family_id": "rcf-016",
+      "category": "specificity_reverse",
+      "direction": 1,
+      "relation": "forward_only"
+    },
+    {
+      "case_id": "722817f709a3b7f29ec8819b39ff080094ae135c3e14766610349ce1fe1a8207",
+      "family_id": "rcf-013",
+      "category": "specificity_forward",
+      "direction": 1,
+      "relation": "reverse_only"
+    },
+    {
+      "case_id": "7747550ffd59859b2d9d5155c847fa45697e6a712fa33b3f12f00e5694e9d4b5",
+      "family_id": "rcf-007",
+      "category": "explicit_contradiction",
+      "direction": 1,
+      "relation": "contradiction"
+    },
+    {
+      "case_id": "8b2cf259bcf3f856f38842c4277d4fc046854b32d58f1fa84dde1fb75b328b0f",
+      "family_id": "rcf-009",
+      "category": "explicit_contradiction",
+      "direction": 0,
+      "relation": "contradiction"
+    },
+    {
+      "case_id": "93c9081d5565fb66209b6557e0fba4133580464f244d6f6f541b843e132ade20",
+      "family_id": "rcf-018",
+      "category": "specificity_reverse",
+      "direction": 1,
+      "relation": "forward_only"
+    },
+    {
+      "case_id": "96590f4c983babd6c493af2dc2ef22092402f4620b5cda71018e436c66bf0dfe",
+      "family_id": "rcf-011",
+      "category": "equivalence_control",
+      "direction": 1,
+      "relation": "equivalent"
+    },
+    {
+      "case_id": "a8649f26c0521dbe3f16b8578ae1aa2afb62357344b4286d16c542ac56b7984e",
+      "family_id": "rcf-010",
+      "category": "equivalence_control",
+      "direction": 0,
+      "relation": "equivalent"
+    },
+    {
+      "case_id": "a90aa562d37fce60cf6f17fa5932e021f5acad09d449dc7e561964cf8549d26b",
+      "family_id": "rcf-013",
+      "category": "specificity_forward",
+      "direction": 0,
+      "relation": "forward_only"
+    },
+    {
+      "case_id": "a9fcafaa0a4c2e9ba2024b606d88be862b38d69c65aa83625970255ef29be4f3",
+      "family_id": "rcf-002",
+      "category": "compatible_independent",
+      "direction": 0,
+      "relation": "neither"
+    },
+    {
+      "case_id": "af574a8e6889e89f16502621df1bb152f7f3d3f96afd972759e3fd69c2a0fc9c",
+      "family_id": "rcf-005",
+      "category": "homophone",
+      "direction": 0,
+      "relation": "neither"
+    },
+    {
+      "case_id": "bee9e2baef041fce8a67a530cd0d0099eb7edafe8484b2541e346e88a1471368",
+      "family_id": "rcf-004",
+      "category": "homophone",
+      "direction": 1,
+      "relation": "neither"
+    },
+    {
+      "case_id": "c6391c564ac405752c9a73f6c54bf87b5b40ff3e5688a753bd5c3642b1a6fddc",
+      "family_id": "rcf-001",
+      "category": "compatible_independent",
+      "direction": 1,
+      "relation": "neither"
+    },
+    {
+      "case_id": "d0315168ec1542fd3a3da1806293729ec96d3ac8e7331880d7ec7bfbdd78352f",
+      "family_id": "rcf-014",
+      "category": "specificity_forward",
+      "direction": 1,
+      "relation": "reverse_only"
+    },
+    {
+      "case_id": "d08348b219f6bb29bf88a2345d61e09e3ce9b2aa2f43f6212578c34093715d44",
+      "family_id": "rcf-017",
+      "category": "specificity_reverse",
+      "direction": 0,
+      "relation": "reverse_only"
+    },
+    {
+      "case_id": "e4efd95a19429d9d7c49bb5d7a415789e4bef35944a1d00847060e4ba4492127",
+      "family_id": "rcf-001",
+      "category": "compatible_independent",
+      "direction": 0,
+      "relation": "neither"
+    },
+    {
+      "case_id": "e84c4df4b5fca56312cada71ae509dceb65a8653356be1d57267a507437760ea",
+      "family_id": "rcf-008",
+      "category": "explicit_contradiction",
+      "direction": 1,
+      "relation": "contradiction"
+    }
+  ]
+}

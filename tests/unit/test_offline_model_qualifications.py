@@ -616,8 +616,11 @@ class OfflineQualificationsTests(unittest.TestCase):
         self.assertEqual(matrix["excluded_cell_count"], 12)
         self.assertEqual(matrix["legacy_expanded_coverage"], {"covered": 90, "total": 90})
         self.assertEqual(matrix["cells_with_scoped_qualification"], 90)
-        missing = {(c["role"], c["difficulty"]) for c in matrix["cells"]
-                   if c.get("eligible", True) and c["status"] != "scoped_offline_qualification"}
+        missing = {
+            (c["role"], c["difficulty"])
+            for c in matrix["cells"]
+            if c.get("eligible", True) and c["status"] != "scoped_offline_qualification"
+        }
         self.assertEqual(matrix["gaps"], 27)
         self.assertEqual(matrix["gaps"], len(missing))
         self.assertEqual(matrix["cells_with_scoped_qualification"] + matrix["gaps"], 117)

@@ -14,6 +14,7 @@ from urllib.parse import parse_qs
 from uuid import uuid4
 
 import pytest
+
 from potbot.controller.browser_cogs import BrowserControlService
 from potbot.controller.browser_login import AuthenticatedTransportGrant, LoginGrant, LoginResolver
 from potbot.domain.auth import WorkspaceContext

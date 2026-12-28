@@ -1,0 +1,152 @@
+{
+  "advisory_only": true,
+  "blind_packet_sha256": "ff8cfbad705b53077a7e8070e30d7c8cab9eb7f8ab5c8ef41c274f3b46fe0dfd",
+  "extended_untouched": 60,
+  "generation_authored_correct": 0,
+  "generation_needs_blind_review": 6,
+  "median_ms": 2781.0,
+  "owned_server_unloaded": true,
+  "planned_total": 72,
+  "port11457_closed": true,
+  "private_index_sealed": true,
+  "qualified": false,
+  "recognition_correct": 6,
+  "rows": [
+    {
+      "case_id": "standard-06-gen",
+      "elapsed_ms": 4375,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-06-rec",
+      "elapsed_ms": 2250,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-07-gen",
+      "elapsed_ms": 3125,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-07-rec",
+      "elapsed_ms": 2203,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-08-gen",
+      "elapsed_ms": 4000,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-08-rec",
+      "elapsed_ms": 2437,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-09-gen",
+      "elapsed_ms": 3156,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-09-rec",
+      "elapsed_ms": 2235,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-10-gen",
+      "elapsed_ms": 3344,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-10-rec",
+      "elapsed_ms": 2000,
+      "mode": "recognition",
+      "outcome": "correct"
+    },
+    {
+      "case_id": "standard-11-gen",
+      "elapsed_ms": 3640,
+      "mode": "generation",
+      "outcome": "needs_review"
+    },
+    {
+      "case_id": "standard-11-rec",
+      "elapsed_ms": 2094,
+      "mode": "recognition",
+      "outcome": "correct"
+    }
+  ],
+  "terminal": 12,
+  "unmatched": 0,
+  "untouched_ids": [
+    "standard-12-gen",
+    "standard-12-rec",
+    "standard-13-gen",
+    "standard-13-rec",
+    "standard-14-gen",
+    "standard-14-rec",
+    "standard-15-gen",
+    "standard-15-rec",
+    "standard-16-gen",
+    "standard-16-rec",
+    "standard-17-gen",
+    "standard-17-rec",
+    "standard-18-gen",
+    "standard-18-rec",
+    "standard-19-gen",
+    "standard-19-rec",
+    "standard-20-gen",
+    "standard-20-rec",
+    "standard-21-gen",
+    "standard-21-rec",
+    "standard-22-gen",
+    "standard-22-rec",
+    "standard-23-gen",
+    "standard-23-rec",
+    "standard-24-gen",
+    "standard-24-rec",
+    "standard-25-gen",
+    "standard-25-rec",
+    "standard-26-gen",
+    "standard-26-rec",
+    "standard-27-gen",
+    "standard-27-rec",
+    "standard-28-gen",
+    "standard-28-rec",
+    "standard-29-gen",
+    "standard-29-rec",
+    "standard-30-gen",
+    "standard-30-rec",
+    "standard-31-gen",
+    "standard-31-rec",
+    "standard-32-gen",
+    "standard-32-rec",
+    "standard-33-gen",
+    "standard-33-rec",
+    "standard-34-gen",
+    "standard-34-rec",
+    "standard-35-gen",
+    "standard-35-rec",
+    "standard-36-gen",
+    "standard-36-rec",
+    "standard-37-gen",
+    "standard-37-rec",
+    "standard-38-gen",
+    "standard-38-rec",
+    "standard-39-gen",
+    "standard-39-rec",
+    "standard-40-gen",
+    "standard-40-rec",
+    "standard-41-gen",
+    "standard-41-rec"
+  ]
+}

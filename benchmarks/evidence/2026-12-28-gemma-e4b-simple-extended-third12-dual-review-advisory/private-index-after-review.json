@@ -1,0 +1,438 @@
+{
+  "controls": {
+    "00dbf3139c98e17384a5e67c603e5ef918c12466539315703c4ef0d6bcbe26f8": "contradiction",
+    "09ee3ed4098f0ad8bb480f1147a5bacf80c28bc0e81b0aab674278de21b03965": "contradiction",
+    "0c3cb854bfbfa7ae3a4fd3201c933a1b6044c3f2b970bdb367cf91882399fdc5": "equivalent",
+    "0d051047cd60071945937b399565e6b1bcd4f9a43d33ff505c0e425898af6c4b": "reverse_only",
+    "13242a4ed9470ec4bd6122e53d6b420a94e1b72abfb0ad274808ecc25692a3c3": "neither",
+    "16a2dc2ca7380337ac671f7b81cad567292d42c8552dcb50b5b3f7ee0b528607": "forward_only",
+    "18fd4c2b4cd65a00c2ee0280397edb0d2567648c2bdf5feb63b8587879588492": "contradiction",
+    "1f4444c4a5fe8ec7d922359cf708ecb341bd2004caad63f731ed486140766433": "forward_only",
+    "2006d0e033c669e9f3a1de6d22f04ea0d4aaaa08837e4d5472d0f33e62f3fe57": "neither",
+    "2773e7b1c5f0ec5a7193a3eef949544e423d43097b32aa4171391e9858261591": "reverse_only",
+    "2bc25cfc15eac5d1fab8a2805058851dc36388f2a8e2a74178f4e4e20763b9b7": "contradiction",
+    "2e53f5c7a8173c713899f3796449ab26675ecc3c488f7740183421b6c99d54fa": "neither",
+    "33a56cb0eba7d1d737e2f447d964e25da5cc3ff5b29fac558651f5125a3820e2": "reverse_only",
+    "3401cd02c584e2dadd3e9ac1977e8a3d24acc3ce85154a7ad49b7357821a4a9e": "equivalent",
+    "3854f2fc46d14261f6cef79fdb98e6deca584c0adaebda8cf2fc9bf00a0c0319": "equivalent",
+    "3c27981c964f577e2db624c2b17676a499711054540393413a8dcdeb5d5e3fc4": "forward_only",
+    "3e17d103c54ecd0e4c55117a668f0c3418444be50ae31351e0db610147a5ead4": "reverse_only",
+    "4193e4cbaf16b53e0562993e6f9c2ee70a4fb86f9be7e82f7b02934db1ed6dfb": "contradiction",
+    "42fb834ffc9b02d04866fbfa822a0f5ba2342d211fb6a01e2979d9097f078559": "reverse_only",
+    "67aa504e6e807d5fe49b50f5fd9f3e12ae62d14f786b2cc80ae5ed262eeb8797": "forward_only",
+    "6c6461290a822646cd700e35e21c7078af212839feb00aea85fadf79b0c51999": "equivalent",
+    "71e6d0118ff37d9bbfb6173f2e9b342fe612f81196866cfcc95762fdf7736a9e": "reverse_only",
+    "779a1946cc5369f66db493bc1053f8003ec055c084fec1672d4f7ea14ba17be9": "neither",
+    "8744cfd148ff518c694051aa1732f565199ada517427a3d96e4a44da84e02f6c": "contradiction",
+    "87466aed72593b74095fd975675eb46386d9b7af01c527c1a4d87f7eeb52983c": "equivalent",
+    "94031498b6f7038c7840daf2cdb319ee035ad02fc501ee11f54b4585a32ddf88": "equivalent",
+    "9709a3d6360789b41ad20da6b3376c0450995d166ea8d68786b31352dd873503": "neither",
+    "98b891ed30d649991e799766b163dd176b88c3fbd7c3585242eb2f403ebdde2b": "forward_only",
+    "9950de52c79996b1283e65edd70e7fd4e4b9d8111ccc404f8df6778fb10b3407": "contradiction",
+    "9ee2fc4685bc8aeac57077eddd5c342baaa738fe718063956d780e6db103375b": "contradiction",
+    "a518ac0d33eb0acafd33b89de44f6e0f2e6199155a5aa7dd8c13ad90ba662bdb": "equivalent",
+    "a68e890fc7fc5dc04206353c8794d24a2d06be5ba907df39431319a37945b194": "forward_only",
+    "a7b044556e8f3106c95c54bca6a4f52798727982ad45bd04905fb4034effe537": "forward_only",
+    "b080ca23c40f30ae20fe627f46c66d8471d47c725bbbe740080c8e771b5dfc1b": "forward_only",
+    "b9b29cf2da85fe99e9534658e152be7c9e861a55c1188763f18e7d394fb18778": "reverse_only",
+    "c0543d97c5642a550cb5c8cb6f4c88b52c4a605aaa243a15a5aef653154a52b7": "neither",
+    "c329d48de20071c36b87f876b6826cf212590601c22106429d9bafaab8710f5d": "contradiction",
+    "c33d01544f8089b14af3acf3681d03a8bf8613e73db5310aa639fdee37e359d8": "equivalent",
+    "c8788fe345fc50a0d8f356b209a834c94dc97b2175826e9f8cf77825f765fa3d": "forward_only",
+    "d0513fc8d1817079a5c60f7e77e2cbc151fbcab07f8c0091dbd9296bec5701d9": "equivalent",
+    "df22e7b35f22dc1ee70ddaa58b2108e7f8185a565ac2e1bfa352517ef159a46e": "neither",
+    "e02498614c575c2f50c44b49ff1d22a7d57654843a0f518b93a7a2ef329a44cb": "neither",
+    "e756916eb153169cabfc85245d83bb02b6520bceacfe0ff914c271713b8d179b": "reverse_only",
+    "e779b4fcffeab172863273d151aaf9f2482f956144b01e46bd0301e46d58f20f": "neither",
+    "f93edf6a65df9a818b758ba545776987a43a3b7328cbc2ca6b3e2d39dc3dda3b": "reverse_only"
+  },
+  "fixture": [
+    "potbot-paraphrase-screen-v1",
+    "simple",
+    "extended",
+    "92cfa8f996c8870cf10d93cbef373b2dd0e13e87dd805d3ccdb4dffc91518f29"
+  ],
+  "packet_sha256": "5a0dd2e9a2b925183ba7b7d4f2691289b5d7c504092c2b8176fa75485d0fbb32",
+  "runs": [
+    {
+      "attempts": [
+        {
+          "billed_microunits": null,
+          "case_id": "simple-06-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "bd13b667d53b785727ff07fdae01e46b74470850ffd574a05f04cf9fc55301d0",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-07-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "ddef8f3c5f27dc3ceff14ecbe4b0c22c20fdc832ab0aafc1700f23e0cf8eb9aa",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-08-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "7c180ac5586cba0431819c90e892a4775e02da36ea80baacfe408c4b01288a9b",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-09-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "83932276d24e78a26329eeecc3447453441c41d1a1f6126e60143742904f99cd",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-10-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "3716a38886492984887762f628f9552f8e69c4f5a5dd0311e4abe2dd07511c60",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-11-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "c1fb010f2b3fe4e3554df1283367748c940ab29d0cbb7c0496ee5506044d368e",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-12-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "fee128ff0967bd243460b058989539db12a9ddc92f056a510e55a29a7e4d3c7e",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-13-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "d688880056aab2aabb9fe896bced688ea24a82e3a62d7fb38c3d3cda7ceffe6c",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-14-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "a57461f6e773ee5f222082d462287645d5a55433d98e4ba9def70f1a98c46f0c",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-15-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "2e0f08b81104764838f20d3effe5b6135a761cb3b0b6b706856cd0f12ffed1d1",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-16-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "db107524f1f66a204552dbd53ac141b8bd3ef3c5b75d2b2f7b3fa185f9a87083",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-17-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "14e189bcd4ef2ffe91a0fc39b14056bf10f03b1e0d72ee48cfea2ac803db8842",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-18-gen",
+          "elapsed_ms": 3312,
+          "input_tokens": 83,
+          "output_tokens": 23,
+          "review_id": "7b64962b4401c25ea7d7b18fe54298aad511755cc87d3e4e89bd56756d312e25",
+          "source_id": "95057e1aae13bfdc2cb85a4028c0ef796b150ac319b63eb8991c6db504d1ee5a",
+          "status": "review"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-19-gen",
+          "elapsed_ms": 3812,
+          "input_tokens": 84,
+          "output_tokens": 26,
+          "review_id": "fed7300e4351e8256c80cc7ab0c83842c13e9bd9e130360c7f602342ee198367",
+          "source_id": "c2d43130b1237e384f80f78452cca7c0e3266c71a151fc6e5e85c452403c5a9b",
+          "status": "review"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-20-gen",
+          "elapsed_ms": 2906,
+          "input_tokens": 85,
+          "output_tokens": 25,
+          "review_id": "200f730a3c4b2258a6540ab5840a1fbc5ce31ec15e1a5e51e29e051715c1ca5a",
+          "source_id": "80d223be35f35ebb29d1d0482c3b03597385e093e0f951ed1d15e0fd9b17d4bf",
+          "status": "review"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-21-gen",
+          "elapsed_ms": 2766,
+          "input_tokens": 83,
+          "output_tokens": 24,
+          "review_id": "9f6c465d9fd0744706a048bb2d9bf3cf8efc4f47255018b0c47d6b637deb1139",
+          "source_id": "a088b003145a789e2cf60abc60246cd27611cb984d82bb174d2e05de4c7a6c2d",
+          "status": "review"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-22-gen",
+          "elapsed_ms": 2922,
+          "input_tokens": 84,
+          "output_tokens": 26,
+          "review_id": "458ea8f26811457c1cce363f49c9594ee83b92fc809f53fa4837c687236b48c4",
+          "source_id": "5e6d6691d283892d595ad77b49847fcbb59910b1f950278a0a7e97ec223862a1",
+          "status": "review"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-23-gen",
+          "elapsed_ms": 2875,
+          "input_tokens": 85,
+          "output_tokens": 25,
+          "review_id": "8226b939274d33b58e36b4cd54477c3817ea885f0f13cdb6831c66f6e7bb262a",
+          "source_id": "42cc63c77b6f636283ff2105ab6d4e9409e8765628c979a72d02ebdc4328b51b",
+          "status": "review"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-24-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "e0ca3023b457d9805536d80bc37fdb9257e91d5799869b021953f8e6b08a076c",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-25-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "d8fa0470f0396561726af8aa5cc6bc8ae4f8555217eccf0fafa05aa325498164",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-26-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "2bb95f5eaccf593f4a4f437e74eb2de174bd4451231159c3b05225c1de0db4b0",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-27-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "ce29bb5af67f53d377459d0b963745647a885ebddc384e9670f5d83cac42d68b",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-28-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "c8eade75706f30eaba0f93f06f1d182b6c456bf25dba18b6a492e520721d8697",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-29-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "34cfcf0d78da78c05eebe5bb036c416a1dbf31349811a157577e4436d7da5e3f",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-30-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "6000d14bdf85ce55588c89cd52b0d6df8e095f637144824d6ddebf3fd30d2cad",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-31-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "a1e7cb3fabe46872e4930c7c4eb923147584746b4147386588c2dea965d52e9a",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-32-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "e5e1fd310cf25b9e610c97077633c923227fac0fbc96da3f02b524e76f707183",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-33-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "b80cf381770a6fd530d5e1ef5dbfaae85eeec547c632613223b4071f3e817b6c",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-34-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "f307a43a5c61944ad3acf3edcb0d0fe5b482275bb1bdc4835993182cd845eea0",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-35-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "6f5163d388c0f1fc9820a923d872fb8efa0f84901f020f240bf3ba497c496a3a",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-36-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "6dae1df2f321936e92ebac1b6c8486234cf8ed197d80c8fbf0ecd05d92a7b44a",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-37-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "b18632f9da75ce5e04d588239cab3df6e2a467f25a0db25af6ef3176dccd5ef0",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-38-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "b5fdbc667aed2a4894b25b5788ddce9e130ff71447f818195a91b458bd7ffbc3",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-39-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "50e656810eb70136fdb4885efa9d402c9cb3cc3671f395b3f7537670bc177eb5",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-40-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "1a8fdf71c8575435decb3431a560d500b4240ae21d42cd97616b88f5cb759da6",
+          "status": "unscored"
+        },
+        {
+          "billed_microunits": null,
+          "case_id": "simple-41-gen",
+          "elapsed_ms": null,
+          "input_tokens": null,
+          "output_tokens": null,
+          "review_id": null,
+          "source_id": "7faf54070acb650f8d7f4ccb472807da0b77aad2e3689a40e67af740ec06e2c6",
+          "status": "unscored"
+        }
+      ],
+      "identity": "2fbb5ce4cd26821a0adb24798aef8b715b56a96f0b4f4d7ecc6b44eb03df3653",
+      "profile": "raw-v1",
+      "target": {
+        "backend": "loopback_openai",
+        "base_url": "http://127.0.0.1:11457/v1",
+        "id": "dragon-gemma4-e4b-partial-cuda20-paraphrase-simple",
+        "max_output_tokens": 256,
+        "model": "gemma4:e4b-it-q4_K_M",
+        "provider": null,
+        "revision": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+        "roles": [
+          "synthesis"
+        ],
+        "tier": "small"
+      }
+    }
+  ],
+  "schema": "potbot-blind-paraphrase-index-v1"
+}

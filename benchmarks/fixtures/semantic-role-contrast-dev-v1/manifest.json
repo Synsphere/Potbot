@@ -1,0 +1,13 @@
+{
+  "schema": "potbot-semantic-role-contrast-dev-v1/manifest",
+  "evidence_kind": "public_synthetic_development",
+  "qualification_eligible": false,
+  "training_eligible": false,
+  "human_validated": false,
+  "family_groups": 18,
+  "presentation_rows": 36,
+  "presentations_per_family": 2,
+  "independent_rows": false,
+  "inference_sha256": "1463790b0253bbd6954b53c1768709e5920e41f01e81c3df98028627e06c19c6",
+  "gold_sha256": "74531e0ab01fcffd27c17b65666e6ff1ff084c0b723f3ef54522a4992bf45ca6"
+}

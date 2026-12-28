@@ -1,0 +1,158 @@
+{
+  "cases": [
+    {
+      "id": "standard-00-rec",
+      "input_sha256": "02583ad3bb3adb6ae2d4f360aeb1ed5e2d0b39e96ed979cfa07c5d4425dccbca",
+      "reference": {
+        "case_id": "standard-00-rec",
+        "category": "quantity",
+        "choice": "A",
+        "mode": "recognition",
+        "negatives": [
+          "Basil needs exactly 6 batteries.",
+          "Basil needs at most 6 batteries.",
+          "Basil needs at least 7 batteries."
+        ],
+        "positives": [
+          "Basil needs 6 or more batteries.",
+          "Basil requires a minimum of 6 batteries.",
+          "Basil requires at least 6 batteries."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil needs at least 6 batteries.\nA: Basil needs 6 or more batteries.\nB: Basil needs exactly 6 batteries.\nC: Basil needs at most 6 batteries.\nD: Basil needs at least 7 batteries.",
+        "source": "Basil needs at least 6 batteries."
+      }
+    },
+    {
+      "id": "standard-01-rec",
+      "input_sha256": "c7eccb335afa875017a01c2cd1d6b567942d29433475eca0437d7e4eac8066a9",
+      "reference": {
+        "case_id": "standard-01-rec",
+        "category": "event_order",
+        "choice": "D",
+        "mode": "recognition",
+        "negatives": [
+          "Dara tested the bicycle before Hugo cleaned it.",
+          "Hugo cleaned and tested the bicycle.",
+          "Hugo tested the bicycle after Dara cleaned it."
+        ],
+        "positives": [
+          "After Hugo cleaned the bicycle, Dara tested it.",
+          "Dara tested the bicycle after Hugo cleaned it.",
+          "Before Dara tested the bicycle, Hugo cleaned it."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the bicycle before Dara tested it.\nA: Dara tested the bicycle before Hugo cleaned it.\nB: Hugo cleaned and tested the bicycle.\nC: Hugo tested the bicycle after Dara cleaned it.\nD: Dara tested the bicycle after Hugo cleaned it.",
+        "source": "Hugo cleaned the bicycle before Dara tested it."
+      }
+    },
+    {
+      "id": "standard-02-rec",
+      "input_sha256": "11781f339c4e4307eabdbf98918f22949407c4f621d1cf76cb191cdaab650a16",
+      "reference": {
+        "case_id": "standard-02-rec",
+        "category": "modality",
+        "choice": "C",
+        "mode": "recognition",
+        "negatives": [
+          "Dara must inspect the clock.",
+          "Dara must not inspect the clock.",
+          "Evan may inspect the clock, but is not required to."
+        ],
+        "positives": [
+          "Dara is allowed to inspect the clock, but need not do so.",
+          "Inspecting the clock is optional for Dara.",
+          "Dara has permission, but no obligation, to inspect the clock."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara may inspect the clock, but is not required to.\nA: Dara must not inspect the clock.\nB: Evan may inspect the clock, but is not required to.\nC: Dara has permission, but no obligation, to inspect the clock.\nD: Dara must inspect the clock.",
+        "source": "Dara may inspect the clock, but is not required to."
+      }
+    },
+    {
+      "id": "standard-03-rec",
+      "input_sha256": "6a0b61ef607e93e864ce55bb98257dd7d32b6944b4af63e80e0da4001109b870",
+      "reference": {
+        "case_id": "standard-03-rec",
+        "category": "quantity",
+        "choice": "B",
+        "mode": "recognition",
+        "negatives": [
+          "Basil needs exactly 2 batteries.",
+          "Basil needs at most 2 batteries.",
+          "Basil needs at least 3 batteries."
+        ],
+        "positives": [
+          "Basil needs 2 or more batteries.",
+          "Basil requires a minimum of 2 batteries.",
+          "Basil requires at least 2 batteries."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil needs at least 2 batteries.\nA: Basil needs at least 3 batteries.\nB: Basil needs 2 or more batteries.\nC: Basil needs exactly 2 batteries.\nD: Basil needs at most 2 batteries.",
+        "source": "Basil needs at least 2 batteries."
+      }
+    },
+    {
+      "id": "standard-04-rec",
+      "input_sha256": "90ab289b66eda8e7bc22345b6b56088168aa39c6ac81e6619de3450fa7d2f083",
+      "reference": {
+        "case_id": "standard-04-rec",
+        "category": "event_order",
+        "choice": "A",
+        "mode": "recognition",
+        "negatives": [
+          "Cora tested the clock before Hugo cleaned it.",
+          "Hugo cleaned and tested the clock.",
+          "Hugo tested the clock after Cora cleaned it."
+        ],
+        "positives": [
+          "After Hugo cleaned the clock, Cora tested it.",
+          "Cora tested the clock after Hugo cleaned it.",
+          "Before Cora tested the clock, Hugo cleaned it."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the clock before Cora tested it.\nA: Cora tested the clock after Hugo cleaned it.\nB: Cora tested the clock before Hugo cleaned it.\nC: Hugo cleaned and tested the clock.\nD: Hugo tested the clock after Cora cleaned it.",
+        "source": "Hugo cleaned the clock before Cora tested it."
+      }
+    },
+    {
+      "id": "standard-05-rec",
+      "input_sha256": "744b1a18a7dcd3e86f0008da159ee210e48dd818299ec951a5102508afc1b8fb",
+      "reference": {
+        "case_id": "standard-05-rec",
+        "category": "modality",
+        "choice": "D",
+        "mode": "recognition",
+        "negatives": [
+          "Hugo must inspect the bicycle.",
+          "Hugo must not inspect the bicycle.",
+          "Ada may inspect the bicycle, but is not required to."
+        ],
+        "positives": [
+          "Hugo is allowed to inspect the bicycle, but need not do so.",
+          "Inspecting the bicycle is optional for Hugo.",
+          "Hugo has permission, but no obligation, to inspect the bicycle."
+        ],
+        "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the bicycle, but is not required to.\nA: Hugo must inspect the bicycle.\nB: Hugo must not inspect the bicycle.\nC: Ada may inspect the bicycle, but is not required to.\nD: Hugo has permission, but no obligation, to inspect the bicycle.",
+        "source": "Hugo may inspect the bicycle, but is not required to."
+      }
+    }
+  ],
+  "difficulty": "standard",
+  "execution_pin": "a83f5739788d183abe5a36ee5fd375c70b098210a902f54ce455b21e72396eba",
+  "fixture": "potbot-paraphrase-recognition-subset-advisory-v1",
+  "plan_sha256": "03408fcd7c4b19ca43821fb3720d8651365dc3ab1e7939ad3ff3b654d9657654",
+  "profile": "raw-v1",
+  "role": "synthesis",
+  "split": "screen",
+  "suite": "potbot-paraphrase-recognition-subset-advisory-v1",
+  "suite_sha256": "390e1b14a704efc7df1ea966ec46bb0991d4d1073af5025760a07e48aaf093f0",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-qwen9b-partial-cuda16-paraphrase-recognition-standard-complex",
+    "max_output_tokens": 256,
+    "model": "qwen3.5:9b-q4_K_M",
+    "provider": null,
+    "revision": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  }
+}

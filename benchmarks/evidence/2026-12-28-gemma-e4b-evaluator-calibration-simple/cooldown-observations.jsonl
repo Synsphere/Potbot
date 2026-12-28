@@ -1,0 +1,17 @@
+{"epoch": 1798439630.2210526, "delay": 0, "gpu": {"free_mib": 3828.0, "used_mib": 4122.0, "util": 0.0, "temp": 36.05}, "ram": 17995452416, "unexpected": [], "owner_alive": true}
+{"epoch": 1798439631.6786666, "delay": 0, "gpu": {"free_mib": 3828.0, "used_mib": 4122.0, "util": 0.0, "temp": 35.88}, "ram": 17995055104, "unexpected": [], "owner_alive": true}
+{"epoch": 1798439633.398218, "delay": 0, "gpu": {"free_mib": 3828.0, "used_mib": 4122.0, "util": 0.0, "temp": 35.41}, "ram": 17995821056, "unexpected": [], "owner_alive": true}
+{"epoch": 1798439639.5414355, "delay": 0, "gpu": {"free_mib": 3806.0, "used_mib": 4144.0, "util": 8.0, "temp": 37.98}, "ram": 17781268480, "unexpected": [], "owner_alive": true}
+{"epoch": 1798439643.6998234, "delay": 0, "gpu": {"free_mib": 3804.0, "used_mib": 4146.0, "util": 8.0, "temp": 36.68}, "ram": 17778360320, "unexpected": [], "owner_alive": true}
+{"epoch": 1798439647.657459, "delay": 0, "gpu": {"free_mib": 3804.0, "used_mib": 4146.0, "util": 17.0, "temp": 36.88}, "ram": 17627475968, "unexpected": [], "owner_alive": true}
+{"epoch": 1798439651.8961024, "delay": 0, "gpu": {"free_mib": 3804.0, "used_mib": 4146.0, "util": 18.0, "temp": 36.1}, "ram": 17629261824, "unexpected": [], "owner_alive": true}
+{"epoch": 1798439655.8598526, "delay": 0, "gpu": {"free_mib": 3804.0, "used_mib": 4146.0, "util": 10.0, "temp": 37.21}, "ram": 17626202112, "unexpected": [], "owner_alive": true}
+{"epoch": 1798439659.968991, "delay": 0, "gpu": {"free_mib": 3762.0, "used_mib": 4188.0, "util": 17.0, "temp": 37.1}, "ram": 17615237120, "unexpected": [], "owner_alive": true}
+{"epoch": 1798439664.334696, "delay": 0, "gpu": {"free_mib": 3762.0, "used_mib": 4188.0, "util": 13.0, "temp": 38.01}, "ram": 17619169280, "unexpected": [], "owner_alive": true}
+{"epoch": 1798439668.3822067, "delay": 0, "gpu": {"free_mib": 3762.0, "used_mib": 4188.0, "util": 17.0, "temp": 38.17}, "ram": 17617682432, "unexpected": [], "owner_alive": true}
+{"epoch": 1798439672.3529828, "delay": 0, "gpu": {"free_mib": 3762.0, "used_mib": 4188.0, "util": 15.0, "temp": 37.98}, "ram": 17621147648, "unexpected": [], "owner_alive": true}
+{"epoch": 1798439676.4158418, "delay": 0, "gpu": {"free_mib": 3762.0, "used_mib": 4188.0, "util": 8.0, "temp": 39.63}, "ram": 17598443520, "unexpected": [], "owner_alive": true}
+{"epoch": 1798439680.5080006, "delay": 0, "gpu": {"free_mib": 3762.0, "used_mib": 4188.0, "util": 18.0, "temp": 38.01}, "ram": 17601081344, "unexpected": [], "owner_alive": true}
+{"epoch": 1798439684.4762218, "delay": 0, "gpu": {"free_mib": 3762.0, "used_mib": 4188.0, "util": 8.0, "temp": 39.77}, "ram": 17582084096, "unexpected": [], "owner_alive": true}
+{"epoch": 1798439688.3582244, "delay": 0, "gpu": {"free_mib": 3762.0, "used_mib": 4188.0, "util": 16.0, "temp": 39.41}, "ram": 17584447488, "unexpected": [], "owner_alive": true}
+{"epoch": 1798439692.56592, "delay": 0, "gpu": {"free_mib": 3762.0, "used_mib": 4188.0, "util": 8.0, "temp": 39.69}, "ram": 17577832448, "unexpected": [], "owner_alive": true}

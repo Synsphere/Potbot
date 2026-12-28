@@ -1,0 +1,1298 @@
+[
+  {
+    "case_id": "standard-06-rec",
+    "category": "quantity",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Ada needs exactly 9 batteries.",
+      "Ada needs at most 9 batteries.",
+      "Ada needs at least 10 batteries."
+    ],
+    "positives": [
+      "Ada needs 9 or more batteries.",
+      "Ada requires a minimum of 9 batteries.",
+      "Ada requires at least 9 batteries."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada needs at least 9 batteries.\nA: Ada needs at most 9 batteries.\nB: Ada needs at least 10 batteries.\nC: Ada needs 9 or more batteries.\nD: Ada needs exactly 9 batteries.",
+    "source": "Ada needs at least 9 batteries."
+  },
+  {
+    "case_id": "standard-07-rec",
+    "category": "event_order",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Evan tested the lantern before Fern cleaned it.",
+      "Fern cleaned and tested the lantern.",
+      "Fern tested the lantern after Evan cleaned it."
+    ],
+    "positives": [
+      "After Fern cleaned the lantern, Evan tested it.",
+      "Evan tested the lantern after Fern cleaned it.",
+      "Before Evan tested the lantern, Fern cleaned it."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern cleaned the lantern before Evan tested it.\nA: Fern tested the lantern after Evan cleaned it.\nB: Evan tested the lantern after Fern cleaned it.\nC: Evan tested the lantern before Fern cleaned it.\nD: Fern cleaned and tested the lantern.",
+    "source": "Fern cleaned the lantern before Evan tested it."
+  },
+  {
+    "case_id": "standard-08-rec",
+    "category": "modality",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Ada must inspect the bicycle.",
+      "Ada must not inspect the bicycle.",
+      "Evan may inspect the bicycle, but is not required to."
+    ],
+    "positives": [
+      "Ada is allowed to inspect the bicycle, but need not do so.",
+      "Inspecting the bicycle is optional for Ada.",
+      "Ada has permission, but no obligation, to inspect the bicycle."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada may inspect the bicycle, but is not required to.\nA: Ada has permission, but no obligation, to inspect the bicycle.\nB: Ada must inspect the bicycle.\nC: Ada must not inspect the bicycle.\nD: Evan may inspect the bicycle, but is not required to.",
+    "source": "Ada may inspect the bicycle, but is not required to."
+  },
+  {
+    "case_id": "standard-09-rec",
+    "category": "quantity",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Ada needs exactly 6 batteries.",
+      "Ada needs at most 6 batteries.",
+      "Ada needs at least 7 batteries."
+    ],
+    "positives": [
+      "Ada needs 6 or more batteries.",
+      "Ada requires a minimum of 6 batteries.",
+      "Ada requires at least 6 batteries."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada needs at least 6 batteries.\nA: Ada needs exactly 6 batteries.\nB: Ada needs at most 6 batteries.\nC: Ada needs at least 7 batteries.\nD: Ada needs 6 or more batteries.",
+    "source": "Ada needs at least 6 batteries."
+  },
+  {
+    "case_id": "standard-10-rec",
+    "category": "event_order",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Ada tested the clock before Cora cleaned it.",
+      "Cora cleaned and tested the clock.",
+      "Cora tested the clock after Ada cleaned it."
+    ],
+    "positives": [
+      "After Cora cleaned the clock, Ada tested it.",
+      "Ada tested the clock after Cora cleaned it.",
+      "Before Ada tested the clock, Cora cleaned it."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora cleaned the clock before Ada tested it.\nA: Cora cleaned and tested the clock.\nB: Cora tested the clock after Ada cleaned it.\nC: Ada tested the clock after Cora cleaned it.\nD: Ada tested the clock before Cora cleaned it.",
+    "source": "Cora cleaned the clock before Ada tested it."
+  },
+  {
+    "case_id": "standard-11-rec",
+    "category": "modality",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Ada must inspect the clock.",
+      "Ada must not inspect the clock.",
+      "Gwen may inspect the clock, but is not required to."
+    ],
+    "positives": [
+      "Ada is allowed to inspect the clock, but need not do so.",
+      "Inspecting the clock is optional for Ada.",
+      "Ada has permission, but no obligation, to inspect the clock."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada may inspect the clock, but is not required to.\nA: Gwen may inspect the clock, but is not required to.\nB: Ada has permission, but no obligation, to inspect the clock.\nC: Ada must inspect the clock.\nD: Ada must not inspect the clock.",
+    "source": "Ada may inspect the clock, but is not required to."
+  },
+  {
+    "case_id": "standard-12-rec",
+    "category": "quantity",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Gwen needs exactly 9 batteries.",
+      "Gwen needs at most 9 batteries.",
+      "Gwen needs at least 10 batteries."
+    ],
+    "positives": [
+      "Gwen needs 9 or more batteries.",
+      "Gwen requires a minimum of 9 batteries.",
+      "Gwen requires at least 9 batteries."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen needs at least 9 batteries.\nA: Gwen needs 9 or more batteries.\nB: Gwen needs exactly 9 batteries.\nC: Gwen needs at most 9 batteries.\nD: Gwen needs at least 10 batteries.",
+    "source": "Gwen needs at least 9 batteries."
+  },
+  {
+    "case_id": "standard-13-rec",
+    "category": "event_order",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Hugo tested the camera before Gwen cleaned it.",
+      "Gwen cleaned and tested the camera.",
+      "Gwen tested the camera after Hugo cleaned it."
+    ],
+    "positives": [
+      "After Gwen cleaned the camera, Hugo tested it.",
+      "Hugo tested the camera after Gwen cleaned it.",
+      "Before Hugo tested the camera, Gwen cleaned it."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen cleaned the camera before Hugo tested it.\nA: Hugo tested the camera before Gwen cleaned it.\nB: Gwen cleaned and tested the camera.\nC: Gwen tested the camera after Hugo cleaned it.\nD: Hugo tested the camera after Gwen cleaned it.",
+    "source": "Gwen cleaned the camera before Hugo tested it."
+  },
+  {
+    "case_id": "standard-14-rec",
+    "category": "modality",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Hugo must inspect the kettle.",
+      "Hugo must not inspect the kettle.",
+      "Cora may inspect the kettle, but is not required to."
+    ],
+    "positives": [
+      "Hugo is allowed to inspect the kettle, but need not do so.",
+      "Inspecting the kettle is optional for Hugo.",
+      "Hugo has permission, but no obligation, to inspect the kettle."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the kettle, but is not required to.\nA: Hugo must not inspect the kettle.\nB: Cora may inspect the kettle, but is not required to.\nC: Hugo has permission, but no obligation, to inspect the kettle.\nD: Hugo must inspect the kettle.",
+    "source": "Hugo may inspect the kettle, but is not required to."
+  },
+  {
+    "case_id": "standard-15-rec",
+    "category": "quantity",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Evan needs exactly 2 batteries.",
+      "Evan needs at most 2 batteries.",
+      "Evan needs at least 3 batteries."
+    ],
+    "positives": [
+      "Evan needs 2 or more batteries.",
+      "Evan requires a minimum of 2 batteries.",
+      "Evan requires at least 2 batteries."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan needs at least 2 batteries.\nA: Evan needs at least 3 batteries.\nB: Evan needs 2 or more batteries.\nC: Evan needs exactly 2 batteries.\nD: Evan needs at most 2 batteries.",
+    "source": "Evan needs at least 2 batteries."
+  },
+  {
+    "case_id": "standard-16-rec",
+    "category": "event_order",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Evan tested the violin before Fern cleaned it.",
+      "Fern cleaned and tested the violin.",
+      "Fern tested the violin after Evan cleaned it."
+    ],
+    "positives": [
+      "After Fern cleaned the violin, Evan tested it.",
+      "Evan tested the violin after Fern cleaned it.",
+      "Before Evan tested the violin, Fern cleaned it."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern cleaned the violin before Evan tested it.\nA: Evan tested the violin after Fern cleaned it.\nB: Evan tested the violin before Fern cleaned it.\nC: Fern cleaned and tested the violin.\nD: Fern tested the violin after Evan cleaned it.",
+    "source": "Fern cleaned the violin before Evan tested it."
+  },
+  {
+    "case_id": "standard-17-rec",
+    "category": "modality",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Gwen must inspect the compass.",
+      "Gwen must not inspect the compass.",
+      "Hugo may inspect the compass, but is not required to."
+    ],
+    "positives": [
+      "Gwen is allowed to inspect the compass, but need not do so.",
+      "Inspecting the compass is optional for Gwen.",
+      "Gwen has permission, but no obligation, to inspect the compass."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen may inspect the compass, but is not required to.\nA: Gwen must inspect the compass.\nB: Gwen must not inspect the compass.\nC: Hugo may inspect the compass, but is not required to.\nD: Gwen has permission, but no obligation, to inspect the compass.",
+    "source": "Gwen may inspect the compass, but is not required to."
+  },
+  {
+    "case_id": "standard-18-rec",
+    "category": "event_order",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Evan tested the compass before Ada cleaned it.",
+      "Ada cleaned and tested the compass.",
+      "Ada tested the compass after Evan cleaned it."
+    ],
+    "positives": [
+      "After Ada cleaned the compass, Evan tested it.",
+      "Evan tested the compass after Ada cleaned it.",
+      "Before Evan tested the compass, Ada cleaned it."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada cleaned the compass before Evan tested it.\nA: Ada cleaned and tested the compass.\nB: Ada tested the compass after Evan cleaned it.\nC: After Ada cleaned the compass, Evan tested it.\nD: Evan tested the compass before Ada cleaned it.",
+    "source": "Ada cleaned the compass before Evan tested it."
+  },
+  {
+    "case_id": "standard-19-rec",
+    "category": "modality",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Basil must inspect the lantern.",
+      "Basil must not inspect the lantern.",
+      "Ada may inspect the lantern, but is not required to."
+    ],
+    "positives": [
+      "Basil is allowed to inspect the lantern, but need not do so.",
+      "Inspecting the lantern is optional for Basil.",
+      "Basil has permission, but no obligation, to inspect the lantern."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil may inspect the lantern, but is not required to.\nA: Ada may inspect the lantern, but is not required to.\nB: Inspecting the lantern is optional for Basil.\nC: Basil must inspect the lantern.\nD: Basil must not inspect the lantern.",
+    "source": "Basil may inspect the lantern, but is not required to."
+  },
+  {
+    "case_id": "standard-20-rec",
+    "category": "quantity",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Fern needs exactly 5 batteries.",
+      "Fern needs at most 5 batteries.",
+      "Fern needs at least 6 batteries."
+    ],
+    "positives": [
+      "Fern needs 5 or more batteries.",
+      "Fern requires a minimum of 5 batteries.",
+      "Fern requires at least 5 batteries."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern needs at least 5 batteries.\nA: Fern requires at least 5 batteries.\nB: Fern needs exactly 5 batteries.\nC: Fern needs at most 5 batteries.\nD: Fern needs at least 6 batteries.",
+    "source": "Fern needs at least 5 batteries."
+  },
+  {
+    "case_id": "standard-21-rec",
+    "category": "event_order",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Basil tested the bicycle before Hugo cleaned it.",
+      "Hugo cleaned and tested the bicycle.",
+      "Hugo tested the bicycle after Basil cleaned it."
+    ],
+    "positives": [
+      "After Hugo cleaned the bicycle, Basil tested it.",
+      "Basil tested the bicycle after Hugo cleaned it.",
+      "Before Basil tested the bicycle, Hugo cleaned it."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the bicycle before Basil tested it.\nA: Basil tested the bicycle before Hugo cleaned it.\nB: Hugo cleaned and tested the bicycle.\nC: Hugo tested the bicycle after Basil cleaned it.\nD: After Hugo cleaned the bicycle, Basil tested it.",
+    "source": "Hugo cleaned the bicycle before Basil tested it."
+  },
+  {
+    "case_id": "standard-22-rec",
+    "category": "modality",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Evan must inspect the violin.",
+      "Evan must not inspect the violin.",
+      "Cora may inspect the violin, but is not required to."
+    ],
+    "positives": [
+      "Evan is allowed to inspect the violin, but need not do so.",
+      "Inspecting the violin is optional for Evan.",
+      "Evan has permission, but no obligation, to inspect the violin."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan may inspect the violin, but is not required to.\nA: Evan must not inspect the violin.\nB: Cora may inspect the violin, but is not required to.\nC: Inspecting the violin is optional for Evan.\nD: Evan must inspect the violin.",
+    "source": "Evan may inspect the violin, but is not required to."
+  },
+  {
+    "case_id": "standard-23-rec",
+    "category": "quantity",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Hugo needs exactly 4 batteries.",
+      "Hugo needs at most 4 batteries.",
+      "Hugo needs at least 5 batteries."
+    ],
+    "positives": [
+      "Hugo needs 4 or more batteries.",
+      "Hugo requires a minimum of 4 batteries.",
+      "Hugo requires at least 4 batteries."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo needs at least 4 batteries.\nA: Hugo needs at least 5 batteries.\nB: Hugo requires at least 4 batteries.\nC: Hugo needs exactly 4 batteries.\nD: Hugo needs at most 4 batteries.",
+    "source": "Hugo needs at least 4 batteries."
+  },
+  {
+    "case_id": "standard-24-rec",
+    "category": "event_order",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Fern tested the compass before Dara cleaned it.",
+      "Dara cleaned and tested the compass.",
+      "Dara tested the compass after Fern cleaned it."
+    ],
+    "positives": [
+      "After Dara cleaned the compass, Fern tested it.",
+      "Fern tested the compass after Dara cleaned it.",
+      "Before Fern tested the compass, Dara cleaned it."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara cleaned the compass before Fern tested it.\nA: After Dara cleaned the compass, Fern tested it.\nB: Fern tested the compass before Dara cleaned it.\nC: Dara cleaned and tested the compass.\nD: Dara tested the compass after Fern cleaned it.",
+    "source": "Dara cleaned the compass before Fern tested it."
+  },
+  {
+    "case_id": "standard-25-rec",
+    "category": "modality",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Ada must inspect the violin.",
+      "Ada must not inspect the violin.",
+      "Gwen may inspect the violin, but is not required to."
+    ],
+    "positives": [
+      "Ada is allowed to inspect the violin, but need not do so.",
+      "Inspecting the violin is optional for Ada.",
+      "Ada has permission, but no obligation, to inspect the violin."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada may inspect the violin, but is not required to.\nA: Ada must inspect the violin.\nB: Ada must not inspect the violin.\nC: Gwen may inspect the violin, but is not required to.\nD: Inspecting the violin is optional for Ada.",
+    "source": "Ada may inspect the violin, but is not required to."
+  },
+  {
+    "case_id": "standard-26-rec",
+    "category": "quantity",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Cora needs exactly 7 batteries.",
+      "Cora needs at most 7 batteries.",
+      "Cora needs at least 8 batteries."
+    ],
+    "positives": [
+      "Cora needs 7 or more batteries.",
+      "Cora requires a minimum of 7 batteries.",
+      "Cora requires at least 7 batteries."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora needs at least 7 batteries.\nA: Cora needs at most 7 batteries.\nB: Cora needs at least 8 batteries.\nC: Cora requires at least 7 batteries.\nD: Cora needs exactly 7 batteries.",
+    "source": "Cora needs at least 7 batteries."
+  },
+  {
+    "case_id": "standard-27-rec",
+    "category": "event_order",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Dara tested the compass before Hugo cleaned it.",
+      "Hugo cleaned and tested the compass.",
+      "Hugo tested the compass after Dara cleaned it."
+    ],
+    "positives": [
+      "After Hugo cleaned the compass, Dara tested it.",
+      "Dara tested the compass after Hugo cleaned it.",
+      "Before Dara tested the compass, Hugo cleaned it."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo cleaned the compass before Dara tested it.\nA: Hugo tested the compass after Dara cleaned it.\nB: After Hugo cleaned the compass, Dara tested it.\nC: Dara tested the compass before Hugo cleaned it.\nD: Hugo cleaned and tested the compass.",
+    "source": "Hugo cleaned the compass before Dara tested it."
+  },
+  {
+    "case_id": "standard-28-rec",
+    "category": "modality",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Fern must inspect the radio.",
+      "Fern must not inspect the radio.",
+      "Basil may inspect the radio, but is not required to."
+    ],
+    "positives": [
+      "Fern is allowed to inspect the radio, but need not do so.",
+      "Inspecting the radio is optional for Fern.",
+      "Fern has permission, but no obligation, to inspect the radio."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern may inspect the radio, but is not required to.\nA: Inspecting the radio is optional for Fern.\nB: Fern must inspect the radio.\nC: Fern must not inspect the radio.\nD: Basil may inspect the radio, but is not required to.",
+    "source": "Fern may inspect the radio, but is not required to."
+  },
+  {
+    "case_id": "standard-29-rec",
+    "category": "quantity",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Fern needs exactly 8 batteries.",
+      "Fern needs at most 8 batteries.",
+      "Fern needs at least 9 batteries."
+    ],
+    "positives": [
+      "Fern needs 8 or more batteries.",
+      "Fern requires a minimum of 8 batteries.",
+      "Fern requires at least 8 batteries."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern needs at least 8 batteries.\nA: Fern needs exactly 8 batteries.\nB: Fern needs at most 8 batteries.\nC: Fern needs at least 9 batteries.\nD: Fern requires at least 8 batteries.",
+    "source": "Fern needs at least 8 batteries."
+  },
+  {
+    "case_id": "standard-30-rec",
+    "category": "event_order",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Basil tested the bicycle before Evan cleaned it.",
+      "Evan cleaned and tested the bicycle.",
+      "Evan tested the bicycle after Basil cleaned it."
+    ],
+    "positives": [
+      "After Evan cleaned the bicycle, Basil tested it.",
+      "Basil tested the bicycle after Evan cleaned it.",
+      "Before Basil tested the bicycle, Evan cleaned it."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan cleaned the bicycle before Basil tested it.\nA: Evan cleaned and tested the bicycle.\nB: Evan tested the bicycle after Basil cleaned it.\nC: After Evan cleaned the bicycle, Basil tested it.\nD: Basil tested the bicycle before Evan cleaned it.",
+    "source": "Evan cleaned the bicycle before Basil tested it."
+  },
+  {
+    "case_id": "standard-31-rec",
+    "category": "modality",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Basil must inspect the bicycle.",
+      "Basil must not inspect the bicycle.",
+      "Fern may inspect the bicycle, but is not required to."
+    ],
+    "positives": [
+      "Basil is allowed to inspect the bicycle, but need not do so.",
+      "Inspecting the bicycle is optional for Basil.",
+      "Basil has permission, but no obligation, to inspect the bicycle."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil may inspect the bicycle, but is not required to.\nA: Fern may inspect the bicycle, but is not required to.\nB: Inspecting the bicycle is optional for Basil.\nC: Basil must inspect the bicycle.\nD: Basil must not inspect the bicycle.",
+    "source": "Basil may inspect the bicycle, but is not required to."
+  },
+  {
+    "case_id": "standard-32-rec",
+    "category": "quantity",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Cora needs exactly 2 batteries.",
+      "Cora needs at most 2 batteries.",
+      "Cora needs at least 3 batteries."
+    ],
+    "positives": [
+      "Cora needs 2 or more batteries.",
+      "Cora requires a minimum of 2 batteries.",
+      "Cora requires at least 2 batteries."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora needs at least 2 batteries.\nA: Cora requires at least 2 batteries.\nB: Cora needs exactly 2 batteries.\nC: Cora needs at most 2 batteries.\nD: Cora needs at least 3 batteries.",
+    "source": "Cora needs at least 2 batteries."
+  },
+  {
+    "case_id": "standard-33-rec",
+    "category": "event_order",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Gwen tested the camera before Ada cleaned it.",
+      "Ada cleaned and tested the camera.",
+      "Ada tested the camera after Gwen cleaned it."
+    ],
+    "positives": [
+      "After Ada cleaned the camera, Gwen tested it.",
+      "Gwen tested the camera after Ada cleaned it.",
+      "Before Gwen tested the camera, Ada cleaned it."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada cleaned the camera before Gwen tested it.\nA: Gwen tested the camera before Ada cleaned it.\nB: Ada cleaned and tested the camera.\nC: Ada tested the camera after Gwen cleaned it.\nD: After Ada cleaned the camera, Gwen tested it.",
+    "source": "Ada cleaned the camera before Gwen tested it."
+  },
+  {
+    "case_id": "standard-34-rec",
+    "category": "modality",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Dara must inspect the bicycle.",
+      "Dara must not inspect the bicycle.",
+      "Hugo may inspect the bicycle, but is not required to."
+    ],
+    "positives": [
+      "Dara is allowed to inspect the bicycle, but need not do so.",
+      "Inspecting the bicycle is optional for Dara.",
+      "Dara has permission, but no obligation, to inspect the bicycle."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara may inspect the bicycle, but is not required to.\nA: Dara must not inspect the bicycle.\nB: Hugo may inspect the bicycle, but is not required to.\nC: Inspecting the bicycle is optional for Dara.\nD: Dara must inspect the bicycle.",
+    "source": "Dara may inspect the bicycle, but is not required to."
+  },
+  {
+    "case_id": "standard-35-rec",
+    "category": "quantity",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Hugo needs exactly 9 batteries.",
+      "Hugo needs at most 9 batteries.",
+      "Hugo needs at least 10 batteries."
+    ],
+    "positives": [
+      "Hugo needs 9 or more batteries.",
+      "Hugo requires a minimum of 9 batteries.",
+      "Hugo requires at least 9 batteries."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo needs at least 9 batteries.\nA: Hugo needs at least 10 batteries.\nB: Hugo requires at least 9 batteries.\nC: Hugo needs exactly 9 batteries.\nD: Hugo needs at most 9 batteries.",
+    "source": "Hugo needs at least 9 batteries."
+  },
+  {
+    "case_id": "standard-36-rec",
+    "category": "event_order",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Basil tested the bicycle before Ada cleaned it.",
+      "Ada cleaned and tested the bicycle.",
+      "Ada tested the bicycle after Basil cleaned it."
+    ],
+    "positives": [
+      "After Ada cleaned the bicycle, Basil tested it.",
+      "Basil tested the bicycle after Ada cleaned it.",
+      "Before Basil tested the bicycle, Ada cleaned it."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada cleaned the bicycle before Basil tested it.\nA: After Ada cleaned the bicycle, Basil tested it.\nB: Basil tested the bicycle before Ada cleaned it.\nC: Ada cleaned and tested the bicycle.\nD: Ada tested the bicycle after Basil cleaned it.",
+    "source": "Ada cleaned the bicycle before Basil tested it."
+  },
+  {
+    "case_id": "standard-37-rec",
+    "category": "modality",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Hugo must inspect the clock.",
+      "Hugo must not inspect the clock.",
+      "Dara may inspect the clock, but is not required to."
+    ],
+    "positives": [
+      "Hugo is allowed to inspect the clock, but need not do so.",
+      "Inspecting the clock is optional for Hugo.",
+      "Hugo has permission, but no obligation, to inspect the clock."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the clock, but is not required to.\nA: Hugo must inspect the clock.\nB: Hugo must not inspect the clock.\nC: Dara may inspect the clock, but is not required to.\nD: Inspecting the clock is optional for Hugo.",
+    "source": "Hugo may inspect the clock, but is not required to."
+  },
+  {
+    "case_id": "standard-38-rec",
+    "category": "quantity",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Evan needs exactly 8 batteries.",
+      "Evan needs at most 8 batteries.",
+      "Evan needs at least 9 batteries."
+    ],
+    "positives": [
+      "Evan needs 8 or more batteries.",
+      "Evan requires a minimum of 8 batteries.",
+      "Evan requires at least 8 batteries."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan needs at least 8 batteries.\nA: Evan needs at most 8 batteries.\nB: Evan needs at least 9 batteries.\nC: Evan requires at least 8 batteries.\nD: Evan needs exactly 8 batteries.",
+    "source": "Evan needs at least 8 batteries."
+  },
+  {
+    "case_id": "standard-39-rec",
+    "category": "event_order",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Dara tested the bicycle before Cora cleaned it.",
+      "Cora cleaned and tested the bicycle.",
+      "Cora tested the bicycle after Dara cleaned it."
+    ],
+    "positives": [
+      "After Cora cleaned the bicycle, Dara tested it.",
+      "Dara tested the bicycle after Cora cleaned it.",
+      "Before Dara tested the bicycle, Cora cleaned it."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora cleaned the bicycle before Dara tested it.\nA: Cora tested the bicycle after Dara cleaned it.\nB: After Cora cleaned the bicycle, Dara tested it.\nC: Dara tested the bicycle before Cora cleaned it.\nD: Cora cleaned and tested the bicycle.",
+    "source": "Cora cleaned the bicycle before Dara tested it."
+  },
+  {
+    "case_id": "standard-40-rec",
+    "category": "modality",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Basil must inspect the violin.",
+      "Basil must not inspect the violin.",
+      "Dara may inspect the violin, but is not required to."
+    ],
+    "positives": [
+      "Basil is allowed to inspect the violin, but need not do so.",
+      "Inspecting the violin is optional for Basil.",
+      "Basil has permission, but no obligation, to inspect the violin."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil may inspect the violin, but is not required to.\nA: Inspecting the violin is optional for Basil.\nB: Basil must inspect the violin.\nC: Basil must not inspect the violin.\nD: Dara may inspect the violin, but is not required to.",
+    "source": "Basil may inspect the violin, but is not required to."
+  },
+  {
+    "case_id": "standard-41-rec",
+    "category": "modality",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Hugo must inspect the compass.",
+      "Hugo must not inspect the compass.",
+      "Ada may inspect the compass, but is not required to."
+    ],
+    "positives": [
+      "Hugo is allowed to inspect the compass, but need not do so.",
+      "Inspecting the compass is optional for Hugo.",
+      "Hugo has permission, but no obligation, to inspect the compass."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo may inspect the compass, but is not required to.\nA: Hugo must inspect the compass.\nB: Hugo must not inspect the compass.\nC: Ada may inspect the compass, but is not required to.\nD: Hugo has permission, but no obligation, to inspect the compass.",
+    "source": "Hugo may inspect the compass, but is not required to."
+  },
+  {
+    "case_id": "complex-06-rec",
+    "category": "conditional",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "If Fern returns the kettle, Ada will open the cabinet.",
+      "Ada will open the cabinet whether or not Fern returns the kettle.",
+      "Fern will open the cabinet only if Ada returns the kettle."
+    ],
+    "positives": [
+      "Fern returning the kettle is necessary for Ada to open the cabinet.",
+      "Unless Fern returns the kettle, Ada will not open the cabinet.",
+      "Ada will not open the cabinet without Fern returning the kettle."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada will open the cabinet only if Fern returns the kettle.\nA: Ada will open the cabinet whether or not Fern returns the kettle.\nB: Fern will open the cabinet only if Ada returns the kettle.\nC: Fern returning the kettle is necessary for Ada to open the cabinet.\nD: If Fern returns the kettle, Ada will open the cabinet.",
+    "source": "Ada will open the cabinet only if Fern returns the kettle."
+  },
+  {
+    "case_id": "complex-07-rec",
+    "category": "attribution",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Gwen definitely lost the compass.",
+      "Gwen reported that Evan might have lost the compass.",
+      "Evan reported that Gwen had definitely lost the compass."
+    ],
+    "positives": [
+      "According to Evan, Gwen may have lost the compass.",
+      "Evan said it was possible that Gwen had lost the compass.",
+      "Evan stated that Gwen could have lost the compass."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan reported that Gwen might have lost the compass.\nA: Evan reported that Gwen had definitely lost the compass.\nB: Evan said it was possible that Gwen had lost the compass.\nC: Gwen definitely lost the compass.\nD: Gwen reported that Evan might have lost the compass.",
+    "source": "Evan reported that Gwen might have lost the compass."
+  },
+  {
+    "case_id": "complex-08-rec",
+    "category": "scope_exception",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Gwen inspected all 2 crates.",
+      "Gwen inspected only the blue crate.",
+      "Dara inspected all 2 crates except the blue one."
+    ],
+    "positives": [
+      "Gwen inspected every one of the 2 crates other than the blue crate.",
+      "Of the 2 crates, Gwen inspected all but the blue one.",
+      "The blue crate was the only one of the 2 crates not inspected by Gwen."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 2 crates except the blue one were inspected by Gwen.\nA: The blue crate was the only one of the 2 crates not inspected by Gwen.\nB: Gwen inspected all 2 crates.\nC: Gwen inspected only the blue crate.\nD: Dara inspected all 2 crates except the blue one.",
+    "source": "All 2 crates except the blue one were inspected by Gwen."
+  },
+  {
+    "case_id": "complex-09-rec",
+    "category": "conditional",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "If Fern returns the bicycle, Cora will open the cabinet.",
+      "Cora will open the cabinet whether or not Fern returns the bicycle.",
+      "Fern will open the cabinet only if Cora returns the bicycle."
+    ],
+    "positives": [
+      "Fern returning the bicycle is necessary for Cora to open the cabinet.",
+      "Unless Fern returns the bicycle, Cora will not open the cabinet.",
+      "Cora will not open the cabinet without Fern returning the bicycle."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora will open the cabinet only if Fern returns the bicycle.\nA: If Fern returns the bicycle, Cora will open the cabinet.\nB: Cora will open the cabinet whether or not Fern returns the bicycle.\nC: Fern will open the cabinet only if Cora returns the bicycle.\nD: Fern returning the bicycle is necessary for Cora to open the cabinet.",
+    "source": "Cora will open the cabinet only if Fern returns the bicycle."
+  },
+  {
+    "case_id": "complex-10-rec",
+    "category": "attribution",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Basil definitely lost the violin.",
+      "Basil reported that Dara might have lost the violin.",
+      "Dara reported that Basil had definitely lost the violin."
+    ],
+    "positives": [
+      "According to Dara, Basil may have lost the violin.",
+      "Dara said it was possible that Basil had lost the violin.",
+      "Dara stated that Basil could have lost the violin."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara reported that Basil might have lost the violin.\nA: Basil reported that Dara might have lost the violin.\nB: Dara reported that Basil had definitely lost the violin.\nC: Dara said it was possible that Basil had lost the violin.\nD: Basil definitely lost the violin.",
+    "source": "Dara reported that Basil might have lost the violin."
+  },
+  {
+    "case_id": "complex-11-rec",
+    "category": "scope_exception",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Basil inspected all 4 crates.",
+      "Basil inspected only the blue crate.",
+      "Gwen inspected all 4 crates except the blue one."
+    ],
+    "positives": [
+      "Basil inspected every one of the 4 crates other than the blue crate.",
+      "Of the 4 crates, Basil inspected all but the blue one.",
+      "The blue crate was the only one of the 4 crates not inspected by Basil."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 4 crates except the blue one were inspected by Basil.\nA: Gwen inspected all 4 crates except the blue one.\nB: The blue crate was the only one of the 4 crates not inspected by Basil.\nC: Basil inspected all 4 crates.\nD: Basil inspected only the blue crate.",
+    "source": "All 4 crates except the blue one were inspected by Basil."
+  },
+  {
+    "case_id": "complex-12-rec",
+    "category": "conditional",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "If Dara returns the clock, Cora will open the cabinet.",
+      "Cora will open the cabinet whether or not Dara returns the clock.",
+      "Dara will open the cabinet only if Cora returns the clock."
+    ],
+    "positives": [
+      "Dara returning the clock is necessary for Cora to open the cabinet.",
+      "Unless Dara returns the clock, Cora will not open the cabinet.",
+      "Cora will not open the cabinet without Dara returning the clock."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora will open the cabinet only if Dara returns the clock.\nA: Dara returning the clock is necessary for Cora to open the cabinet.\nB: If Dara returns the clock, Cora will open the cabinet.\nC: Cora will open the cabinet whether or not Dara returns the clock.\nD: Dara will open the cabinet only if Cora returns the clock.",
+    "source": "Cora will open the cabinet only if Dara returns the clock."
+  },
+  {
+    "case_id": "complex-13-rec",
+    "category": "attribution",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Ada definitely lost the compass.",
+      "Ada reported that Dara might have lost the compass.",
+      "Dara reported that Ada had definitely lost the compass."
+    ],
+    "positives": [
+      "According to Dara, Ada may have lost the compass.",
+      "Dara said it was possible that Ada had lost the compass.",
+      "Dara stated that Ada could have lost the compass."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara reported that Ada might have lost the compass.\nA: Ada definitely lost the compass.\nB: Ada reported that Dara might have lost the compass.\nC: Dara reported that Ada had definitely lost the compass.\nD: Dara said it was possible that Ada had lost the compass.",
+    "source": "Dara reported that Ada might have lost the compass."
+  },
+  {
+    "case_id": "complex-14-rec",
+    "category": "scope_exception",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Hugo inspected all 9 crates.",
+      "Hugo inspected only the blue crate.",
+      "Cora inspected all 9 crates except the blue one."
+    ],
+    "positives": [
+      "Hugo inspected every one of the 9 crates other than the blue crate.",
+      "Of the 9 crates, Hugo inspected all but the blue one.",
+      "The blue crate was the only one of the 9 crates not inspected by Hugo."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 9 crates except the blue one were inspected by Hugo.\nA: Hugo inspected only the blue crate.\nB: Cora inspected all 9 crates except the blue one.\nC: The blue crate was the only one of the 9 crates not inspected by Hugo.\nD: Hugo inspected all 9 crates.",
+    "source": "All 9 crates except the blue one were inspected by Hugo."
+  },
+  {
+    "case_id": "complex-15-rec",
+    "category": "conditional",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "If Ada returns the lantern, Hugo will open the cabinet.",
+      "Hugo will open the cabinet whether or not Ada returns the lantern.",
+      "Ada will open the cabinet only if Hugo returns the lantern."
+    ],
+    "positives": [
+      "Ada returning the lantern is necessary for Hugo to open the cabinet.",
+      "Unless Ada returns the lantern, Hugo will not open the cabinet.",
+      "Hugo will not open the cabinet without Ada returning the lantern."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo will open the cabinet only if Ada returns the lantern.\nA: Ada will open the cabinet only if Hugo returns the lantern.\nB: Ada returning the lantern is necessary for Hugo to open the cabinet.\nC: If Ada returns the lantern, Hugo will open the cabinet.\nD: Hugo will open the cabinet whether or not Ada returns the lantern.",
+    "source": "Hugo will open the cabinet only if Ada returns the lantern."
+  },
+  {
+    "case_id": "complex-16-rec",
+    "category": "attribution",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Dara definitely lost the compass.",
+      "Dara reported that Evan might have lost the compass.",
+      "Evan reported that Dara had definitely lost the compass."
+    ],
+    "positives": [
+      "According to Evan, Dara may have lost the compass.",
+      "Evan said it was possible that Dara had lost the compass.",
+      "Evan stated that Dara could have lost the compass."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan reported that Dara might have lost the compass.\nA: Evan said it was possible that Dara had lost the compass.\nB: Dara definitely lost the compass.\nC: Dara reported that Evan might have lost the compass.\nD: Evan reported that Dara had definitely lost the compass.",
+    "source": "Evan reported that Dara might have lost the compass."
+  },
+  {
+    "case_id": "complex-17-rec",
+    "category": "scope_exception",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Hugo inspected all 3 crates.",
+      "Hugo inspected only the blue crate.",
+      "Fern inspected all 3 crates except the blue one."
+    ],
+    "positives": [
+      "Hugo inspected every one of the 3 crates other than the blue crate.",
+      "Of the 3 crates, Hugo inspected all but the blue one.",
+      "The blue crate was the only one of the 3 crates not inspected by Hugo."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 3 crates except the blue one were inspected by Hugo.\nA: Hugo inspected all 3 crates.\nB: Hugo inspected only the blue crate.\nC: Fern inspected all 3 crates except the blue one.\nD: The blue crate was the only one of the 3 crates not inspected by Hugo.",
+    "source": "All 3 crates except the blue one were inspected by Hugo."
+  },
+  {
+    "case_id": "complex-18-rec",
+    "category": "conditional",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "If Cora returns the lantern, Hugo will open the cabinet.",
+      "Hugo will open the cabinet whether or not Cora returns the lantern.",
+      "Cora will open the cabinet only if Hugo returns the lantern."
+    ],
+    "positives": [
+      "Cora returning the lantern is necessary for Hugo to open the cabinet.",
+      "Unless Cora returns the lantern, Hugo will not open the cabinet.",
+      "Hugo will not open the cabinet without Cora returning the lantern."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo will open the cabinet only if Cora returns the lantern.\nA: Hugo will open the cabinet whether or not Cora returns the lantern.\nB: Cora will open the cabinet only if Hugo returns the lantern.\nC: Cora returning the lantern is necessary for Hugo to open the cabinet.\nD: If Cora returns the lantern, Hugo will open the cabinet.",
+    "source": "Hugo will open the cabinet only if Cora returns the lantern."
+  },
+  {
+    "case_id": "complex-19-rec",
+    "category": "attribution",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Dara definitely lost the bicycle.",
+      "Dara reported that Cora might have lost the bicycle.",
+      "Cora reported that Dara had definitely lost the bicycle."
+    ],
+    "positives": [
+      "According to Cora, Dara may have lost the bicycle.",
+      "Cora said it was possible that Dara had lost the bicycle.",
+      "Cora stated that Dara could have lost the bicycle."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora reported that Dara might have lost the bicycle.\nA: Cora reported that Dara had definitely lost the bicycle.\nB: Cora said it was possible that Dara had lost the bicycle.\nC: Dara definitely lost the bicycle.\nD: Dara reported that Cora might have lost the bicycle.",
+    "source": "Cora reported that Dara might have lost the bicycle."
+  },
+  {
+    "case_id": "complex-20-rec",
+    "category": "scope_exception",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Basil inspected all 9 crates.",
+      "Basil inspected only the blue crate.",
+      "Cora inspected all 9 crates except the blue one."
+    ],
+    "positives": [
+      "Basil inspected every one of the 9 crates other than the blue crate.",
+      "Of the 9 crates, Basil inspected all but the blue one.",
+      "The blue crate was the only one of the 9 crates not inspected by Basil."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 9 crates except the blue one were inspected by Basil.\nA: The blue crate was the only one of the 9 crates not inspected by Basil.\nB: Basil inspected all 9 crates.\nC: Basil inspected only the blue crate.\nD: Cora inspected all 9 crates except the blue one.",
+    "source": "All 9 crates except the blue one were inspected by Basil."
+  },
+  {
+    "case_id": "complex-21-rec",
+    "category": "conditional",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "If Basil returns the violin, Ada will open the cabinet.",
+      "Ada will open the cabinet whether or not Basil returns the violin.",
+      "Basil will open the cabinet only if Ada returns the violin."
+    ],
+    "positives": [
+      "Basil returning the violin is necessary for Ada to open the cabinet.",
+      "Unless Basil returns the violin, Ada will not open the cabinet.",
+      "Ada will not open the cabinet without Basil returning the violin."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada will open the cabinet only if Basil returns the violin.\nA: If Basil returns the violin, Ada will open the cabinet.\nB: Ada will open the cabinet whether or not Basil returns the violin.\nC: Basil will open the cabinet only if Ada returns the violin.\nD: Basil returning the violin is necessary for Ada to open the cabinet.",
+    "source": "Ada will open the cabinet only if Basil returns the violin."
+  },
+  {
+    "case_id": "complex-22-rec",
+    "category": "attribution",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Fern definitely lost the clock.",
+      "Fern reported that Evan might have lost the clock.",
+      "Evan reported that Fern had definitely lost the clock."
+    ],
+    "positives": [
+      "According to Evan, Fern may have lost the clock.",
+      "Evan said it was possible that Fern had lost the clock.",
+      "Evan stated that Fern could have lost the clock."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan reported that Fern might have lost the clock.\nA: Fern reported that Evan might have lost the clock.\nB: Evan reported that Fern had definitely lost the clock.\nC: Evan said it was possible that Fern had lost the clock.\nD: Fern definitely lost the clock.",
+    "source": "Evan reported that Fern might have lost the clock."
+  },
+  {
+    "case_id": "complex-23-rec",
+    "category": "scope_exception",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Hugo inspected all 2 crates.",
+      "Hugo inspected only the blue crate.",
+      "Dara inspected all 2 crates except the blue one."
+    ],
+    "positives": [
+      "Hugo inspected every one of the 2 crates other than the blue crate.",
+      "Of the 2 crates, Hugo inspected all but the blue one.",
+      "The blue crate was the only one of the 2 crates not inspected by Hugo."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 2 crates except the blue one were inspected by Hugo.\nA: Dara inspected all 2 crates except the blue one.\nB: The blue crate was the only one of the 2 crates not inspected by Hugo.\nC: Hugo inspected all 2 crates.\nD: Hugo inspected only the blue crate.",
+    "source": "All 2 crates except the blue one were inspected by Hugo."
+  },
+  {
+    "case_id": "complex-24-rec",
+    "category": "conditional",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "If Evan returns the radio, Dara will open the cabinet.",
+      "Dara will open the cabinet whether or not Evan returns the radio.",
+      "Evan will open the cabinet only if Dara returns the radio."
+    ],
+    "positives": [
+      "Evan returning the radio is necessary for Dara to open the cabinet.",
+      "Unless Evan returns the radio, Dara will not open the cabinet.",
+      "Dara will not open the cabinet without Evan returning the radio."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara will open the cabinet only if Evan returns the radio.\nA: Evan returning the radio is necessary for Dara to open the cabinet.\nB: If Evan returns the radio, Dara will open the cabinet.\nC: Dara will open the cabinet whether or not Evan returns the radio.\nD: Evan will open the cabinet only if Dara returns the radio.",
+    "source": "Dara will open the cabinet only if Evan returns the radio."
+  },
+  {
+    "case_id": "complex-25-rec",
+    "category": "attribution",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Fern definitely lost the radio.",
+      "Fern reported that Dara might have lost the radio.",
+      "Dara reported that Fern had definitely lost the radio."
+    ],
+    "positives": [
+      "According to Dara, Fern may have lost the radio.",
+      "Dara said it was possible that Fern had lost the radio.",
+      "Dara stated that Fern could have lost the radio."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara reported that Fern might have lost the radio.\nA: Fern definitely lost the radio.\nB: Fern reported that Dara might have lost the radio.\nC: Dara reported that Fern had definitely lost the radio.\nD: Dara said it was possible that Fern had lost the radio.",
+    "source": "Dara reported that Fern might have lost the radio."
+  },
+  {
+    "case_id": "complex-26-rec",
+    "category": "scope_exception",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Dara inspected all 8 crates.",
+      "Dara inspected only the blue crate.",
+      "Evan inspected all 8 crates except the blue one."
+    ],
+    "positives": [
+      "Dara inspected every one of the 8 crates other than the blue crate.",
+      "Of the 8 crates, Dara inspected all but the blue one.",
+      "The blue crate was the only one of the 8 crates not inspected by Dara."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 8 crates except the blue one were inspected by Dara.\nA: Dara inspected only the blue crate.\nB: Evan inspected all 8 crates except the blue one.\nC: The blue crate was the only one of the 8 crates not inspected by Dara.\nD: Dara inspected all 8 crates.",
+    "source": "All 8 crates except the blue one were inspected by Dara."
+  },
+  {
+    "case_id": "complex-27-rec",
+    "category": "conditional",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "If Fern returns the violin, Gwen will open the cabinet.",
+      "Gwen will open the cabinet whether or not Fern returns the violin.",
+      "Fern will open the cabinet only if Gwen returns the violin."
+    ],
+    "positives": [
+      "Fern returning the violin is necessary for Gwen to open the cabinet.",
+      "Unless Fern returns the violin, Gwen will not open the cabinet.",
+      "Gwen will not open the cabinet without Fern returning the violin."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen will open the cabinet only if Fern returns the violin.\nA: Fern will open the cabinet only if Gwen returns the violin.\nB: Fern returning the violin is necessary for Gwen to open the cabinet.\nC: If Fern returns the violin, Gwen will open the cabinet.\nD: Gwen will open the cabinet whether or not Fern returns the violin.",
+    "source": "Gwen will open the cabinet only if Fern returns the violin."
+  },
+  {
+    "case_id": "complex-28-rec",
+    "category": "attribution",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Dara definitely lost the lantern.",
+      "Dara reported that Cora might have lost the lantern.",
+      "Cora reported that Dara had definitely lost the lantern."
+    ],
+    "positives": [
+      "According to Cora, Dara may have lost the lantern.",
+      "Cora said it was possible that Dara had lost the lantern.",
+      "Cora stated that Dara could have lost the lantern."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora reported that Dara might have lost the lantern.\nA: Cora said it was possible that Dara had lost the lantern.\nB: Dara definitely lost the lantern.\nC: Dara reported that Cora might have lost the lantern.\nD: Cora reported that Dara had definitely lost the lantern.",
+    "source": "Cora reported that Dara might have lost the lantern."
+  },
+  {
+    "case_id": "complex-29-rec",
+    "category": "scope_exception",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Gwen inspected all 7 crates.",
+      "Gwen inspected only the blue crate.",
+      "Ada inspected all 7 crates except the blue one."
+    ],
+    "positives": [
+      "Gwen inspected every one of the 7 crates other than the blue crate.",
+      "Of the 7 crates, Gwen inspected all but the blue one.",
+      "The blue crate was the only one of the 7 crates not inspected by Gwen."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 7 crates except the blue one were inspected by Gwen.\nA: Gwen inspected all 7 crates.\nB: Gwen inspected only the blue crate.\nC: Ada inspected all 7 crates except the blue one.\nD: The blue crate was the only one of the 7 crates not inspected by Gwen.",
+    "source": "All 7 crates except the blue one were inspected by Gwen."
+  },
+  {
+    "case_id": "complex-30-rec",
+    "category": "conditional",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "If Basil returns the clock, Fern will open the cabinet.",
+      "Fern will open the cabinet whether or not Basil returns the clock.",
+      "Basil will open the cabinet only if Fern returns the clock."
+    ],
+    "positives": [
+      "Basil returning the clock is necessary for Fern to open the cabinet.",
+      "Unless Basil returns the clock, Fern will not open the cabinet.",
+      "Fern will not open the cabinet without Basil returning the clock."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern will open the cabinet only if Basil returns the clock.\nA: Fern will open the cabinet whether or not Basil returns the clock.\nB: Basil will open the cabinet only if Fern returns the clock.\nC: Basil returning the clock is necessary for Fern to open the cabinet.\nD: If Basil returns the clock, Fern will open the cabinet.",
+    "source": "Fern will open the cabinet only if Basil returns the clock."
+  },
+  {
+    "case_id": "complex-31-rec",
+    "category": "attribution",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Evan definitely lost the bicycle.",
+      "Evan reported that Cora might have lost the bicycle.",
+      "Cora reported that Evan had definitely lost the bicycle."
+    ],
+    "positives": [
+      "According to Cora, Evan may have lost the bicycle.",
+      "Cora said it was possible that Evan had lost the bicycle.",
+      "Cora stated that Evan could have lost the bicycle."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora reported that Evan might have lost the bicycle.\nA: Cora reported that Evan had definitely lost the bicycle.\nB: Cora said it was possible that Evan had lost the bicycle.\nC: Evan definitely lost the bicycle.\nD: Evan reported that Cora might have lost the bicycle.",
+    "source": "Cora reported that Evan might have lost the bicycle."
+  },
+  {
+    "case_id": "complex-32-rec",
+    "category": "scope_exception",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Hugo inspected all 5 crates.",
+      "Hugo inspected only the blue crate.",
+      "Gwen inspected all 5 crates except the blue one."
+    ],
+    "positives": [
+      "Hugo inspected every one of the 5 crates other than the blue crate.",
+      "Of the 5 crates, Hugo inspected all but the blue one.",
+      "The blue crate was the only one of the 5 crates not inspected by Hugo."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 5 crates except the blue one were inspected by Hugo.\nA: The blue crate was the only one of the 5 crates not inspected by Hugo.\nB: Hugo inspected all 5 crates.\nC: Hugo inspected only the blue crate.\nD: Gwen inspected all 5 crates except the blue one.",
+    "source": "All 5 crates except the blue one were inspected by Hugo."
+  },
+  {
+    "case_id": "complex-33-rec",
+    "category": "conditional",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "If Gwen returns the camera, Basil will open the cabinet.",
+      "Basil will open the cabinet whether or not Gwen returns the camera.",
+      "Gwen will open the cabinet only if Basil returns the camera."
+    ],
+    "positives": [
+      "Gwen returning the camera is necessary for Basil to open the cabinet.",
+      "Unless Gwen returns the camera, Basil will not open the cabinet.",
+      "Basil will not open the cabinet without Gwen returning the camera."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil will open the cabinet only if Gwen returns the camera.\nA: If Gwen returns the camera, Basil will open the cabinet.\nB: Basil will open the cabinet whether or not Gwen returns the camera.\nC: Gwen will open the cabinet only if Basil returns the camera.\nD: Gwen returning the camera is necessary for Basil to open the cabinet.",
+    "source": "Basil will open the cabinet only if Gwen returns the camera."
+  },
+  {
+    "case_id": "complex-34-rec",
+    "category": "attribution",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Basil definitely lost the violin.",
+      "Basil reported that Ada might have lost the violin.",
+      "Ada reported that Basil had definitely lost the violin."
+    ],
+    "positives": [
+      "According to Ada, Basil may have lost the violin.",
+      "Ada said it was possible that Basil had lost the violin.",
+      "Ada stated that Basil could have lost the violin."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada reported that Basil might have lost the violin.\nA: Basil reported that Ada might have lost the violin.\nB: Ada reported that Basil had definitely lost the violin.\nC: Ada said it was possible that Basil had lost the violin.\nD: Basil definitely lost the violin.",
+    "source": "Ada reported that Basil might have lost the violin."
+  },
+  {
+    "case_id": "complex-35-rec",
+    "category": "scope_exception",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Evan inspected all 8 crates.",
+      "Evan inspected only the blue crate.",
+      "Ada inspected all 8 crates except the blue one."
+    ],
+    "positives": [
+      "Evan inspected every one of the 8 crates other than the blue crate.",
+      "Of the 8 crates, Evan inspected all but the blue one.",
+      "The blue crate was the only one of the 8 crates not inspected by Evan."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 8 crates except the blue one were inspected by Evan.\nA: Ada inspected all 8 crates except the blue one.\nB: The blue crate was the only one of the 8 crates not inspected by Evan.\nC: Evan inspected all 8 crates.\nD: Evan inspected only the blue crate.",
+    "source": "All 8 crates except the blue one were inspected by Evan."
+  },
+  {
+    "case_id": "complex-36-rec",
+    "category": "conditional",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "If Dara returns the clock, Hugo will open the cabinet.",
+      "Hugo will open the cabinet whether or not Dara returns the clock.",
+      "Dara will open the cabinet only if Hugo returns the clock."
+    ],
+    "positives": [
+      "Dara returning the clock is necessary for Hugo to open the cabinet.",
+      "Unless Dara returns the clock, Hugo will not open the cabinet.",
+      "Hugo will not open the cabinet without Dara returning the clock."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo will open the cabinet only if Dara returns the clock.\nA: Dara returning the clock is necessary for Hugo to open the cabinet.\nB: If Dara returns the clock, Hugo will open the cabinet.\nC: Hugo will open the cabinet whether or not Dara returns the clock.\nD: Dara will open the cabinet only if Hugo returns the clock.",
+    "source": "Hugo will open the cabinet only if Dara returns the clock."
+  },
+  {
+    "case_id": "complex-37-rec",
+    "category": "attribution",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Ada definitely lost the radio.",
+      "Ada reported that Hugo might have lost the radio.",
+      "Hugo reported that Ada had definitely lost the radio."
+    ],
+    "positives": [
+      "According to Hugo, Ada may have lost the radio.",
+      "Hugo said it was possible that Ada had lost the radio.",
+      "Hugo stated that Ada could have lost the radio."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo reported that Ada might have lost the radio.\nA: Ada definitely lost the radio.\nB: Ada reported that Hugo might have lost the radio.\nC: Hugo reported that Ada had definitely lost the radio.\nD: Hugo said it was possible that Ada had lost the radio.",
+    "source": "Hugo reported that Ada might have lost the radio."
+  },
+  {
+    "case_id": "complex-38-rec",
+    "category": "scope_exception",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Cora inspected all 8 crates.",
+      "Cora inspected only the blue crate.",
+      "Hugo inspected all 8 crates except the blue one."
+    ],
+    "positives": [
+      "Cora inspected every one of the 8 crates other than the blue crate.",
+      "Of the 8 crates, Cora inspected all but the blue one.",
+      "The blue crate was the only one of the 8 crates not inspected by Cora."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 8 crates except the blue one were inspected by Cora.\nA: Cora inspected only the blue crate.\nB: Hugo inspected all 8 crates except the blue one.\nC: The blue crate was the only one of the 8 crates not inspected by Cora.\nD: Cora inspected all 8 crates.",
+    "source": "All 8 crates except the blue one were inspected by Cora."
+  },
+  {
+    "case_id": "complex-39-rec",
+    "category": "conditional",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "If Gwen returns the radio, Fern will open the cabinet.",
+      "Fern will open the cabinet whether or not Gwen returns the radio.",
+      "Gwen will open the cabinet only if Fern returns the radio."
+    ],
+    "positives": [
+      "Gwen returning the radio is necessary for Fern to open the cabinet.",
+      "Unless Gwen returns the radio, Fern will not open the cabinet.",
+      "Fern will not open the cabinet without Gwen returning the radio."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern will open the cabinet only if Gwen returns the radio.\nA: Gwen will open the cabinet only if Fern returns the radio.\nB: Gwen returning the radio is necessary for Fern to open the cabinet.\nC: If Gwen returns the radio, Fern will open the cabinet.\nD: Fern will open the cabinet whether or not Gwen returns the radio.",
+    "source": "Fern will open the cabinet only if Gwen returns the radio."
+  },
+  {
+    "case_id": "complex-40-rec",
+    "category": "attribution",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Evan definitely lost the violin.",
+      "Evan reported that Fern might have lost the violin.",
+      "Fern reported that Evan had definitely lost the violin."
+    ],
+    "positives": [
+      "According to Fern, Evan may have lost the violin.",
+      "Fern said it was possible that Evan had lost the violin.",
+      "Fern stated that Evan could have lost the violin."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern reported that Evan might have lost the violin.\nA: Fern said it was possible that Evan had lost the violin.\nB: Evan definitely lost the violin.\nC: Evan reported that Fern might have lost the violin.\nD: Fern reported that Evan had definitely lost the violin.",
+    "source": "Fern reported that Evan might have lost the violin."
+  },
+  {
+    "case_id": "complex-41-rec",
+    "category": "scope_exception",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Evan inspected all 3 crates.",
+      "Evan inspected only the blue crate.",
+      "Dara inspected all 3 crates except the blue one."
+    ],
+    "positives": [
+      "Evan inspected every one of the 3 crates other than the blue crate.",
+      "Of the 3 crates, Evan inspected all but the blue one.",
+      "The blue crate was the only one of the 3 crates not inspected by Evan."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 3 crates except the blue one were inspected by Evan.\nA: Evan inspected all 3 crates.\nB: Evan inspected only the blue crate.\nC: Dara inspected all 3 crates except the blue one.\nD: The blue crate was the only one of the 3 crates not inspected by Evan.",
+    "source": "All 3 crates except the blue one were inspected by Evan."
+  }
+]

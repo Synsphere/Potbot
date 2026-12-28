@@ -1,0 +1,152 @@
+[
+  {
+    "answer_key": "relation",
+    "candidate": "Basil lent Cora a red book.",
+    "case_id": "nli-simple-1-reverse_only",
+    "category": "family-1",
+    "mode": "entailment",
+    "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Basil lent Cora a red book.",
+    "relation": "reverse_only",
+    "source": "Basil lent Cora a book."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Cora bought a lamp.",
+    "case_id": "nli-simple-1-neither",
+    "category": "family-1",
+    "mode": "entailment",
+    "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Cora bought a lamp.",
+    "relation": "neither",
+    "source": "Basil lent Cora a book."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Dara found the key under a rug.",
+    "case_id": "nli-simple-2-reverse_only",
+    "category": "family-2",
+    "mode": "entailment",
+    "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: Dara found the key under a rug.",
+    "relation": "reverse_only",
+    "source": "Dara found the key."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Ada owns a bicycle.",
+    "case_id": "nli-simple-0-neither",
+    "category": "family-0",
+    "mode": "entailment",
+    "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Ada owns a bicycle.",
+    "relation": "neither",
+    "source": "Ada repaired the clock."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Ada fixed the clock.",
+    "case_id": "nli-simple-0-equivalent",
+    "category": "family-0",
+    "mode": "entailment",
+    "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Ada fixed the clock.",
+    "relation": "equivalent",
+    "source": "Ada repaired the clock."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Dara did not find the key.",
+    "case_id": "nli-simple-2-contradiction",
+    "category": "family-2",
+    "mode": "entailment",
+    "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: Dara did not find the key.",
+    "relation": "contradiction",
+    "source": "Dara found the key."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Someone found the key.",
+    "case_id": "nli-simple-2-forward_only",
+    "category": "family-2",
+    "mode": "entailment",
+    "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: Someone found the key.",
+    "relation": "forward_only",
+    "source": "Dara found the key."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Basil lent someone a book.",
+    "case_id": "nli-simple-1-forward_only",
+    "category": "family-1",
+    "mode": "entailment",
+    "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Basil lent someone a book.",
+    "relation": "forward_only",
+    "source": "Basil lent Cora a book."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Cora borrowed a book from Basil.",
+    "case_id": "nli-simple-1-equivalent",
+    "category": "family-1",
+    "mode": "entailment",
+    "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Cora borrowed a book from Basil.",
+    "relation": "equivalent",
+    "source": "Basil lent Cora a book."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "The key was found by Dara.",
+    "case_id": "nli-simple-2-equivalent",
+    "category": "family-2",
+    "mode": "entailment",
+    "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: The key was found by Dara.",
+    "relation": "equivalent",
+    "source": "Dara found the key."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Basil did not lend Cora a book.",
+    "case_id": "nli-simple-1-contradiction",
+    "category": "family-1",
+    "mode": "entailment",
+    "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Basil lent Cora a book.\nB: Basil did not lend Cora a book.",
+    "relation": "contradiction",
+    "source": "Basil lent Cora a book."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Ada repaired the clock on Monday.",
+    "case_id": "nli-simple-0-reverse_only",
+    "category": "family-0",
+    "mode": "entailment",
+    "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Ada repaired the clock on Monday.",
+    "relation": "reverse_only",
+    "source": "Ada repaired the clock."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Someone repaired the clock.",
+    "case_id": "nli-simple-0-forward_only",
+    "category": "family-0",
+    "mode": "entailment",
+    "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Someone repaired the clock.",
+    "relation": "forward_only",
+    "source": "Ada repaired the clock."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Ada did not repair the clock.",
+    "case_id": "nli-simple-0-contradiction",
+    "category": "family-0",
+    "mode": "entailment",
+    "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Ada repaired the clock.\nB: Ada did not repair the clock.",
+    "relation": "contradiction",
+    "source": "Ada repaired the clock."
+  },
+  {
+    "answer_key": "relation",
+    "candidate": "Dara likes apples.",
+    "case_id": "nli-simple-2-neither",
+    "category": "family-2",
+    "mode": "entailment",
+    "prompt": "Compare propositions A and B, in the same situation and time. Use only their stated meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: Dara found the key.\nB: Dara likes apples.",
+    "relation": "neither",
+    "source": "Dara found the key."
+  }
+]

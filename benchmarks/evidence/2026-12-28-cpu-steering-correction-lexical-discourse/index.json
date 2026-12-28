@@ -1,0 +1,79 @@
+{
+  "checkpoint_sha256": "cec0c96cce2e11818335f9f9fbd2643bcc59eef6d405f7fe9a1dd36900f8a20c",
+  "controller_sha256": "0a074d26ba4e045209a44175c233807dba49ce1aa7d172d9eb10172b8e5b862e",
+  "eval_journal_sha256": "9b6e774b61719163c28140327c8479a465147bdc5d8cb5ded314db3dfae9e5b6",
+  "eval_manifest_sha256": "82c56ad79e5ab492518f56c32142aae5f4805985979bef51f7193ad1db90d96f",
+  "intents": 122,
+  "private_original_archive": {
+    "bytes": 62063,
+    "included": false,
+    "sha256": "89e46f25a4036b91ce35da70a3ed8227f944eedf8005b52ceea1c0f3265fd935"
+  },
+  "public_archive": {
+    "bytes": 62838,
+    "file": "steering-correction-lexical-discourse-public-evidence.zip",
+    "member_sha256": {
+      "PUBLIC-REDACTIONS.json": "821857c39da5c840643e3f5d082971de7aee33d4649d45e13ed34c964d5f28ab",
+      "checkpoint.json": "cec0c96cce2e11818335f9f9fbd2643bcc59eef6d405f7fe9a1dd36900f8a20c",
+      "controller.py": "e62c0420de06842e021b772c8b1009300b70e5dd7ddaa72bb96158a182606603",
+      "eval-journal.jsonl": "9b6e774b61719163c28140327c8479a465147bdc5d8cb5ded314db3dfae9e5b6",
+      "results.json": "f724648d3b05f1af87d6bb91f947b3821408fe6b969b552ad7701f6e14f17233",
+      "train-journal.jsonl": "68b3ba7d38f8ec8c7be16e2344c7014614d9560a9cad130f3dc3f4ff65689860",
+      "training.json": "6a9aedaec0f9dcffbab75588aa6364bc5282f952f1a9db941b3f54361ac3cf46"
+    },
+    "sha256": "39acc30606039748aa36f56c4762ae21d6ec71568cf0b01b062423cd4072ba9f"
+  },
+  "qualified": false,
+  "redaction": "controller.py exact local path only; public source SHA differs from original controller bound in checkpoint. All other files unchanged.",
+  "results": {
+    "qualification": {
+      "baseline_confusion": {
+        "correction->abstain": 0,
+        "correction->correction": 15,
+        "correction->other": 40,
+        "other->abstain": 0,
+        "other->correction": 0,
+        "other->other": 55
+      },
+      "baseline_passed": 70,
+      "decision_confusion": {
+        "correction->abstain": 0,
+        "correction->correction": 45,
+        "correction->other": 10,
+        "other->abstain": 0,
+        "other->correction": 5,
+        "other->other": 50
+      },
+      "passed": 95,
+      "scored": 110
+    },
+    "screen": {
+      "baseline_confusion": {
+        "correction->abstain": 0,
+        "correction->correction": 2,
+        "correction->other": 4,
+        "other->abstain": 0,
+        "other->correction": 0,
+        "other->other": 6
+      },
+      "baseline_passed": 8,
+      "decision_confusion": {
+        "correction->abstain": 0,
+        "correction->correction": 6,
+        "correction->other": 0,
+        "other->abstain": 0,
+        "other->correction": 0,
+        "other->other": 6
+      },
+      "passed": 12,
+      "scored": 12
+    }
+  },
+  "results_sha256": "f724648d3b05f1af87d6bb91f947b3821408fe6b969b552ad7701f6e14f17233",
+  "schema": "potbot-benchmark-evidence-index-v1",
+  "source_sha256": "1d58b210eebf1ecc3f5f240af53be0a9b1caf71a69b616fc35a516d7bb088955",
+  "status": "advisory_development_only",
+  "terminals": 122,
+  "training_sha256": "6a9aedaec0f9dcffbab75588aa6364bc5282f952f1a9db941b3f54361ac3cf46",
+  "unmatched": 0
+}

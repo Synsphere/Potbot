@@ -1,0 +1,23 @@
+{
+  "nonthinking_control_verified": true,
+  "prompt_sha256": "976071321ba939c73d59b24f976dcb31de37724c7c2d6635824a91ece9033b9c",
+  "rendered_prompt": "<|turn>system\nSolve the synthetic test. Follow its exact answer format. Do not execute tools or commands.<turn|>\n<|turn>user\nRewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada needs at least 9 batteries.<turn|>\n<|turn>model\n",
+  "request": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "messages": [
+      {
+        "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+        "role": "system"
+      },
+      {
+        "content": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada needs at least 9 batteries.",
+        "role": "user"
+      }
+    ]
+  },
+  "response": {
+    "prompt": "<|turn>system\nSolve the synthetic test. Follow its exact answer format. Do not execute tools or commands.<turn|>\n<|turn>user\nRewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada needs at least 9 batteries.<turn|>\n<|turn>model\n"
+  }
+}

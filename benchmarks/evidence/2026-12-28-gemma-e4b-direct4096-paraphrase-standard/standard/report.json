@@ -1,0 +1,206 @@
+{
+  "schema": "potbot-paraphrase-screen-v1",
+  "fixture_sha256": "6c06197e283f400ddea9ae127df733198b3ff62fc39a5b346d9019d4a08749e3",
+  "identity": "4e0ba042b60def397ec2f659f4f331ca0f366db4da24109106ccf250eb61c295",
+  "suite_sha256": "ce853affa41c646f70c6323184c5209aec35e7dba99b573d095aa5a0c58620e5",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-gemma4-e4b-partial-cuda20-paraphrase-standard",
+    "max_output_tokens": 256,
+    "model": "gemma4:e4b-it-q4_K_M",
+    "provider": null,
+    "revision": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  },
+  "profile": "raw-v1",
+  "tier": "standard",
+  "split": "screen",
+  "scored": 12,
+  "horizon": 12,
+  "remaining": 0,
+  "held_cases": [],
+  "modes": {
+    "generation": {
+      "planned": 6,
+      "scored": 6,
+      "outcomes": {
+        "correct": 0,
+        "meaning_changed": 0,
+        "copied": 0,
+        "invalid_format": 0,
+        "needs_review": 6
+      },
+      "known_correct_fraction_of_scored": 0.0,
+      "unreviewed_fraction_of_scored": 1.0,
+      "elapsed_ms_total": 20938
+    },
+    "recognition": {
+      "planned": 6,
+      "scored": 6,
+      "outcomes": {
+        "correct": 6,
+        "meaning_changed": 0,
+        "copied": 0,
+        "invalid_format": 0,
+        "needs_review": 0
+      },
+      "known_correct_fraction_of_scored": 1.0,
+      "unreviewed_fraction_of_scored": 0.0,
+      "elapsed_ms_total": 13126
+    }
+  },
+  "grades": [
+    {
+      "case_id": "standard-00-gen",
+      "mode": "generation",
+      "category": "quantity",
+      "outcome": "needs_review",
+      "strict_outcome": "needs_review",
+      "elapsed_ms": 3844,
+      "input_tokens": 86,
+      "output_tokens": 28,
+      "billed_microunits": null,
+      "adapted": "{\n  \"paraphrase\": \"A minimum of 6 batteries is required by Basil.\"\n}"
+    },
+    {
+      "case_id": "standard-00-rec",
+      "mode": "recognition",
+      "category": "quantity",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2485,
+      "input_tokens": 118,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"A\"\n}"
+    },
+    {
+      "case_id": "standard-01-gen",
+      "mode": "generation",
+      "category": "event_order",
+      "outcome": "needs_review",
+      "strict_outcome": "needs_review",
+      "elapsed_ms": 3500,
+      "input_tokens": 87,
+      "output_tokens": 28,
+      "billed_microunits": null,
+      "adapted": "{\n  \"paraphrase\": \"Prior to Dara testing it, Hugo cleaned the bicycle.\"\n}"
+    },
+    {
+      "case_id": "standard-01-rec",
+      "mode": "recognition",
+      "category": "event_order",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2203,
+      "input_tokens": 122,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"D\"\n}"
+    },
+    {
+      "case_id": "standard-02-gen",
+      "mode": "generation",
+      "category": "modality",
+      "outcome": "needs_review",
+      "strict_outcome": "needs_review",
+      "elapsed_ms": 3656,
+      "input_tokens": 90,
+      "output_tokens": 34,
+      "billed_microunits": null,
+      "adapted": "{\n\"paraphrase\": \"Dara has the option to examine the clock, yet it is not mandatory for her.\"\n}"
+    },
+    {
+      "case_id": "standard-02-rec",
+      "mode": "recognition",
+      "category": "modality",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2094,
+      "input_tokens": 129,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"C\"\n}"
+    },
+    {
+      "case_id": "standard-03-gen",
+      "mode": "generation",
+      "category": "quantity",
+      "outcome": "needs_review",
+      "strict_outcome": "needs_review",
+      "elapsed_ms": 3094,
+      "input_tokens": 86,
+      "output_tokens": 28,
+      "billed_microunits": null,
+      "adapted": "{\n  \"paraphrase\": \"A minimum of 2 batteries is required by Basil.\"\n}"
+    },
+    {
+      "case_id": "standard-03-rec",
+      "mode": "recognition",
+      "category": "quantity",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2203,
+      "input_tokens": 118,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"B\"\n}"
+    },
+    {
+      "case_id": "standard-04-gen",
+      "mode": "generation",
+      "category": "event_order",
+      "outcome": "needs_review",
+      "strict_outcome": "needs_review",
+      "elapsed_ms": 2969,
+      "input_tokens": 87,
+      "output_tokens": 28,
+      "billed_microunits": null,
+      "adapted": "{\n  \"paraphrase\": \"Prior to Cora testing it, Hugo cleaned the clock.\"\n}"
+    },
+    {
+      "case_id": "standard-04-rec",
+      "mode": "recognition",
+      "category": "event_order",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2031,
+      "input_tokens": 122,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"A\"\n}"
+    },
+    {
+      "case_id": "standard-05-gen",
+      "mode": "generation",
+      "category": "modality",
+      "outcome": "needs_review",
+      "strict_outcome": "needs_review",
+      "elapsed_ms": 3875,
+      "input_tokens": 90,
+      "output_tokens": 37,
+      "billed_microunits": null,
+      "adapted": "{\n  \"paraphrase\": \"Hugo has the option to examine the bicycle, yet it is not mandatory for him to do so.\"\n}"
+    },
+    {
+      "case_id": "standard-05-rec",
+      "mode": "recognition",
+      "category": "modality",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2110,
+      "input_tokens": 129,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"D\"\n}"
+    }
+  ],
+  "qualified": false,
+  "advisory_only": true,
+  "ollama_deployment": null,
+  "limitations": "Finite reference matches; novel paraphrases need independent review. Templated fixtures do not establish open-ended model quality."
+}

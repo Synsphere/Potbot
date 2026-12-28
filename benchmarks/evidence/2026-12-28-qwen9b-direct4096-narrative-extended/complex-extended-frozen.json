@@ -1,0 +1,154 @@
+[
+  {
+    "packet": {
+      "identity": "c74aff83a48f5bce14d3dd5fa01b55f4f9817d3192eb5b8ba3380fedbfdd7229",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Labelling followed receipt. The test followed both labelling and warmup. Filing followed the test. The warmup has no specified timing relative to receipt or labelling.\nEvents:\nA: The lab received a sample\nB: The machine warmed up\nC: The sample was labelled\nD: The result was filed\nE: The test ran"
+    },
+    "reference": {
+      "answer_key": "order",
+      "case_id": "order-complex-3",
+      "category": "partial_order",
+      "edges": [
+        [
+          "A",
+          "C"
+        ],
+        [
+          "C",
+          "E"
+        ],
+        [
+          "B",
+          "E"
+        ],
+        [
+          "E",
+          "D"
+        ]
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "mode": "ordering",
+      "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Labelling followed receipt. The test followed both labelling and warmup. Filing followed the test. The warmup has no specified timing relative to receipt or labelling.\nEvents:\nA: The lab received a sample\nB: The machine warmed up\nC: The sample was labelled\nD: The result was filed\nE: The test ran",
+      "source": "Labelling followed receipt. The test followed both labelling and warmup. Filing followed the test. The warmup has no specified timing relative to receipt or labelling."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "cb934ee6a33501642a44cfb54f05f5554edb525ed9ea16a58c38c87dd1252832",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The reply followed both messages. The alarm rang before the screen went dark; the reply also preceded the screen going dark. The first and second labels identify messages, not arrival order.\nEvents:\nA: The first message arrived\nB: The second message arrived\nC: The alarm rang\nD: The reply was sent\nE: The screen went dark"
+    },
+    "reference": {
+      "answer_key": "order",
+      "case_id": "order-complex-4",
+      "category": "partial_order",
+      "edges": [
+        [
+          "A",
+          "D"
+        ],
+        [
+          "B",
+          "D"
+        ],
+        [
+          "D",
+          "E"
+        ],
+        [
+          "C",
+          "E"
+        ]
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "mode": "ordering",
+      "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The reply followed both messages. The alarm rang before the screen went dark; the reply also preceded the screen going dark. The first and second labels identify messages, not arrival order.\nEvents:\nA: The first message arrived\nB: The second message arrived\nC: The alarm rang\nD: The reply was sent\nE: The screen went dark",
+      "source": "The reply followed both messages. The alarm rang before the screen went dark; the reply also preceded the screen going dark. The first and second labels identify messages, not arrival order."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "f0bfb09e0c1d372e29bf909689085060b29a5a8e3655b1d330ad368f50bd9bf8",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The dog entered after the door opened and before the door closed. The spare lamp lit after the lamp failed. Nothing relates the two event chains.\nEvents:\nA: The lamp failed\nB: The dog entered\nC: The door opened\nD: The spare lamp lit\nE: The door closed"
+    },
+    "reference": {
+      "answer_key": "order",
+      "case_id": "order-complex-5",
+      "category": "partial_order",
+      "edges": [
+        [
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "E"
+        ],
+        [
+          "A",
+          "D"
+        ]
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "mode": "ordering",
+      "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The dog entered after the door opened and before the door closed. The spare lamp lit after the lamp failed. Nothing relates the two event chains.\nEvents:\nA: The lamp failed\nB: The dog entered\nC: The door opened\nD: The spare lamp lit\nE: The door closed",
+      "source": "The dog entered after the door opened and before the door closed. The spare lamp lit after the lamp failed. Nothing relates the two event chains."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    }
+  }
+]

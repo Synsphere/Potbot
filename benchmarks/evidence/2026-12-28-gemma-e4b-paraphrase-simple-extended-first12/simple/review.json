@@ -1,0 +1,15 @@
+{
+  "schema": "potbot-paraphrase-screen-v1-review",
+  "items": [
+    {
+      "review_id": "ad15ea51039c739031f1c73673f1a789b6d4050d840dd17da89f21900cb958ac",
+      "source": "Ada did not find the bicycle.",
+      "candidate": "The bicycle was not located by Ada."
+    },
+    {
+      "review_id": "18144f2d7698f37bb9d1f691883b5fa6fdb8f4dac9b5e8c729b76bce6e28fa69",
+      "source": "Fern did not find the clock.",
+      "candidate": "The clock was not located by Fern."
+    }
+  ]
+}

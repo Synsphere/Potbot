@@ -1,0 +1,139 @@
+[
+  {
+    "packet": {
+      "identity": "9b8d20cb82427ece6e4a53a2baade083df24708779e5862b3a7e1f4d4f84bdc5",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The flag fell after the rain began. The parade ended after the flag fell. The camera clicked before the parade ended.\nEvents:\nA: The parade ended\nB: The flag fell\nC: The camera clicked\nD: The rain began"
+    },
+    "reference": {
+      "answer_key": "order",
+      "case_id": "order-standard-3",
+      "category": "partial_order",
+      "edges": [
+        [
+          "D",
+          "B"
+        ],
+        [
+          "B",
+          "A"
+        ],
+        [
+          "C",
+          "A"
+        ]
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "mode": "ordering",
+      "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The flag fell after the rain began. The parade ended after the flag fell. The camera clicked before the parade ended.\nEvents:\nA: The parade ended\nB: The flag fell\nC: The camera clicked\nD: The rain began",
+      "source": "The flag fell after the rain began. The parade ended after the flag fell. The camera clicked before the parade ended."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "fd958596d45c0bc1785567ef6099dbf3982acc07a68de989a1472dec3680ba6c",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The curtain rose after the lights dimmed and before the singer entered. The clapping was after the singer entered.\nEvents:\nA: The singer entered\nB: The curtain rose\nC: The lights dimmed\nD: The audience clapped"
+    },
+    "reference": {
+      "answer_key": "order",
+      "case_id": "order-standard-4",
+      "category": "partial_order",
+      "edges": [
+        [
+          "C",
+          "B"
+        ],
+        [
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "D"
+        ]
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "mode": "ordering",
+      "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The curtain rose after the lights dimmed and before the singer entered. The clapping was after the singer entered.\nEvents:\nA: The singer entered\nB: The curtain rose\nC: The lights dimmed\nD: The audience clapped",
+      "source": "The curtain rose after the lights dimmed and before the singer entered. The clapping was after the singer entered."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "418f3c8728ec4cae1ec99c21bd59c165b18942ed05db1543a68fc4440cb0dbf9",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The owl called before the fox stopped. The rabbit hid before the fox stopped. The wind rose at an unspecified time.\nEvents:\nA: The rabbit hid\nB: The fox stopped\nC: The owl called\nD: The wind rose"
+    },
+    "reference": {
+      "answer_key": "order",
+      "case_id": "order-standard-5",
+      "category": "partial_order",
+      "edges": [
+        [
+          "C",
+          "B"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "mode": "ordering",
+      "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The owl called before the fox stopped. The rabbit hid before the fox stopped. The wind rose at an unspecified time.\nEvents:\nA: The rabbit hid\nB: The fox stopped\nC: The owl called\nD: The wind rose",
+      "source": "The owl called before the fox stopped. The rabbit hid before the fox stopped. The wind rose at an unspecified time."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "order": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "order"
+      ],
+      "type": "object"
+    }
+  }
+]

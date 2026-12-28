@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "id": "order-simple-0",
+      "input_sha256": "afd8c8c77510800ffac961b4b6a6c5189f57a845d909dd82aca9ed3d290fdc97",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-simple-0",
+        "category": "partial_order",
+        "edges": [
+          [
+            "B",
+            "A"
+          ],
+          [
+            "A",
+            "C"
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Ada dried the cup after washing it, then put it away.\nEvents:\nA: Ada dried the cup\nB: Ada washed the cup\nC: Ada put the cup away",
+        "source": "Ada dried the cup after washing it, then put it away."
+      }
+    },
+    {
+      "id": "order-simple-1",
+      "input_sha256": "8ef384516269e06281eb16e747d05379f22a670328dd0a944de8bd8c408dbd00",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-simple-1",
+        "category": "partial_order",
+        "edges": [
+          [
+            "B",
+            "A"
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The bell rang before the gate opened. Nothing fixes the cat's nap relative to either.\nEvents:\nA: The gate opened\nB: The bell rang\nC: The cat slept",
+        "source": "The bell rang before the gate opened. Nothing fixes the cat's nap relative to either."
+      }
+    },
+    {
+      "id": "order-simple-2",
+      "input_sha256": "ea748719fe41793c6fbb31d42b0081393cec54dfa8ce00876dab97546169a530",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-simple-2",
+        "category": "partial_order",
+        "edges": [
+          [
+            "C",
+            "B"
+          ],
+          [
+            "B",
+            "A"
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: Cora read the letter before sealing it, and posted it after sealing it.\nEvents:\nA: Cora posted the letter\nB: Cora sealed the letter\nC: Cora read the letter",
+        "source": "Cora read the letter before sealing it, and posted it after sealing it."
+      }
+    }
+  ],
+  "difficulty": "simple",
+  "execution_pin": "bf2ce895a0b885ac03e91d1d383c60946e99b877503f802b4976d6e025610475",
+  "fixture": "potbot-narrative-order-v1",
+  "plan_sha256": "b6610756c85c57ef71d31b44c12650f4e051918bd2c4d4fe8986222c250bbbf4",
+  "profile": "raw-v1",
+  "role": "synthesis",
+  "split": "screen",
+  "suite": "potbot-narrative-order-v1",
+  "suite_sha256": "afaad9cb82563eca18e5b4e3d5240c3720766a21dd103b715f7faff155deb1fd",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-gemma4-e4b-partial-cuda20-narrative",
+    "max_output_tokens": 256,
+    "model": "gemma4:e4b-it-q4_K_M",
+    "provider": null,
+    "revision": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  }
+}

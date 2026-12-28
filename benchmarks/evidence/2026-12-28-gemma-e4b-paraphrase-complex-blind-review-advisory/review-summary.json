@@ -1,0 +1,16 @@
+{
+  "advisory_only": true,
+  "definite_correct_of12": 8,
+  "extended_untouched": 72,
+  "generation_accepted": 2,
+  "generation_meaning_changed": 2,
+  "generation_unresolved": 2,
+  "official_score_sha256": "8a706c8134cc1db2f2f91e101f5ee8248f12506579565f58aaff08d4fbc5607d",
+  "qualified": false,
+  "raw_review_sha256": [
+    "e4497e227926a259a63a5a09a0476c394f649b48d6957ed0f60c729d36f0c332",
+    "873cdf2d6d16bd832f45cd7743c6b13a138aa2dff3f23361d183c8ba405dd033"
+  ],
+  "recognition_attempted": 6,
+  "recognition_correct": 6
+}

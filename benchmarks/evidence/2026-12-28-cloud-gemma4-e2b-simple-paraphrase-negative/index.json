@@ -1,0 +1,137 @@
+{
+  "scope": "Actual v4 authored E2B simple paraphrase generation and recognition development negative, not formal/human qualification.",
+  "candidate_manifest": {
+    "repo": "unsloth/gemma-4-E2B-it-GGUF",
+    "revision": "0314792d7f1f7e229411f620751375812bb9faf2",
+    "artifact": "gemma-4-E2B-it-Q4_K_M.gguf",
+    "sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
+    "size_bytes": 3106738272,
+    "license": "Apache-2.0",
+    "declared_base": "google/gemma-4-E2B-it",
+    "actual_architecture_metadata": [
+      "Gemma4ForConditionalGeneration"
+    ],
+    "runner": "b11600 ace20f679",
+    "boot_id": "075049a7-e71b-4230-be20-6f01c7198f1a",
+    "cold_available_kib": 9501856,
+    "disk_free_bytes": 19768573952,
+    "template_verification": "Publisher nonthinking instructions verified; actual embedded native GGUF chat template and tokenizer must be verified before any inference."
+  },
+  "profile": {
+    "model_repo": "https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF",
+    "revision": "0314792d7f1f7e229411f620751375812bb9faf2",
+    "artifact": "gemma-4-E2B-it-Q4_K_M.gguf",
+    "artifact_sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
+    "license": "Apache-2.0",
+    "quantization_provenance": "Unsloth third-party quantization with declared google/gemma-4-E2B-it base and Apache-2.0. Exact published quant revision/hash pinned; actual pinned publisher config confirms gemma4 architecture; declared official base, no claimed conversion source commit. Pinned publisher E2B card explicitly says remove <|think|> token to disable thinking; actual embedded template is checked before any request. Verify actual native template no thought triggers; raw reasoning-format none prevents hidden extraction. Text-only; no mmproj.",
+    "runner_repo": "https://github.com/ggml-org/llama.cpp",
+    "runner_tag": "b11600",
+    "runner_commit": "ace20f679e30a39c09a7b17bec14199855469633",
+    "runner_archive_sha256": "a5ce0dfd864e2acad5922e0d508fe56aaa18298e79327f511efa93b16dcbfbcc",
+    "runner_binary_sha256": "cb761b179283207cab29b6f5f2b13b52098d06085dbe44abc9f3a17207e7a87e",
+    "runner_version": "version: 0.6.0-dev (build 11600, commit ace20f679)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
+    "source_repo": "https://github.com/Synsphere/Potbot",
+    "source_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+    "args": [
+      "/workspace/scratch/e39a03e8d077/potbot-cloud-gemma4-e2b/runtime/llama-b11600/llama-server",
+      "-m",
+      "/workspace/scratch/e39a03e8d077/potbot-cloud-gemma4-e2b/model/model.gguf",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "18983",
+      "--no-webui",
+      "--no-ui-mcp-proxy",
+      "-ngl",
+      "0",
+      "-t",
+      "2",
+      "-tb",
+      "2",
+      "-np",
+      "1",
+      "-c",
+      "1024",
+      "--batch-size",
+      "128",
+      "--ubatch-size",
+      "64",
+      "--load-mode",
+      "none",
+      "--lazy-mode",
+      "off",
+      "--reasoning",
+      "off",
+      "--chat-template-kwargs",
+      "{\"enable_thinking\":false}",
+      "--reasoning-format",
+      "none"
+    ],
+    "decoding": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "seed": 1228,
+      "max_tokens": 128,
+      "stream": false,
+      "response_format": {
+        "type": "json_object"
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "suite": "paraphrase",
+    "tier": "simple",
+    "split": "screen",
+    "scope": "Actual v4 authored easy paraphrase generation+recognition, six each; native JSON object grammar only, novel needs independent review; no qualification."
+  },
+  "planned": 12,
+  "terminal_receipts": 12,
+  "raw_outcome_counts": {
+    "correct": 10,
+    "needs_review": 2
+  },
+  "raw_per_mode": {
+    "generation": {
+      "correct": 4,
+      "needs_review": 2
+    },
+    "recognition": {
+      "correct": 6
+    }
+  },
+  "definite_accepted": 10,
+  "unresolved": 2,
+  "generation_definite_accepted": 4,
+  "generation_total": 6,
+  "recognition_accepted": 6,
+  "recognition_total": 6,
+  "finish_reasons": {
+    "stop": 12
+  },
+  "resident_after_load": {
+    "pid": 9,
+    "VmRSS_kib": 3391884,
+    "RssAnon_kib": 3376876,
+    "RssFile_kib": 15008,
+    "VmSwap_kib": 0,
+    "available_kib": 6040948,
+    "required_reserve_kib": 3145728,
+    "minimum_rss_kib": 2882227,
+    "minimum_anon_kib": 2730531
+  },
+  "token_guard": {
+    "min": 60,
+    "max": 90,
+    "passed": 12,
+    "context": 1024,
+    "output": 128,
+    "reserve": 32
+  },
+  "archive": {
+    "file": "paraphrase-simple-screen-advisory-reviewed-evidence.zip",
+    "sha256": "70052c903c8411cd91d6c127277ace2dc181d4a0ae08538732945cfe53aaf0ed",
+    "bytes": 45009
+  },
+  "source_raw_archive_sha256": "996bcc6ef038cd56f72d22f4eb7a48250684690ac82e99aee9e5ff942d6b8c64"
+}

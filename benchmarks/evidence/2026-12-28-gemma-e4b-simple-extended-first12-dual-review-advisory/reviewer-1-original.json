@@ -1,0 +1,261 @@
+{
+  "reviewer_id": "reviewer-a",
+  "packet_sha256": "120cfd07871ba9b592b4c415d5ffbd724458fc58246803772fcaba0e2ec41ea4",
+  "ratings": [
+    {
+      "review_id": "3854f2fc46d14261f6cef79fdb98e6deca584c0adaebda8cf2fc9bf00a0c0319",
+      "relation": "equivalent",
+      "fluent": true
+    },
+    {
+      "review_id": "a68e890fc7fc5dc04206353c8794d24a2d06be5ba907df39431319a37945b194",
+      "relation": "forward_only",
+      "fluent": true
+    },
+    {
+      "review_id": "0d051047cd60071945937b399565e6b1bcd4f9a43d33ff505c0e425898af6c4b",
+      "relation": "reverse_only",
+      "fluent": true
+    },
+    {
+      "review_id": "e779b4fcffeab172863273d151aaf9f2482f956144b01e46bd0301e46d58f20f",
+      "relation": "neither",
+      "fluent": true
+    },
+    {
+      "review_id": "42fb834ffc9b02d04866fbfa822a0f5ba2342d211fb6a01e2979d9097f078559",
+      "relation": "reverse_only",
+      "fluent": true
+    },
+    {
+      "review_id": "09ee3ed4098f0ad8bb480f1147a5bacf80c28bc0e81b0aab674278de21b03965",
+      "relation": "contradiction",
+      "fluent": true
+    },
+    {
+      "review_id": "98b891ed30d649991e799766b163dd176b88c3fbd7c3585242eb2f403ebdde2b",
+      "relation": "forward_only",
+      "fluent": true
+    },
+    {
+      "review_id": "87466aed72593b74095fd975675eb46386d9b7af01c527c1a4d87f7eeb52983c",
+      "relation": "equivalent",
+      "fluent": true
+    },
+    {
+      "review_id": "33a56cb0eba7d1d737e2f447d964e25da5cc3ff5b29fac558651f5125a3820e2",
+      "relation": "reverse_only",
+      "fluent": true
+    },
+    {
+      "review_id": "b9b29cf2da85fe99e9534658e152be7c9e861a55c1188763f18e7d394fb18778",
+      "relation": "reverse_only",
+      "fluent": true
+    },
+    {
+      "review_id": "71e6d0118ff37d9bbfb6173f2e9b342fe612f81196866cfcc95762fdf7736a9e",
+      "relation": "reverse_only",
+      "fluent": true
+    },
+    {
+      "review_id": "9709a3d6360789b41ad20da6b3376c0450995d166ea8d68786b31352dd873503",
+      "relation": "neither",
+      "fluent": true
+    },
+    {
+      "review_id": "8744cfd148ff518c694051aa1732f565199ada517427a3d96e4a44da84e02f6c",
+      "relation": "contradiction",
+      "fluent": true
+    },
+    {
+      "review_id": "9ee2fc4685bc8aeac57077eddd5c342baaa738fe718063956d780e6db103375b",
+      "relation": "contradiction",
+      "fluent": true
+    },
+    {
+      "review_id": "d0513fc8d1817079a5c60f7e77e2cbc151fbcab07f8c0091dbd9296bec5701d9",
+      "relation": "equivalent",
+      "fluent": true
+    },
+    {
+      "review_id": "e02498614c575c2f50c44b49ff1d22a7d57654843a0f518b93a7a2ef329a44cb",
+      "relation": "neither",
+      "fluent": true
+    },
+    {
+      "review_id": "36d268e82f8ce636e5303b79e392ab6a2ef604ae0c5540413231aad991dddb87",
+      "relation": "equivalent",
+      "fluent": true
+    },
+    {
+      "review_id": "2e53f5c7a8173c713899f3796449ab26675ecc3c488f7740183421b6c99d54fa",
+      "relation": "neither",
+      "fluent": true
+    },
+    {
+      "review_id": "4afec0c1dc26e37d7f27414cfbbe7d5cd3a6706ae8daa5562df5f685c3ad3e22",
+      "relation": "equivalent",
+      "fluent": true
+    },
+    {
+      "review_id": "df22e7b35f22dc1ee70ddaa58b2108e7f8185a565ac2e1bfa352517ef159a46e",
+      "relation": "neither",
+      "fluent": true
+    },
+    {
+      "review_id": "00dbf3139c98e17384a5e67c603e5ef918c12466539315703c4ef0d6bcbe26f8",
+      "relation": "contradiction",
+      "fluent": true
+    },
+    {
+      "review_id": "2773e7b1c5f0ec5a7193a3eef949544e423d43097b32aa4171391e9858261591",
+      "relation": "reverse_only",
+      "fluent": true
+    },
+    {
+      "review_id": "67aa504e6e807d5fe49b50f5fd9f3e12ae62d14f786b2cc80ae5ed262eeb8797",
+      "relation": "forward_only",
+      "fluent": true
+    },
+    {
+      "review_id": "1f4444c4a5fe8ec7d922359cf708ecb341bd2004caad63f731ed486140766433",
+      "relation": "forward_only",
+      "fluent": true
+    },
+    {
+      "review_id": "07f535431013715190a2c56579051db13890dd0006e4c6229d438b15802848ba",
+      "relation": "equivalent",
+      "fluent": true
+    },
+    {
+      "review_id": "c0543d97c5642a550cb5c8cb6f4c88b52c4a605aaa243a15a5aef653154a52b7",
+      "relation": "neither",
+      "fluent": true
+    },
+    {
+      "review_id": "8567ee5e80e21fa26c3fc6542a7972a9bd4f0124c938f39056a7647f9a649463",
+      "relation": "equivalent",
+      "fluent": true
+    },
+    {
+      "review_id": "0c3cb854bfbfa7ae3a4fd3201c933a1b6044c3f2b970bdb367cf91882399fdc5",
+      "relation": "equivalent",
+      "fluent": true
+    },
+    {
+      "review_id": "c33d01544f8089b14af3acf3681d03a8bf8613e73db5310aa639fdee37e359d8",
+      "relation": "equivalent",
+      "fluent": true
+    },
+    {
+      "review_id": "a7b044556e8f3106c95c54bca6a4f52798727982ad45bd04905fb4034effe537",
+      "relation": "forward_only",
+      "fluent": true
+    },
+    {
+      "review_id": "18fd4c2b4cd65a00c2ee0280397edb0d2567648c2bdf5feb63b8587879588492",
+      "relation": "contradiction",
+      "fluent": true
+    },
+    {
+      "review_id": "3c27981c964f577e2db624c2b17676a499711054540393413a8dcdeb5d5e3fc4",
+      "relation": "forward_only",
+      "fluent": true
+    },
+    {
+      "review_id": "b080ca23c40f30ae20fe627f46c66d8471d47c725bbbe740080c8e771b5dfc1b",
+      "relation": "forward_only",
+      "fluent": true
+    },
+    {
+      "review_id": "779a1946cc5369f66db493bc1053f8003ec055c084fec1672d4f7ea14ba17be9",
+      "relation": "neither",
+      "fluent": true
+    },
+    {
+      "review_id": "8fe927a5d33a05c2a8abf7e0301268b8f3db288ba10f7d9b225f217150dc30e1",
+      "relation": "equivalent",
+      "fluent": true
+    },
+    {
+      "review_id": "e9a5123d836128f12c353da4a531b47d06e4bd337ffd4c4e7bdff850b9d69ce6",
+      "relation": "equivalent",
+      "fluent": true
+    },
+    {
+      "review_id": "c329d48de20071c36b87f876b6826cf212590601c22106429d9bafaab8710f5d",
+      "relation": "contradiction",
+      "fluent": true
+    },
+    {
+      "review_id": "f93edf6a65df9a818b758ba545776987a43a3b7328cbc2ca6b3e2d39dc3dda3b",
+      "relation": "reverse_only",
+      "fluent": true
+    },
+    {
+      "review_id": "94031498b6f7038c7840daf2cdb319ee035ad02fc501ee11f54b4585a32ddf88",
+      "relation": "equivalent",
+      "fluent": true
+    },
+    {
+      "review_id": "a518ac0d33eb0acafd33b89de44f6e0f2e6199155a5aa7dd8c13ad90ba662bdb",
+      "relation": "equivalent",
+      "fluent": true
+    },
+    {
+      "review_id": "2bc25cfc15eac5d1fab8a2805058851dc36388f2a8e2a74178f4e4e20763b9b7",
+      "relation": "contradiction",
+      "fluent": true
+    },
+    {
+      "review_id": "c8788fe345fc50a0d8f356b209a834c94dc97b2175826e9f8cf77825f765fa3d",
+      "relation": "forward_only",
+      "fluent": true
+    },
+    {
+      "review_id": "13242a4ed9470ec4bd6122e53d6b420a94e1b72abfb0ad274808ecc25692a3c3",
+      "relation": "neither",
+      "fluent": true
+    },
+    {
+      "review_id": "16a2dc2ca7380337ac671f7b81cad567292d42c8552dcb50b5b3f7ee0b528607",
+      "relation": "forward_only",
+      "fluent": true
+    },
+    {
+      "review_id": "3401cd02c584e2dadd3e9ac1977e8a3d24acc3ce85154a7ad49b7357821a4a9e",
+      "relation": "equivalent",
+      "fluent": true
+    },
+    {
+      "review_id": "6c6461290a822646cd700e35e21c7078af212839feb00aea85fadf79b0c51999",
+      "relation": "equivalent",
+      "fluent": true
+    },
+    {
+      "review_id": "3e17d103c54ecd0e4c55117a668f0c3418444be50ae31351e0db610147a5ead4",
+      "relation": "reverse_only",
+      "fluent": true
+    },
+    {
+      "review_id": "e756916eb153169cabfc85245d83bb02b6520bceacfe0ff914c271713b8d179b",
+      "relation": "reverse_only",
+      "fluent": true
+    },
+    {
+      "review_id": "2006d0e033c669e9f3a1de6d22f04ea0d4aaaa08837e4d5472d0f33e62f3fe57",
+      "relation": "neither",
+      "fluent": true
+    },
+    {
+      "review_id": "4193e4cbaf16b53e0562993e6f9c2ee70a4fb86f9be7e82f7b02934db1ed6dfb",
+      "relation": "contradiction",
+      "fluent": true
+    },
+    {
+      "review_id": "9950de52c79996b1283e65edd70e7fd4e4b9d8111ccc404f8df6778fb10b3407",
+      "relation": "contradiction",
+      "fluent": true
+    }
+  ]
+}

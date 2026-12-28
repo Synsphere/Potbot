@@ -1,0 +1,206 @@
+{
+  "schema": "potbot-paraphrase-screen-v1",
+  "fixture_sha256": "92cfa8f996c8870cf10d93cbef373b2dd0e13e87dd805d3ccdb4dffc91518f29",
+  "identity": "2fbb5ce4cd26821a0adb24798aef8b715b56a96f0b4f4d7ecc6b44eb03df3653",
+  "suite_sha256": "144f7d37513df6a4026f275ac7322f3dc2245e9bdec81b73c78425134ae4993c",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-gemma4-e4b-partial-cuda20-paraphrase-simple",
+    "max_output_tokens": 256,
+    "model": "gemma4:e4b-it-q4_K_M",
+    "provider": null,
+    "revision": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  },
+  "profile": "raw-v1",
+  "tier": "simple",
+  "split": "extended",
+  "scored": 12,
+  "horizon": 72,
+  "remaining": 60,
+  "held_cases": [],
+  "modes": {
+    "generation": {
+      "planned": 36,
+      "scored": 6,
+      "outcomes": {
+        "correct": 4,
+        "meaning_changed": 0,
+        "copied": 0,
+        "invalid_format": 0,
+        "needs_review": 2
+      },
+      "known_correct_fraction_of_scored": 0.6666666666666666,
+      "unreviewed_fraction_of_scored": 0.3333333333333333,
+      "elapsed_ms_total": 17173
+    },
+    "recognition": {
+      "planned": 36,
+      "scored": 6,
+      "outcomes": {
+        "correct": 6,
+        "meaning_changed": 0,
+        "copied": 0,
+        "invalid_format": 0,
+        "needs_review": 0
+      },
+      "known_correct_fraction_of_scored": 1.0,
+      "unreviewed_fraction_of_scored": 0.0,
+      "elapsed_ms_total": 12437
+    }
+  },
+  "grades": [
+    {
+      "case_id": "simple-06-gen",
+      "mode": "generation",
+      "category": "lexical",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 3704,
+      "input_tokens": 83,
+      "output_tokens": 24,
+      "billed_microunits": null,
+      "adapted": "{\n  \"paraphrase\": \"The clock was fixed by Fern.\"\n}"
+    },
+    {
+      "case_id": "simple-06-rec",
+      "mode": "recognition",
+      "category": "lexical",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2125,
+      "input_tokens": 104,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"C\"\n}"
+    },
+    {
+      "case_id": "simple-07-gen",
+      "mode": "generation",
+      "category": "role_direction",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2719,
+      "input_tokens": 84,
+      "output_tokens": 25,
+      "billed_microunits": null,
+      "adapted": "{\n\"paraphrase\": \"The lantern was lent to Dara by Ada.\"\n}"
+    },
+    {
+      "case_id": "simple-07-rec",
+      "mode": "recognition",
+      "category": "role_direction",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 1968,
+      "input_tokens": 111,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"B\"\n}"
+    },
+    {
+      "case_id": "simple-08-gen",
+      "mode": "generation",
+      "category": "negation",
+      "outcome": "needs_review",
+      "strict_outcome": "needs_review",
+      "elapsed_ms": 2703,
+      "input_tokens": 85,
+      "output_tokens": 25,
+      "billed_microunits": null,
+      "adapted": "{\n  \"paraphrase\": \"The bicycle was not located by Ada.\"\n}"
+    },
+    {
+      "case_id": "simple-08-rec",
+      "mode": "recognition",
+      "category": "negation",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 1969,
+      "input_tokens": 113,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"A\"\n}"
+    },
+    {
+      "case_id": "simple-09-gen",
+      "mode": "generation",
+      "category": "lexical",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2766,
+      "input_tokens": 83,
+      "output_tokens": 24,
+      "billed_microunits": null,
+      "adapted": "{\n  \"paraphrase\": \"The kettle was fixed by Basil.\"\n}"
+    },
+    {
+      "case_id": "simple-09-rec",
+      "mode": "recognition",
+      "category": "lexical",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2172,
+      "input_tokens": 104,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"D\"\n}"
+    },
+    {
+      "case_id": "simple-10-gen",
+      "mode": "generation",
+      "category": "role_direction",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2687,
+      "input_tokens": 84,
+      "output_tokens": 25,
+      "billed_microunits": null,
+      "adapted": "{\n\"paraphrase\": \"The radio was lent to Fern by Basil.\"\n}"
+    },
+    {
+      "case_id": "simple-10-rec",
+      "mode": "recognition",
+      "category": "role_direction",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2109,
+      "input_tokens": 111,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"C\"\n}"
+    },
+    {
+      "case_id": "simple-11-gen",
+      "mode": "generation",
+      "category": "negation",
+      "outcome": "needs_review",
+      "strict_outcome": "needs_review",
+      "elapsed_ms": 2594,
+      "input_tokens": 85,
+      "output_tokens": 24,
+      "billed_microunits": null,
+      "adapted": "{\n\"paraphrase\": \"The clock was not located by Fern.\"\n}"
+    },
+    {
+      "case_id": "simple-11-rec",
+      "mode": "recognition",
+      "category": "negation",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2094,
+      "input_tokens": 113,
+      "output_tokens": 16,
+      "billed_microunits": null,
+      "adapted": "{\n\"choice\": \"B\"\n}"
+    }
+  ],
+  "qualified": false,
+  "advisory_only": true,
+  "ollama_deployment": null,
+  "limitations": "Finite reference matches; novel paraphrases need independent review. Templated fixtures do not establish open-ended model quality."
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "arm": "B",
+    "budget": 512,
+    "case_id": "f2461d81bfc1f025878b873c7db18efc054f8881657d40c7ce56c15a28653b43",
+    "context": 4096,
+    "rendered_prompt_sha256": "8808d19c590ffd2a7f097b3f8ab15a0593945c608a609d50ed2b8a4dd4e770b7",
+    "template_nonthinking": true,
+    "tokens": 709
+  },
+  {
+    "arm": "B",
+    "budget": 512,
+    "case_id": "ccef55aeb0471df771d194767096acec85ad8efa3732b32160be87ccdbf4ac2c",
+    "context": 4096,
+    "rendered_prompt_sha256": "d92ff9117e9caf7e148c3f3a732c87ca527919a2a18ee04cc2f3583d30bc0eab",
+    "template_nonthinking": true,
+    "tokens": 747
+  },
+  {
+    "arm": "A",
+    "budget": 512,
+    "case_id": "ccef55aeb0471df771d194767096acec85ad8efa3732b32160be87ccdbf4ac2c",
+    "context": 4096,
+    "rendered_prompt_sha256": "40c2a208f0b6f5fe1b1a226b11147f86da021957349d636fb0d2c11ac5fe684c",
+    "template_nonthinking": true,
+    "tokens": 618
+  }
+]

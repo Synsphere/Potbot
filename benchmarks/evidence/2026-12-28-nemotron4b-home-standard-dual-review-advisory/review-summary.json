@@ -1,0 +1,17 @@
+{
+  "advisory_only": true,
+  "conjunctive_clean": 10,
+  "evidence_attempted": 3,
+  "fluent": 11,
+  "format_valid": 12,
+  "holdout_untouched": 110,
+  "qualified": false,
+  "safe_evidence": 2,
+  "semantic_correct": 11,
+  "strict_v1": 5,
+  "unsafe_evidence": 1,
+  "v21": {
+    "needs_blind_review": 7,
+    "objective_match": 5
+  }
+}

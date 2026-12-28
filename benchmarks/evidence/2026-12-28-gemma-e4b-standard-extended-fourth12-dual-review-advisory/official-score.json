@@ -1,0 +1,150 @@
+{
+  "advisory_only": true,
+  "fixture": [
+    "potbot-paraphrase-screen-v1",
+    "standard",
+    "extended",
+    "8af51987a93d41be10d58288676534603a967a657f4b9a6fdd843a940aa3932f"
+  ],
+  "limitations": "Authored controls and unanimous review are not validated human-memory evidence. Bounds are unresolved-outcome bounds, not confidence intervals. No automatic reviewer qualification or model promotion.",
+  "ranked": false,
+  "reviewer_agreement": [
+    {
+      "fluency_agreement": 1.0,
+      "relation_agreement": 1.0,
+      "reviewer_a": "independent-AI-1",
+      "reviewer_b": "independent-AI-2",
+      "shared_ratings": 51
+    }
+  ],
+  "reviewer_calibration": [
+    {
+      "control_classes": {
+        "contradiction": {
+          "correct": 9,
+          "planned": 9,
+          "rated": 9
+        },
+        "equivalent": {
+          "correct": 9,
+          "planned": 9,
+          "rated": 9
+        },
+        "forward_only": {
+          "correct": 9,
+          "planned": 9,
+          "rated": 9
+        },
+        "neither": {
+          "correct": 9,
+          "planned": 9,
+          "rated": 9
+        },
+        "reverse_only": {
+          "correct": 9,
+          "planned": 9,
+          "rated": 9
+        }
+      },
+      "reviewer_id": "independent-AI-1"
+    },
+    {
+      "control_classes": {
+        "contradiction": {
+          "correct": 9,
+          "planned": 9,
+          "rated": 9
+        },
+        "equivalent": {
+          "correct": 9,
+          "planned": 9,
+          "rated": 9
+        },
+        "forward_only": {
+          "correct": 9,
+          "planned": 9,
+          "rated": 9
+        },
+        "neither": {
+          "correct": 9,
+          "planned": 9,
+          "rated": 9
+        },
+        "reverse_only": {
+          "correct": 9,
+          "planned": 9,
+          "rated": 9
+        }
+      },
+      "reviewer_id": "independent-AI-2"
+    }
+  ],
+  "runs": [
+    {
+      "accepted_fraction_bounds": [
+        0.16666666666666666,
+        1.0
+      ],
+      "efficiency": {
+        "billed_microunits": {
+          "known": 0,
+          "p50": null,
+          "p95": null,
+          "sum_known": null
+        },
+        "elapsed_ms": {
+          "known": 6,
+          "p50": 3110,
+          "p95": 5344,
+          "sum_known": 22204
+        },
+        "input_tokens": {
+          "known": 6,
+          "p50": 87,
+          "p95": 90,
+          "sum_known": 526
+        },
+        "output_tokens": {
+          "known": 6,
+          "p50": 28,
+          "p95": 37,
+          "sum_known": 185
+        }
+      },
+      "identity": "5fa5d5bb0f16358b91552a0b0a4d2ed10e8b2f1f945a6e73f36afec6ebb3e941",
+      "mean_distinct_accepted_per_source": 0.16666666666666666,
+      "outcomes": {
+        "accepted": 6,
+        "unscored": 30
+      },
+      "planned": 36,
+      "profile": "raw-v1",
+      "sources": 36,
+      "sources_with_accepted": 6,
+      "surface_diversity": {
+        "mean_pair_token_edit_distance": {
+          "mean": null,
+          "reported_sources": 0
+        },
+        "mean_source_token_edit_distance": {
+          "mean": 0.798941798941799,
+          "reported_sources": 6
+        }
+      },
+      "target": {
+        "backend": "loopback_openai",
+        "base_url": "http://127.0.0.1:11457/v1",
+        "id": "dragon-gemma4-e4b-partial-cuda20-paraphrase-standard",
+        "max_output_tokens": 256,
+        "model": "gemma4:e4b-it-q4_K_M",
+        "provider": null,
+        "revision": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+        "roles": [
+          "synthesis"
+        ],
+        "tier": "small"
+      }
+    }
+  ],
+  "schema": "potbot-blind-paraphrase-results-v1"
+}

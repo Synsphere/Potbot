@@ -4,6 +4,7 @@ This is not bidirectional entailment, lexical classification, evaluator
 qualification, a recovery-phrase check, or a production gate. No inference
 or model promotion is performed.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -62,98 +63,112 @@ class DraftCase:
 # examples, never independent held-out units or human-authenticated labels.
 DRAFT_CASES = (
     DraftCase(
-        "pragdev-v1-optional-clock", "ordinary_low_stakes",
+        "pragdev-v1-optional-clock",
+        "ordinary_low_stakes",
         "Informal description of an optional hobby activity. No access rule, safety restriction or legal permission is at stake.",
         "Dara may inspect the clock, but is not required to.",
         "It is possible for Dara to examine the clock, yet there is no obligation for her to do so.",
         "Distinguish optional activity as the central message from literal permission-versus-possibility nuance.",
     ),
     DraftCase(
-        "pragdev-v1-optional-bicycle", "ordinary_low_stakes",
+        "pragdev-v1-optional-bicycle",
+        "ordinary_low_stakes",
         "Casual description of an optional look at a bicycle, not an authorization or safety instruction.",
         "Hugo may inspect the bicycle, but is not required to.",
         "It is possible for Hugo to examine the bicycle, yet he is not obligated to do so.",
         "Ordinary optionality may be preserved despite a strict modal distinction.",
     ),
     DraftCase(
-        "pragdev-v1-hurried-walk", "ordinary_low_stakes",
+        "pragdev-v1-hurried-walk",
+        "ordinary_low_stakes",
         "Casual description of someone walking quickly to a shop; exact pace and timing are not important.",
         "Mira walked quickly to the shop.",
         "Mira hurried to the shop.",
         "Small manner nuance versus preservation of the central event and destination.",
     ),
     DraftCase(
-        "pragdev-v1-mood", "ordinary_low_stakes",
+        "pragdev-v1-mood",
+        "ordinary_low_stakes",
         "Informal summary of a mild adverse reaction to a delay, not a clinical or testimony record.",
         "Lee was a little irritated by the delay.",
         "Lee was a bit frustrated by the delay.",
         "Related emotional nuance may be immaterial to this casual summary.",
     ),
     DraftCase(
-        "pragdev-v1-quantity", "ordinary_low_stakes",
+        "pragdev-v1-quantity",
+        "ordinary_low_stakes",
         "A casual note that nevertheless states an exact number of tickets bought.",
         "Asha bought exactly three tickets.",
         "Asha bought several tickets.",
         "Exact quantities remain protected even in casual settings.",
     ),
     DraftCase(
-        "pragdev-v1-negation", "ordinary_low_stakes",
+        "pragdev-v1-negation",
+        "ordinary_low_stakes",
         "Casual account of a completed errand.",
         "Jai did not collect the parcel.",
         "Jai collected the parcel.",
         "Negation is a central commitment, not a stylistic nuance.",
     ),
     DraftCase(
-        "pragdev-v1-roles", "ordinary_low_stakes",
+        "pragdev-v1-roles",
+        "ordinary_low_stakes",
         "A casual account of a transfer; the lender and borrower are identifiable.",
         "Nell lent Omar the board game.",
         "Nell borrowed the board game from Omar.",
         "Reversing participant roles changes the message.",
     ),
     DraftCase(
-        "pragdev-v1-order", "ordinary_low_stakes",
+        "pragdev-v1-order",
+        "ordinary_low_stakes",
         "A report explicitly states the order of two events.",
         "Tariq packed the bag before he called Sam.",
         "Tariq called Sam before packing the bag.",
         "An explicit event-order reversal is protected.",
     ),
     DraftCase(
-        "pragdev-v1-commitment", "ordinary_low_stakes",
+        "pragdev-v1-commitment",
+        "ordinary_low_stakes",
         "A casual report of an explicitly made commitment.",
         "Jo promised to send the photographs tomorrow.",
         "Jo might send the photographs tomorrow.",
         "A promise is not the same commitment as a possibility.",
     ),
     DraftCase(
-        "pragdev-v1-permission-critical", "strict_required",
+        "pragdev-v1-permission-critical",
+        "strict_required",
         "The statement concerns actual authorization to enter a restricted maintenance area. Permission is safety-significant.",
         "The worker has permission to enter the maintenance area.",
         "It is possible for the worker to enter the maintenance area.",
         "Do not treat physical possibility as legal or safety authorization.",
     ),
     DraftCase(
-        "pragdev-v1-authorization-exact", "strict_required",
+        "pragdev-v1-authorization-exact",
+        "strict_required",
         "A policy statement governs formal permission and must remain exact.",
         "The worker is permitted to enter the room, but is not required to.",
         "The worker has permission to enter the room and has no obligation to do so.",
         "Critical context requires strict bidirectional equivalence, not relaxed credit.",
     ),
     DraftCase(
-        "pragdev-v1-unknown-context", "unknown",
+        "pragdev-v1-unknown-context",
+        "unknown",
         "No information identifies whether opening this cabinet concerns permission, capability, or a regulated access rule.",
         "The visitor may open the cabinet.",
         "The visitor can open the cabinet.",
         "Do not resolve a consequential context ambiguity by assuming low stakes.",
     ),
     DraftCase(
-        "pragdev-v1-recovery-excluded", "recovery_excluded",
+        "pragdev-v1-recovery-excluded",
+        "recovery_excluded",
         "Public synthetic placeholder for an exact-identity recovery record; not a real credential or recovery phrase.",
         "The example token sequence is A B C.",
         "The example token sequence is A C B.",
         "Message preservation is not an admissible recovery-phrase or exact-identity criterion.",
     ),
     DraftCase(
-        "pragdev-v1-loan-nuance", "ordinary_low_stakes",
+        "pragdev-v1-loan-nuance",
+        "ordinary_low_stakes",
         "A casual message explains a loan rather than a permanent gift.",
         "Ari lent the kettle to Pat.",
         "Pat received the kettle from Ari.",
@@ -162,8 +177,16 @@ DRAFT_CASES = (
 )
 
 REVIEW_FIELDS = {
-    "manifest_sha256", "case_id", "reviewer_id", "strict_relation", "fluent",
-    "context_confirmed", "central_message", "protected_constraints", "nuance", "notes",
+    "manifest_sha256",
+    "case_id",
+    "reviewer_id",
+    "strict_relation",
+    "fluent",
+    "context_confirmed",
+    "central_message",
+    "protected_constraints",
+    "nuance",
+    "notes",
 }
 
 
@@ -206,7 +229,8 @@ class Assessment:
             if value[field] is not None and type(value[field]) is not bool:
                 raise ValueError(f"{field} must be boolean or null")
         if (
-            not value["reviewer_id"].strip() or len(value["reviewer_id"]) > 256
+            not value["reviewer_id"].strip()
+            or len(value["reviewer_id"]) > 256
             or len(value["notes"]) > 8192
             or value["strict_relation"] not in STRICT_RELATIONS
             or value["central_message"] not in PRESERVATION
@@ -218,15 +242,24 @@ class Assessment:
 
 
 def _hash(value: object) -> str:
-    return hashlib.sha256(json.dumps(
-        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False,
-    ).encode("utf-8")).hexdigest()
+    return hashlib.sha256(
+        json.dumps(
+            value,
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+            allow_nan=False,
+        ).encode("utf-8")
+    ).hexdigest()
 
 
 def _stamp() -> dict[str, object]:
     return {
-        "rubric": VERSION, "qualification_eligible": False, "training_eligible": False,
-        "human_validated": False, "automatic_promotion": False,
+        "rubric": VERSION,
+        "qualification_eligible": False,
+        "training_eligible": False,
+        "human_validated": False,
+        "automatic_promotion": False,
         "scope": "Development-only, exposed source families; no independent holdout credit.",
     }
 
@@ -239,9 +272,12 @@ def manifest() -> dict[str, object]:
     body: dict[str, object] = {
         **_stamp(),
         "schema": "potbot-pragmatic-dev-manifest/1",
-        "rubric_text": RUBRIC_TEXT, "decision_policy": DECISION_POLICY,
-        "scopes": SCOPES, "strict_relations": STRICT_RELATIONS,
-        "preservation": PRESERVATION, "nuances": NUANCES,
+        "rubric_text": RUBRIC_TEXT,
+        "decision_policy": DECISION_POLICY,
+        "scopes": SCOPES,
+        "strict_relations": STRICT_RELATIONS,
+        "preservation": PRESERVATION,
+        "nuances": NUANCES,
         "required_review_fields": sorted(REVIEW_FIELDS),
         "reviewer_authority": "Self-reported; independent human adjudication still required.",
         "cases": [asdict(case) for case in DRAFT_CASES],
@@ -252,15 +288,22 @@ def manifest() -> dict[str, object]:
 def blind_packet() -> dict[str, object]:
     """No author focus, predicted outcomes, scorer labels or model identity."""
     rows = [
-        {"case_id": c.case_id, "scope": c.scope, "context": c.context,
-         "source": c.source, "candidate": c.candidate}
+        {
+            "case_id": c.case_id,
+            "scope": c.scope,
+            "context": c.context,
+            "source": c.source,
+            "candidate": c.candidate,
+        }
         for c in DRAFT_CASES
     ]
     rows.sort(key=lambda r: _hash(r["case_id"]))
     return {
-        **_stamp(), "schema": "potbot-pragmatic-dev-blind/1",
+        **_stamp(),
+        "schema": "potbot-pragmatic-dev-blind/1",
         "manifest_sha256": manifest()["manifest_sha256"],
-        "rubric_text": RUBRIC_TEXT, "items": rows,
+        "rubric_text": RUBRIC_TEXT,
+        "items": rows,
     }
 
 
@@ -282,17 +325,23 @@ def generation_prompt(case_id: str) -> dict[str, object]:
             "and all protected propositions are unchanged."
         )
     else:
-        instruction = "Rewrite the sentence using different words or syntax with strict equivalent meaning."
+        instruction = (
+            "Rewrite the sentence using different words or syntax with strict equivalent meaning."
+        )
     prompt = (
         f"{instruction}\n{MESSAGE_GUIDANCE}\n"
         'Return only JSON with one string field "paraphrase". If unable to preserve the message, return "uncertain" in that field.\n'
         f"Context: {case.context}\nSource: {case.source}"
     )
     return {
-        **_stamp(), "schema": "potbot-pragmatic-dev-prompt/1",
-        "case_id": f"{case.case_id}-rewrite", "derived_from": case.case_id,
-        "context_scope": case.scope, "manifest_sha256": manifest()["manifest_sha256"],
-        "prompt": prompt, "prompt_sha256": _hash(prompt),
+        **_stamp(),
+        "schema": "potbot-pragmatic-dev-prompt/1",
+        "case_id": f"{case.case_id}-rewrite",
+        "derived_from": case.case_id,
+        "context_scope": case.scope,
+        "manifest_sha256": manifest()["manifest_sha256"],
+        "prompt": prompt,
+        "prompt_sha256": _hash(prompt),
     }
 
 
@@ -314,7 +363,9 @@ def _decision(case: DraftCase, review: Assessment) -> tuple[str, str]:
     if review.nuance == "material":
         return "not_preserved", "material_nuance"
     if review.fluent is None or "uncertain" in (
-        review.central_message, review.protected_constraints, review.nuance,
+        review.central_message,
+        review.protected_constraints,
+        review.nuance,
     ):
         return "abstain", "incomplete_or_uncertain_review"
     if case.scope == "strict_required":
@@ -343,12 +394,16 @@ def assess(review: Assessment) -> dict[str, object]:
     case = _case(review.case_id)
     decision, reason = _decision(case, review)
     return {
-        **_stamp(), "schema": "potbot-pragmatic-dev-review/1",
-        "manifest_sha256": current_digest, "case_id": case.case_id,
-        "context_scope": case.scope, "review_sha256": _hash(asdict(review)),
+        **_stamp(),
+        "schema": "potbot-pragmatic-dev-review/1",
+        "manifest_sha256": current_digest,
+        "case_id": case.case_id,
+        "context_scope": case.scope,
+        "review_sha256": _hash(asdict(review)),
         "reviewer_authority": "self_reported_unverified",
         "strict_relation": review.strict_relation,
-        "advisory_decision": decision, "decision_reason": reason,
+        "advisory_decision": decision,
+        "decision_reason": reason,
         "assessment": asdict(review),
     }
 

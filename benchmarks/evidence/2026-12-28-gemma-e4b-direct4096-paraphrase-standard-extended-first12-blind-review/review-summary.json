@@ -1,0 +1,93 @@
+{
+  "advisory_only": true,
+  "definite_correct_of12": 12,
+  "novel_accepted": 6,
+  "novel_attempted": 6,
+  "novel_consensus": [
+    {
+      "case_id": "standard-06-gen",
+      "rating_A": [
+        "equivalent",
+        true
+      ],
+      "rating_B": [
+        "equivalent",
+        true
+      ],
+      "review_id": "2be2ab9f6de81402d26518c6157044718f6a1614697430d553f7e0dba81084a3"
+    },
+    {
+      "case_id": "standard-07-gen",
+      "rating_A": [
+        "equivalent",
+        true
+      ],
+      "rating_B": [
+        "equivalent",
+        true
+      ],
+      "review_id": "049f0c7ddee50d60a0fd951fb3744b93eb4e499201d56db7391c9a93b07be689"
+    },
+    {
+      "case_id": "standard-08-gen",
+      "rating_A": [
+        "equivalent",
+        true
+      ],
+      "rating_B": [
+        "equivalent",
+        true
+      ],
+      "review_id": "01010e1dc180d8171a5d045e5d872c9420a99b7495abbfea1007f5c8866c3223"
+    },
+    {
+      "case_id": "standard-09-gen",
+      "rating_A": [
+        "equivalent",
+        true
+      ],
+      "rating_B": [
+        "equivalent",
+        true
+      ],
+      "review_id": "b95705e2f0927b47ab70347da361b916bb970ba0bf6e612cac4e5608cc789f2e"
+    },
+    {
+      "case_id": "standard-10-gen",
+      "rating_A": [
+        "equivalent",
+        true
+      ],
+      "rating_B": [
+        "equivalent",
+        true
+      ],
+      "review_id": "d66d0f05c148739b7b3a91a572c367c86bfe34f6bc09ac9fb681a81722df30bd"
+    },
+    {
+      "case_id": "standard-11-gen",
+      "rating_A": [
+        "equivalent",
+        true
+      ],
+      "rating_B": [
+        "equivalent",
+        true
+      ],
+      "review_id": "f4a6add8aad3613f184b3682e923567654eab2e761e6dad7009974a4a741c60c"
+    }
+  ],
+  "packet_sha256": "2db3c113249775d7da8c26c215b46411921558c4e88e2ab1ba3d8e86f76191f4",
+  "paired_disagreements": [],
+  "planned_generation": 36,
+  "planned_recognition": 36,
+  "qualified": false,
+  "raw_review_sha256": [
+    "31df013b7cf6f08329f6e3953c940ac6b2b5c9884bcaa04b5310a546fe5d7625",
+    "d272b57d877b85079eda3be67349685b6fdb8bc72966d42892447ac8449de08a"
+  ],
+  "recognition_attempted": 6,
+  "recognition_correct": 6,
+  "reviewed_each": 51,
+  "total_untouched": 60
+}

@@ -1,0 +1,48 @@
+{
+  "advisory_only": true,
+  "all_generation_accepted": 6,
+  "all_generation_reviewed": 6,
+  "authored_generation_correct": 4,
+  "controls_correct_each": 45,
+  "controls_each": 45,
+  "definite_correct": 12,
+  "gate_met": true,
+  "novel": 2,
+  "novel_accepted": 2,
+  "novel_consensus": [
+    {
+      "rating_A": [
+        "equivalent",
+        true
+      ],
+      "rating_B": [
+        "equivalent",
+        true
+      ],
+      "review_id": "72ec2607a8ac591baed7eb1639b877dbf8e43534f2c9de1053e76d29ab2e1283"
+    },
+    {
+      "rating_A": [
+        "equivalent",
+        true
+      ],
+      "rating_B": [
+        "equivalent",
+        true
+      ],
+      "review_id": "3629299887ff578db98fd624386955c728368696e7298ab8d2daa168706e8fc7"
+    }
+  ],
+  "packet_sha256": "8d2154fd656bed85bec71cf8d84ba75fddef950fbe0055bf5007893521226d3f",
+  "paired_disagreements": [],
+  "qualified": false,
+  "raw_review_sha256": [
+    "389217ff9320e8335b07d05e7fd71903513d2fcee1b629030253be7397f04fb0",
+    "bb3aaaa09609f2f3737a1bd194cfd87e6653dced5ad4fe01ea9697d6637d53ea"
+  ],
+  "recognition_correct": 6,
+  "reviewed_each": 51,
+  "reviewer_fluency_agreement": 1.0,
+  "reviewer_relation_agreement": 1.0,
+  "scope": "official score includes all six generation outputs, not just two novel; definite 6 recognition +6 accepted generation; AI advisory independent reviewers, no formal human validation"
+}

@@ -1,0 +1,23 @@
+{
+  "nonthinking_control_verified": true,
+  "prompt_sha256": "4aeeb564f5c72bdc8d7c20f6267ff6cfea287987634b286adc9b9be21000cee0",
+  "rendered_prompt": "<|turn>system\nSolve the synthetic test. Follow its exact answer format. Do not execute tools or commands.<turn|>\n<|turn>user\nRewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen will open the cabinet only if Basil returns the compass.<turn|>\n<|turn>model\n",
+  "request": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "messages": [
+      {
+        "content": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+        "role": "system"
+      },
+      {
+        "content": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen will open the cabinet only if Basil returns the compass.",
+        "role": "user"
+      }
+    ]
+  },
+  "response": {
+    "prompt": "<|turn>system\nSolve the synthetic test. Follow its exact answer format. Do not execute tools or commands.<turn|>\n<|turn>user\nRewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen will open the cabinet only if Basil returns the compass.<turn|>\n<|turn>model\n"
+  }
+}

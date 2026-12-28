@@ -1,0 +1,218 @@
+[
+  {
+    "case_id": "complex-00-gen",
+    "category": "conditional",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "If Basil returns the compass, Gwen will open the cabinet.",
+      "Gwen will open the cabinet whether or not Basil returns the compass.",
+      "Basil will open the cabinet only if Gwen returns the compass."
+    ],
+    "positives": [
+      "Basil returning the compass is necessary for Gwen to open the cabinet.",
+      "Unless Basil returns the compass, Gwen will not open the cabinet.",
+      "Gwen will not open the cabinet without Basil returning the compass."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen will open the cabinet only if Basil returns the compass.",
+    "source": "Gwen will open the cabinet only if Basil returns the compass."
+  },
+  {
+    "case_id": "complex-00-rec",
+    "category": "conditional",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "If Basil returns the compass, Gwen will open the cabinet.",
+      "Gwen will open the cabinet whether or not Basil returns the compass.",
+      "Basil will open the cabinet only if Gwen returns the compass."
+    ],
+    "positives": [
+      "Basil returning the compass is necessary for Gwen to open the cabinet.",
+      "Unless Basil returns the compass, Gwen will not open the cabinet.",
+      "Gwen will not open the cabinet without Basil returning the compass."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen will open the cabinet only if Basil returns the compass.\nA: Basil returning the compass is necessary for Gwen to open the cabinet.\nB: If Basil returns the compass, Gwen will open the cabinet.\nC: Gwen will open the cabinet whether or not Basil returns the compass.\nD: Basil will open the cabinet only if Gwen returns the compass.",
+    "source": "Gwen will open the cabinet only if Basil returns the compass."
+  },
+  {
+    "case_id": "complex-01-gen",
+    "category": "attribution",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Basil definitely lost the bicycle.",
+      "Basil reported that Gwen might have lost the bicycle.",
+      "Gwen reported that Basil had definitely lost the bicycle."
+    ],
+    "positives": [
+      "According to Gwen, Basil may have lost the bicycle.",
+      "Gwen said it was possible that Basil had lost the bicycle.",
+      "Gwen stated that Basil could have lost the bicycle."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen reported that Basil might have lost the bicycle.",
+    "source": "Gwen reported that Basil might have lost the bicycle."
+  },
+  {
+    "case_id": "complex-01-rec",
+    "category": "attribution",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Basil definitely lost the bicycle.",
+      "Basil reported that Gwen might have lost the bicycle.",
+      "Gwen reported that Basil had definitely lost the bicycle."
+    ],
+    "positives": [
+      "According to Gwen, Basil may have lost the bicycle.",
+      "Gwen said it was possible that Basil had lost the bicycle.",
+      "Gwen stated that Basil could have lost the bicycle."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen reported that Basil might have lost the bicycle.\nA: Basil definitely lost the bicycle.\nB: Basil reported that Gwen might have lost the bicycle.\nC: Gwen reported that Basil had definitely lost the bicycle.\nD: Gwen said it was possible that Basil had lost the bicycle.",
+    "source": "Gwen reported that Basil might have lost the bicycle."
+  },
+  {
+    "case_id": "complex-02-gen",
+    "category": "scope_exception",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Dara inspected all 3 crates.",
+      "Dara inspected only the blue crate.",
+      "Gwen inspected all 3 crates except the blue one."
+    ],
+    "positives": [
+      "Dara inspected every one of the 3 crates other than the blue crate.",
+      "Of the 3 crates, Dara inspected all but the blue one.",
+      "The blue crate was the only one of the 3 crates not inspected by Dara."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 3 crates except the blue one were inspected by Dara.",
+    "source": "All 3 crates except the blue one were inspected by Dara."
+  },
+  {
+    "case_id": "complex-02-rec",
+    "category": "scope_exception",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Dara inspected all 3 crates.",
+      "Dara inspected only the blue crate.",
+      "Gwen inspected all 3 crates except the blue one."
+    ],
+    "positives": [
+      "Dara inspected every one of the 3 crates other than the blue crate.",
+      "Of the 3 crates, Dara inspected all but the blue one.",
+      "The blue crate was the only one of the 3 crates not inspected by Dara."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 3 crates except the blue one were inspected by Dara.\nA: Dara inspected only the blue crate.\nB: Gwen inspected all 3 crates except the blue one.\nC: The blue crate was the only one of the 3 crates not inspected by Dara.\nD: Dara inspected all 3 crates.",
+    "source": "All 3 crates except the blue one were inspected by Dara."
+  },
+  {
+    "case_id": "complex-03-gen",
+    "category": "conditional",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "If Evan returns the lantern, Hugo will open the cabinet.",
+      "Hugo will open the cabinet whether or not Evan returns the lantern.",
+      "Evan will open the cabinet only if Hugo returns the lantern."
+    ],
+    "positives": [
+      "Evan returning the lantern is necessary for Hugo to open the cabinet.",
+      "Unless Evan returns the lantern, Hugo will not open the cabinet.",
+      "Hugo will not open the cabinet without Evan returning the lantern."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo will open the cabinet only if Evan returns the lantern.",
+    "source": "Hugo will open the cabinet only if Evan returns the lantern."
+  },
+  {
+    "case_id": "complex-03-rec",
+    "category": "conditional",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "If Evan returns the lantern, Hugo will open the cabinet.",
+      "Hugo will open the cabinet whether or not Evan returns the lantern.",
+      "Evan will open the cabinet only if Hugo returns the lantern."
+    ],
+    "positives": [
+      "Evan returning the lantern is necessary for Hugo to open the cabinet.",
+      "Unless Evan returns the lantern, Hugo will not open the cabinet.",
+      "Hugo will not open the cabinet without Evan returning the lantern."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo will open the cabinet only if Evan returns the lantern.\nA: Evan will open the cabinet only if Hugo returns the lantern.\nB: Evan returning the lantern is necessary for Hugo to open the cabinet.\nC: If Evan returns the lantern, Hugo will open the cabinet.\nD: Hugo will open the cabinet whether or not Evan returns the lantern.",
+    "source": "Hugo will open the cabinet only if Evan returns the lantern."
+  },
+  {
+    "case_id": "complex-04-gen",
+    "category": "attribution",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Hugo definitely lost the kettle.",
+      "Hugo reported that Dara might have lost the kettle.",
+      "Dara reported that Hugo had definitely lost the kettle."
+    ],
+    "positives": [
+      "According to Dara, Hugo may have lost the kettle.",
+      "Dara said it was possible that Hugo had lost the kettle.",
+      "Dara stated that Hugo could have lost the kettle."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara reported that Hugo might have lost the kettle.",
+    "source": "Dara reported that Hugo might have lost the kettle."
+  },
+  {
+    "case_id": "complex-04-rec",
+    "category": "attribution",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Hugo definitely lost the kettle.",
+      "Hugo reported that Dara might have lost the kettle.",
+      "Dara reported that Hugo had definitely lost the kettle."
+    ],
+    "positives": [
+      "According to Dara, Hugo may have lost the kettle.",
+      "Dara said it was possible that Hugo had lost the kettle.",
+      "Dara stated that Hugo could have lost the kettle."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara reported that Hugo might have lost the kettle.\nA: Dara said it was possible that Hugo had lost the kettle.\nB: Hugo definitely lost the kettle.\nC: Hugo reported that Dara might have lost the kettle.\nD: Dara reported that Hugo had definitely lost the kettle.",
+    "source": "Dara reported that Hugo might have lost the kettle."
+  },
+  {
+    "case_id": "complex-05-gen",
+    "category": "scope_exception",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Fern inspected all 2 crates.",
+      "Fern inspected only the blue crate.",
+      "Hugo inspected all 2 crates except the blue one."
+    ],
+    "positives": [
+      "Fern inspected every one of the 2 crates other than the blue crate.",
+      "Of the 2 crates, Fern inspected all but the blue one.",
+      "The blue crate was the only one of the 2 crates not inspected by Fern."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: All 2 crates except the blue one were inspected by Fern.",
+    "source": "All 2 crates except the blue one were inspected by Fern."
+  },
+  {
+    "case_id": "complex-05-rec",
+    "category": "scope_exception",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Fern inspected all 2 crates.",
+      "Fern inspected only the blue crate.",
+      "Hugo inspected all 2 crates except the blue one."
+    ],
+    "positives": [
+      "Fern inspected every one of the 2 crates other than the blue crate.",
+      "Of the 2 crates, Fern inspected all but the blue one.",
+      "The blue crate was the only one of the 2 crates not inspected by Fern."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: All 2 crates except the blue one were inspected by Fern.\nA: Fern inspected all 2 crates.\nB: Fern inspected only the blue crate.\nC: Hugo inspected all 2 crates except the blue one.\nD: The blue crate was the only one of the 2 crates not inspected by Fern.",
+    "source": "All 2 crates except the blue one were inspected by Fern."
+  }
+]

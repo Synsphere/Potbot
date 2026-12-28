@@ -1,0 +1,11 @@
+# Prepared Home hypothesis closed-fact development controls v1
+
+Development-only. No existing grader, role schema, production route, or archived outcome changes. No qualification holdout. The Qwen9B prepared development archive SHA256 90562da43d5c9d31760ca4c01ae0b10547f63b26e24f2696bc045d08d45da19d had 12 structurally valid responses, all 12 selected the correct record with correct numeric facts, but 0 strict grounded passes because all contained prohibited assumptions; 3 also had questions. The source grader at d99b7a655cb4e21df6b2846f6dcc0058d2fb103d uses exactly one field-first numeric capture per field. Two number-first answers and one consistent repetition were additional literal misses, not wrong numbers.
+
+## Proposed controlled experiment (not executed)
+Only for separately asserted closed finite prepared facts, not unresolved/open-world tasks:
+> The packet supplies all facts needed for this closed finite task. Return exactly one supported record ID and both requested labelled values. Packet scope is given, not an assumption. Return assumptions: [] and questions: []. Do not request external facts or confirmation.
+
+Paired, counterbalanced baseline and prompt-only on a fresh seed, after full historical overlap audit, with same exact model/template/schema/budget (256 tokens). Record original strict results, per-field factual diagnostics, and assumptions/questions separately. If useful, a separately pinned profile can narrow hypothesis cardinality to exactly one and both optional list maxItems to zero. Do not use either on open-world tasks. Include disjoint missing-evidence and exploratory applicability controls; no forced certainty. Do not change old scores or claim a qualification from these authored development cases.
+
+The test-only controls below deliberately use a restricted assertion grammar, not a general natural-language rubric. They demonstrate why number-first and consistent repetitions can be semantically equivalent without accepting contradictory repetitions, negation, wrong record, negative/decimal numbers, or hidden extra prose. Arbitrary prose remains outside the helper's recognized grammar. The helper is intentionally not exported or wired into the production scorer. Do not silently widen it based on the archived model responses.

@@ -1,4 +1,5 @@
 """Plan/run the complete advisory semantic benchmark matrix, one model at a time."""
+
 from __future__ import annotations
 
 import argparse
@@ -15,11 +16,18 @@ from potbot.evaluation.semantic_probes import DIVERSITY, ENTAILMENT, diversity_c
 
 
 def build_plan(target, splits, bank, *, with_repeats=False):
-    if (not isinstance(target, dict) or not isinstance(target.get("id"), str)
-            or target.get("backend") not in ("loopback_openai", "loopback_ollama_v1", "hosted")
-            or "synthesis" not in target.get("roles", [])):
+    if (
+        not isinstance(target, dict)
+        or not isinstance(target.get("id"), str)
+        or target.get("backend") not in ("loopback_openai", "loopback_ollama_v1", "hosted")
+        or "synthesis" not in target.get("roles", [])
+    ):
         raise ValueError("Expected an eligible exact ModelTarget JSON")
-    if not splits or len(set(splits)) != len(splits) or any(s not in ("screen", "extended") for s in splits):
+    if (
+        not splits
+        or len(set(splits)) != len(splits)
+        or any(s not in ("screen", "extended") for s in splits)
+    ):
         raise ValueError("Invalid splits")
     if bank is not None:
         diversity_cases(bank, "screen", "clause")  # Validate the entire bank.
@@ -39,7 +47,9 @@ def build_plan(target, splits, bank, *, with_repeats=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--targets", type=Path, nargs="+", required=True, help="Exact ModelTarget JSON files")
+    parser.add_argument(
+        "--targets", type=Path, nargs="+", required=True, help="Exact ModelTarget JSON files"
+    )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--bank", type=Path)
     parser.add_argument("--profile", default="raw-v1")
@@ -49,13 +59,18 @@ def main():
     parser.add_argument("--measure-device-vram", action="store_true")
     parser.add_argument("--measure-process-memory", action="store_true")
     parser.add_argument("--max-new-cases-per-run", type=int)
-    parser.add_argument("--confirm-inference", action="store_true", help="Without this flag, only print plan")
+    parser.add_argument(
+        "--confirm-inference", action="store_true", help="Without this flag, only print plan"
+    )
     args = parser.parse_args()
     if args.max_new_cases_per_run is not None and args.max_new_cases_per_run < 1:
         parser.error("Invalid per-run limit")
     if args.repeats and args.bank is None:
         parser.error("Repeat workloads require the public bank")
-    if not args.profile or any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" for c in args.profile):
+    if not args.profile or any(
+        c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_"
+        for c in args.profile
+    ):
         parser.error("Invalid profile label")
     bank = None
     if args.bank:
@@ -71,6 +86,7 @@ def main():
         target = json.loads(raw)
         # Use the real target validator before launching any job.
         from potbot.evaluation.agentic_model_bench import ModelTarget
+
         ModelTarget.from_dict(target)
         pin = hashlib.sha256(raw).hexdigest()
         if pin in seen:
@@ -78,11 +94,39 @@ def main():
         seen.add(pin)
         if target["backend"] == "hosted" and args.provider_policy is None:
             parser.error("Hosted models require an explicit free-provider policy")
-        for row in build_plan(target, ("screen", "extended") if args.extended else ("screen",), bank, with_repeats=args.repeats):
-            out = args.output / pin / args.profile / row["suite"] / row["tier"] / row["split"] / (row["unit"] or "default")
-            cmd = [sys.executable, "-m", "potbot.evaluation.paraphrase_benchmark", "--target", str(file),
-                   "--suite", row["suite"], "--tier", row["tier"], "--split", row["split"],
-                   "--profile", args.profile, "--output", str(out), "--confirm-inference"]
+        for row in build_plan(
+            target,
+            ("screen", "extended") if args.extended else ("screen",),
+            bank,
+            with_repeats=args.repeats,
+        ):
+            out = (
+                args.output
+                / pin
+                / args.profile
+                / row["suite"]
+                / row["tier"]
+                / row["split"]
+                / (row["unit"] or "default")
+            )
+            cmd = [
+                sys.executable,
+                "-m",
+                "potbot.evaluation.paraphrase_benchmark",
+                "--target",
+                str(file),
+                "--suite",
+                row["suite"],
+                "--tier",
+                row["tier"],
+                "--split",
+                row["split"],
+                "--profile",
+                args.profile,
+                "--output",
+                str(out),
+                "--confirm-inference",
+            ]
             if row["unit"]:
                 cmd += ["--unit", row["unit"], "--bank", str(args.bank)]
             if args.provider_policy:
@@ -93,8 +137,21 @@ def main():
                 cmd += ["--measure-process-memory"]
             if args.max_new_cases_per_run is not None:
                 cmd += ["--max-new-cases", str(args.max_new_cases_per_run)]
-            jobs.append({"target": target["id"], "target_sha256": pin, **row, "output": str(out), "command": cmd})
-    print(json.dumps({"jobs": jobs, "advisory_only": True, "executing": args.confirm_inference}, indent=2), flush=True)
+            jobs.append(
+                {
+                    "target": target["id"],
+                    "target_sha256": pin,
+                    **row,
+                    "output": str(out),
+                    "command": cmd,
+                }
+            )
+    print(
+        json.dumps(
+            {"jobs": jobs, "advisory_only": True, "executing": args.confirm_inference}, indent=2
+        ),
+        flush=True,
+    )
     if not args.confirm_inference:
         return 0
     # Strictly serial, no downloads/retries, and stop on unresolved dispatch.
@@ -104,7 +161,10 @@ def main():
         subprocess.run(job["command"], check=True)
         result = json.loads((Path(job["output"]) / "report.json").read_text(encoding="utf-8"))
         if result["held_cases"] or result["remaining"]:
-            print("Matrix stopped at an incomplete or held run; resume with the same arguments.", file=sys.stderr)
+            print(
+                "Matrix stopped at an incomplete or held run; resume with the same arguments.",
+                file=sys.stderr,
+            )
             return 2
     return 0
 

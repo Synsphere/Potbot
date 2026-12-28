@@ -1,0 +1,119 @@
+{
+  "scope": "Actual public deterministic synthetic ByteFables clause diversity screen subset, paired source groups; no genuine recovery phrases, no independent holdout, no qualification or human calibration.",
+  "profile": {
+    "model_repo": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF",
+    "revision": "bfc15c382204943c3a8fff0c750b94ae2364d7a3",
+    "artifact": "gemma-4-E4B-it-Q4_K_M.gguf",
+    "artifact_sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
+    "license": "Apache-2.0",
+    "quantization_provenance": "Unsloth third-party quantization with declared google/gemma-4-E4B-it base and Apache-2.0. Exact published quant revision/hash pinned; official base documentation observed at 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c (not asserted as exact quant conversion source commit). Gemma4 E4B official card explicitly says remove <|think|> token to disable thinking; E4B does not need empty thought framing. Verify actual native template no thought triggers; raw reasoning-format none prevents hidden extraction. Text-only; no mmproj.",
+    "runner_repo": "https://github.com/ggml-org/llama.cpp",
+    "runner_tag": "b11600",
+    "runner_commit": "ace20f679e30a39c09a7b17bec14199855469633",
+    "runner_archive_sha256": "a5ce0dfd864e2acad5922e0d508fe56aaa18298e79327f511efa93b16dcbfbcc",
+    "runner_binary_sha256": "cb761b179283207cab29b6f5f2b13b52098d06085dbe44abc9f3a17207e7a87e",
+    "runner_version": "version: 0.6.0-dev (build 11600, commit ace20f679)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
+    "source_repo": "https://github.com/Synsphere/Potbot",
+    "source_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+    "args": [
+      "/workspace/scratch/e39a03e8d077/potbot-cloud-gemma4-restored/runtime/llama-b11600/llama-server",
+      "-m",
+      "/workspace/scratch/e39a03e8d077/potbot-cloud-gemma4-restored/model/model.gguf",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "18983",
+      "--no-webui",
+      "--no-ui-mcp-proxy",
+      "-ngl",
+      "0",
+      "-t",
+      "2",
+      "-tb",
+      "2",
+      "-np",
+      "1",
+      "-c",
+      "1024",
+      "--batch-size",
+      "128",
+      "--ubatch-size",
+      "64",
+      "--load-mode",
+      "none",
+      "--lazy-mode",
+      "off",
+      "--reasoning",
+      "off",
+      "--chat-template-kwargs",
+      "{\"enable_thinking\":false}",
+      "--reasoning-format",
+      "none"
+    ],
+    "decoding": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "seed": 1228,
+      "max_tokens": 128,
+      "stream": false,
+      "response_format": {
+        "type": "json_object"
+      },
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "suite": "paraphrase",
+    "tier": "clause",
+    "split": "screen",
+    "scope": "Actual publicly marked deterministic synthetic ByteFables clause diversity, first two matched screen groups, 12 fixed prompts, no real phrases; no human review or formal qualification, independent blind novel review necessary."
+  },
+  "cohort_plan": {
+    "scope": "Public deterministic synthetic ByteFables clause diversity development only, first two matched screen groups (three fixed strategies per source, six per codec), no genuine recovery phrases, no held-out groups or other user data.",
+    "source_run": 51981473040,
+    "source_warning": "Public deterministic synthetic stimuli. Not a human study, independently authored holdout, or gold paraphrase labels.",
+    "bank_sha256": "ebdc4d78c1cd2eddc8be15e52eaa581b752437660c3b3b872e2b35601482b13c",
+    "screen_count": 48,
+    "source_blob_hashes": {
+      "paraphrase_probes.py": "723e8dc3fa3dc3d1abd2f96089713bc349a5204c",
+      "semantic_probes.py": "a6f786c64ebfd15c242919888f2abe4f1f3e29a1",
+      "advanced_semantic_probes.py": "f85093b7c660d63781655cb93078f7591e4fd02d",
+      "lexical_confusion_probes.py": "d9e4106a140cfddbdb4e9fb2c8512493a6dd0b1d"
+    },
+    "case_ids": [
+      "bf-e5c152925527a0f3629a8d8f-compact23-clause-0",
+      "bf-e5c152925527a0f3629a8d8f-compact23-clause-1",
+      "bf-e5c152925527a0f3629a8d8f-compact23-clause-2",
+      "bf-e5c152925527a0f3629a8d8f-control24-clause-0",
+      "bf-e5c152925527a0f3629a8d8f-control24-clause-1",
+      "bf-e5c152925527a0f3629a8d8f-control24-clause-2",
+      "bf-4fb7e28689563d540054cbab-compact23-clause-0",
+      "bf-4fb7e28689563d540054cbab-compact23-clause-1",
+      "bf-4fb7e28689563d540054cbab-compact23-clause-2",
+      "bf-4fb7e28689563d540054cbab-control24-clause-0",
+      "bf-4fb7e28689563d540054cbab-control24-clause-1",
+      "bf-4fb7e28689563d540054cbab-control24-clause-2"
+    ]
+  },
+  "planned": 12,
+  "terminal_receipts": 12,
+  "raw_outcome_counts": {
+    "needs_review": 11,
+    "copied": 1
+  },
+  "both_reviewers_fluent": 11,
+  "accepted": 0,
+  "agreed_non_equivalent": 4,
+  "unresolved": 7,
+  "copied": 1,
+  "qualifying_source_groups": 0,
+  "source_groups": 2,
+  "source_clauses": 4,
+  "strategies_per_source": 3,
+  "screen_requests_untouched": 36,
+  "archive": {
+    "file": "clause-diversity-screen-b01-advisory-reviewed-evidence.zip",
+    "sha256": "ac95f2fa0816ac405fd1c242bc8a665839b696fd7ae66c56a3e7379225eac4eb",
+    "bytes": 58549
+  }
+}

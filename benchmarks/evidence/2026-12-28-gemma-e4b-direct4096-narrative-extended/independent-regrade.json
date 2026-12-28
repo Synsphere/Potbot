@@ -1,0 +1,147 @@
+{
+  "advisory_only": true,
+  "correct": 8,
+  "extended_untouched": 0,
+  "independent_strict_permutation_check": true,
+  "meaning_changed": 1,
+  "median_ms": 2625,
+  "owned_server_unloaded": true,
+  "port11457_closed": true,
+  "prior_screen_not_replayed": 9,
+  "qualified": false,
+  "rows": [
+    {
+      "case_id": "order-simple-3",
+      "elapsed_ms": 3156,
+      "order": [
+        "C",
+        "B",
+        "A"
+      ],
+      "precedence_valid": true,
+      "source": "The bat landed after the snail crossed. The light switched off at an unspecified time.",
+      "tier": "simple",
+      "violated_edges": []
+    },
+    {
+      "case_id": "order-simple-4",
+      "elapsed_ms": 2875,
+      "order": [
+        "C",
+        "A",
+        "B"
+      ],
+      "precedence_valid": true,
+      "source": "Mina emptied the jug after carrying it, which happened after filling it.",
+      "tier": "simple",
+      "violated_edges": []
+    },
+    {
+      "case_id": "order-simple-5",
+      "elapsed_ms": 2718,
+      "order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "precedence_valid": true,
+      "source": "No relative timing is known for these events.",
+      "tier": "simple",
+      "violated_edges": []
+    },
+    {
+      "case_id": "order-standard-3",
+      "elapsed_ms": 2531,
+      "order": [
+        "D",
+        "C",
+        "B",
+        "A"
+      ],
+      "precedence_valid": true,
+      "source": "The flag fell after the rain began. The parade ended after the flag fell. The camera clicked before the parade ended.",
+      "tier": "standard",
+      "violated_edges": []
+    },
+    {
+      "case_id": "order-standard-4",
+      "elapsed_ms": 2375,
+      "order": [
+        "C",
+        "B",
+        "A",
+        "D"
+      ],
+      "precedence_valid": true,
+      "source": "The curtain rose after the lights dimmed and before the singer entered. The clapping was after the singer entered.",
+      "tier": "standard",
+      "violated_edges": []
+    },
+    {
+      "case_id": "order-standard-5",
+      "elapsed_ms": 2625,
+      "order": [
+        "C",
+        "A",
+        "B",
+        "D"
+      ],
+      "precedence_valid": true,
+      "source": "The owl called before the fox stopped. The rabbit hid before the fox stopped. The wind rose at an unspecified time.",
+      "tier": "standard",
+      "violated_edges": []
+    },
+    {
+      "case_id": "order-complex-3",
+      "elapsed_ms": 2719,
+      "order": [
+        "C",
+        "A",
+        "B",
+        "E",
+        "D"
+      ],
+      "precedence_valid": false,
+      "source": "Labelling followed receipt. The test followed both labelling and warmup. Filing followed the test. The warmup has no specified timing relative to receipt or labelling.",
+      "tier": "complex",
+      "violated_edges": [
+        [
+          "A",
+          "C"
+        ]
+      ]
+    },
+    {
+      "case_id": "order-complex-4",
+      "elapsed_ms": 2625,
+      "order": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "precedence_valid": true,
+      "source": "The reply followed both messages. The alarm rang before the screen went dark; the reply also preceded the screen going dark. The first and second labels identify messages, not arrival order.",
+      "tier": "complex",
+      "violated_edges": []
+    },
+    {
+      "case_id": "order-complex-5",
+      "elapsed_ms": 2562,
+      "order": [
+        "C",
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "precedence_valid": true,
+      "source": "The dog entered after the door opened and before the door closed. The spare lamp lit after the lamp failed. Nothing relates the two event chains.",
+      "tier": "complex",
+      "violated_edges": []
+    }
+  ],
+  "terminal": 9,
+  "unmatched": 0
+}

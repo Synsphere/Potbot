@@ -1,0 +1,361 @@
+{
+  "advisory_only": true,
+  "extended_remaining": 48,
+  "owned_server_unloaded": true,
+  "prior_extended_not_replayed": 12,
+  "prior_screen_not_replayed": 12,
+  "qualified": false,
+  "reports": {
+    "simple": {
+      "advisory_only": true,
+      "fixture_sha256": "92cfa8f996c8870cf10d93cbef373b2dd0e13e87dd805d3ccdb4dffc91518f29",
+      "grades": [
+        {
+          "adapted": "{\n  \"paraphrase\": \"The clock was fixed by Fern.\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-06-gen",
+          "category": "lexical",
+          "elapsed_ms": 3704,
+          "input_tokens": 83,
+          "mode": "generation",
+          "outcome": "correct",
+          "output_tokens": 24,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n\"choice\": \"C\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-06-rec",
+          "category": "lexical",
+          "elapsed_ms": 2125,
+          "input_tokens": 104,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 16,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n\"paraphrase\": \"The lantern was lent to Dara by Ada.\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-07-gen",
+          "category": "role_direction",
+          "elapsed_ms": 2719,
+          "input_tokens": 84,
+          "mode": "generation",
+          "outcome": "correct",
+          "output_tokens": 25,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n\"choice\": \"B\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-07-rec",
+          "category": "role_direction",
+          "elapsed_ms": 1968,
+          "input_tokens": 111,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 16,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"paraphrase\": \"The bicycle was not located by Ada.\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-08-gen",
+          "category": "negation",
+          "elapsed_ms": 2703,
+          "input_tokens": 85,
+          "mode": "generation",
+          "outcome": "needs_review",
+          "output_tokens": 25,
+          "strict_outcome": "needs_review"
+        },
+        {
+          "adapted": "{\n\"choice\": \"A\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-08-rec",
+          "category": "negation",
+          "elapsed_ms": 1969,
+          "input_tokens": 113,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 16,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"paraphrase\": \"The kettle was fixed by Basil.\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-09-gen",
+          "category": "lexical",
+          "elapsed_ms": 2766,
+          "input_tokens": 83,
+          "mode": "generation",
+          "outcome": "correct",
+          "output_tokens": 24,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n\"choice\": \"D\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-09-rec",
+          "category": "lexical",
+          "elapsed_ms": 2172,
+          "input_tokens": 104,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 16,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n\"paraphrase\": \"The radio was lent to Fern by Basil.\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-10-gen",
+          "category": "role_direction",
+          "elapsed_ms": 2687,
+          "input_tokens": 84,
+          "mode": "generation",
+          "outcome": "correct",
+          "output_tokens": 25,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n\"choice\": \"C\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-10-rec",
+          "category": "role_direction",
+          "elapsed_ms": 2109,
+          "input_tokens": 111,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 16,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n\"paraphrase\": \"The clock was not located by Fern.\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-11-gen",
+          "category": "negation",
+          "elapsed_ms": 2594,
+          "input_tokens": 85,
+          "mode": "generation",
+          "outcome": "needs_review",
+          "output_tokens": 24,
+          "strict_outcome": "needs_review"
+        },
+        {
+          "adapted": "{\n\"choice\": \"B\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-11-rec",
+          "category": "negation",
+          "elapsed_ms": 2094,
+          "input_tokens": 113,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 16,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"paraphrase\": \"The radio was fixed by Hugo.\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-12-gen",
+          "category": "lexical",
+          "elapsed_ms": 4047,
+          "input_tokens": 83,
+          "mode": "generation",
+          "outcome": "correct",
+          "output_tokens": 24,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n\"choice\": \"A\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-12-rec",
+          "category": "lexical",
+          "elapsed_ms": 2109,
+          "input_tokens": 104,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 16,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"paraphrase\": \"The compass was lent to Gwen by Cora.\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-13-gen",
+          "category": "role_direction",
+          "elapsed_ms": 2906,
+          "input_tokens": 84,
+          "mode": "generation",
+          "outcome": "correct",
+          "output_tokens": 26,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n\"choice\": \"D\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-13-rec",
+          "category": "role_direction",
+          "elapsed_ms": 2016,
+          "input_tokens": 111,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 16,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"paraphrase\": \"The radio was not located by Hugo.\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-14-gen",
+          "category": "negation",
+          "elapsed_ms": 2797,
+          "input_tokens": 85,
+          "mode": "generation",
+          "outcome": "needs_review",
+          "output_tokens": 25,
+          "strict_outcome": "needs_review"
+        },
+        {
+          "adapted": "{\n\"choice\": \"C\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-14-rec",
+          "category": "negation",
+          "elapsed_ms": 2110,
+          "input_tokens": 113,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 16,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"paraphrase\": \"The kettle was fixed by Hugo.\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-15-gen",
+          "category": "lexical",
+          "elapsed_ms": 2750,
+          "input_tokens": 83,
+          "mode": "generation",
+          "outcome": "correct",
+          "output_tokens": 24,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n\"choice\": \"B\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-15-rec",
+          "category": "lexical",
+          "elapsed_ms": 2047,
+          "input_tokens": 104,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 16,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"paraphrase\": \"The camera was lent to Hugo by Gwen.\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-16-gen",
+          "category": "role_direction",
+          "elapsed_ms": 2891,
+          "input_tokens": 84,
+          "mode": "generation",
+          "outcome": "correct",
+          "output_tokens": 26,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n\"choice\": \"A\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-16-rec",
+          "category": "role_direction",
+          "elapsed_ms": 2031,
+          "input_tokens": 111,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 16,
+          "strict_outcome": "correct"
+        },
+        {
+          "adapted": "{\n  \"paraphrase\": \"The violin was not located by Cora.\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-17-gen",
+          "category": "negation",
+          "elapsed_ms": 2922,
+          "input_tokens": 85,
+          "mode": "generation",
+          "outcome": "needs_review",
+          "output_tokens": 25,
+          "strict_outcome": "needs_review"
+        },
+        {
+          "adapted": "{\n\"choice\": \"D\"\n}",
+          "billed_microunits": null,
+          "case_id": "simple-17-rec",
+          "category": "negation",
+          "elapsed_ms": 2046,
+          "input_tokens": 113,
+          "mode": "recognition",
+          "outcome": "correct",
+          "output_tokens": 16,
+          "strict_outcome": "correct"
+        }
+      ],
+      "held_cases": [],
+      "horizon": 72,
+      "identity": "2fbb5ce4cd26821a0adb24798aef8b715b56a96f0b4f4d7ecc6b44eb03df3653",
+      "limitations": "Finite reference matches; novel paraphrases need independent review. Templated fixtures do not establish open-ended model quality.",
+      "modes": {
+        "generation": {
+          "elapsed_ms_total": 35486,
+          "known_correct_fraction_of_scored": 0.6666666666666666,
+          "outcomes": {
+            "copied": 0,
+            "correct": 8,
+            "invalid_format": 0,
+            "meaning_changed": 0,
+            "needs_review": 4
+          },
+          "planned": 36,
+          "scored": 12,
+          "unreviewed_fraction_of_scored": 0.3333333333333333
+        },
+        "recognition": {
+          "elapsed_ms_total": 24796,
+          "known_correct_fraction_of_scored": 1.0,
+          "outcomes": {
+            "copied": 0,
+            "correct": 12,
+            "invalid_format": 0,
+            "meaning_changed": 0,
+            "needs_review": 0
+          },
+          "planned": 36,
+          "scored": 12,
+          "unreviewed_fraction_of_scored": 0.0
+        }
+      },
+      "ollama_deployment": null,
+      "profile": "raw-v1",
+      "qualified": false,
+      "remaining": 48,
+      "schema": "potbot-paraphrase-screen-v1",
+      "scored": 24,
+      "split": "extended",
+      "suite_sha256": "144f7d37513df6a4026f275ac7322f3dc2245e9bdec81b73c78425134ae4993c",
+      "target": {
+        "backend": "loopback_openai",
+        "base_url": "http://127.0.0.1:11457/v1",
+        "id": "dragon-gemma4-e4b-partial-cuda20-paraphrase-simple",
+        "max_output_tokens": 256,
+        "model": "gemma4:e4b-it-q4_K_M",
+        "provider": null,
+        "revision": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+        "roles": [
+          "synthesis"
+        ],
+        "tier": "small"
+      },
+      "tier": "simple"
+    }
+  },
+  "terminal": 12
+}

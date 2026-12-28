@@ -1,0 +1,118 @@
+{
+  "cases": [
+    {
+      "id": "order-standard-0",
+      "input_sha256": "ca261dddd8d16e196bb547d8edf959005b62f7594034e0534797a957f55cd667",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-standard-0",
+        "category": "partial_order",
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "D",
+            "B"
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The warning flashed after the engine started and before it stopped. The inspector arrived before the warning.\nEvents:\nA: The engine started\nB: The warning flashed\nC: The engine stopped\nD: The inspector arrived",
+        "source": "The warning flashed after the engine started and before it stopped. The inspector arrived before the warning."
+      }
+    },
+    {
+      "id": "order-standard-1",
+      "input_sha256": "05e7e8ae30552579d684d6b7be75bb2e1918e6df11fa90865aa14bad9b4cea3d",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-standard-1",
+        "category": "partial_order",
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The dog barked before running. The door opened before the phone rang. No other relative times are known.\nEvents:\nA: The dog barked\nB: The dog ran\nC: The door opened\nD: The phone rang",
+        "source": "The dog barked before running. The door opened before the phone rang. No other relative times are known."
+      }
+    },
+    {
+      "id": "order-standard-2",
+      "input_sha256": "7f9c3debcca00df19706d5913e9d280d773b6725e2d74fb48eef0dd70ad3d001",
+      "reference": {
+        "answer_key": "order",
+        "case_id": "order-standard-2",
+        "category": "partial_order",
+        "edges": [
+          [
+            "B",
+            "A"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "labels": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "mode": "ordering",
+        "prompt": "Give any ordering of ALL the labelled events consistent with the explicitly stated temporal constraints. Unconstrained events may be placed in any order. Do not add commonsense constraints. Return only JSON with string field order, a space-separated sequence of labels, or uncertain.\nContext: The box was opened after delivery; inspection came next, and the report was sent after inspection.\nEvents:\nA: The box was opened\nB: The package arrived\nC: The item was inspected\nD: The report was sent",
+        "source": "The box was opened after delivery; inspection came next, and the report was sent after inspection."
+      }
+    }
+  ],
+  "difficulty": "standard",
+  "execution_pin": "bf2ce895a0b885ac03e91d1d383c60946e99b877503f802b4976d6e025610475",
+  "fixture": "potbot-narrative-order-v1",
+  "plan_sha256": "b9d3a1bba68c56da5caba5b6b31b551da42cb3ec2d92fba4dfe660f1df3e93ff",
+  "profile": "raw-v1",
+  "role": "synthesis",
+  "split": "screen",
+  "suite": "potbot-narrative-order-v1",
+  "suite_sha256": "8ee3fd761fdbde6dfa4e5cd360b137d120997eb6a705d0b66e65d9e5cf42c1f3",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-gemma4-e4b-partial-cuda20-narrative",
+    "max_output_tokens": 256,
+    "model": "gemma4:e4b-it-q4_K_M",
+    "provider": null,
+    "revision": "sha256:370c2879f17648d337b0ab4e208fdce348e24d1060064e93d7645daafd56d39c",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  }
+}

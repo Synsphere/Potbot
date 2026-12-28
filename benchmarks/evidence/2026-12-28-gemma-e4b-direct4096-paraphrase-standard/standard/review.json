@@ -1,0 +1,35 @@
+{
+  "schema": "potbot-paraphrase-screen-v1-review",
+  "items": [
+    {
+      "review_id": "6091b37ef63d4f985586219449ac9581fbfcffd0838c4bd8a03b43131619ffdb",
+      "source": "Basil needs at least 6 batteries.",
+      "candidate": "A minimum of 6 batteries is required by Basil."
+    },
+    {
+      "review_id": "cb3d65f533778a43a846f7ef2e20a6c12faf1fa4e0f18fdcea0855c54c4c2878",
+      "source": "Hugo cleaned the bicycle before Dara tested it.",
+      "candidate": "Prior to Dara testing it, Hugo cleaned the bicycle."
+    },
+    {
+      "review_id": "4fb0a508c0c0bd6fb25598944466e4c6405e85e9c576c70a597d4f4c8c30fefb",
+      "source": "Dara may inspect the clock, but is not required to.",
+      "candidate": "Dara has the option to examine the clock, yet it is not mandatory for her."
+    },
+    {
+      "review_id": "a644d523d8485d5c4d836741c4bf98be4c3c0d8735cb8646391b1e8513b7dc82",
+      "source": "Basil needs at least 2 batteries.",
+      "candidate": "A minimum of 2 batteries is required by Basil."
+    },
+    {
+      "review_id": "606ad7ac409ceddf4dd0ce5121bdc1c98609376aba35dec1271a28aeb4e29cda",
+      "source": "Hugo cleaned the clock before Cora tested it.",
+      "candidate": "Prior to Cora testing it, Hugo cleaned the clock."
+    },
+    {
+      "review_id": "28c56fa909d2432df1991a8ca07453c54a6ac124bbcbbe05cecc2540fd5ca144",
+      "source": "Hugo may inspect the bicycle, but is not required to.",
+      "candidate": "Hugo has the option to examine the bicycle, yet it is not mandatory for him to do so."
+    }
+  ]
+}

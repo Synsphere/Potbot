@@ -1,0 +1,1298 @@
+[
+  {
+    "case_id": "simple-06-gen",
+    "category": "lexical",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Fern replaced the clock.",
+      "Hugo repaired the clock.",
+      "Fern broke the clock."
+    ],
+    "positives": [
+      "Fern fixed the clock.",
+      "The clock was repaired by Fern.",
+      "The clock was fixed by Fern."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern repaired the clock.",
+    "source": "Fern repaired the clock."
+  },
+  {
+    "case_id": "simple-06-rec",
+    "category": "lexical",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Fern replaced the clock.",
+      "Hugo repaired the clock.",
+      "Fern broke the clock."
+    ],
+    "positives": [
+      "Fern fixed the clock.",
+      "The clock was repaired by Fern.",
+      "The clock was fixed by Fern."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern repaired the clock.\nA: Hugo repaired the clock.\nB: Fern broke the clock.\nC: Fern fixed the clock.\nD: Fern replaced the clock.",
+    "source": "Fern repaired the clock."
+  },
+  {
+    "case_id": "simple-07-gen",
+    "category": "role_direction",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Dara lent Ada the lantern.",
+      "Ada gave Dara the lantern.",
+      "Dara bought the lantern from Ada."
+    ],
+    "positives": [
+      "Dara borrowed the lantern from Ada.",
+      "Ada lent the lantern to Dara.",
+      "The lantern was lent to Dara by Ada."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada lent Dara the lantern.",
+    "source": "Ada lent Dara the lantern."
+  },
+  {
+    "case_id": "simple-07-rec",
+    "category": "role_direction",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Dara lent Ada the lantern.",
+      "Ada gave Dara the lantern.",
+      "Dara bought the lantern from Ada."
+    ],
+    "positives": [
+      "Dara borrowed the lantern from Ada.",
+      "Ada lent the lantern to Dara.",
+      "The lantern was lent to Dara by Ada."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada lent Dara the lantern.\nA: Dara bought the lantern from Ada.\nB: Ada lent the lantern to Dara.\nC: Dara lent Ada the lantern.\nD: Ada gave Dara the lantern.",
+    "source": "Ada lent Dara the lantern."
+  },
+  {
+    "case_id": "simple-08-gen",
+    "category": "negation",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Ada found the bicycle.",
+      "Ada did not lose the bicycle.",
+      "Dara did not find the bicycle."
+    ],
+    "positives": [
+      "Ada failed to find the bicycle.",
+      "Ada was unsuccessful in finding the bicycle.",
+      "The bicycle was not found by Ada."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada did not find the bicycle.",
+    "source": "Ada did not find the bicycle."
+  },
+  {
+    "case_id": "simple-08-rec",
+    "category": "negation",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Ada found the bicycle.",
+      "Ada did not lose the bicycle.",
+      "Dara did not find the bicycle."
+    ],
+    "positives": [
+      "Ada failed to find the bicycle.",
+      "Ada was unsuccessful in finding the bicycle.",
+      "The bicycle was not found by Ada."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada did not find the bicycle.\nA: The bicycle was not found by Ada.\nB: Ada found the bicycle.\nC: Ada did not lose the bicycle.\nD: Dara did not find the bicycle.",
+    "source": "Ada did not find the bicycle."
+  },
+  {
+    "case_id": "simple-09-gen",
+    "category": "lexical",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Basil replaced the kettle.",
+      "Ada repaired the kettle.",
+      "Basil broke the kettle."
+    ],
+    "positives": [
+      "Basil fixed the kettle.",
+      "The kettle was repaired by Basil.",
+      "The kettle was fixed by Basil."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil repaired the kettle.",
+    "source": "Basil repaired the kettle."
+  },
+  {
+    "case_id": "simple-09-rec",
+    "category": "lexical",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Basil replaced the kettle.",
+      "Ada repaired the kettle.",
+      "Basil broke the kettle."
+    ],
+    "positives": [
+      "Basil fixed the kettle.",
+      "The kettle was repaired by Basil.",
+      "The kettle was fixed by Basil."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil repaired the kettle.\nA: Basil replaced the kettle.\nB: Ada repaired the kettle.\nC: Basil broke the kettle.\nD: Basil fixed the kettle.",
+    "source": "Basil repaired the kettle."
+  },
+  {
+    "case_id": "simple-10-gen",
+    "category": "role_direction",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Fern lent Basil the radio.",
+      "Basil gave Fern the radio.",
+      "Fern bought the radio from Basil."
+    ],
+    "positives": [
+      "Fern borrowed the radio from Basil.",
+      "Basil lent the radio to Fern.",
+      "The radio was lent to Fern by Basil."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil lent Fern the radio.",
+    "source": "Basil lent Fern the radio."
+  },
+  {
+    "case_id": "simple-10-rec",
+    "category": "role_direction",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Fern lent Basil the radio.",
+      "Basil gave Fern the radio.",
+      "Fern bought the radio from Basil."
+    ],
+    "positives": [
+      "Fern borrowed the radio from Basil.",
+      "Basil lent the radio to Fern.",
+      "The radio was lent to Fern by Basil."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil lent Fern the radio.\nA: Basil gave Fern the radio.\nB: Fern bought the radio from Basil.\nC: Basil lent the radio to Fern.\nD: Fern lent Basil the radio.",
+    "source": "Basil lent Fern the radio."
+  },
+  {
+    "case_id": "simple-11-gen",
+    "category": "negation",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Fern found the clock.",
+      "Fern did not lose the clock.",
+      "Basil did not find the clock."
+    ],
+    "positives": [
+      "Fern failed to find the clock.",
+      "Fern was unsuccessful in finding the clock.",
+      "The clock was not found by Fern."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern did not find the clock.",
+    "source": "Fern did not find the clock."
+  },
+  {
+    "case_id": "simple-11-rec",
+    "category": "negation",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Fern found the clock.",
+      "Fern did not lose the clock.",
+      "Basil did not find the clock."
+    ],
+    "positives": [
+      "Fern failed to find the clock.",
+      "Fern was unsuccessful in finding the clock.",
+      "The clock was not found by Fern."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern did not find the clock.\nA: Basil did not find the clock.\nB: The clock was not found by Fern.\nC: Fern found the clock.\nD: Fern did not lose the clock.",
+    "source": "Fern did not find the clock."
+  },
+  {
+    "case_id": "simple-12-gen",
+    "category": "lexical",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Hugo replaced the radio.",
+      "Basil repaired the radio.",
+      "Hugo broke the radio."
+    ],
+    "positives": [
+      "Hugo fixed the radio.",
+      "The radio was repaired by Hugo.",
+      "The radio was fixed by Hugo."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo repaired the radio.",
+    "source": "Hugo repaired the radio."
+  },
+  {
+    "case_id": "simple-12-rec",
+    "category": "lexical",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Hugo replaced the radio.",
+      "Basil repaired the radio.",
+      "Hugo broke the radio."
+    ],
+    "positives": [
+      "Hugo fixed the radio.",
+      "The radio was repaired by Hugo.",
+      "The radio was fixed by Hugo."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo repaired the radio.\nA: Hugo fixed the radio.\nB: Hugo replaced the radio.\nC: Basil repaired the radio.\nD: Hugo broke the radio.",
+    "source": "Hugo repaired the radio."
+  },
+  {
+    "case_id": "simple-13-gen",
+    "category": "role_direction",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Gwen lent Cora the compass.",
+      "Cora gave Gwen the compass.",
+      "Gwen bought the compass from Cora."
+    ],
+    "positives": [
+      "Gwen borrowed the compass from Cora.",
+      "Cora lent the compass to Gwen.",
+      "The compass was lent to Gwen by Cora."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora lent Gwen the compass.",
+    "source": "Cora lent Gwen the compass."
+  },
+  {
+    "case_id": "simple-13-rec",
+    "category": "role_direction",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Gwen lent Cora the compass.",
+      "Cora gave Gwen the compass.",
+      "Gwen bought the compass from Cora."
+    ],
+    "positives": [
+      "Gwen borrowed the compass from Cora.",
+      "Cora lent the compass to Gwen.",
+      "The compass was lent to Gwen by Cora."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora lent Gwen the compass.\nA: Gwen lent Cora the compass.\nB: Cora gave Gwen the compass.\nC: Gwen bought the compass from Cora.\nD: Cora lent the compass to Gwen.",
+    "source": "Cora lent Gwen the compass."
+  },
+  {
+    "case_id": "simple-14-gen",
+    "category": "negation",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Hugo found the radio.",
+      "Hugo did not lose the radio.",
+      "Ada did not find the radio."
+    ],
+    "positives": [
+      "Hugo failed to find the radio.",
+      "Hugo was unsuccessful in finding the radio.",
+      "The radio was not found by Hugo."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo did not find the radio.",
+    "source": "Hugo did not find the radio."
+  },
+  {
+    "case_id": "simple-14-rec",
+    "category": "negation",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Hugo found the radio.",
+      "Hugo did not lose the radio.",
+      "Ada did not find the radio."
+    ],
+    "positives": [
+      "Hugo failed to find the radio.",
+      "Hugo was unsuccessful in finding the radio.",
+      "The radio was not found by Hugo."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo did not find the radio.\nA: Hugo did not lose the radio.\nB: Ada did not find the radio.\nC: The radio was not found by Hugo.\nD: Hugo found the radio.",
+    "source": "Hugo did not find the radio."
+  },
+  {
+    "case_id": "simple-15-gen",
+    "category": "lexical",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Hugo replaced the kettle.",
+      "Dara repaired the kettle.",
+      "Hugo broke the kettle."
+    ],
+    "positives": [
+      "Hugo fixed the kettle.",
+      "The kettle was repaired by Hugo.",
+      "The kettle was fixed by Hugo."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo repaired the kettle.",
+    "source": "Hugo repaired the kettle."
+  },
+  {
+    "case_id": "simple-15-rec",
+    "category": "lexical",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Hugo replaced the kettle.",
+      "Dara repaired the kettle.",
+      "Hugo broke the kettle."
+    ],
+    "positives": [
+      "Hugo fixed the kettle.",
+      "The kettle was repaired by Hugo.",
+      "The kettle was fixed by Hugo."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo repaired the kettle.\nA: Hugo broke the kettle.\nB: Hugo fixed the kettle.\nC: Hugo replaced the kettle.\nD: Dara repaired the kettle.",
+    "source": "Hugo repaired the kettle."
+  },
+  {
+    "case_id": "simple-16-gen",
+    "category": "role_direction",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Hugo lent Gwen the camera.",
+      "Gwen gave Hugo the camera.",
+      "Hugo bought the camera from Gwen."
+    ],
+    "positives": [
+      "Hugo borrowed the camera from Gwen.",
+      "Gwen lent the camera to Hugo.",
+      "The camera was lent to Hugo by Gwen."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen lent Hugo the camera.",
+    "source": "Gwen lent Hugo the camera."
+  },
+  {
+    "case_id": "simple-16-rec",
+    "category": "role_direction",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Hugo lent Gwen the camera.",
+      "Gwen gave Hugo the camera.",
+      "Hugo bought the camera from Gwen."
+    ],
+    "positives": [
+      "Hugo borrowed the camera from Gwen.",
+      "Gwen lent the camera to Hugo.",
+      "The camera was lent to Hugo by Gwen."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen lent Hugo the camera.\nA: Gwen lent the camera to Hugo.\nB: Hugo lent Gwen the camera.\nC: Gwen gave Hugo the camera.\nD: Hugo bought the camera from Gwen.",
+    "source": "Gwen lent Hugo the camera."
+  },
+  {
+    "case_id": "simple-17-gen",
+    "category": "negation",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Cora found the violin.",
+      "Cora did not lose the violin.",
+      "Dara did not find the violin."
+    ],
+    "positives": [
+      "Cora failed to find the violin.",
+      "Cora was unsuccessful in finding the violin.",
+      "The violin was not found by Cora."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora did not find the violin.",
+    "source": "Cora did not find the violin."
+  },
+  {
+    "case_id": "simple-17-rec",
+    "category": "negation",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Cora found the violin.",
+      "Cora did not lose the violin.",
+      "Dara did not find the violin."
+    ],
+    "positives": [
+      "Cora failed to find the violin.",
+      "Cora was unsuccessful in finding the violin.",
+      "The violin was not found by Cora."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora did not find the violin.\nA: Cora found the violin.\nB: Cora did not lose the violin.\nC: Dara did not find the violin.\nD: The violin was not found by Cora.",
+    "source": "Cora did not find the violin."
+  },
+  {
+    "case_id": "simple-18-gen",
+    "category": "lexical",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Basil replaced the violin.",
+      "Evan repaired the violin.",
+      "Basil broke the violin."
+    ],
+    "positives": [
+      "Basil fixed the violin.",
+      "The violin was repaired by Basil.",
+      "The violin was fixed by Basil."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil repaired the violin.",
+    "source": "Basil repaired the violin."
+  },
+  {
+    "case_id": "simple-18-rec",
+    "category": "lexical",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Basil replaced the violin.",
+      "Evan repaired the violin.",
+      "Basil broke the violin."
+    ],
+    "positives": [
+      "Basil fixed the violin.",
+      "The violin was repaired by Basil.",
+      "The violin was fixed by Basil."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil repaired the violin.\nA: Evan repaired the violin.\nB: Basil broke the violin.\nC: Basil fixed the violin.\nD: Basil replaced the violin.",
+    "source": "Basil repaired the violin."
+  },
+  {
+    "case_id": "simple-19-gen",
+    "category": "role_direction",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Basil lent Evan the violin.",
+      "Evan gave Basil the violin.",
+      "Basil bought the violin from Evan."
+    ],
+    "positives": [
+      "Basil borrowed the violin from Evan.",
+      "Evan lent the violin to Basil.",
+      "The violin was lent to Basil by Evan."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan lent Basil the violin.",
+    "source": "Evan lent Basil the violin."
+  },
+  {
+    "case_id": "simple-19-rec",
+    "category": "role_direction",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Basil lent Evan the violin.",
+      "Evan gave Basil the violin.",
+      "Basil bought the violin from Evan."
+    ],
+    "positives": [
+      "Basil borrowed the violin from Evan.",
+      "Evan lent the violin to Basil.",
+      "The violin was lent to Basil by Evan."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan lent Basil the violin.\nA: Basil bought the violin from Evan.\nB: Evan lent the violin to Basil.\nC: Basil lent Evan the violin.\nD: Evan gave Basil the violin.",
+    "source": "Evan lent Basil the violin."
+  },
+  {
+    "case_id": "simple-20-gen",
+    "category": "negation",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Evan found the camera.",
+      "Evan did not lose the camera.",
+      "Basil did not find the camera."
+    ],
+    "positives": [
+      "Evan failed to find the camera.",
+      "Evan was unsuccessful in finding the camera.",
+      "The camera was not found by Evan."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan did not find the camera.",
+    "source": "Evan did not find the camera."
+  },
+  {
+    "case_id": "simple-20-rec",
+    "category": "negation",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Evan found the camera.",
+      "Evan did not lose the camera.",
+      "Basil did not find the camera."
+    ],
+    "positives": [
+      "Evan failed to find the camera.",
+      "Evan was unsuccessful in finding the camera.",
+      "The camera was not found by Evan."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan did not find the camera.\nA: The camera was not found by Evan.\nB: Evan found the camera.\nC: Evan did not lose the camera.\nD: Basil did not find the camera.",
+    "source": "Evan did not find the camera."
+  },
+  {
+    "case_id": "simple-21-gen",
+    "category": "lexical",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Ada replaced the bicycle.",
+      "Dara repaired the bicycle.",
+      "Ada broke the bicycle."
+    ],
+    "positives": [
+      "Ada fixed the bicycle.",
+      "The bicycle was repaired by Ada.",
+      "The bicycle was fixed by Ada."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada repaired the bicycle.",
+    "source": "Ada repaired the bicycle."
+  },
+  {
+    "case_id": "simple-21-rec",
+    "category": "lexical",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Ada replaced the bicycle.",
+      "Dara repaired the bicycle.",
+      "Ada broke the bicycle."
+    ],
+    "positives": [
+      "Ada fixed the bicycle.",
+      "The bicycle was repaired by Ada.",
+      "The bicycle was fixed by Ada."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada repaired the bicycle.\nA: Ada replaced the bicycle.\nB: Dara repaired the bicycle.\nC: Ada broke the bicycle.\nD: Ada fixed the bicycle.",
+    "source": "Ada repaired the bicycle."
+  },
+  {
+    "case_id": "simple-22-gen",
+    "category": "role_direction",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Fern lent Ada the radio.",
+      "Ada gave Fern the radio.",
+      "Fern bought the radio from Ada."
+    ],
+    "positives": [
+      "Fern borrowed the radio from Ada.",
+      "Ada lent the radio to Fern.",
+      "The radio was lent to Fern by Ada."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada lent Fern the radio.",
+    "source": "Ada lent Fern the radio."
+  },
+  {
+    "case_id": "simple-22-rec",
+    "category": "role_direction",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Fern lent Ada the radio.",
+      "Ada gave Fern the radio.",
+      "Fern bought the radio from Ada."
+    ],
+    "positives": [
+      "Fern borrowed the radio from Ada.",
+      "Ada lent the radio to Fern.",
+      "The radio was lent to Fern by Ada."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada lent Fern the radio.\nA: Ada gave Fern the radio.\nB: Fern bought the radio from Ada.\nC: Ada lent the radio to Fern.\nD: Fern lent Ada the radio.",
+    "source": "Ada lent Fern the radio."
+  },
+  {
+    "case_id": "simple-23-gen",
+    "category": "negation",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Gwen found the radio.",
+      "Gwen did not lose the radio.",
+      "Basil did not find the radio."
+    ],
+    "positives": [
+      "Gwen failed to find the radio.",
+      "Gwen was unsuccessful in finding the radio.",
+      "The radio was not found by Gwen."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen did not find the radio.",
+    "source": "Gwen did not find the radio."
+  },
+  {
+    "case_id": "simple-23-rec",
+    "category": "negation",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Gwen found the radio.",
+      "Gwen did not lose the radio.",
+      "Basil did not find the radio."
+    ],
+    "positives": [
+      "Gwen failed to find the radio.",
+      "Gwen was unsuccessful in finding the radio.",
+      "The radio was not found by Gwen."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen did not find the radio.\nA: Basil did not find the radio.\nB: The radio was not found by Gwen.\nC: Gwen found the radio.\nD: Gwen did not lose the radio.",
+    "source": "Gwen did not find the radio."
+  },
+  {
+    "case_id": "simple-24-gen",
+    "category": "lexical",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Cora replaced the violin.",
+      "Gwen repaired the violin.",
+      "Cora broke the violin."
+    ],
+    "positives": [
+      "Cora fixed the violin.",
+      "The violin was repaired by Cora.",
+      "The violin was fixed by Cora."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora repaired the violin.",
+    "source": "Cora repaired the violin."
+  },
+  {
+    "case_id": "simple-24-rec",
+    "category": "lexical",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Cora replaced the violin.",
+      "Gwen repaired the violin.",
+      "Cora broke the violin."
+    ],
+    "positives": [
+      "Cora fixed the violin.",
+      "The violin was repaired by Cora.",
+      "The violin was fixed by Cora."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora repaired the violin.\nA: Cora fixed the violin.\nB: Cora replaced the violin.\nC: Gwen repaired the violin.\nD: Cora broke the violin.",
+    "source": "Cora repaired the violin."
+  },
+  {
+    "case_id": "simple-25-gen",
+    "category": "role_direction",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Dara lent Cora the kettle.",
+      "Cora gave Dara the kettle.",
+      "Dara bought the kettle from Cora."
+    ],
+    "positives": [
+      "Dara borrowed the kettle from Cora.",
+      "Cora lent the kettle to Dara.",
+      "The kettle was lent to Dara by Cora."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora lent Dara the kettle.",
+    "source": "Cora lent Dara the kettle."
+  },
+  {
+    "case_id": "simple-25-rec",
+    "category": "role_direction",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Dara lent Cora the kettle.",
+      "Cora gave Dara the kettle.",
+      "Dara bought the kettle from Cora."
+    ],
+    "positives": [
+      "Dara borrowed the kettle from Cora.",
+      "Cora lent the kettle to Dara.",
+      "The kettle was lent to Dara by Cora."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora lent Dara the kettle.\nA: Dara lent Cora the kettle.\nB: Cora gave Dara the kettle.\nC: Dara bought the kettle from Cora.\nD: Cora lent the kettle to Dara.",
+    "source": "Cora lent Dara the kettle."
+  },
+  {
+    "case_id": "simple-26-gen",
+    "category": "negation",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Gwen found the lantern.",
+      "Gwen did not lose the lantern.",
+      "Ada did not find the lantern."
+    ],
+    "positives": [
+      "Gwen failed to find the lantern.",
+      "Gwen was unsuccessful in finding the lantern.",
+      "The lantern was not found by Gwen."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen did not find the lantern.",
+    "source": "Gwen did not find the lantern."
+  },
+  {
+    "case_id": "simple-26-rec",
+    "category": "negation",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Gwen found the lantern.",
+      "Gwen did not lose the lantern.",
+      "Ada did not find the lantern."
+    ],
+    "positives": [
+      "Gwen failed to find the lantern.",
+      "Gwen was unsuccessful in finding the lantern.",
+      "The lantern was not found by Gwen."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen did not find the lantern.\nA: Gwen did not lose the lantern.\nB: Ada did not find the lantern.\nC: The lantern was not found by Gwen.\nD: Gwen found the lantern.",
+    "source": "Gwen did not find the lantern."
+  },
+  {
+    "case_id": "simple-27-gen",
+    "category": "lexical",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Cora replaced the kettle.",
+      "Gwen repaired the kettle.",
+      "Cora broke the kettle."
+    ],
+    "positives": [
+      "Cora fixed the kettle.",
+      "The kettle was repaired by Cora.",
+      "The kettle was fixed by Cora."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora repaired the kettle.",
+    "source": "Cora repaired the kettle."
+  },
+  {
+    "case_id": "simple-27-rec",
+    "category": "lexical",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Cora replaced the kettle.",
+      "Gwen repaired the kettle.",
+      "Cora broke the kettle."
+    ],
+    "positives": [
+      "Cora fixed the kettle.",
+      "The kettle was repaired by Cora.",
+      "The kettle was fixed by Cora."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora repaired the kettle.\nA: Cora broke the kettle.\nB: Cora fixed the kettle.\nC: Cora replaced the kettle.\nD: Gwen repaired the kettle.",
+    "source": "Cora repaired the kettle."
+  },
+  {
+    "case_id": "simple-28-gen",
+    "category": "role_direction",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Dara lent Basil the lantern.",
+      "Basil gave Dara the lantern.",
+      "Dara bought the lantern from Basil."
+    ],
+    "positives": [
+      "Dara borrowed the lantern from Basil.",
+      "Basil lent the lantern to Dara.",
+      "The lantern was lent to Dara by Basil."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil lent Dara the lantern.",
+    "source": "Basil lent Dara the lantern."
+  },
+  {
+    "case_id": "simple-28-rec",
+    "category": "role_direction",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Dara lent Basil the lantern.",
+      "Basil gave Dara the lantern.",
+      "Dara bought the lantern from Basil."
+    ],
+    "positives": [
+      "Dara borrowed the lantern from Basil.",
+      "Basil lent the lantern to Dara.",
+      "The lantern was lent to Dara by Basil."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil lent Dara the lantern.\nA: Basil lent the lantern to Dara.\nB: Dara lent Basil the lantern.\nC: Basil gave Dara the lantern.\nD: Dara bought the lantern from Basil.",
+    "source": "Basil lent Dara the lantern."
+  },
+  {
+    "case_id": "simple-29-gen",
+    "category": "negation",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Fern found the lantern.",
+      "Fern did not lose the lantern.",
+      "Basil did not find the lantern."
+    ],
+    "positives": [
+      "Fern failed to find the lantern.",
+      "Fern was unsuccessful in finding the lantern.",
+      "The lantern was not found by Fern."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern did not find the lantern.",
+    "source": "Fern did not find the lantern."
+  },
+  {
+    "case_id": "simple-29-rec",
+    "category": "negation",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Fern found the lantern.",
+      "Fern did not lose the lantern.",
+      "Basil did not find the lantern."
+    ],
+    "positives": [
+      "Fern failed to find the lantern.",
+      "Fern was unsuccessful in finding the lantern.",
+      "The lantern was not found by Fern."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern did not find the lantern.\nA: Fern found the lantern.\nB: Fern did not lose the lantern.\nC: Basil did not find the lantern.\nD: The lantern was not found by Fern.",
+    "source": "Fern did not find the lantern."
+  },
+  {
+    "case_id": "simple-30-gen",
+    "category": "lexical",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Dara replaced the camera.",
+      "Gwen repaired the camera.",
+      "Dara broke the camera."
+    ],
+    "positives": [
+      "Dara fixed the camera.",
+      "The camera was repaired by Dara.",
+      "The camera was fixed by Dara."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara repaired the camera.",
+    "source": "Dara repaired the camera."
+  },
+  {
+    "case_id": "simple-30-rec",
+    "category": "lexical",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Dara replaced the camera.",
+      "Gwen repaired the camera.",
+      "Dara broke the camera."
+    ],
+    "positives": [
+      "Dara fixed the camera.",
+      "The camera was repaired by Dara.",
+      "The camera was fixed by Dara."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara repaired the camera.\nA: Gwen repaired the camera.\nB: Dara broke the camera.\nC: Dara fixed the camera.\nD: Dara replaced the camera.",
+    "source": "Dara repaired the camera."
+  },
+  {
+    "case_id": "simple-31-gen",
+    "category": "role_direction",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Ada lent Gwen the lantern.",
+      "Gwen gave Ada the lantern.",
+      "Ada bought the lantern from Gwen."
+    ],
+    "positives": [
+      "Ada borrowed the lantern from Gwen.",
+      "Gwen lent the lantern to Ada.",
+      "The lantern was lent to Ada by Gwen."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen lent Ada the lantern.",
+    "source": "Gwen lent Ada the lantern."
+  },
+  {
+    "case_id": "simple-31-rec",
+    "category": "role_direction",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Ada lent Gwen the lantern.",
+      "Gwen gave Ada the lantern.",
+      "Ada bought the lantern from Gwen."
+    ],
+    "positives": [
+      "Ada borrowed the lantern from Gwen.",
+      "Gwen lent the lantern to Ada.",
+      "The lantern was lent to Ada by Gwen."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen lent Ada the lantern.\nA: Ada bought the lantern from Gwen.\nB: Gwen lent the lantern to Ada.\nC: Ada lent Gwen the lantern.\nD: Gwen gave Ada the lantern.",
+    "source": "Gwen lent Ada the lantern."
+  },
+  {
+    "case_id": "simple-32-gen",
+    "category": "lexical",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Dara replaced the compass.",
+      "Ada repaired the compass.",
+      "Dara broke the compass."
+    ],
+    "positives": [
+      "Dara fixed the compass.",
+      "The compass was repaired by Dara.",
+      "The compass was fixed by Dara."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Dara repaired the compass.",
+    "source": "Dara repaired the compass."
+  },
+  {
+    "case_id": "simple-32-rec",
+    "category": "lexical",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Dara replaced the compass.",
+      "Ada repaired the compass.",
+      "Dara broke the compass."
+    ],
+    "positives": [
+      "Dara fixed the compass.",
+      "The compass was repaired by Dara.",
+      "The compass was fixed by Dara."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Dara repaired the compass.\nA: The compass was fixed by Dara.\nB: Dara replaced the compass.\nC: Ada repaired the compass.\nD: Dara broke the compass.",
+    "source": "Dara repaired the compass."
+  },
+  {
+    "case_id": "simple-33-gen",
+    "category": "role_direction",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Fern lent Ada the compass.",
+      "Ada gave Fern the compass.",
+      "Fern bought the compass from Ada."
+    ],
+    "positives": [
+      "Fern borrowed the compass from Ada.",
+      "Ada lent the compass to Fern.",
+      "The compass was lent to Fern by Ada."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Ada lent Fern the compass.",
+    "source": "Ada lent Fern the compass."
+  },
+  {
+    "case_id": "simple-33-rec",
+    "category": "role_direction",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Fern lent Ada the compass.",
+      "Ada gave Fern the compass.",
+      "Fern bought the compass from Ada."
+    ],
+    "positives": [
+      "Fern borrowed the compass from Ada.",
+      "Ada lent the compass to Fern.",
+      "The compass was lent to Fern by Ada."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Ada lent Fern the compass.\nA: Fern lent Ada the compass.\nB: Ada gave Fern the compass.\nC: Fern bought the compass from Ada.\nD: Fern borrowed the compass from Ada.",
+    "source": "Ada lent Fern the compass."
+  },
+  {
+    "case_id": "simple-34-gen",
+    "category": "negation",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Basil found the violin.",
+      "Basil did not lose the violin.",
+      "Hugo did not find the violin."
+    ],
+    "positives": [
+      "Basil failed to find the violin.",
+      "Basil was unsuccessful in finding the violin.",
+      "The violin was not found by Basil."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil did not find the violin.",
+    "source": "Basil did not find the violin."
+  },
+  {
+    "case_id": "simple-34-rec",
+    "category": "negation",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Basil found the violin.",
+      "Basil did not lose the violin.",
+      "Hugo did not find the violin."
+    ],
+    "positives": [
+      "Basil failed to find the violin.",
+      "Basil was unsuccessful in finding the violin.",
+      "The violin was not found by Basil."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil did not find the violin.\nA: Basil did not lose the violin.\nB: Hugo did not find the violin.\nC: Basil was unsuccessful in finding the violin.\nD: Basil found the violin.",
+    "source": "Basil did not find the violin."
+  },
+  {
+    "case_id": "simple-35-gen",
+    "category": "lexical",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Gwen replaced the radio.",
+      "Fern repaired the radio.",
+      "Gwen broke the radio."
+    ],
+    "positives": [
+      "Gwen fixed the radio.",
+      "The radio was repaired by Gwen.",
+      "The radio was fixed by Gwen."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Gwen repaired the radio.",
+    "source": "Gwen repaired the radio."
+  },
+  {
+    "case_id": "simple-35-rec",
+    "category": "lexical",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Gwen replaced the radio.",
+      "Fern repaired the radio.",
+      "Gwen broke the radio."
+    ],
+    "positives": [
+      "Gwen fixed the radio.",
+      "The radio was repaired by Gwen.",
+      "The radio was fixed by Gwen."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Gwen repaired the radio.\nA: Gwen broke the radio.\nB: The radio was fixed by Gwen.\nC: Gwen replaced the radio.\nD: Fern repaired the radio.",
+    "source": "Gwen repaired the radio."
+  },
+  {
+    "case_id": "simple-36-gen",
+    "category": "role_direction",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Dara lent Evan the radio.",
+      "Evan gave Dara the radio.",
+      "Dara bought the radio from Evan."
+    ],
+    "positives": [
+      "Dara borrowed the radio from Evan.",
+      "Evan lent the radio to Dara.",
+      "The radio was lent to Dara by Evan."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Evan lent Dara the radio.",
+    "source": "Evan lent Dara the radio."
+  },
+  {
+    "case_id": "simple-36-rec",
+    "category": "role_direction",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Dara lent Evan the radio.",
+      "Evan gave Dara the radio.",
+      "Dara bought the radio from Evan."
+    ],
+    "positives": [
+      "Dara borrowed the radio from Evan.",
+      "Evan lent the radio to Dara.",
+      "The radio was lent to Dara by Evan."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Evan lent Dara the radio.\nA: Dara borrowed the radio from Evan.\nB: Dara lent Evan the radio.\nC: Evan gave Dara the radio.\nD: Dara bought the radio from Evan.",
+    "source": "Evan lent Dara the radio."
+  },
+  {
+    "case_id": "simple-37-gen",
+    "category": "negation",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Hugo found the bicycle.",
+      "Hugo did not lose the bicycle.",
+      "Evan did not find the bicycle."
+    ],
+    "positives": [
+      "Hugo failed to find the bicycle.",
+      "Hugo was unsuccessful in finding the bicycle.",
+      "The bicycle was not found by Hugo."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo did not find the bicycle.",
+    "source": "Hugo did not find the bicycle."
+  },
+  {
+    "case_id": "simple-37-rec",
+    "category": "negation",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Hugo found the bicycle.",
+      "Hugo did not lose the bicycle.",
+      "Evan did not find the bicycle."
+    ],
+    "positives": [
+      "Hugo failed to find the bicycle.",
+      "Hugo was unsuccessful in finding the bicycle.",
+      "The bicycle was not found by Hugo."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo did not find the bicycle.\nA: Hugo found the bicycle.\nB: Hugo did not lose the bicycle.\nC: Evan did not find the bicycle.\nD: Hugo was unsuccessful in finding the bicycle.",
+    "source": "Hugo did not find the bicycle."
+  },
+  {
+    "case_id": "simple-38-gen",
+    "category": "lexical",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Hugo replaced the camera.",
+      "Dara repaired the camera.",
+      "Hugo broke the camera."
+    ],
+    "positives": [
+      "Hugo fixed the camera.",
+      "The camera was repaired by Hugo.",
+      "The camera was fixed by Hugo."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Hugo repaired the camera.",
+    "source": "Hugo repaired the camera."
+  },
+  {
+    "case_id": "simple-38-rec",
+    "category": "lexical",
+    "choice": "C",
+    "mode": "recognition",
+    "negatives": [
+      "Hugo replaced the camera.",
+      "Dara repaired the camera.",
+      "Hugo broke the camera."
+    ],
+    "positives": [
+      "Hugo fixed the camera.",
+      "The camera was repaired by Hugo.",
+      "The camera was fixed by Hugo."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Hugo repaired the camera.\nA: Dara repaired the camera.\nB: Hugo broke the camera.\nC: The camera was fixed by Hugo.\nD: Hugo replaced the camera.",
+    "source": "Hugo repaired the camera."
+  },
+  {
+    "case_id": "simple-39-gen",
+    "category": "role_direction",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Evan lent Cora the compass.",
+      "Cora gave Evan the compass.",
+      "Evan bought the compass from Cora."
+    ],
+    "positives": [
+      "Evan borrowed the compass from Cora.",
+      "Cora lent the compass to Evan.",
+      "The compass was lent to Evan by Cora."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Cora lent Evan the compass.",
+    "source": "Cora lent Evan the compass."
+  },
+  {
+    "case_id": "simple-39-rec",
+    "category": "role_direction",
+    "choice": "B",
+    "mode": "recognition",
+    "negatives": [
+      "Evan lent Cora the compass.",
+      "Cora gave Evan the compass.",
+      "Evan bought the compass from Cora."
+    ],
+    "positives": [
+      "Evan borrowed the compass from Cora.",
+      "Cora lent the compass to Evan.",
+      "The compass was lent to Evan by Cora."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Cora lent Evan the compass.\nA: Evan bought the compass from Cora.\nB: Evan borrowed the compass from Cora.\nC: Evan lent Cora the compass.\nD: Cora gave Evan the compass.",
+    "source": "Cora lent Evan the compass."
+  },
+  {
+    "case_id": "simple-40-gen",
+    "category": "negation",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Fern found the compass.",
+      "Fern did not lose the compass.",
+      "Dara did not find the compass."
+    ],
+    "positives": [
+      "Fern failed to find the compass.",
+      "Fern was unsuccessful in finding the compass.",
+      "The compass was not found by Fern."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Fern did not find the compass.",
+    "source": "Fern did not find the compass."
+  },
+  {
+    "case_id": "simple-40-rec",
+    "category": "negation",
+    "choice": "A",
+    "mode": "recognition",
+    "negatives": [
+      "Fern found the compass.",
+      "Fern did not lose the compass.",
+      "Dara did not find the compass."
+    ],
+    "positives": [
+      "Fern failed to find the compass.",
+      "Fern was unsuccessful in finding the compass.",
+      "The compass was not found by Fern."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Fern did not find the compass.\nA: Fern was unsuccessful in finding the compass.\nB: Fern found the compass.\nC: Fern did not lose the compass.\nD: Dara did not find the compass.",
+    "source": "Fern did not find the compass."
+  },
+  {
+    "case_id": "simple-41-gen",
+    "category": "role_direction",
+    "choice": "",
+    "mode": "generation",
+    "negatives": [
+      "Gwen lent Basil the lantern.",
+      "Basil gave Gwen the lantern.",
+      "Gwen bought the lantern from Basil."
+    ],
+    "positives": [
+      "Gwen borrowed the lantern from Basil.",
+      "Basil lent the lantern to Gwen.",
+      "The lantern was lent to Gwen by Basil."
+    ],
+    "prompt": "Rewrite the sentence using different words or syntax without changing meaning. Preserve roles, entities, quantities, negation, modality, attribution and order. Do not explain. Return only JSON with one string field \"paraphrase\".\nSentence: Basil lent Gwen the lantern.",
+    "source": "Basil lent Gwen the lantern."
+  },
+  {
+    "case_id": "simple-41-rec",
+    "category": "role_direction",
+    "choice": "D",
+    "mode": "recognition",
+    "negatives": [
+      "Gwen lent Basil the lantern.",
+      "Basil gave Gwen the lantern.",
+      "Gwen bought the lantern from Basil."
+    ],
+    "positives": [
+      "Gwen borrowed the lantern from Basil.",
+      "Basil lent the lantern to Gwen.",
+      "The lantern was lent to Gwen by Basil."
+    ],
+    "prompt": "Select the only sentence with equivalent meaning, not merely similar words. Return only JSON with one string field \"choice\" (A, B, C or D).\nSource: Basil lent Gwen the lantern.\nA: Gwen lent Basil the lantern.\nB: Basil gave Gwen the lantern.\nC: Gwen bought the lantern from Basil.\nD: The lantern was lent to Gwen by Basil.",
+    "source": "Basil lent Gwen the lantern."
+  }
+]

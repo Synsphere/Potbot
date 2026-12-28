@@ -1,0 +1,34 @@
+{
+  "cooldown_delays_seconds": [
+    0,
+    2,
+    4,
+    8,
+    8
+  ],
+  "execution_pin": "ebf3391e692475438407e3c34c227692b85a2c2a97f4c7e918da6a7ce2e2b19e",
+  "next12": [
+    "simple-36-gen",
+    "simple-36-rec",
+    "simple-37-gen",
+    "simple-37-rec",
+    "simple-38-gen",
+    "simple-38-rec",
+    "simple-39-gen",
+    "simple-39-rec",
+    "simple-40-gen",
+    "simple-40-rec",
+    "simple-41-gen",
+    "simple-41-rec"
+  ],
+  "normal_guard": {
+    "cold_gpu_mib": 5000,
+    "cold_ram_gib": 19.5,
+    "resident_gpu_mib": 1500,
+    "resident_ram_gib": 12
+  },
+  "prior_journal_sha256": "732ea55af7f347806b64783df33e0e6cbd0978ce30cfb453b731997da1997d7b",
+  "prior_manifest_sha256": "0fba8a511e828463d0eb8f11e60f70ef0bbf0f273caaa9763871c97e8de5cec6",
+  "remaining_after": 0,
+  "supervision_controller_sha256": "f20bd16fd83bffa98c57edd2f885dea0d3a31cf53d95b6726e232da404a8efda"
+}
