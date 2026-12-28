@@ -1,0 +1,3 @@
+# Qwen3-4B-Instruct-2507 Q6_K — Registered steering standard receipt count
+
+Actual registered c0349f8 AdapterPlan, steering/standard/raw-v1/routing. Supplied typed requested and verified-success receipts; not semantic urgency triage. 3/12 exact raw and adapted, all 12 stop terminals, no unmatched or length errors, 110 untouched. No qualification or live action. Pinned bartowski quantization, Apache-2.0, official llama.cpp b13735 CPU; exact original upstream revision not asserted. Evidence archive contains frozen source and runtime pins, public synthetic cases, raw wire, dispatch/terminal journals and independent regrade. Regrade with pinned source roots without inference.

@@ -1,0 +1,216 @@
+{
+  "archive_bytes": 35787,
+  "archive_sha256": "ba0f6c138f965df1eafb3f043b444a431a74d5600102299a648370bc6dc93ea1",
+  "plan": {
+    "benchmark_role": "steering receipt-count routing (not semantic triage)",
+    "checkpoint_sha256": "324bcc583feabe9485df2521099bf913e2613048e7aa2bdcdbfe74f1acc7531e",
+    "cold_min_ram_gib": 8,
+    "context_size": 1536,
+    "difficulty": "standard",
+    "flowproviders_archive_sha256": "e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
+    "gpu_layers": 0,
+    "license": "Apache-2.0",
+    "max_tokens": 128,
+    "min_ram_gib": 1.5,
+    "model_repo": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "model_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "native_wire": "Jinja ChatML /v1/chat/completions native nonthinking, strict JSON shape grammar, exact integer grading",
+    "profile": "raw-v1",
+    "qualification_gate": "110 terminal, >=109 exact and Wilson>=.95, stop after two failures",
+    "reasoning_budget": 0,
+    "request_timeout_s": 90,
+    "runner_archive_sha256": "225f8bc8050b5a897390e2d686dff5c61603c1f830351d2c2563855ad09f9dd5",
+    "screen_gate": "12/12 strict native nonthinking",
+    "seed": 839,
+    "source_archive_sha256": "0315a29b6b3d515fc98659e336eb219153cac4c9e546a7d57281e7d683227bc3",
+    "source_commit": "c0349f8cc8e250bf841cc9b72d44ce54c76e9623",
+    "sources": {
+      "evaluation/agentic_model_bench.py": "e92081743ef0510ef3064fea5158fc797420de0a29da81bb7f97137424c70403",
+      "evaluation/benchmark_journal.py": "b57c2be8a3a48ba87d5e363cad9ba3f1f9c94d40a41303f813e608239bccc013",
+      "evaluation/fork_benchmark.py": "772f01c28178dd840c553e2c249246493803bee17531bbd0e0c9acc64b136476",
+      "evaluation/model_adapter_benchmark.py": "cbbadfc96830d5413418816feacf9f23b8f80ef13c4fc2978e31af2c1de97b0b",
+      "evaluation/routing_probes.py": "6c808bc3a77e403bef5930800583bf61a828aee0795d13058ac6d83e1c14b708",
+      "models/model_io_adapters.py": "a811fdecff862df4f95906ff91c551091e89b7b7150c97f9948958ef0e105daa"
+    },
+    "split": {
+      "qualification": {
+        "count": 110,
+        "frozen_sha256": "de386d7c51d6186e9714d8ec1d9a7f56f220e62e552d47ac57a2cd77c28adfc4",
+        "identity": "bfc2504e4b3ae1e6f3650621f71cd4b27452c2fd4cb4810b714f2635feb4758b",
+        "plan_file_sha256": "18d41eff30f22f19bca3e6f243509337e331e4f1342d76ad95cd2de7ddb36b20"
+      },
+      "screen": {
+        "count": 12,
+        "frozen_sha256": "8ebf3ab66fa2ff2d731aa0423afa8fe4a9701b17ce3ca2f4ed53ee26f21a2e31",
+        "identity": "0db7c9d27b96d5ee27bf03f7fd3f87d8717302398b2eaee9f01194781f5d132b",
+        "plan_file_sha256": "d2a2f777a9c601b608e9369c6e166b93648126e8331fef37b8ef2ee889dee291"
+      }
+    },
+    "target": {
+      "backend": "loopback_openai",
+      "base_url": "http://127.0.0.1:19287/v1",
+      "id": "cloud-qwen3-4b-instruct2507-native-steering-standard",
+      "max_output_tokens": 128,
+      "model": "qwen3:4b-instruct-2507",
+      "provider": null,
+      "revision": "sha256:324bcc583feabe9485df2521099bf913e2613048e7aa2bdcdbfe74f1acc7531e",
+      "roles": [
+        "steering"
+      ],
+      "tier": "small"
+    },
+    "temperature": 0,
+    "threads": 4
+  },
+  "qualified": false,
+  "regrade": {
+    "qualification": {
+      "count": 110,
+      "dispatched": 0,
+      "terminal": 0,
+      "untouched": 110
+    },
+    "qualification_pass": false,
+    "screen": {
+      "adapted_passed": 3,
+      "count": 12,
+      "dispatched": 12,
+      "length": 0,
+      "lower_bound": 0.08894166839405473,
+      "median_seconds": 2.8398796105002475,
+      "raw_passed": 3,
+      "rows": [
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "steering-routing-standard-0564",
+          "latency_s": 3.666909317000318,
+          "raw": false,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "steering-routing-standard-0565",
+          "latency_s": 2.86082800999975,
+          "raw": true,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "steering-routing-standard-0566",
+          "latency_s": 2.7081007499991756,
+          "raw": true,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "steering-routing-standard-0567",
+          "latency_s": 2.8579075369998463,
+          "raw": true,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "steering-routing-standard-0568",
+          "latency_s": 2.8187748270001975,
+          "raw": false,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "steering-routing-standard-0569",
+          "latency_s": 2.8218516840006487,
+          "raw": false,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "steering-routing-standard-0570",
+          "latency_s": 3.131796355000006,
+          "raw": false,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "steering-routing-standard-0571",
+          "latency_s": 2.424914169000658,
+          "raw": false,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "steering-routing-standard-0572",
+          "latency_s": 2.451892365000276,
+          "raw": false,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "steering-routing-standard-0573",
+          "latency_s": 2.885796467000546,
+          "raw": false,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "steering-routing-standard-0574",
+          "latency_s": 2.91206190199955,
+          "raw": false,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "steering-routing-standard-0575",
+          "latency_s": 2.8057822040000246,
+          "raw": false,
+          "reasoning_chars": 0
+        }
+      ],
+      "terminal": 12,
+      "unmatched": 0,
+      "untouched": 0
+    }
+  },
+  "runtime": {
+    "argv": [
+      "/workspace/scratch/e39a03e8d077/cloud-modern/runner/llama-b13735/llama-server",
+      "-m",
+      "/workspace/scratch/e39a03e8d077/cloud-modern/Qwen_Qwen3-4B-Instruct-2507-Q6_K.gguf",
+      "--alias",
+      "qwen3:4b-instruct-2507",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "19287",
+      "-ngl",
+      "0",
+      "-t",
+      "4",
+      "-tb",
+      "4",
+      "-c",
+      "1536",
+      "-np",
+      "1",
+      "--jinja",
+      "--reasoning",
+      "off"
+    ],
+    "available_before_bytes": 9569837056,
+    "plan_sha256": "c654441fe525b54e66e5ad2b85b289183be2229e51c34f61340690f329837449",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "runner_script_sha256": "4d2f975474bd7dc05ff5de4f510937c8de104d3590387ed5ea69c9fdb7695fe3",
+    "runner_sha256": "88cddc76c1ed7b6e9cae910c0b99d00f971f95b91ace063680eb7415b6007d87"
+  }
+}

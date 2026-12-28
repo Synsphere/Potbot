@@ -1,0 +1,216 @@
+{
+  "archive_bytes": 33327,
+  "archive_sha256": "2734e4a5eaf067254d6d3cc3c1ff205853b929e919f8e4dd6983623442d581e4",
+  "plan": {
+    "advisory_only": true,
+    "benchmark": "potbot-paraphrase-screen-v1",
+    "checkpoint_sha256": "324bcc583feabe9485df2521099bf913e2613048e7aa2bdcdbfe74f1acc7531e",
+    "cold_min_ram_gib": 8,
+    "context_size": 1536,
+    "difficulty": "standard",
+    "disk_min_gib": 4,
+    "flowproviders_archive_sha256": "e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
+    "gpu_layers": 0,
+    "license": "Apache-2.0",
+    "max_tokens": 128,
+    "min_ram_gib": 1.5,
+    "model_repo": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "model_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "native_wire": "nonthinking native ChatML, strict JSON schema shape only",
+    "profile": "raw-v1",
+    "request_timeout_s": 90,
+    "runner_archive_sha256": "225f8bc8050b5a897390e2d686dff5c61603c1f830351d2c2563855ad09f9dd5",
+    "screen_only": true,
+    "seed": 839,
+    "source_archive_sha256": "0315a29b6b3d515fc98659e336eb219153cac4c9e546a7d57281e7d683227bc3",
+    "source_commit": "c0349f8cc8e250bf841cc9b72d44ce54c76e9623",
+    "sources": {
+      "evaluation/benchmark_journal.py": "b57c2be8a3a48ba87d5e363cad9ba3f1f9c94d40a41303f813e608239bccc013",
+      "evaluation/fork_benchmark.py": "772f01c28178dd840c553e2c249246493803bee17531bbd0e0c9acc64b136476",
+      "evaluation/paraphrase_benchmark.py": "6b25365b298ce71111527afb5a1ba9acb577b7e61070b96ceccbe6030562254d",
+      "evaluation/paraphrase_probes.py": "713390c615eaa94d73f4aea39539e380f0c8a39fe1647086011055cc166fe121",
+      "models/model_io_adapters.py": "a811fdecff862df4f95906ff91c551091e89b7b7150c97f9948958ef0e105daa"
+    },
+    "split": {
+      "extended": {
+        "count": 72,
+        "frozen_sha256": "563bf953869801defea2a563b75ae9329ef79116937e3b8a41d84682e1e87e05"
+      },
+      "screen": {
+        "count": 12,
+        "frozen_sha256": "0a465af16868d994ca3e7bd18b9f52e74b6f4b908a05e0a9bd10b48b86b4cd05"
+      }
+    },
+    "target": {
+      "backend": "loopback_openai",
+      "base_url": "http://127.0.0.1:19287/v1",
+      "id": "cloud-qwen3-4b-instruct2507-paraphrase-standard",
+      "max_output_tokens": 128,
+      "model": "qwen3:4b-instruct-2507",
+      "provider": null,
+      "revision": "sha256:324bcc583feabe9485df2521099bf913e2613048e7aa2bdcdbfe74f1acc7531e",
+      "roles": [
+        "synthesis"
+      ],
+      "tier": "small"
+    },
+    "temperature": 0,
+    "threads": 4
+  },
+  "qualified": false,
+  "regrade": {
+    "advisory_only": true,
+    "dispatched": 12,
+    "extended_untouched": 72,
+    "median_seconds": 2.467419063500074,
+    "modes": {
+      "generation": {
+        "copied": 0,
+        "correct": 3,
+        "invalid_format": 0,
+        "meaning_changed": 0,
+        "needs_review": 3
+      },
+      "recognition": {
+        "copied": 0,
+        "correct": 6,
+        "invalid_format": 0,
+        "meaning_changed": 0,
+        "needs_review": 0
+      }
+    },
+    "qualified": false,
+    "rows": [
+      {
+        "finish": "stop",
+        "id": "standard-00-gen",
+        "latency_s": 3.3768247699999847,
+        "mode": "generation",
+        "outcome": "correct",
+        "strict_outcome": "correct"
+      },
+      {
+        "finish": "stop",
+        "id": "standard-00-rec",
+        "latency_s": 2.361804432000099,
+        "mode": "recognition",
+        "outcome": "correct",
+        "strict_outcome": "correct"
+      },
+      {
+        "finish": "stop",
+        "id": "standard-01-gen",
+        "latency_s": 2.5827214119999553,
+        "mode": "generation",
+        "outcome": "correct",
+        "strict_outcome": "correct"
+      },
+      {
+        "finish": "stop",
+        "id": "standard-01-rec",
+        "latency_s": 1.924621107999883,
+        "mode": "recognition",
+        "outcome": "correct",
+        "strict_outcome": "correct"
+      },
+      {
+        "finish": "stop",
+        "id": "standard-02-gen",
+        "latency_s": 3.2021247220000078,
+        "mode": "generation",
+        "outcome": "needs_review",
+        "strict_outcome": "needs_review"
+      },
+      {
+        "finish": "stop",
+        "id": "standard-02-rec",
+        "latency_s": 2.1645888530001685,
+        "mode": "recognition",
+        "outcome": "correct",
+        "strict_outcome": "correct"
+      },
+      {
+        "finish": "stop",
+        "id": "standard-03-gen",
+        "latency_s": 2.573033695000049,
+        "mode": "generation",
+        "outcome": "correct",
+        "strict_outcome": "correct"
+      },
+      {
+        "finish": "stop",
+        "id": "standard-03-rec",
+        "latency_s": 1.7625515649997396,
+        "mode": "recognition",
+        "outcome": "correct",
+        "strict_outcome": "correct"
+      },
+      {
+        "finish": "stop",
+        "id": "standard-04-gen",
+        "latency_s": 2.6449706349994813,
+        "mode": "generation",
+        "outcome": "needs_review",
+        "strict_outcome": "needs_review"
+      },
+      {
+        "finish": "stop",
+        "id": "standard-04-rec",
+        "latency_s": 1.8749803509999765,
+        "mode": "recognition",
+        "outcome": "correct",
+        "strict_outcome": "correct"
+      },
+      {
+        "finish": "stop",
+        "id": "standard-05-gen",
+        "latency_s": 3.1169160259996715,
+        "mode": "generation",
+        "outcome": "needs_review",
+        "strict_outcome": "needs_review"
+      },
+      {
+        "finish": "stop",
+        "id": "standard-05-rec",
+        "latency_s": 1.8432989299999463,
+        "mode": "recognition",
+        "outcome": "correct",
+        "strict_outcome": "correct"
+      }
+    ],
+    "screen_count": 12,
+    "terminal": 12,
+    "unmatched": 0
+  },
+  "runtime": {
+    "argv": [
+      "/workspace/scratch/e39a03e8d077/cloud-modern/runner/llama-b13735/llama-server",
+      "-m",
+      "/workspace/scratch/e39a03e8d077/cloud-modern/Qwen_Qwen3-4B-Instruct-2507-Q6_K.gguf",
+      "--alias",
+      "qwen3:4b-instruct-2507",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "19287",
+      "-ngl",
+      "0",
+      "-t",
+      "4",
+      "-tb",
+      "4",
+      "-c",
+      "1536",
+      "-np",
+      "1",
+      "--jinja",
+      "--reasoning",
+      "off"
+    ],
+    "available_before_bytes": 9564639232,
+    "plan_sha256": "cd228721b3cfc4dfebb40270db4a05b2af175f7e41dd0b824b7ffee2b989affd",
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "runner_script_sha256": "bae1a7a96294403b7f71c2ec864e84605bee2e2c310a2eb332bcd126d9ab1d49",
+    "runner_sha256": "88cddc76c1ed7b6e9cae910c0b99d00f971f95b91ace063680eb7415b6007d87"
+  }
+}

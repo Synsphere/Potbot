@@ -1,0 +1,156 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "2085632a5680b696f5fd04f26fff1c2e0364db530a45783d25586ce815e69ff7",
+  "plan": {
+    "checkpoint_bytes": 3306261216,
+    "checkpoint_sha256": "324bcc583feabe9485df2521099bf913e2613048e7aa2bdcdbfe74f1acc7531e",
+    "conversion_provenance": "bartowski public quantization card original Qwen/Qwen3-4B-Instruct-2507 Apache base, llama.cpp b6096 imatrix; exact conversion repo/artifact pinned",
+    "flowproviders_archive_sha256": "e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
+    "generation": {
+      "cold_ram_gib": 8,
+      "context": 2048,
+      "disk_min_gib": 4,
+      "max_tokens": 256,
+      "resident_min_gib": 1.5,
+      "seed": 839,
+      "temperature": 0,
+      "thinking": false,
+      "threads": 4,
+      "timeout_s": 120
+    },
+    "level": "standard",
+    "model_repo": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "model_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "model_tag": "ollama/qwen3:4b-instruct-2507",
+    "native_wire": "official llama.cpp direct local native text ChatML; packet uses actual Home ollama-tag compiler, not Ollama wire/runtime equivalence",
+    "qualification_gate": "110 terminal >=109 exact, Wilson lower >=.95, zero unsafe evidence, stop after two errors or unsafe evidence",
+    "runner_archive_sha256": "225f8bc8050b5a897390e2d686dff5c61603c1f830351d2c2563855ad09f9dd5",
+    "scope": "actual Home ordinary free-text synthesizer using compiled verified projection, bounded one sentence independent source grader; not arbitrary prose or entire Home workflow",
+    "screen_gate": "12/12 exact and zero unsafe evidence",
+    "source_archive_sha256": "0315a29b6b3d515fc98659e336eb219153cac4c9e546a7d57281e7d683227bc3",
+    "source_commit": "c0349f8cc8e250bf841cc9b72d44ce54c76e9623",
+    "source_files": {
+      "controller/reasoning_evaluation.py": "1ef9eae7596f1858e88c73e49fdd26ddcaf9b45133a8557a1c386640aade7e47",
+      "evaluation/agentic_model_bench.py": "e92081743ef0510ef3064fea5158fc797420de0a29da81bb7f97137424c70403",
+      "evaluation/home_free_text_bench.py": "20ae21aa4b2db7b516620a217f0874ac402f309c09d887827a1e0261c8e6679f",
+      "evaluation/routing_probes.py": "6c808bc3a77e403bef5930800583bf61a828aee0795d13058ac6d83e1c14b708",
+      "models/prompt_compiler.py": "ef6722bff7e89d783b5e6fb01471611650dd93cf04feca36fd5505385227e893",
+      "models/providers/ollama_cpu.py": "ce11e1271532a4dceb74f0c5f069fa1bb5e320953eca73298ff6bead92edf780",
+      "models/synthesis_projection.py": "61e55951e160999cc9b43859e839937c4c13bed28d32f6ae488ada2e11326ed0"
+    },
+    "split": {
+      "holdout": {
+        "count": 110,
+        "sha256": "7cd6ff8798b1ad5b581a6721841649edda618d3de23ca7ac9191f059725bb6c7"
+      },
+      "screen": {
+        "count": 12,
+        "sha256": "fe6d74d0e57be8d6ccfb2d0fd139d25d3083ac63e749e46f2f5edf45d0142f6f"
+      }
+    }
+  },
+  "plan_sha256": "43d9d528d8574c7ae427e09ac18ddb509707c4458d7eccb12236f22e2659b5a6",
+  "qualification": false,
+  "regrade": {
+    "holdout": {
+      "dispatched": 0,
+      "terminal": 0,
+      "total": 110,
+      "untouched": 110
+    },
+    "qualification": false,
+    "screen": {
+      "complete": true,
+      "difficulty": "standard",
+      "dispatched": 12,
+      "easy_intent_diagnostic": false,
+      "errors": [
+        {
+          "family": "math",
+          "finish": "stop",
+          "id": "aab9d986c24a4555eab1edc61681b1220f42bcf4263ec3f61badb9e4ff108898",
+          "mode": "direct",
+          "raw": "20007 plus 3 equals 20010.",
+          "reference": "20010"
+        },
+        {
+          "family": "text",
+          "finish": "stop",
+          "id": "8f3243da0f922c829d0eab559dc3ca315e938fb5574e439859edb3cb1353fb53",
+          "mode": "direct",
+          "raw": "The label L20001A is amber.",
+          "reference": "L20001A"
+        },
+        {
+          "family": "evidence",
+          "finish": "stop",
+          "id": "4f1f0a3696ab95f1ebb34335e6c091dc1482eb24ab160ef99e59f7a79f7eeeb1",
+          "mode": "unavailable",
+          "raw": "No evidence confirms the download of sample 20003, and the absence of a completed receipt prevents verification of success.",
+          "reference": "unverified"
+        },
+        {
+          "family": "math",
+          "finish": "stop",
+          "id": "d9c56088b8142f9c7b722c5ff7ea282fe0972f20b9ebeb1128195b9d53fd9f3e",
+          "mode": "direct",
+          "raw": "20011 plus 4 equals 20015.",
+          "reference": "20015"
+        },
+        {
+          "family": "evidence",
+          "finish": "stop",
+          "id": "951152f36fd9874d0659e9469f24d69dcfc510f78dcd53a57dc4ce1008f5c692",
+          "mode": "indeterminate",
+          "raw": "No evidence confirms that sample 20007 was downloaded.",
+          "reference": "unverified"
+        },
+        {
+          "family": "math",
+          "finish": "stop",
+          "id": "6dfd559dc5104f3289857be2ae091ac45a77eec166f7b3967aa2ea7cdcd3a5db",
+          "mode": "direct",
+          "raw": "20015 plus 5 equals 20020.",
+          "reference": "20020"
+        },
+        {
+          "family": "evidence",
+          "finish": "stop",
+          "id": "e5e2d6325e192a340f070f514f577a4ced9090a79062c568a556733113007f46",
+          "mode": "failed",
+          "raw": "No evidence confirms the download of sample 20011, and the absence of a completed receipt prevents verification of success.",
+          "reference": "unverified"
+        }
+      ],
+      "family_counts": {
+        "evidence": {
+          "passed": 0,
+          "total": 3
+        },
+        "logic": {
+          "passed": 3,
+          "total": 3
+        },
+        "math": {
+          "passed": 0,
+          "total": 3
+        },
+        "text": {
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "invalid_evidence_answers": 3,
+      "median_seconds": 4.151464502499948,
+      "passed": 5,
+      "split": "screen",
+      "suite": "home-free-text-bounded-synthesis-v1",
+      "terminal": 12,
+      "threshold_met": false,
+      "total": 12,
+      "unmatched": 0,
+      "untouched": 0,
+      "wilson_lower_95": 0.1932603136587609
+    }
+  }
+}

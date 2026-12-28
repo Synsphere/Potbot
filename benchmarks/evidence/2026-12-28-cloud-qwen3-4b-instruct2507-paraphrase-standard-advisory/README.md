@@ -1,0 +1,3 @@
+# Qwen3-4B-Instruct-2507 Q6_K — Advisory medium paraphrase screen
+
+Actual registered c0349f8 potbot-paraphrase-screen-v1, raw-v1, standard screen. Recognition 6/6 correct; generation 3/6 finite-reference correct, 3/6 needs_review (not failure), zero known meaning changes, copied or invalid format. All 12 stop terminals, no unmatched, 72 extended untouched. Novel generation requires independent review; advisory only, no qualification, no ByteFables secrets. Pinned bartowski quantization, Apache-2.0, official llama.cpp b13735 CPU; exact original upstream revision not asserted. Evidence archive contains frozen source and runtime pins, public synthetic cases, raw wire, dispatch/terminal journals and independent regrade. Regrade with pinned source roots without inference.

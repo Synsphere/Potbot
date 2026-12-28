@@ -1,0 +1,189 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "5ccddcc0a49238db56a5d0f93377bd12cb0afeacc9b0c97c17f838fe50dcc10e",
+  "plan": {
+    "benchmark_role": "research routing",
+    "checkpoint_bytes": 3306261216,
+    "checkpoint_sha256": "324bcc583feabe9485df2521099bf913e2613048e7aa2bdcdbfe74f1acc7531e",
+    "cold_min_ram_gib": 8,
+    "context_size": 1536,
+    "conversion_provenance": "bartowski conversion card original Qwen/Qwen3-4B-Instruct-2507 Apache base, llama.cpp b6096 imatrix; exact quantization repo and artifact pinned",
+    "difficulty": "standard",
+    "flowproviders_archive_sha256": "e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
+    "gpu_layers": 0,
+    "license": "Apache-2.0",
+    "max_tokens": 128,
+    "min_ram_gib": 1.5,
+    "model_repo": "bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF",
+    "model_revision": "ae44f08e1392f39c0e474af10c3ff8355c8b6688",
+    "native_wire": "ordinary Instruct2507 ChatML nonthinking, contract shape only native JSON schema no reference values",
+    "profile": "raw-v1",
+    "qualification_gate": "110 terminal, >=109 exact and Wilson>=.95, stop after two failures",
+    "reasoning_budget": 0,
+    "request_timeout_s": 90,
+    "runner_archive_sha256": "225f8bc8050b5a897390e2d686dff5c61603c1f830351d2c2563855ad09f9dd5",
+    "scope": "actual registered research standard typed supplied-source selection using explicit recency/support/primary rules, no network research or real evidence claim",
+    "screen_gate": "12/12 strict raw and adapted",
+    "seed": 839,
+    "source_archive_sha256": "e79e779a39977c1755084591c13307e61a290b2992fdcc57d6ff6824af4647b1",
+    "source_commit": "ad0f00e2bd7dcc5df773fae58796c02ef66a88a9",
+    "sources": {
+      "evaluation/agentic_model_bench.py": "e92081743ef0510ef3064fea5158fc797420de0a29da81bb7f97137424c70403",
+      "evaluation/benchmark_journal.py": "b57c2be8a3a48ba87d5e363cad9ba3f1f9c94d40a41303f813e608239bccc013",
+      "evaluation/fork_benchmark.py": "772f01c28178dd840c553e2c249246493803bee17531bbd0e0c9acc64b136476",
+      "evaluation/model_adapter_benchmark.py": "cbbadfc96830d5413418816feacf9f23b8f80ef13c4fc2978e31af2c1de97b0b",
+      "evaluation/routing_probes.py": "6c808bc3a77e403bef5930800583bf61a828aee0795d13058ac6d83e1c14b708",
+      "models/model_io_adapters.py": "a811fdecff862df4f95906ff91c551091e89b7b7150c97f9948958ef0e105daa"
+    },
+    "split": {
+      "qualification": {
+        "count": 110,
+        "frozen_sha256": "dfe9a1d7c2999065feab4cdb59817ff308f9329498815b96cc68a9ffb296cd72",
+        "identity": "29e39599d2732ce2a8c9ab5d99704b08246d4f038719751210a9ec75d5f2f78e",
+        "plan_file_sha256": "5dd36e7a74d980ce2513d4374c48293fd3f84669190834fd9930465cff654f3e"
+      },
+      "screen": {
+        "count": 12,
+        "frozen_sha256": "7265852184d22ac52df195b5984e6b6e5ed22197875255f0b275b770c1afcc90",
+        "identity": "a01088c03d5a309c0273804b9e892284efefa44f9e7fbe9b279e78d7ab935310",
+        "plan_file_sha256": "3e92c84f3ec21bf9bba8603085989d458e97da24ffe320397da2fcfbfa5eec46"
+      }
+    },
+    "target": {
+      "backend": "loopback_openai",
+      "base_url": "http://127.0.0.1:19287/v1",
+      "id": "cloud-qwen3-4b-instruct2507-native-research-standard",
+      "max_output_tokens": 128,
+      "model": "qwen3:4b-instruct-2507",
+      "provider": null,
+      "revision": "sha256:324bcc583feabe9485df2521099bf913e2613048e7aa2bdcdbfe74f1acc7531e",
+      "roles": [
+        "evidence"
+      ],
+      "tier": "small"
+    },
+    "temperature": 0,
+    "threads": 4
+  },
+  "plan_sha256": "f1abb5f1a7ad9beecbb3ecaaa76b0a244d0361df811a448e4ef7c69db2772da2",
+  "qualification": false,
+  "regrade": {
+    "qualification": {
+      "count": 110,
+      "dispatched": 0,
+      "terminal": 0,
+      "untouched": 110
+    },
+    "qualification_pass": false,
+    "screen": {
+      "adapted_passed": 11,
+      "count": 12,
+      "dispatched": 12,
+      "length": 0,
+      "lower_bound": 0.646120088858883,
+      "median_seconds": 3.347631566999553,
+      "raw_passed": 11,
+      "rows": [
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "research-routing-standard-0564",
+          "latency_s": 3.7764394539999557,
+          "raw": true,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "research-routing-standard-0565",
+          "latency_s": 3.2160232850001194,
+          "raw": true,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "research-routing-standard-0566",
+          "latency_s": 3.321187688000464,
+          "raw": false,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "research-routing-standard-0567",
+          "latency_s": 3.410258015999716,
+          "raw": true,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "research-routing-standard-0568",
+          "latency_s": 3.360828307999327,
+          "raw": true,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "research-routing-standard-0569",
+          "latency_s": 3.2019476650002616,
+          "raw": true,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "research-routing-standard-0570",
+          "latency_s": 3.083564292000119,
+          "raw": true,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "research-routing-standard-0571",
+          "latency_s": 3.3344348259997787,
+          "raw": true,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "research-routing-standard-0572",
+          "latency_s": 3.461254031999488,
+          "raw": true,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "research-routing-standard-0573",
+          "latency_s": 3.380207932000303,
+          "raw": true,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "research-routing-standard-0574",
+          "latency_s": 3.524247643000308,
+          "raw": true,
+          "reasoning_chars": 0
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "research-routing-standard-0575",
+          "latency_s": 3.285717177999686,
+          "raw": true,
+          "reasoning_chars": 0
+        }
+      ],
+      "terminal": 12,
+      "unmatched": 0,
+      "untouched": 0
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "artifact_sha256": "0b5fd42648690426ab792c06ea5696844145c1dcca7e31a84dac8a4b37f5dd4c",
+  "corpus_sha256": "154e6c70c4c2b21325ec922bf8b247936345930712c4ef46f7be5233df0dddf7",
+  "exact_pair_accuracy": 0.75,
+  "qualification_claim": false,
+  "reason": "Synthetic template variants are not independent qualification evidence",
+  "rows": 36,
+  "tiers": {
+    "complex": {
+      "abstained": 2,
+      "accepted": 10,
+      "diagnostic_threshold_met": false,
+      "exact": 10,
+      "families": 11,
+      "fully_correct_families": 9,
+      "minimum": 53,
+      "rows": 12,
+      "threshold": 0.9,
+      "under_difficulty": 0,
+      "wilson_lower": 0.5519636426153274,
+      "wrong_role": 0
+    },
+    "simple": {
+      "abstained": 3,
+      "accepted": 9,
+      "diagnostic_threshold_met": false,
+      "exact": 8,
+      "families": 11,
+      "fully_correct_families": 7,
+      "minimum": 563,
+      "rows": 12,
+      "threshold": 0.99,
+      "under_difficulty": 0,
+      "wilson_lower": 0.3906175873976139,
+      "wrong_role": 0
+    },
+    "standard": {
+      "abstained": 3,
+      "accepted": 9,
+      "diagnostic_threshold_met": false,
+      "exact": 9,
+      "families": 11,
+      "fully_correct_families": 8,
+      "minimum": 110,
+      "rows": 12,
+      "threshold": 0.95,
+      "under_difficulty": 0,
+      "wilson_lower": 0.4676896608793401,
+      "wrong_role": 0
+    }
+  },
+  "training_sha256": "90e28ddbed2d018fda31ee758a4fae4edd55227dd33e5edfe3282c73a29f2e44"
+}
