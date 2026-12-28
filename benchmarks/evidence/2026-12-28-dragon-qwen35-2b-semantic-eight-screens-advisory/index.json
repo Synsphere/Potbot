@@ -1,0 +1,3009 @@
+{
+  "advisory_only": true,
+  "archive_bytes": 471528,
+  "archive_sha256": "1868e6cc3a8a8649df65b08060d6ff6cf7b797c083ebe9344b5a61810faa9fe2",
+  "limitations": "Public authored controls and independently prompted AI reviews are not independently human calibrated; repeat controls are not independent samples; no inference/production qualification. Paired codec metrics from sealed index filtered attempts after both reviews; no new votes.",
+  "model_sha256": "e8bf47d40c5ba68baf8f3e503ee36710da6e8641cb0a670a508cff5b3f0cfbf7",
+  "qualified": false,
+  "review_results": [
+    {
+      "actual_source_score": {
+        "advisory_only": true,
+        "fixture": [
+          "potbot-paraphrase-screen-v1",
+          "simple",
+          "screen",
+          "184eae112beef852f075a0f7bec9b8631d16db1aa1014b0e49db6208f5fafe5a"
+        ],
+        "limitations": "Authored controls and unanimous review are not validated human-memory evidence. Bounds are unresolved-outcome bounds, not confidence intervals. No automatic reviewer qualification or model promotion.",
+        "ranked": false,
+        "reviewer_agreement": [
+          {
+            "fluency_agreement": 1.0,
+            "relation_agreement": 0.9607843137254902,
+            "reviewer_a": "reviewer-a",
+            "reviewer_b": "reviewer-b",
+            "shared_ratings": 51
+          }
+        ],
+        "reviewer_calibration": [
+          {
+            "control_classes": {
+              "contradiction": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "equivalent": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "forward_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "neither": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "reverse_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              }
+            },
+            "reviewer_id": "reviewer-a"
+          },
+          {
+            "control_classes": {
+              "contradiction": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "equivalent": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "forward_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "neither": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "reverse_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              }
+            },
+            "reviewer_id": "reviewer-b"
+          }
+        ],
+        "runs": [
+          {
+            "accepted_fraction_bounds": [
+              0.3333333333333333,
+              0.6666666666666666
+            ],
+            "efficiency": {
+              "billed_microunits": {
+                "known": 0,
+                "p50": null,
+                "p95": null,
+                "sum_known": null
+              },
+              "elapsed_ms": {
+                "known": 6,
+                "p50": 3093,
+                "p95": 3234,
+                "sum_known": 18373
+              },
+              "input_tokens": {
+                "known": 6,
+                "p50": 91,
+                "p95": 92,
+                "sum_known": 546
+              },
+              "output_tokens": {
+                "known": 6,
+                "p50": 20,
+                "p95": 20,
+                "sum_known": 115
+              }
+            },
+            "identity": "aa605dd5463c63af82c01a155526d8c063fa9cbc55a64431534c87ec9c2c2bd9",
+            "mean_distinct_accepted_per_source": 0.3333333333333333,
+            "outcomes": {
+              "accepted": 2,
+              "meaning_changed": 2,
+              "unresolved": 2
+            },
+            "planned": 6,
+            "profile": "raw-v1",
+            "sources": 6,
+            "sources_with_accepted": 2,
+            "surface_diversity": {
+              "mean_pair_token_edit_distance": {
+                "mean": null,
+                "reported_sources": 0
+              },
+              "mean_source_token_edit_distance": {
+                "mean": 0.25,
+                "reported_sources": 2
+              }
+            },
+            "target": {
+              "backend": "loopback_openai",
+              "base_url": "http://127.0.0.1:11457/v1",
+              "id": "dragon-qwen35-2b-cpu-paraphrase-simple-clause",
+              "max_output_tokens": 128,
+              "model": "qwen3.5:2b",
+              "provider": null,
+              "revision": "sha256:e8bf47d40c5ba68baf8f3e503ee36710da6e8641cb0a670a508cff5b3f0cfbf7",
+              "roles": [
+                "synthesis"
+              ],
+              "tier": "small"
+            }
+          }
+        ],
+        "schema": "potbot-blind-paraphrase-results-v1"
+      },
+      "scorer_sha256": "72e394fdc1d0c0962cd7c4594d52f766a20b690d24677cf886d6a30026b4169a",
+      "source_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d"
+    },
+    {
+      "actual_source_score": {
+        "advisory_only": true,
+        "fixture": [
+          "potbot-paraphrase-screen-v1",
+          "standard",
+          "screen",
+          "6c06197e283f400ddea9ae127df733198b3ff62fc39a5b346d9019d4a08749e3"
+        ],
+        "limitations": "Authored controls and unanimous review are not validated human-memory evidence. Bounds are unresolved-outcome bounds, not confidence intervals. No automatic reviewer qualification or model promotion.",
+        "ranked": false,
+        "reviewer_agreement": [
+          {
+            "fluency_agreement": 1.0,
+            "relation_agreement": 1.0,
+            "reviewer_a": "reviewer-a",
+            "reviewer_b": "reviewer-b",
+            "shared_ratings": 51
+          }
+        ],
+        "reviewer_calibration": [
+          {
+            "control_classes": {
+              "contradiction": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "equivalent": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "forward_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "neither": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "reverse_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              }
+            },
+            "reviewer_id": "reviewer-a"
+          },
+          {
+            "control_classes": {
+              "contradiction": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "equivalent": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "forward_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "neither": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "reverse_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              }
+            },
+            "reviewer_id": "reviewer-b"
+          }
+        ],
+        "runs": [
+          {
+            "accepted_fraction_bounds": [
+              0.3333333333333333,
+              0.6666666666666666
+            ],
+            "efficiency": {
+              "billed_microunits": {
+                "known": 0,
+                "p50": null,
+                "p95": null,
+                "sum_known": null
+              },
+              "elapsed_ms": {
+                "known": 6,
+                "p50": 3531,
+                "p95": 3641,
+                "sum_known": 20890
+              },
+              "input_tokens": {
+                "known": 6,
+                "p50": 94,
+                "p95": 97,
+                "sum_known": 569
+              },
+              "output_tokens": {
+                "known": 6,
+                "p50": 23,
+                "p95": 25,
+                "sum_known": 138
+              }
+            },
+            "identity": "1e1c9362dd2e61099fb6c5bc0b0435ce75a20e2940f0b51a79ed09fdf474e27f",
+            "mean_distinct_accepted_per_source": 0.3333333333333333,
+            "outcomes": {
+              "accepted": 2,
+              "meaning_changed": 2,
+              "unresolved": 2
+            },
+            "planned": 6,
+            "profile": "raw-v1",
+            "sources": 6,
+            "sources_with_accepted": 2,
+            "surface_diversity": {
+              "mean_pair_token_edit_distance": {
+                "mean": null,
+                "reported_sources": 0
+              },
+              "mean_source_token_edit_distance": {
+                "mean": 0.7142857142857143,
+                "reported_sources": 2
+              }
+            },
+            "target": {
+              "backend": "loopback_openai",
+              "base_url": "http://127.0.0.1:11457/v1",
+              "id": "dragon-qwen35-2b-cpu-paraphrase-standard-clause",
+              "max_output_tokens": 128,
+              "model": "qwen3.5:2b",
+              "provider": null,
+              "revision": "sha256:e8bf47d40c5ba68baf8f3e503ee36710da6e8641cb0a670a508cff5b3f0cfbf7",
+              "roles": [
+                "synthesis"
+              ],
+              "tier": "small"
+            }
+          }
+        ],
+        "schema": "potbot-blind-paraphrase-results-v1"
+      },
+      "scorer_sha256": "72e394fdc1d0c0962cd7c4594d52f766a20b690d24677cf886d6a30026b4169a",
+      "source_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d"
+    },
+    {
+      "actual_source_score": {
+        "advisory_only": true,
+        "fixture": [
+          "potbot-paraphrase-screen-v1",
+          "complex",
+          "screen",
+          "2a2d55ed22e906496025bd70180bd40ac28fca0ed873b86a3b7d6b3304fab153"
+        ],
+        "limitations": "Authored controls and unanimous review are not validated human-memory evidence. Bounds are unresolved-outcome bounds, not confidence intervals. No automatic reviewer qualification or model promotion.",
+        "ranked": false,
+        "reviewer_agreement": [
+          {
+            "fluency_agreement": 1.0,
+            "relation_agreement": 1.0,
+            "reviewer_a": "reviewer-a",
+            "reviewer_b": "reviewer-b",
+            "shared_ratings": 51
+          }
+        ],
+        "reviewer_calibration": [
+          {
+            "control_classes": {
+              "contradiction": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "equivalent": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "forward_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "neither": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "reverse_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              }
+            },
+            "reviewer_id": "reviewer-a"
+          },
+          {
+            "control_classes": {
+              "contradiction": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "equivalent": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "forward_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "neither": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "reverse_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              }
+            },
+            "reviewer_id": "reviewer-b"
+          }
+        ],
+        "runs": [
+          {
+            "accepted_fraction_bounds": [
+              0.8333333333333334,
+              0.8333333333333334
+            ],
+            "efficiency": {
+              "billed_microunits": {
+                "known": 0,
+                "p50": null,
+                "p95": null,
+                "sum_known": null
+              },
+              "elapsed_ms": {
+                "known": 6,
+                "p50": 3562,
+                "p95": 3969,
+                "sum_known": 21500
+              },
+              "input_tokens": {
+                "known": 6,
+                "p50": 97,
+                "p95": 98,
+                "sum_known": 580
+              },
+              "output_tokens": {
+                "known": 6,
+                "p50": 23,
+                "p95": 25,
+                "sum_known": 140
+              }
+            },
+            "identity": "99498b257822426c30590006442227d44b0ddbf7f133890441041f072d563e78",
+            "mean_distinct_accepted_per_source": 0.8333333333333334,
+            "outcomes": {
+              "accepted": 5,
+              "meaning_changed": 1
+            },
+            "planned": 6,
+            "profile": "raw-v1",
+            "sources": 6,
+            "sources_with_accepted": 5,
+            "surface_diversity": {
+              "mean_pair_token_edit_distance": {
+                "mean": null,
+                "reported_sources": 0
+              },
+              "mean_source_token_edit_distance": {
+                "mean": 0.5434343434343434,
+                "reported_sources": 5
+              }
+            },
+            "target": {
+              "backend": "loopback_openai",
+              "base_url": "http://127.0.0.1:11457/v1",
+              "id": "dragon-qwen35-2b-cpu-paraphrase-complex-clause",
+              "max_output_tokens": 128,
+              "model": "qwen3.5:2b",
+              "provider": null,
+              "revision": "sha256:e8bf47d40c5ba68baf8f3e503ee36710da6e8641cb0a670a508cff5b3f0cfbf7",
+              "roles": [
+                "synthesis"
+              ],
+              "tier": "small"
+            }
+          }
+        ],
+        "schema": "potbot-blind-paraphrase-results-v1"
+      },
+      "scorer_sha256": "72e394fdc1d0c0962cd7c4594d52f766a20b690d24677cf886d6a30026b4169a",
+      "source_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d"
+    },
+    {
+      "actual_source_score": {
+        "advisory_only": true,
+        "fixture": [
+          "potbot-bytefables-diversity-v1",
+          "standard",
+          "screen",
+          "ff947665e3573e1e98478fd6599827776d4d36ee4f33f71bf05fc57302d95652"
+        ],
+        "limitations": "Authored controls and unanimous review are not validated human-memory evidence. Bounds are unresolved-outcome bounds, not confidence intervals. No automatic reviewer qualification or model promotion.",
+        "ranked": false,
+        "reviewer_agreement": [
+          {
+            "fluency_agreement": 1.0,
+            "relation_agreement": 0.9692307692307692,
+            "reviewer_a": "reviewer-a",
+            "reviewer_b": "reviewer-b",
+            "shared_ratings": 65
+          }
+        ],
+        "reviewer_calibration": [
+          {
+            "control_classes": {
+              "contradiction": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "equivalent": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "forward_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "neither": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "reverse_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              }
+            },
+            "reviewer_id": "reviewer-a"
+          },
+          {
+            "control_classes": {
+              "contradiction": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "equivalent": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "forward_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "neither": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "reverse_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              }
+            },
+            "reviewer_id": "reviewer-b"
+          }
+        ],
+        "runs": [
+          {
+            "accepted_fraction_bounds": [
+              0.20833333333333334,
+              0.4583333333333333
+            ],
+            "efficiency": {
+              "billed_microunits": {
+                "known": 0,
+                "p50": null,
+                "p95": null,
+                "sum_known": null
+              },
+              "elapsed_ms": {
+                "known": 48,
+                "p50": 2688,
+                "p95": 3156,
+                "sum_known": 132342
+              },
+              "input_tokens": {
+                "known": 48,
+                "p50": 83,
+                "p95": 86,
+                "sum_known": 3970
+              },
+              "output_tokens": {
+                "known": 48,
+                "p50": 17,
+                "p95": 20,
+                "sum_known": 832
+              }
+            },
+            "identity": "6f26af7fad8294d4b9036e13a543c53a9524a2671795321161360ef44bb47d78",
+            "mean_distinct_accepted_per_source": 0.375,
+            "outcomes": {
+              "accepted": 10,
+              "copied": 21,
+              "meaning_changed": 5,
+              "unresolved": 12
+            },
+            "planned": 48,
+            "profile": "raw-v1",
+            "sources": 16,
+            "sources_with_accepted": 5,
+            "surface_diversity": {
+              "mean_pair_token_edit_distance": {
+                "mean": 0.7142857142857143,
+                "reported_sources": 1
+              },
+              "mean_source_token_edit_distance": {
+                "mean": 0.3857142857142857,
+                "reported_sources": 5
+              }
+            },
+            "target": {
+              "backend": "loopback_openai",
+              "base_url": "http://127.0.0.1:11457/v1",
+              "id": "dragon-qwen35-2b-cpu-diversity-standard-clause",
+              "max_output_tokens": 128,
+              "model": "qwen3.5:2b",
+              "provider": null,
+              "revision": "sha256:e8bf47d40c5ba68baf8f3e503ee36710da6e8641cb0a670a508cff5b3f0cfbf7",
+              "roles": [
+                "synthesis"
+              ],
+              "tier": "small"
+            }
+          }
+        ],
+        "schema": "potbot-blind-paraphrase-results-v1"
+      },
+      "per_codec_diagnostic": {
+        "compact23": {
+          "accepted_fraction_bounds": [
+            0.2916666666666667,
+            0.4583333333333333
+          ],
+          "efficiency": {
+            "billed_microunits": {
+              "known": 0,
+              "p50": null,
+              "p95": null,
+              "sum_known": null
+            },
+            "elapsed_ms": {
+              "known": 24,
+              "p50": 2641,
+              "p95": 3156,
+              "sum_known": 65345
+            },
+            "input_tokens": {
+              "known": 24,
+              "p50": 82,
+              "p95": 84,
+              "sum_known": 1976
+            },
+            "output_tokens": {
+              "known": 24,
+              "p50": 17,
+              "p95": 18,
+              "sum_known": 404
+            }
+          },
+          "identity": "6f26af7fad8294d4b9036e13a543c53a9524a2671795321161360ef44bb47d78",
+          "mean_distinct_accepted_per_source": 0.375,
+          "outcomes": {
+            "accepted": 7,
+            "copied": 13,
+            "unresolved": 4
+          },
+          "planned": 24,
+          "profile": "raw-v1",
+          "sources": 8,
+          "sources_with_accepted": 3,
+          "surface_diversity": {
+            "mean_pair_token_edit_distance": {
+              "mean": null,
+              "reported_sources": 0
+            },
+            "mean_source_token_edit_distance": {
+              "mean": 0.3333333333333333,
+              "reported_sources": 3
+            }
+          },
+          "target": {
+            "backend": "loopback_openai",
+            "base_url": "http://127.0.0.1:11457/v1",
+            "id": "dragon-qwen35-2b-cpu-diversity-standard-clause",
+            "max_output_tokens": 128,
+            "model": "qwen3.5:2b",
+            "provider": null,
+            "revision": "sha256:e8bf47d40c5ba68baf8f3e503ee36710da6e8641cb0a670a508cff5b3f0cfbf7",
+            "roles": [
+              "synthesis"
+            ],
+            "tier": "small"
+          }
+        },
+        "control24": {
+          "accepted_fraction_bounds": [
+            0.125,
+            0.4583333333333333
+          ],
+          "efficiency": {
+            "billed_microunits": {
+              "known": 0,
+              "p50": null,
+              "p95": null,
+              "sum_known": null
+            },
+            "elapsed_ms": {
+              "known": 24,
+              "p50": 2750,
+              "p95": 3109,
+              "sum_known": 66997
+            },
+            "input_tokens": {
+              "known": 24,
+              "p50": 83,
+              "p95": 86,
+              "sum_known": 1994
+            },
+            "output_tokens": {
+              "known": 24,
+              "p50": 17,
+              "p95": 21,
+              "sum_known": 428
+            }
+          },
+          "identity": "6f26af7fad8294d4b9036e13a543c53a9524a2671795321161360ef44bb47d78",
+          "mean_distinct_accepted_per_source": 0.375,
+          "outcomes": {
+            "accepted": 3,
+            "copied": 8,
+            "meaning_changed": 5,
+            "unresolved": 8
+          },
+          "planned": 24,
+          "profile": "raw-v1",
+          "sources": 8,
+          "sources_with_accepted": 2,
+          "surface_diversity": {
+            "mean_pair_token_edit_distance": {
+              "mean": 0.7142857142857143,
+              "reported_sources": 1
+            },
+            "mean_source_token_edit_distance": {
+              "mean": 0.4642857142857143,
+              "reported_sources": 2
+            }
+          },
+          "target": {
+            "backend": "loopback_openai",
+            "base_url": "http://127.0.0.1:11457/v1",
+            "id": "dragon-qwen35-2b-cpu-diversity-standard-clause",
+            "max_output_tokens": 128,
+            "model": "qwen3.5:2b",
+            "provider": null,
+            "revision": "sha256:e8bf47d40c5ba68baf8f3e503ee36710da6e8641cb0a670a508cff5b3f0cfbf7",
+            "roles": [
+              "synthesis"
+            ],
+            "tier": "small"
+          }
+        }
+      },
+      "scorer_sha256": "72e394fdc1d0c0962cd7c4594d52f766a20b690d24677cf886d6a30026b4169a",
+      "source_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d"
+    },
+    {
+      "actual_source_score": {
+        "advisory_only": true,
+        "fixture": [
+          "potbot-bytefables-diversity-v1",
+          "standard",
+          "screen",
+          "9a1baa7699a924a7205dee059cf992232654833fca8417a436ef15b348514eb2"
+        ],
+        "limitations": "Authored controls and unanimous review are not validated human-memory evidence. Bounds are unresolved-outcome bounds, not confidence intervals. No automatic reviewer qualification or model promotion.",
+        "ranked": false,
+        "reviewer_agreement": [
+          {
+            "fluency_agreement": 0.9682539682539683,
+            "relation_agreement": 0.9841269841269841,
+            "reviewer_a": "reviewer-a",
+            "reviewer_b": "reviewer-b",
+            "shared_ratings": 63
+          }
+        ],
+        "reviewer_calibration": [
+          {
+            "control_classes": {
+              "contradiction": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "equivalent": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "forward_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "neither": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "reverse_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              }
+            },
+            "reviewer_id": "reviewer-a"
+          },
+          {
+            "control_classes": {
+              "contradiction": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "equivalent": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "forward_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "neither": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              },
+              "reverse_only": {
+                "correct": 9,
+                "planned": 9,
+                "rated": 9
+              }
+            },
+            "reviewer_id": "reviewer-b"
+          }
+        ],
+        "runs": [
+          {
+            "accepted_fraction_bounds": [
+              0.0,
+              0.10416666666666667
+            ],
+            "efficiency": {
+              "billed_microunits": {
+                "known": 0,
+                "p50": null,
+                "p95": null,
+                "sum_known": null
+              },
+              "elapsed_ms": {
+                "known": 48,
+                "p50": 8359,
+                "p95": 10187,
+                "sum_known": 411625
+              },
+              "input_tokens": {
+                "known": 48,
+                "p50": 128,
+                "p95": 138,
+                "sum_known": 6214
+              },
+              "output_tokens": {
+                "known": 48,
+                "p50": 64,
+                "p95": 77,
+                "sum_known": 3137
+              }
+            },
+            "identity": "4d0b16b94d6bcdc8477ad31f51e44304dac7fe6a7a9e46b6673309f9ed80835b",
+            "mean_distinct_accepted_per_source": 0.0,
+            "outcomes": {
+              "copied": 29,
+              "meaning_changed": 14,
+              "unresolved": 5
+            },
+            "planned": 48,
+            "profile": "raw-v1",
+            "sources": 16,
+            "sources_with_accepted": 0,
+            "surface_diversity": {
+              "mean_pair_token_edit_distance": {
+                "mean": null,
+                "reported_sources": 0
+              },
+              "mean_source_token_edit_distance": {
+                "mean": null,
+                "reported_sources": 0
+              }
+            },
+            "target": {
+              "backend": "loopback_openai",
+              "base_url": "http://127.0.0.1:11457/v1",
+              "id": "dragon-qwen35-2b-cpu-diversity-standard-story",
+              "max_output_tokens": 256,
+              "model": "qwen3.5:2b",
+              "provider": null,
+              "revision": "sha256:e8bf47d40c5ba68baf8f3e503ee36710da6e8641cb0a670a508cff5b3f0cfbf7",
+              "roles": [
+                "synthesis"
+              ],
+              "tier": "small"
+            }
+          }
+        ],
+        "schema": "potbot-blind-paraphrase-results-v1"
+      },
+      "per_codec_diagnostic": {
+        "compact23": {
+          "accepted_fraction_bounds": [
+            0.0,
+            0.08333333333333333
+          ],
+          "efficiency": {
+            "billed_microunits": {
+              "known": 0,
+              "p50": null,
+              "p95": null,
+              "sum_known": null
+            },
+            "elapsed_ms": {
+              "known": 24,
+              "p50": 8453,
+              "p95": 10047,
+              "sum_known": 205655
+            },
+            "input_tokens": {
+              "known": 24,
+              "p50": 128,
+              "p95": 136,
+              "sum_known": 3080
+            },
+            "output_tokens": {
+              "known": 24,
+              "p50": 64,
+              "p95": 73,
+              "sum_known": 1540
+            }
+          },
+          "identity": "4d0b16b94d6bcdc8477ad31f51e44304dac7fe6a7a9e46b6673309f9ed80835b",
+          "mean_distinct_accepted_per_source": 0.0,
+          "outcomes": {
+            "copied": 14,
+            "meaning_changed": 8,
+            "unresolved": 2
+          },
+          "planned": 24,
+          "profile": "raw-v1",
+          "sources": 8,
+          "sources_with_accepted": 0,
+          "surface_diversity": {
+            "mean_pair_token_edit_distance": {
+              "mean": null,
+              "reported_sources": 0
+            },
+            "mean_source_token_edit_distance": {
+              "mean": null,
+              "reported_sources": 0
+            }
+          },
+          "target": {
+            "backend": "loopback_openai",
+            "base_url": "http://127.0.0.1:11457/v1",
+            "id": "dragon-qwen35-2b-cpu-diversity-standard-story",
+            "max_output_tokens": 256,
+            "model": "qwen3.5:2b",
+            "provider": null,
+            "revision": "sha256:e8bf47d40c5ba68baf8f3e503ee36710da6e8641cb0a670a508cff5b3f0cfbf7",
+            "roles": [
+              "synthesis"
+            ],
+            "tier": "small"
+          }
+        },
+        "control24": {
+          "accepted_fraction_bounds": [
+            0.0,
+            0.125
+          ],
+          "efficiency": {
+            "billed_microunits": {
+              "known": 0,
+              "p50": null,
+              "p95": null,
+              "sum_known": null
+            },
+            "elapsed_ms": {
+              "known": 24,
+              "p50": 8109,
+              "p95": 10187,
+              "sum_known": 205970
+            },
+            "input_tokens": {
+              "known": 24,
+              "p50": 129,
+              "p95": 138,
+              "sum_known": 3134
+            },
+            "output_tokens": {
+              "known": 24,
+              "p50": 62,
+              "p95": 79,
+              "sum_known": 1597
+            }
+          },
+          "identity": "4d0b16b94d6bcdc8477ad31f51e44304dac7fe6a7a9e46b6673309f9ed80835b",
+          "mean_distinct_accepted_per_source": 0.0,
+          "outcomes": {
+            "copied": 15,
+            "meaning_changed": 6,
+            "unresolved": 3
+          },
+          "planned": 24,
+          "profile": "raw-v1",
+          "sources": 8,
+          "sources_with_accepted": 0,
+          "surface_diversity": {
+            "mean_pair_token_edit_distance": {
+              "mean": null,
+              "reported_sources": 0
+            },
+            "mean_source_token_edit_distance": {
+              "mean": null,
+              "reported_sources": 0
+            }
+          },
+          "target": {
+            "backend": "loopback_openai",
+            "base_url": "http://127.0.0.1:11457/v1",
+            "id": "dragon-qwen35-2b-cpu-diversity-standard-story",
+            "max_output_tokens": 256,
+            "model": "qwen3.5:2b",
+            "provider": null,
+            "revision": "sha256:e8bf47d40c5ba68baf8f3e503ee36710da6e8641cb0a670a508cff5b3f0cfbf7",
+            "roles": [
+              "synthesis"
+            ],
+            "tier": "small"
+          }
+        }
+      },
+      "scorer_sha256": "72e394fdc1d0c0962cd7c4594d52f766a20b690d24677cf886d6a30026b4169a",
+      "source_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d"
+    }
+  ],
+  "runs": [
+    {
+      "advisory_only": true,
+      "confusion": {
+        "contradiction": {
+          "contradiction": 3,
+          "equivalent": 0,
+          "forward_only": 0,
+          "invalid": 0,
+          "neither": 0,
+          "reverse_only": 0,
+          "uncertain": 0
+        },
+        "equivalent": {
+          "contradiction": 0,
+          "equivalent": 2,
+          "forward_only": 1,
+          "invalid": 0,
+          "neither": 0,
+          "reverse_only": 0,
+          "uncertain": 0
+        },
+        "forward_only": {
+          "contradiction": 0,
+          "equivalent": 0,
+          "forward_only": 3,
+          "invalid": 0,
+          "neither": 0,
+          "reverse_only": 0,
+          "uncertain": 0
+        },
+        "neither": {
+          "contradiction": 0,
+          "equivalent": 0,
+          "forward_only": 0,
+          "invalid": 0,
+          "neither": 3,
+          "reverse_only": 0,
+          "uncertain": 0
+        },
+        "reverse_only": {
+          "contradiction": 1,
+          "equivalent": 0,
+          "forward_only": 2,
+          "invalid": 0,
+          "neither": 0,
+          "reverse_only": 0,
+          "uncertain": 0
+        }
+      },
+      "dispatched": 15,
+      "extended_untouched": 15,
+      "median_seconds": 3.047000000020489,
+      "modes": {
+        "entailment": {
+          "copied": 0,
+          "correct": 11,
+          "invalid_format": 0,
+          "meaning_changed": 4,
+          "needs_review": 0
+        }
+      },
+      "qualified": false,
+      "rows": [
+        {
+          "category": "family-1",
+          "elapsed_s": 3.656999999890104,
+          "finish": "stop",
+          "id": "nli-simple-1-reverse_only",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-1",
+          "elapsed_s": 3.0620000001508743,
+          "finish": "stop",
+          "id": "nli-simple-1-neither",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-2",
+          "elapsed_s": 3.094000000040978,
+          "finish": "stop",
+          "id": "nli-simple-2-reverse_only",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-0",
+          "elapsed_s": 3.0629999998491257,
+          "finish": "stop",
+          "id": "nli-simple-0-neither",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-0",
+          "elapsed_s": 3.047000000020489,
+          "finish": "stop",
+          "id": "nli-simple-0-equivalent",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-2",
+          "elapsed_s": 3.047000000020489,
+          "finish": "stop",
+          "id": "nli-simple-2-contradiction",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-2",
+          "elapsed_s": 3.0,
+          "finish": "stop",
+          "id": "nli-simple-2-forward_only",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-1",
+          "elapsed_s": 2.9530000002123415,
+          "finish": "stop",
+          "id": "nli-simple-1-forward_only",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-1",
+          "elapsed_s": 3.0,
+          "finish": "stop",
+          "id": "nli-simple-1-equivalent",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-2",
+          "elapsed_s": 2.984999999869615,
+          "finish": "stop",
+          "id": "nli-simple-2-equivalent",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-1",
+          "elapsed_s": 3.1100000001024455,
+          "finish": "stop",
+          "id": "nli-simple-1-contradiction",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-0",
+          "elapsed_s": 3.0469999997876585,
+          "finish": "stop",
+          "id": "nli-simple-0-reverse_only",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-0",
+          "elapsed_s": 2.922000000020489,
+          "finish": "stop",
+          "id": "nli-simple-0-forward_only",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-0",
+          "elapsed_s": 3.093000000109896,
+          "finish": "stop",
+          "id": "nli-simple-0-contradiction",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-2",
+          "elapsed_s": 2.968000000109896,
+          "finish": "stop",
+          "id": "nli-simple-2-neither",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        }
+      ],
+      "suite": "potbot-entailment-v1",
+      "terminal": 15,
+      "tier": "simple",
+      "unit": "clause",
+      "unmatched": 0,
+      "untouched": 0
+    },
+    {
+      "advisory_only": true,
+      "confusion": null,
+      "dispatched": 48,
+      "extended_untouched": 144,
+      "median_seconds": 2.718999999924563,
+      "modes": {
+        "generation": {
+          "copied": 21,
+          "correct": 0,
+          "invalid_format": 0,
+          "meaning_changed": 0,
+          "needs_review": 27
+        }
+      },
+      "qualified": false,
+      "rows": [
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.9369999999180436,
+          "finish": "stop",
+          "id": "bf-e5c152925527a0f3629a8d8f-compact23-clause-0",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.4219999997876585,
+          "finish": "stop",
+          "id": "bf-e5c152925527a0f3629a8d8f-compact23-clause-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.6410000000614673,
+          "finish": "stop",
+          "id": "bf-e5c152925527a0f3629a8d8f-compact23-clause-2",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.75,
+          "finish": "stop",
+          "id": "bf-e5c152925527a0f3629a8d8f-control24-clause-0",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 3.1089999999385327,
+          "finish": "stop",
+          "id": "bf-e5c152925527a0f3629a8d8f-control24-clause-1",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.6719999997876585,
+          "finish": "stop",
+          "id": "bf-e5c152925527a0f3629a8d8f-control24-clause-2",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.6409999998286366,
+          "finish": "stop",
+          "id": "bf-4fb7e28689563d540054cbab-compact23-clause-0",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.625,
+          "finish": "stop",
+          "id": "bf-4fb7e28689563d540054cbab-compact23-clause-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.984999999869615,
+          "finish": "stop",
+          "id": "bf-4fb7e28689563d540054cbab-compact23-clause-2",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 3.25,
+          "finish": "stop",
+          "id": "bf-4fb7e28689563d540054cbab-control24-clause-0",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.8589999999385327,
+          "finish": "stop",
+          "id": "bf-4fb7e28689563d540054cbab-control24-clause-1",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.8120000001508743,
+          "finish": "stop",
+          "id": "bf-4fb7e28689563d540054cbab-control24-clause-2",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.875,
+          "finish": "stop",
+          "id": "bf-9069736bba6ab5bf27255415-compact23-clause-0",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.7660000000614673,
+          "finish": "stop",
+          "id": "bf-9069736bba6ab5bf27255415-compact23-clause-1",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.530999999959022,
+          "finish": "stop",
+          "id": "bf-9069736bba6ab5bf27255415-compact23-clause-2",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.3589999999385327,
+          "finish": "stop",
+          "id": "bf-9069736bba6ab5bf27255415-control24-clause-0",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.5149999998975545,
+          "finish": "stop",
+          "id": "bf-9069736bba6ab5bf27255415-control24-clause-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.672000000020489,
+          "finish": "stop",
+          "id": "bf-9069736bba6ab5bf27255415-control24-clause-2",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.577999999979511,
+          "finish": "stop",
+          "id": "bf-17edd5cb728e9c7724cbef0f-compact23-clause-0",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.827999999979511,
+          "finish": "stop",
+          "id": "bf-17edd5cb728e9c7724cbef0f-compact23-clause-1",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 3.297000000020489,
+          "finish": "stop",
+          "id": "bf-17edd5cb728e9c7724cbef0f-compact23-clause-2",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.9379999998491257,
+          "finish": "stop",
+          "id": "bf-17edd5cb728e9c7724cbef0f-control24-clause-0",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.625,
+          "finish": "stop",
+          "id": "bf-17edd5cb728e9c7724cbef0f-control24-clause-1",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.921000000089407,
+          "finish": "stop",
+          "id": "bf-17edd5cb728e9c7724cbef0f-control24-clause-2",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.655999999959022,
+          "finish": "stop",
+          "id": "bf-8626f310da60da6ceb7cdb54-compact23-clause-0",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.5,
+          "finish": "stop",
+          "id": "bf-8626f310da60da6ceb7cdb54-compact23-clause-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.5310000001918525,
+          "finish": "stop",
+          "id": "bf-8626f310da60da6ceb7cdb54-compact23-clause-2",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.9380000000819564,
+          "finish": "stop",
+          "id": "bf-8626f310da60da6ceb7cdb54-control24-clause-0",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.6869999999180436,
+          "finish": "stop",
+          "id": "bf-8626f310da60da6ceb7cdb54-control24-clause-1",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.655999999959022,
+          "finish": "stop",
+          "id": "bf-8626f310da60da6ceb7cdb54-control24-clause-2",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.4689999998081475,
+          "finish": "stop",
+          "id": "bf-46446407be71b0095a6e3140-compact23-clause-0",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.515000000130385,
+          "finish": "stop",
+          "id": "bf-46446407be71b0095a6e3140-compact23-clause-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.577999999979511,
+          "finish": "stop",
+          "id": "bf-46446407be71b0095a6e3140-compact23-clause-2",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.8280000002123415,
+          "finish": "stop",
+          "id": "bf-46446407be71b0095a6e3140-control24-clause-0",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.8589999999385327,
+          "finish": "stop",
+          "id": "bf-46446407be71b0095a6e3140-control24-clause-1",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.952999999979511,
+          "finish": "stop",
+          "id": "bf-46446407be71b0095a6e3140-control24-clause-2",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 3.155999999959022,
+          "finish": "stop",
+          "id": "bf-88abaaf000f07e5409b57ece-compact23-clause-0",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.9530000002123415,
+          "finish": "stop",
+          "id": "bf-88abaaf000f07e5409b57ece-compact23-clause-1",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.875,
+          "finish": "stop",
+          "id": "bf-88abaaf000f07e5409b57ece-compact23-clause-2",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.577999999979511,
+          "finish": "stop",
+          "id": "bf-88abaaf000f07e5409b57ece-control24-clause-0",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.9370000001508743,
+          "finish": "stop",
+          "id": "bf-88abaaf000f07e5409b57ece-control24-clause-1",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 3.0160000000614673,
+          "finish": "stop",
+          "id": "bf-88abaaf000f07e5409b57ece-control24-clause-2",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.578999999910593,
+          "finish": "stop",
+          "id": "bf-66d9063de16bc53e39a1d9d8-compact23-clause-0",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.8130000000819564,
+          "finish": "stop",
+          "id": "bf-66d9063de16bc53e39a1d9d8-compact23-clause-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-clause",
+          "elapsed_s": 2.594000000040978,
+          "finish": "stop",
+          "id": "bf-66d9063de16bc53e39a1d9d8-compact23-clause-2",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.625,
+          "finish": "stop",
+          "id": "bf-66d9063de16bc53e39a1d9d8-control24-clause-0",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.75,
+          "finish": "stop",
+          "id": "bf-66d9063de16bc53e39a1d9d8-control24-clause-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-clause",
+          "elapsed_s": 2.6879999998491257,
+          "finish": "stop",
+          "id": "bf-66d9063de16bc53e39a1d9d8-control24-clause-2",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        }
+      ],
+      "suite": "potbot-bytefables-diversity-v1",
+      "terminal": 48,
+      "tier": "standard",
+      "unit": "clause",
+      "unmatched": 0,
+      "untouched": 0
+    },
+    {
+      "advisory_only": true,
+      "confusion": null,
+      "dispatched": 48,
+      "extended_untouched": 144,
+      "median_seconds": 8.375,
+      "modes": {
+        "generation": {
+          "copied": 29,
+          "correct": 0,
+          "invalid_format": 0,
+          "meaning_changed": 0,
+          "needs_review": 19
+        }
+      },
+      "qualified": false,
+      "rows": [
+        {
+          "category": "compact23-story",
+          "elapsed_s": 9.530999999959022,
+          "finish": "stop",
+          "id": "bf-e5c152925527a0f3629a8d8f-compact23-story-0",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 9.156999999890104,
+          "finish": "stop",
+          "id": "bf-e5c152925527a0f3629a8d8f-compact23-story-1",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 8.327999999979511,
+          "finish": "stop",
+          "id": "bf-e5c152925527a0f3629a8d8f-compact23-story-2",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 8.436999999918044,
+          "finish": "stop",
+          "id": "bf-e5c152925527a0f3629a8d8f-control24-story-0",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 8.452999999979511,
+          "finish": "stop",
+          "id": "bf-e5c152925527a0f3629a8d8f-control24-story-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 9.235000000102445,
+          "finish": "stop",
+          "id": "bf-e5c152925527a0f3629a8d8f-control24-story-2",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 8.438000000081956,
+          "finish": "stop",
+          "id": "bf-4fb7e28689563d540054cbab-compact23-story-0",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 8.452999999979511,
+          "finish": "stop",
+          "id": "bf-4fb7e28689563d540054cbab-compact23-story-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 7.859999999869615,
+          "finish": "stop",
+          "id": "bf-4fb7e28689563d540054cbab-compact23-story-2",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 9.547000000020489,
+          "finish": "stop",
+          "id": "bf-4fb7e28689563d540054cbab-control24-story-0",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 8.141000000061467,
+          "finish": "stop",
+          "id": "bf-4fb7e28689563d540054cbab-control24-story-1",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 9.530999999959022,
+          "finish": "stop",
+          "id": "bf-4fb7e28689563d540054cbab-control24-story-2",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 8.5,
+          "finish": "stop",
+          "id": "bf-9069736bba6ab5bf27255415-compact23-story-0",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 7.733999999938533,
+          "finish": "stop",
+          "id": "bf-9069736bba6ab5bf27255415-compact23-story-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 8.047000000020489,
+          "finish": "stop",
+          "id": "bf-9069736bba6ab5bf27255415-compact23-story-2",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 8.062000000150874,
+          "finish": "stop",
+          "id": "bf-9069736bba6ab5bf27255415-control24-story-0",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 7.969000000040978,
+          "finish": "stop",
+          "id": "bf-9069736bba6ab5bf27255415-control24-story-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 8.109999999869615,
+          "finish": "stop",
+          "id": "bf-9069736bba6ab5bf27255415-control24-story-2",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 8.061999999918044,
+          "finish": "stop",
+          "id": "bf-17edd5cb728e9c7724cbef0f-compact23-story-0",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 8.359000000171363,
+          "finish": "stop",
+          "id": "bf-17edd5cb728e9c7724cbef0f-compact23-story-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 9.030999999959022,
+          "finish": "stop",
+          "id": "bf-17edd5cb728e9c7724cbef0f-compact23-story-2",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 7.859999999869615,
+          "finish": "stop",
+          "id": "bf-17edd5cb728e9c7724cbef0f-control24-story-0",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 7.390999999828637,
+          "finish": "stop",
+          "id": "bf-17edd5cb728e9c7724cbef0f-control24-story-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 7.733999999938533,
+          "finish": "stop",
+          "id": "bf-17edd5cb728e9c7724cbef0f-control24-story-2",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 6.8600000001024455,
+          "finish": "stop",
+          "id": "bf-8626f310da60da6ceb7cdb54-compact23-story-0",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 7.188000000081956,
+          "finish": "stop",
+          "id": "bf-8626f310da60da6ceb7cdb54-compact23-story-1",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 7.202999999979511,
+          "finish": "stop",
+          "id": "bf-8626f310da60da6ceb7cdb54-compact23-story-2",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 7.469000000040978,
+          "finish": "stop",
+          "id": "bf-8626f310da60da6ceb7cdb54-control24-story-0",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 7.25,
+          "finish": "stop",
+          "id": "bf-8626f310da60da6ceb7cdb54-control24-story-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 7.2969999997876585,
+          "finish": "stop",
+          "id": "bf-8626f310da60da6ceb7cdb54-control24-story-2",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 8.952999999979511,
+          "finish": "stop",
+          "id": "bf-46446407be71b0095a6e3140-compact23-story-0",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 8.468000000109896,
+          "finish": "stop",
+          "id": "bf-46446407be71b0095a6e3140-compact23-story-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 8.780999999959022,
+          "finish": "stop",
+          "id": "bf-46446407be71b0095a6e3140-compact23-story-2",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 7.891000000061467,
+          "finish": "stop",
+          "id": "bf-46446407be71b0095a6e3140-control24-story-0",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 8.030999999959022,
+          "finish": "stop",
+          "id": "bf-46446407be71b0095a6e3140-control24-story-1",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 7.609000000171363,
+          "finish": "stop",
+          "id": "bf-46446407be71b0095a6e3140-control24-story-2",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 10.047000000020489,
+          "finish": "stop",
+          "id": "bf-88abaaf000f07e5409b57ece-compact23-story-0",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 9.686999999918044,
+          "finish": "stop",
+          "id": "bf-88abaaf000f07e5409b57ece-compact23-story-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 10.469000000040978,
+          "finish": "stop",
+          "id": "bf-88abaaf000f07e5409b57ece-compact23-story-2",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 10.186999999918044,
+          "finish": "stop",
+          "id": "bf-88abaaf000f07e5409b57ece-control24-story-0",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 13.688000000081956,
+          "finish": "stop",
+          "id": "bf-88abaaf000f07e5409b57ece-control24-story-1",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 9.422000000020489,
+          "finish": "stop",
+          "id": "bf-88abaaf000f07e5409b57ece-control24-story-2",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 9.515000000130385,
+          "finish": "stop",
+          "id": "bf-66d9063de16bc53e39a1d9d8-compact23-story-0",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 7.7810000001918525,
+          "finish": "stop",
+          "id": "bf-66d9063de16bc53e39a1d9d8-compact23-story-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "compact23-story",
+          "elapsed_s": 9.202999999979511,
+          "finish": "stop",
+          "id": "bf-66d9063de16bc53e39a1d9d8-compact23-story-2",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 8.109000000171363,
+          "finish": "stop",
+          "id": "bf-66d9063de16bc53e39a1d9d8-control24-story-0",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 8.390999999828637,
+          "finish": "stop",
+          "id": "bf-66d9063de16bc53e39a1d9d8-control24-story-1",
+          "mode": "generation",
+          "outcome": "copied",
+          "strict_outcome": "copied"
+        },
+        {
+          "category": "control24-story",
+          "elapsed_s": 10.155999999959022,
+          "finish": "stop",
+          "id": "bf-66d9063de16bc53e39a1d9d8-control24-story-2",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        }
+      ],
+      "suite": "potbot-bytefables-diversity-v1",
+      "terminal": 48,
+      "tier": "standard",
+      "unit": "story",
+      "unmatched": 0,
+      "untouched": 0
+    },
+    {
+      "advisory_only": true,
+      "confusion": {
+        "contradiction": {
+          "contradiction": 2,
+          "equivalent": 0,
+          "forward_only": 1,
+          "invalid": 0,
+          "neither": 0,
+          "reverse_only": 0,
+          "uncertain": 0
+        },
+        "equivalent": {
+          "contradiction": 1,
+          "equivalent": 1,
+          "forward_only": 1,
+          "invalid": 0,
+          "neither": 0,
+          "reverse_only": 0,
+          "uncertain": 0
+        },
+        "forward_only": {
+          "contradiction": 1,
+          "equivalent": 0,
+          "forward_only": 2,
+          "invalid": 0,
+          "neither": 0,
+          "reverse_only": 0,
+          "uncertain": 0
+        },
+        "neither": {
+          "contradiction": 2,
+          "equivalent": 0,
+          "forward_only": 1,
+          "invalid": 0,
+          "neither": 0,
+          "reverse_only": 0,
+          "uncertain": 0
+        },
+        "reverse_only": {
+          "contradiction": 0,
+          "equivalent": 0,
+          "forward_only": 3,
+          "invalid": 0,
+          "neither": 0,
+          "reverse_only": 0,
+          "uncertain": 0
+        }
+      },
+      "dispatched": 15,
+      "extended_untouched": 15,
+      "median_seconds": 3.2339999999385327,
+      "modes": {
+        "entailment": {
+          "copied": 0,
+          "correct": 5,
+          "invalid_format": 0,
+          "meaning_changed": 10,
+          "needs_review": 0
+        }
+      },
+      "qualified": false,
+      "rows": [
+        {
+          "category": "family-1",
+          "elapsed_s": 3.609999999869615,
+          "finish": "stop",
+          "id": "nli-complex-1-reverse_only",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-0",
+          "elapsed_s": 3.2339999999385327,
+          "finish": "stop",
+          "id": "nli-complex-0-contradiction",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-0",
+          "elapsed_s": 3.1869999999180436,
+          "finish": "stop",
+          "id": "nli-complex-0-equivalent",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-1",
+          "elapsed_s": 3.2339999999385327,
+          "finish": "stop",
+          "id": "nli-complex-1-contradiction",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-0",
+          "elapsed_s": 3.0,
+          "finish": "stop",
+          "id": "nli-complex-0-forward_only",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-2",
+          "elapsed_s": 2.969000000040978,
+          "finish": "stop",
+          "id": "nli-complex-2-contradiction",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-2",
+          "elapsed_s": 3.1870000001508743,
+          "finish": "stop",
+          "id": "nli-complex-2-reverse_only",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-1",
+          "elapsed_s": 3.4060000001918525,
+          "finish": "stop",
+          "id": "nli-complex-1-forward_only",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-1",
+          "elapsed_s": 3.077999999979511,
+          "finish": "stop",
+          "id": "nli-complex-1-equivalent",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-1",
+          "elapsed_s": 3.25,
+          "finish": "stop",
+          "id": "nli-complex-1-neither",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-2",
+          "elapsed_s": 3.2659999998286366,
+          "finish": "stop",
+          "id": "nli-complex-2-neither",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-0",
+          "elapsed_s": 3.0629999998491257,
+          "finish": "stop",
+          "id": "nli-complex-0-neither",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-2",
+          "elapsed_s": 3.280999999959022,
+          "finish": "stop",
+          "id": "nli-complex-2-equivalent",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-2",
+          "elapsed_s": 3.25,
+          "finish": "stop",
+          "id": "nli-complex-2-forward_only",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-0",
+          "elapsed_s": 3.281999999890104,
+          "finish": "stop",
+          "id": "nli-complex-0-reverse_only",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        }
+      ],
+      "suite": "potbot-entailment-v1",
+      "terminal": 15,
+      "tier": "complex",
+      "unit": "clause",
+      "unmatched": 0,
+      "untouched": 0
+    },
+    {
+      "advisory_only": true,
+      "confusion": {
+        "contradiction": {
+          "contradiction": 3,
+          "equivalent": 0,
+          "forward_only": 0,
+          "invalid": 0,
+          "neither": 0,
+          "reverse_only": 0,
+          "uncertain": 0
+        },
+        "equivalent": {
+          "contradiction": 0,
+          "equivalent": 3,
+          "forward_only": 0,
+          "invalid": 0,
+          "neither": 0,
+          "reverse_only": 0,
+          "uncertain": 0
+        },
+        "forward_only": {
+          "contradiction": 0,
+          "equivalent": 0,
+          "forward_only": 3,
+          "invalid": 0,
+          "neither": 0,
+          "reverse_only": 0,
+          "uncertain": 0
+        },
+        "neither": {
+          "contradiction": 1,
+          "equivalent": 0,
+          "forward_only": 1,
+          "invalid": 0,
+          "neither": 1,
+          "reverse_only": 0,
+          "uncertain": 0
+        },
+        "reverse_only": {
+          "contradiction": 0,
+          "equivalent": 0,
+          "forward_only": 3,
+          "invalid": 0,
+          "neither": 0,
+          "reverse_only": 0,
+          "uncertain": 0
+        }
+      },
+      "dispatched": 15,
+      "extended_untouched": 15,
+      "median_seconds": 3.0469999997876585,
+      "modes": {
+        "entailment": {
+          "copied": 0,
+          "correct": 10,
+          "invalid_format": 0,
+          "meaning_changed": 5,
+          "needs_review": 0
+        }
+      },
+      "qualified": false,
+      "rows": [
+        {
+          "category": "family-1",
+          "elapsed_s": 3.390000000130385,
+          "finish": "stop",
+          "id": "nli-standard-1-reverse_only",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-2",
+          "elapsed_s": 3.594000000040978,
+          "finish": "stop",
+          "id": "nli-standard-2-reverse_only",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-1",
+          "elapsed_s": 3.0159999998286366,
+          "finish": "stop",
+          "id": "nli-standard-1-equivalent",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-0",
+          "elapsed_s": 2.922000000020489,
+          "finish": "stop",
+          "id": "nli-standard-0-reverse_only",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-2",
+          "elapsed_s": 3.280999999959022,
+          "finish": "stop",
+          "id": "nli-standard-2-forward_only",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-2",
+          "elapsed_s": 3.75,
+          "finish": "stop",
+          "id": "nli-standard-2-contradiction",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-0",
+          "elapsed_s": 3.7189999998081475,
+          "finish": "stop",
+          "id": "nli-standard-0-contradiction",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-1",
+          "elapsed_s": 3.046000000089407,
+          "finish": "stop",
+          "id": "nli-standard-1-forward_only",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-0",
+          "elapsed_s": 2.952999999979511,
+          "finish": "stop",
+          "id": "nli-standard-0-equivalent",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-0",
+          "elapsed_s": 3.030999999959022,
+          "finish": "stop",
+          "id": "nli-standard-0-neither",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-0",
+          "elapsed_s": 2.9839999999385327,
+          "finish": "stop",
+          "id": "nli-standard-0-forward_only",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-1",
+          "elapsed_s": 3.1869999999180436,
+          "finish": "stop",
+          "id": "nli-standard-1-neither",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-2",
+          "elapsed_s": 3.0469999997876585,
+          "finish": "stop",
+          "id": "nli-standard-2-equivalent",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "family-2",
+          "elapsed_s": 2.952999999979511,
+          "finish": "stop",
+          "id": "nli-standard-2-neither",
+          "mode": "entailment",
+          "outcome": "meaning_changed",
+          "strict_outcome": "meaning_changed"
+        },
+        {
+          "category": "family-1",
+          "elapsed_s": 3.077999999979511,
+          "finish": "stop",
+          "id": "nli-standard-1-contradiction",
+          "mode": "entailment",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        }
+      ],
+      "suite": "potbot-entailment-v1",
+      "terminal": 15,
+      "tier": "standard",
+      "unit": "clause",
+      "unmatched": 0,
+      "untouched": 0
+    },
+    {
+      "advisory_only": true,
+      "confusion": null,
+      "dispatched": 12,
+      "extended_untouched": 72,
+      "median_seconds": 3.218999999924563,
+      "modes": {
+        "generation": {
+          "copied": 0,
+          "correct": 2,
+          "invalid_format": 0,
+          "meaning_changed": 0,
+          "needs_review": 4
+        },
+        "recognition": {
+          "copied": 0,
+          "correct": 6,
+          "invalid_format": 0,
+          "meaning_changed": 0,
+          "needs_review": 0
+        }
+      },
+      "qualified": false,
+      "rows": [
+        {
+          "category": "conditional",
+          "elapsed_s": 3.969000000040978,
+          "finish": "stop",
+          "id": "complex-00-gen",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "conditional",
+          "elapsed_s": 3.0620000001508743,
+          "finish": "stop",
+          "id": "complex-00-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "attribution",
+          "elapsed_s": 3.625,
+          "finish": "stop",
+          "id": "complex-01-gen",
+          "mode": "generation",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "attribution",
+          "elapsed_s": 2.859999999869615,
+          "finish": "stop",
+          "id": "complex-01-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "scope_exception",
+          "elapsed_s": 3.405999999959022,
+          "finish": "stop",
+          "id": "complex-02-gen",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "scope_exception",
+          "elapsed_s": 3.047000000020489,
+          "finish": "stop",
+          "id": "complex-02-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "conditional",
+          "elapsed_s": 3.625,
+          "finish": "stop",
+          "id": "complex-03-gen",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "conditional",
+          "elapsed_s": 3.125,
+          "finish": "stop",
+          "id": "complex-03-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "attribution",
+          "elapsed_s": 3.5620000001508743,
+          "finish": "stop",
+          "id": "complex-04-gen",
+          "mode": "generation",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "attribution",
+          "elapsed_s": 2.9839999999385327,
+          "finish": "stop",
+          "id": "complex-04-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "scope_exception",
+          "elapsed_s": 3.3129999998491257,
+          "finish": "stop",
+          "id": "complex-05-gen",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "scope_exception",
+          "elapsed_s": 2.984999999869615,
+          "finish": "stop",
+          "id": "complex-05-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        }
+      ],
+      "suite": "potbot-paraphrase-screen-v1",
+      "terminal": 12,
+      "tier": "complex",
+      "unit": "clause",
+      "unmatched": 0,
+      "untouched": 0
+    },
+    {
+      "advisory_only": true,
+      "confusion": null,
+      "dispatched": 12,
+      "extended_untouched": 72,
+      "median_seconds": 2.7889999999897555,
+      "modes": {
+        "generation": {
+          "copied": 0,
+          "correct": 2,
+          "invalid_format": 0,
+          "meaning_changed": 0,
+          "needs_review": 4
+        },
+        "recognition": {
+          "copied": 0,
+          "correct": 6,
+          "invalid_format": 0,
+          "meaning_changed": 0,
+          "needs_review": 0
+        }
+      },
+      "qualified": false,
+      "rows": [
+        {
+          "category": "lexical",
+          "elapsed_s": 3.2339999999385327,
+          "finish": "stop",
+          "id": "simple-00-gen",
+          "mode": "generation",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "lexical",
+          "elapsed_s": 2.515000000130385,
+          "finish": "stop",
+          "id": "simple-00-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "role_direction",
+          "elapsed_s": 3.093000000109896,
+          "finish": "stop",
+          "id": "simple-01-gen",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "role_direction",
+          "elapsed_s": 2.609999999869615,
+          "finish": "stop",
+          "id": "simple-01-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "negation",
+          "elapsed_s": 3.0,
+          "finish": "stop",
+          "id": "simple-02-gen",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "negation",
+          "elapsed_s": 2.6410000000614673,
+          "finish": "stop",
+          "id": "simple-02-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "lexical",
+          "elapsed_s": 2.7339999999385327,
+          "finish": "stop",
+          "id": "simple-03-gen",
+          "mode": "generation",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "lexical",
+          "elapsed_s": 2.469000000040978,
+          "finish": "stop",
+          "id": "simple-03-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "role_direction",
+          "elapsed_s": 3.1870000001508743,
+          "finish": "stop",
+          "id": "simple-04-gen",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "role_direction",
+          "elapsed_s": 2.844000000040978,
+          "finish": "stop",
+          "id": "simple-04-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "negation",
+          "elapsed_s": 3.125,
+          "finish": "stop",
+          "id": "simple-05-gen",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "negation",
+          "elapsed_s": 2.672000000020489,
+          "finish": "stop",
+          "id": "simple-05-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        }
+      ],
+      "suite": "potbot-paraphrase-screen-v1",
+      "terminal": 12,
+      "tier": "simple",
+      "unit": "clause",
+      "unmatched": 0,
+      "untouched": 0
+    },
+    {
+      "advisory_only": true,
+      "confusion": null,
+      "dispatched": 12,
+      "extended_untouched": 72,
+      "median_seconds": 3.0544999999692664,
+      "modes": {
+        "generation": {
+          "copied": 0,
+          "correct": 0,
+          "invalid_format": 0,
+          "meaning_changed": 0,
+          "needs_review": 6
+        },
+        "recognition": {
+          "copied": 0,
+          "correct": 6,
+          "invalid_format": 0,
+          "meaning_changed": 0,
+          "needs_review": 0
+        }
+      },
+      "qualified": false,
+      "rows": [
+        {
+          "category": "quantity",
+          "elapsed_s": 3.6410000000614673,
+          "finish": "stop",
+          "id": "standard-00-gen",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "quantity",
+          "elapsed_s": 2.734999999869615,
+          "finish": "stop",
+          "id": "standard-00-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "event_order",
+          "elapsed_s": 3.4369999999180436,
+          "finish": "stop",
+          "id": "standard-01-gen",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "event_order",
+          "elapsed_s": 2.7660000000614673,
+          "finish": "stop",
+          "id": "standard-01-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "modality",
+          "elapsed_s": 3.5630000000819564,
+          "finish": "stop",
+          "id": "standard-02-gen",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "modality",
+          "elapsed_s": 2.9839999999385327,
+          "finish": "stop",
+          "id": "standard-02-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "quantity",
+          "elapsed_s": 3.125,
+          "finish": "stop",
+          "id": "standard-03-gen",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "quantity",
+          "elapsed_s": 2.719000000040978,
+          "finish": "stop",
+          "id": "standard-03-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "event_order",
+          "elapsed_s": 3.530999999959022,
+          "finish": "stop",
+          "id": "standard-04-gen",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "event_order",
+          "elapsed_s": 2.9369999999180436,
+          "finish": "stop",
+          "id": "standard-04-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        },
+        {
+          "category": "modality",
+          "elapsed_s": 3.593000000109896,
+          "finish": "stop",
+          "id": "standard-05-gen",
+          "mode": "generation",
+          "outcome": "needs_review",
+          "strict_outcome": "needs_review"
+        },
+        {
+          "category": "modality",
+          "elapsed_s": 2.921000000089407,
+          "finish": "stop",
+          "id": "standard-05-rec",
+          "mode": "recognition",
+          "outcome": "correct",
+          "strict_outcome": "correct"
+        }
+      ],
+      "suite": "potbot-paraphrase-screen-v1",
+      "terminal": 12,
+      "tier": "standard",
+      "unit": "clause",
+      "unmatched": 0,
+      "untouched": 0
+    }
+  ],
+  "screen_terminal": 177
+}
