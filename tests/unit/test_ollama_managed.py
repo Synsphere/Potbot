@@ -219,14 +219,24 @@ def test_service_owns_and_stops_each_provisioned_runner(managed, monkeypatch, pl
     stopped = Mock()
     stopped.is_set.side_effect = lambda: stopped.wait.called
     launches = {}
+    launch_envs = {}
 
     def launch(cmd, **kwargs):
         child = Mock(pid=1, stdout=[])
         child.poll.return_value = None
         launches[tuple(cmd)] = child
+        launch_envs[tuple(cmd)] = kwargs["env"]
         return child
 
-    monkeypatch.setattr(service, "os", SimpleNamespace(name=platform, environ={}))
+    from potbot import instance
+    from potbot.models.owner_pin_registry import _SIGNER, _TRUST
+
+    monkeypatch.setattr(instance, "runtime_home", lambda: managed.root / "private-runtime")
+    monkeypatch.setattr(
+        service,
+        "os",
+        SimpleNamespace(name=platform, environ={_SIGNER: "untrusted", _TRUST: "untrusted"}),
+    )
     monkeypatch.setattr(service, "credential_profile", lambda: config.credential_profile)
     monkeypatch.setattr(service, "project_root", lambda: managed.root)
     monkeypatch.setattr(service, "_service_command", lambda: ["python", "-m"])
@@ -250,3 +260,52 @@ def test_service_owns_and_stops_each_provisioned_runner(managed, monkeypatch, pl
     if platform == "nt":
         assert next(iter(launches)) == cmd
         launches[cmd].terminate.assert_called_once()
+        assert launch_envs[cmd][_SIGNER] != "untrusted"
+        assert _TRUST not in launch_envs[cmd]
+        readers = [env for command, env in launch_envs.items() if "potbot.startup" in command]
+        assert readers and all(_TRUST in env and _SIGNER not in env for env in readers)
+    else:
+        assert all(_SIGNER not in env and _TRUST not in env for env in launch_envs.values())
+
+
+def test_managed_child_owner_publication_uses_exact_profile_and_revokes_on_exit(
+    managed, monkeypatch
+):
+    from dataclasses import replace
+
+    from potbot.models.ollama_generation_profile import LocalGenerationProfile
+    from potbot.models.owner_pin_registry import _SIGNER
+
+    policy = HostedPolicy.read(managed.policy)
+    generation = LocalGenerationProfile(4096, 4, 99, False, 7, 128, 60, minimum_vram_fraction=0.9)
+    updated = replace(policy, rules=(replace(policy.rules[0], ollama_generation=generation),))
+    managed.policy.write_text(json.dumps(updated.to_dict()), encoding="utf-8")
+    monkeypatch.setenv("SystemRoot", str(managed.root))
+    monkeypatch.setenv(_SIGNER, "test_signer_not_for_ollama")
+    monkeypatch.setattr(manager, "occupied", lambda port: False)
+    popen = MagicMock()
+    child = popen.return_value.__enter__.return_value
+    child.pid = 42
+    child.wait.return_value = 0
+    publisher = Mock()
+    monkeypatch.setattr(manager.subprocess, "Popen", popen)
+    manager.serve(managed.root, managed.policy, 11455, publisher)
+    args = publisher.publish.call_args.args
+    assert args[:4] == (managed.runner, 42, managed.binary, legacy.BINARY_SHA256)
+    assert len(args[4]) == 64 and args[5][0].generation == generation
+    assert args[5][0].manifest == managed.source_sha
+    publisher.revoke.assert_called_once()
+    assert _SIGNER not in popen.call_args.kwargs["env"]
+    assert publisher.mock_calls[0][0] == "publish" and publisher.mock_calls[-1][0] == "revoke"
+
+
+def test_unpinned_profile_keeps_listener_but_does_not_publish_owner(managed, monkeypatch):
+    monkeypatch.setenv("SystemRoot", str(managed.root))
+    monkeypatch.setattr(manager, "occupied", lambda port: False)
+    popen = MagicMock()
+    publisher = Mock()
+    monkeypatch.setattr(manager.subprocess, "Popen", popen)
+    manager.serve(managed.root, managed.policy, 11455, publisher)
+    popen.assert_called_once()
+    publisher.publish.assert_not_called()
+    publisher.revoke.assert_called_once()

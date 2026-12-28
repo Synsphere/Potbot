@@ -785,8 +785,11 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
             + ["potbot.models.ollama_service", "--provider-policy", policy],
             **commands,
         }
+    managed_ports: tuple[int, ...] = ()
     if os.name == "nt" and config.operator_manifest is None:
         from potbot.models.ollama_managed import configured_ports
+
+        managed_ports = configured_ports(project_root(), Path(policy))
 
         commands = {
             **{
@@ -798,7 +801,7 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
                     "--port",
                     str(port),
                 ]
-                for port in configured_ports(project_root(), Path(policy))
+                for port in managed_ports
             },
             **commands,
         }
@@ -849,6 +852,10 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
         commands["frontend"] = _service_command()[:2] + ["potbot.frontend_worker"]
     children: dict[str, subprocess.Popen[str]] = {}
     env = dict(os.environ)
+    from potbot.models.owner_pin_registry import ENV_NAMES
+
+    for name in ENV_NAMES:
+        env.pop(name, None)
     env.pop("POTBOT_XPRA_APPROVAL_KEY", None)
     home_browser_grant = env.pop("POTBOT_HOME_BROWSER_GRANT_PATH", None)
     home_browser_artifacts = env.pop("POTBOT_HOME_BROWSER_ARTIFACT_ROOT", None)
@@ -975,6 +982,39 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
         frontend_env = dict(env)
         frontend_env.update(frontend_bridge_environment(config, xpra_token))
         child_envs["frontend"] = frontend_env
+    # Only the manager gets a signer; API/workers get the public roster. Never
+    # place the private key in the common environment inherited by tool workers.
+    for child_env in child_envs.values():
+        for name in ENV_NAMES:
+            child_env.pop(name, None)
+    if managed_ports:
+        from potbot.instance import runtime_home
+        from potbot.models.owner_pin_registry import create_publication_epoch
+
+        try:
+            owner_root = runtime_home() / "placement-owners"
+            owner_root.mkdir(parents=True, exist_ok=True, mode=0o700)
+            if (
+                owner_root.resolve(strict=True) != owner_root
+                or owner_root.is_symlink()
+                or owner_root.is_junction()
+            ):
+                raise InvalidInputError("Invalid placement owner root")
+            publication = create_publication_epoch(owner_root, managed_ports)
+            for port in managed_ports:
+                component = f"ollama-managed-{port}"
+                child_envs[component] = {
+                    **child_envs.get(component, env),
+                    **publication.manager(port),
+                }
+            for component in ("api", "worker", "atomic-scheduler"):
+                if component in commands:
+                    child_envs[component] = {
+                        **child_envs.get(component, env),
+                        **publication.readers(),
+                    }
+        except (DomainError, ImportError, OSError, ValueError):
+            events.emit("service.placement_owner_publication_held")
     threads: list[threading.Thread] = []
     xpra_stage = "wsl-preparing" if pending is not None else "starting"
     xpra_failures = 0

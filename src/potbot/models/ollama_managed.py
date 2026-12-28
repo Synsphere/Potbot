@@ -20,9 +20,12 @@ from typing import Any
 
 from potbot.dependencies import project_root
 from potbot.domain.errors import DomainError
+from potbot.domain.serialization import content_hash
 from potbot.models import ollama_service
 from potbot.models.hosted_policy import HostedPolicy
 from potbot.models.ollama_runner import DEFAULT_OLLAMA_RUNNER, LocalOllamaRunner
+from potbot.models.owner_bound_transport import ModelPin
+from potbot.models.owner_pin_registry import OwnerPublisher
 from potbot.windows_process_job import contain_service_process
 
 PROFILE_DIRECTORY = ".potbot/local-runners"
@@ -258,9 +261,38 @@ def occupied(port: int) -> bool:
     return False
 
 
-def serve(root: Path, policy: Path, port: int) -> None:
+def _publication_inputs(
+    root: Path, policy_path: Path, verified: VerifiedRunner
+) -> tuple[str, tuple[ModelPin, ...]]:
+    """Pin the full startup/store and generation configuration; no model load."""
+    policy = HostedPolicy.read(policy_path)
+    document = _document(root, profile_path(root, verified.runner.port))
+    models = []
+    for rule in policy.rules:
+        if rule.provider != "ollama" or rule.ollama_runner != verified.runner:
+            continue
+        if rule.ollama_generation is None or rule.ollama_manifest_sha256 is None:
+            raise ValueError("Managed owner has no exact generation pin")
+        models.append(ModelPin(rule.model, rule.ollama_manifest_sha256, rule.ollama_generation))
+    if not models or verified_runner(root, policy_path, verified.runner.port) != verified:
+        raise ValueError("Managed owner profile changed")
+    if (
+        HostedPolicy.read(policy_path).fingerprint != policy.fingerprint
+        or _document(root, profile_path(root, verified.runner.port)) != document
+    ):
+        raise ValueError("Managed owner profile changed")
+    return content_hash([policy.fingerprint, document]), tuple(models)
+
+
+def serve(root: Path, policy: Path, port: int, publisher: OwnerPublisher | None = None) -> None:
     verified = verified_runner(root, policy, port)
     env = server_environment(root, verified)
+    inputs = None
+    if publisher is not None:
+        try:
+            inputs = _publication_inputs(root, policy, verified)
+        except (DomainError, OSError, ValueError, KeyError, RecursionError):
+            print(f"Managed Ollama {port} owner publication held", flush=True)
     flags = 0
     if sys.platform == "win32":
         flags = subprocess.CREATE_NO_WINDOW | subprocess.BELOW_NORMAL_PRIORITY_CLASS
@@ -278,17 +310,40 @@ def serve(root: Path, policy: Path, port: int) -> None:
         creationflags=flags,
     ) as child:
         print(f"Managed Ollama {port} launched (pid {child.pid})", flush=True)
-        print(f"Managed Ollama {port} exited ({child.wait()})", flush=True)
+        try:
+            if publisher is not None and inputs is not None:
+                try:
+                    if _publication_inputs(root, policy, verified) != inputs:
+                        raise ValueError("Managed owner profile changed")
+                    publisher.publish(
+                        verified.runner,
+                        child.pid,
+                        verified.binary,
+                        ollama_service.BINARY_SHA256,
+                        *inputs,
+                    )
+                except (DomainError, ImportError, OSError, ValueError, KeyError, RecursionError):
+                    print(f"Managed Ollama {port} owner publication held", flush=True)
+            print(f"Managed Ollama {port} exited ({child.wait()})", flush=True)
+        finally:
+            if publisher is not None:
+                try:
+                    publisher.revoke()
+                except (DomainError, ImportError, OSError, ValueError):
+                    print(f"Managed Ollama {port} owner revocation held", flush=True)
 
 
-def supervise(root: Path, policy: Path, port: int) -> None:
+def supervise(root: Path, policy: Path, port: int, publisher: OwnerPublisher | None = None) -> None:
     delay = 1
     while True:
         started = time.monotonic()
         try:
             if occupied(port):
                 raise ValueError("Managed runner port is occupied")
-            serve(root, policy, port)
+            if publisher is None:
+                serve(root, policy, port)
+            else:
+                serve(root, policy, port, publisher)
         except (DomainError, OSError, ValueError, KeyError, RecursionError) as error:
             # No model store path, configuration content or credential leaks.
             print(f"Managed Ollama {port} launch deferred ({type(error).__name__})", flush=True)
@@ -306,7 +361,12 @@ def main() -> None:
     if os.name != "nt" or not 1 <= args.port <= 65535 or args.port == DEFAULT_OLLAMA_RUNNER.port:
         parser.error("An explicit nondefault Windows Home port is required")
     contain_service_process()
-    supervise(project_root(), args.provider_policy, args.port)
+    try:
+        publisher = OwnerPublisher.from_environment(args.port)
+    except (DomainError, OSError, ValueError, KeyError):
+        publisher = None
+        print(f"Managed Ollama {args.port} owner publisher held", flush=True)
+    supervise(project_root(), args.provider_policy, args.port, publisher)
 
 
 if __name__ == "__main__":

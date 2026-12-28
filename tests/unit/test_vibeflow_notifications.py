@@ -321,3 +321,59 @@ def test_real_vibeflow_socket_and_receiver(tmp_path):
         check=True,
         timeout=150,
     )
+
+
+def test_model_residency_progress_metadata_only_and_correlated(notices):
+    op = "a" * 32
+    assert vibeflow.notify_model_residency(op, "gpt-oss:20b", "gpu", "load", "started")
+    assert vibeflow.notify_model_residency(op, "gpt-oss:20b", "gpu", "load", "completed")
+    assert len(notices) == 2
+    assert {n["kind"] for n in notices} == {"potbot.model.residency.progress"}
+    assert notices[0]["subject"] == "gpt-oss:20b | GPU"
+    assert notices[0]["details"]["progress"] == {
+        "update_id": op,
+        "revision": 0,
+        "state": "running",
+        "value": None,
+        "maximum": None,
+    }
+    assert notices[1]["details"]["progress"] == {
+        "update_id": op,
+        "revision": 1,
+        "state": "completed",
+        "value": None,
+        "maximum": None,
+    }
+    assert all(n["evidence"] == "metadata" for n in notices)
+    assert vibeflow.notify_model_residency("b" * 32, "tiny:latest", "cpu", "unload", "uncertain")
+    assert notices[-1]["details"]["progress"]["state"] == "uncertain"
+    assert vibeflow.notify_model_residency(
+        "c" * 32, "tiny:latest", "cpu", "load", "running", 42, revision=2
+    )
+    assert notices[-1]["details"]["progress"]["value"] == 42
+    assert notices[-1]["details"]["progress"]["maximum"] == 100
+    assert notices[-1]["evidence"] == "measurement"
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ("bad id", "model", "cpu", "load", "started", None),
+        ("a" * 32, "private prompt with spaces", "cpu", "load", "started", None),
+        ("a" * 32, "model", "other", "load", "started", None),
+        ("a" * 32, "model", "cpu", "approve", "started", None),
+        ("a" * 32, "model", "cpu", "load", "approved", None),
+        ("a" * 32, "model", "cpu", "load", "started", True),
+        ("a" * 32, "model", "cpu", "load", "started", 101),
+        ("a" * 32, "model", "cpu", "load", "running", 20),
+    ],
+)
+def test_model_residency_invalid_notification_not_published(notices, args):
+    assert not vibeflow.notify_model_residency(*args)
+    assert notices == []
+
+
+def test_model_residency_notification_optout(notices, monkeypatch):
+    monkeypatch.setenv("VIBEFLOW_CUES", "0")
+    assert not vibeflow.notify_model_residency("a" * 32, "tiny:latest", "cpu", "load", "started")
+    assert notices == []

@@ -310,3 +310,87 @@ def test_changed_owner_during_load_never_returns_lease(placement):
     with pytest.raises(ProbeDeferred, match="owner_unverified"):
         f.manager.acquire(f.gpu)
     assert len(posts(f)) == 1 and not f.manager.unload_idle(f.gpu)
+
+
+def test_progress_is_correlated_with_durable_placement_and_never_guesses_percent(placement):
+    f = placement
+    events = []
+
+    def observer(operation_id, model, device, operation, state, percent):
+        with sqlite3.connect(f.ledger) as db:
+            row = db.execute(
+                "SELECT state FROM placement WHERE port=?", (f.gpu.runner.port,)
+            ).fetchone()
+        events.append(
+            (operation_id, model, device, operation, state, percent, row[0] if row else None)
+        )
+
+    f.manager.progress = observer
+    lease = f.manager.acquire(f.gpu)
+    assert len(events) == 2 and events[0][0] == events[1][0] != lease.token
+    assert len(events[0][0]) == 32
+    assert events[0][1:] == (f.gpu.model, "gpu", "load", "started", None, "uncertain")
+    assert events[1][1:] == (f.gpu.model, "gpu", "load", "completed", None, "active")
+    f.manager.finish(f.gpu, lease, terminal=True)
+    again = f.manager.acquire(f.gpu)
+    assert len(events) == 2  # Warm reuse does not produce another loading bar.
+    f.manager.finish(f.gpu, again, terminal=True)
+    age(f)
+    assert f.manager.unload_idle(f.gpu)
+    assert len(events) == 4 and events[2][0] == events[3][0] != events[0][0]
+    assert events[2][1:] == (f.gpu.model, "gpu", "unload", "started", None, "uncertain")
+    assert events[3][1:] == (f.gpu.model, "gpu", "unload", "completed", None, None)
+
+
+def test_progress_uncertain_and_notifier_failure_do_not_change_lease(placement):
+    f = placement
+    observer = Mock(side_effect=RuntimeError("tray unavailable"))
+    f.manager.progress = observer
+    lease = f.manager.acquire(f.cpu)
+    assert observer.call_count == 2
+    f.manager.finish(f.cpu, lease, terminal=True)
+    observer.side_effect = None
+    observer.reset_mock()
+
+    def bad(*args, **kwargs):
+        result = f.request(*args, **kwargs)
+        if args[2] == "POST":
+            raise TimeoutError("mock interrupted load")
+        return result
+
+    f.transport.request.side_effect = bad
+    with pytest.raises(TimeoutError):
+        f.manager.acquire(f.gpu)
+    assert observer.call_count == 2
+    first, second = [call.args for call in observer.call_args_list]
+    assert (
+        first[0] == second[0]
+        and first[-2:] == ("started", None)
+        and second[-2:] == ("uncertain", None)
+    )
+    age(f)
+    with pytest.raises(ProbeDeferred, match="existing_lease_or_uncertain"):
+        f.manager.acquire(f.gpu)
+    assert observer.call_count == 2  # No fictitious retry or terminal completion.
+
+
+def test_unload_failure_emits_uncertain_without_progress_percentage(placement):
+    f = placement
+    lease = f.manager.acquire(f.cpu)
+    f.manager.finish(f.cpu, lease, terminal=True)
+    age(f)
+    observer = Mock()
+    f.manager.progress = observer
+
+    def wrong(*args, **kwargs):
+        result = f.request(*args, **kwargs)
+        if args[2] == "POST":
+            result["done_reason"] = "wrong"
+        return result
+
+    f.transport.request.side_effect = wrong
+    with pytest.raises(ProbeDeferred, match="unload_uncertain"):
+        f.manager.unload_idle(f.cpu)
+    start, terminal = [call.args for call in observer.call_args_list]
+    assert start[0] == terminal[0] and start[-3:] == ("unload", "started", None)
+    assert terminal[-3:] == ("unload", "uncertain", None)

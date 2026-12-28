@@ -12,7 +12,7 @@ import re
 import secrets
 import sqlite3
 import time
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import closing, contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -29,6 +29,7 @@ from potbot.models.providers.contracts import model_name
 from potbot.models.providers.ollama_cpu import _profile_options
 
 _SHA = re.compile(r"[a-f0-9]{64}")
+ProgressObserver = Callable[[str, str, str, str, str, int | None], object]
 
 
 @dataclass(frozen=True, slots=True)
@@ -148,7 +149,14 @@ class OwnerTransport(Protocol):
 class PlacementCoordinator:
     """Host-scoped durable ledger. One ledger path must be shared by all workers."""
 
-    def __init__(self, ledger: Path, authority: Authority, transport: OwnerTransport):
+    def __init__(
+        self,
+        ledger: Path,
+        authority: Authority,
+        transport: OwnerTransport,
+        *,
+        progress: ProgressObserver | None = None,
+    ):
         if (
             not ledger.is_absolute()
             or ledger.is_symlink()
@@ -159,6 +167,15 @@ class PlacementCoordinator:
         self.ledger = ledger
         self.authority = authority
         self.transport = transport
+        self.progress = progress
+
+    def _notice(self, operation_id: str, spec: PlacementSpec, operation: str, state: str) -> None:
+        """Best-effort metadata only; Ollama has no granular placement percentage."""
+        if self.progress is not None:
+            try:
+                self.progress(operation_id, spec.model, spec.runner.device, operation, state, None)
+            except Exception:
+                pass  # Notification failure must not settle or invalidate a lease.
 
     @contextmanager
     def _locked(self) -> Iterator[sqlite3.Connection]:
@@ -344,6 +361,7 @@ class PlacementCoordinator:
             ).fetchone()
             if backoff and backoff[0] > time.time():
                 raise ProbeDeferred("placement_backoff")
+            operation_id = None
             try:
                 if self.authority.permitted(spec) is not True:
                     raise ProbeDeferred("placement_qualification_or_policy_held")
@@ -373,6 +391,8 @@ class PlacementCoordinator:
                 token = secrets.token_hex(32)
                 if not resident:
                     self._write(db, spec, owner, "uncertain", token)
+                    operation_id = secrets.token_hex(16)
+                    self._notice(operation_id, spec, "load", "started")
                     self._guard(spec, cold=True)
                     response = self._request(
                         spec,
@@ -396,8 +416,12 @@ class PlacementCoordinator:
                     self._guard(spec, cold=False)
                 self._write(db, spec, owner, "active", token)
                 db.execute("DELETE FROM placement_backoff WHERE port=?", (port,))
+                if operation_id is not None:
+                    self._notice(operation_id, spec, "load", "completed")
                 return PlacementLease(spec.runner, spec.identity, owner, spec.scope, token)
             except Exception:
+                if operation_id is not None:
+                    self._notice(operation_id, spec, "load", "uncertain")
                 self._backoff(db, port)
                 raise
 
@@ -467,21 +491,32 @@ class PlacementCoordinator:
             self._tag(spec, owner)
             if self._resident(spec, owner):
                 self._write(db, spec, owner, "uncertain", "")
-                response = self._request(
-                    spec,
-                    owner,
-                    "POST",
-                    "/api/chat",
-                    {
-                        "model": spec.model,
-                        "messages": [],
-                        "stream": False,
-                        "keep_alive": 0,
-                    },
-                )
-                if not self._settled(response, spec, "unload") or self._resident(spec, owner):
-                    raise ProbeDeferred("placement_unload_uncertain")
-            db.execute("DELETE FROM placement WHERE port=?", (spec.runner.port,))
+                operation_id = secrets.token_hex(16)
+                self._notice(operation_id, spec, "unload", "started")
+                try:
+                    if self.authority.runner_idle(spec.runner, owner) is not True:
+                        raise ProbeDeferred("placement_runner_not_idle")
+                    response = self._request(
+                        spec,
+                        owner,
+                        "POST",
+                        "/api/chat",
+                        {
+                            "model": spec.model,
+                            "messages": [],
+                            "stream": False,
+                            "keep_alive": 0,
+                        },
+                    )
+                    if not self._settled(response, spec, "unload") or self._resident(spec, owner):
+                        raise ProbeDeferred("placement_unload_uncertain")
+                    db.execute("DELETE FROM placement WHERE port=?", (spec.runner.port,))
+                except Exception:
+                    self._notice(operation_id, spec, "unload", "uncertain")
+                    raise
+                self._notice(operation_id, spec, "unload", "completed")
+            else:
+                db.execute("DELETE FROM placement WHERE port=?", (spec.runner.port,))
             return True
 
     def reconcile_replaced_owner(self, spec: PlacementSpec) -> bool:

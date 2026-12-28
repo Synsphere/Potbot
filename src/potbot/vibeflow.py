@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 import threading
 import time
 from collections.abc import Mapping
@@ -147,6 +148,84 @@ def notify_event(kind: str, *, invocations: int | None = None) -> bool:
         )
     except Exception as error:
         _LOG.warning("VibeFlow notification unavailable (%s)", type(error).__name__)
+        return False
+
+
+def notify_model_residency(
+    operation_id: str,
+    model: str,
+    device: str,
+    operation: str,
+    state: str,
+    percent: int | None = None,
+    *,
+    revision: int | None = None,
+) -> bool:
+    """Report owner-observed placement only; never infer progress or authority.
+
+    A coordinator supplies a fresh opaque ID per durable placement intent and
+    the exact registered model tag. Ollama presently supplies no measured
+    placement percentage: pass None, not an invented estimate. Start and
+    terminal reports use revisions zero and one; a future measured stream
+    supplies increasing explicit revisions, including its terminal report.
+    """
+    try:
+        if (
+            not enabled()
+            or os.environ.get("VIBEFLOW_CUES") == "0"
+            or os.environ.get("VIBEFLOW_MOVES") == "0"
+            or not isinstance(operation_id, str)
+            or not re.fullmatch(r"[0-9a-f]{32}", operation_id)
+            or not isinstance(model, str)
+            or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/-]{0,179}", model)
+            or ".." in model
+            or device not in ("cpu", "gpu")
+            or operation not in ("load", "unload")
+            or state not in ("started", "running", "completed", "failed", "uncertain", "cancelled")
+            or (percent is not None and (type(percent) is not int or not 0 <= percent <= 100))
+        ):
+            return False
+        if revision is None:
+            if state == "running":
+                return False
+            revision = 0 if state == "started" else 1
+        if type(revision) is not int or not 0 <= revision < 2**31:
+            return False
+        label = "Loading" if operation == "load" else "Unloading"
+        summaries = {
+            "started": f"{label} model",
+            "running": f"{label} model",
+            "completed": f"{label} model complete",
+            "failed": f"{label} model failed",
+            "uncertain": f"{label} model outcome uncertain",
+            "cancelled": f"{label} model cancelled",
+        }
+        # Schema-1 details remain compatible with older installed VibeFlow
+        # packages. The new shared tray displays these as one progress card.
+        details = {
+            "device": device,
+            "operation": operation,
+            "progress": {
+                "update_id": operation_id,
+                "revision": revision,
+                "state": "running" if state in ("started", "running") else state,
+                "value": percent,
+                "maximum": 100 if percent is not None else None,
+            },
+        }
+        cues = import_module("danceflow_vibeflow.cues")
+        return bool(
+            cues.publish_cue(
+                producer="Potbot",
+                kind="potbot.model.residency.progress",
+                subject=f"{model} | {device.upper()}",
+                summary=summaries[state],
+                evidence="measurement" if percent is not None else "metadata",
+                details=details,
+            )
+        )
+    except Exception as error:
+        _LOG.warning("VibeFlow placement notification unavailable (%s)", type(error).__name__)
         return False
 
 
