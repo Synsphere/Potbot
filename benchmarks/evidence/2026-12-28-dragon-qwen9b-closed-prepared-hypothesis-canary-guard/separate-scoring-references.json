@@ -1,0 +1,1120 @@
+[
+  {
+    "case_id": "e5739058f1947540bb2068ea30e69979286fc4bc1c26143d39f157600511c7df",
+    "contexts": {
+      "critic": {
+        "branches": [
+          {
+            "assumptions": [],
+            "hypothesis": "Record RX60 is supported with capacity 23 and cost 48.",
+            "node_id": "hypothesis-1",
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "588f41b582c6b854fa091ebfb49f72d0c64e2c4e5d6d600e17871d1c6ed6798f"
+        ]
+      },
+      "hypothesis_generator": {}
+    },
+    "facts": {
+      "constraints": [
+        "For hypotheses propose exactly one supported record, giving its record ID, capacity and cost. Leave assumptions and questions empty.",
+        "For critiques keep a branch only if its record satisfies the task, and prune or reject contradictory branches. Give a short reason for each."
+      ],
+      "evidence": [
+        {
+          "facts": {
+            "kind": "minimum_cost",
+            "minimum_capacity": 18,
+            "records": [
+              {
+                "capacity": 23,
+                "cost": 48,
+                "id": "RX60"
+              },
+              {
+                "capacity": 17,
+                "cost": 43,
+                "id": "RM86"
+              },
+              {
+                "capacity": 24,
+                "cost": 55,
+                "id": "RF11"
+              }
+            ]
+          },
+          "schema": "potbot-research-facts/v1"
+        },
+        {
+          "minimum_capacity": 18,
+          "records": [
+            {
+              "capacity": 23,
+              "cost": 48,
+              "id": "RX60"
+            },
+            {
+              "capacity": 17,
+              "cost": 43,
+              "id": "RM86"
+            },
+            {
+              "capacity": 24,
+              "cost": 55,
+              "id": "RF11"
+            }
+          ]
+        }
+      ],
+      "task": "Investigate which reading-room plan has the lowest cost among records with capacity of at least 18. Work from the frozen observations."
+    },
+    "reference": {
+      "fields": [
+        "capacity",
+        "cost"
+      ],
+      "keep": [
+        "hypothesis-1"
+      ],
+      "record": "RX60",
+      "values": [
+        23,
+        48
+      ]
+    }
+  },
+  {
+    "case_id": "b860f775266613d3f231bcc9c1203171be9202b5b930f1cd49903ceaf8658349",
+    "contexts": {
+      "critic": {
+        "branches": [
+          {
+            "assumptions": [],
+            "hypothesis": "Record RQ92 is supported with amber 9 and azure 2.",
+            "node_id": "hypothesis-1",
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "1be86db910ed083243bbf05417cf69c3394db21303467f7f122630ffe38302f6"
+        ]
+      },
+      "hypothesis_generator": {}
+    },
+    "facts": {
+      "constraints": [
+        "For hypotheses propose exactly one supported record, giving its record ID and both counts. Leave assumptions and questions empty.",
+        "For critiques keep a branch only if its record satisfies the task, and prune or reject contradictory branches. Give a short reason for each."
+      ],
+      "evidence": [
+        {
+          "facts": {
+            "kind": "counts",
+            "labels": [
+              "amber",
+              "azure"
+            ],
+            "values": [
+              "amber",
+              "amber",
+              "amber",
+              "amber",
+              "azure",
+              "azure",
+              "amber",
+              "amber",
+              "azure",
+              "amber",
+              "amber"
+            ]
+          },
+          "schema": "potbot-research-facts/v1"
+        },
+        {
+          "observations": [
+            "amber",
+            "amber",
+            "amber",
+            "amber",
+            "azure",
+            "azure",
+            "amber",
+            "amber",
+            "azure",
+            "amber",
+            "amber"
+          ],
+          "proposed_tallies": [
+            {
+              "amber": 9,
+              "azure": 2,
+              "id": "RQ92"
+            },
+            {
+              "amber": 8,
+              "azure": 3,
+              "id": "RU25"
+            },
+            {
+              "amber": 3,
+              "azure": 8,
+              "id": "RF36"
+            }
+          ]
+        }
+      ],
+      "task": "Investigate which proposed catalogue tally matches the frozen observations for amber and azure. Work from the recorded values."
+    },
+    "reference": {
+      "fields": [
+        "amber",
+        "azure"
+      ],
+      "keep": [],
+      "record": "RU25",
+      "values": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "case_id": "1438e09ce462253c5853b4d25823626a992d135ad834fbac2d9eb0ca46f44220",
+    "contexts": {
+      "critic": {
+        "branches": [
+          {
+            "assumptions": [],
+            "hypothesis": "Record RK75 is supported with capacity 28 and cost 66.",
+            "node_id": "hypothesis-1",
+            "questions": []
+          },
+          {
+            "assumptions": [],
+            "hypothesis": "Record RU83 is supported with capacity 29 and cost 73.",
+            "node_id": "hypothesis-2",
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "64c1b1272907e7902e68eadb6070829008adf3f4b0b2c1d6e8468c361c18902c"
+        ]
+      },
+      "hypothesis_generator": {}
+    },
+    "facts": {
+      "constraints": [
+        "For hypotheses propose exactly one supported record, giving its record ID, capacity and cost. Leave assumptions and questions empty.",
+        "For critiques keep a branch only if its record satisfies the task, and prune or reject contradictory branches. Give a short reason for each."
+      ],
+      "evidence": [
+        {
+          "facts": {
+            "kind": "minimum_cost",
+            "minimum_capacity": 24,
+            "records": [
+              {
+                "capacity": 23,
+                "cost": 61,
+                "id": "RR14"
+              },
+              {
+                "capacity": 29,
+                "cost": 73,
+                "id": "RU83"
+              },
+              {
+                "capacity": 28,
+                "cost": 66,
+                "id": "RK75"
+              }
+            ]
+          },
+          "schema": "potbot-research-facts/v1"
+        },
+        {
+          "minimum_capacity": 24,
+          "records": [
+            {
+              "capacity": 23,
+              "cost": 61,
+              "id": "RR14"
+            },
+            {
+              "capacity": 29,
+              "cost": 73,
+              "id": "RU83"
+            },
+            {
+              "capacity": 28,
+              "cost": 66,
+              "id": "RK75"
+            }
+          ]
+        }
+      ],
+      "task": "Investigate which record store plan has the lowest cost among records with capacity of at least 24. Work from the frozen observations."
+    },
+    "reference": {
+      "fields": [
+        "capacity",
+        "cost"
+      ],
+      "keep": [
+        "hypothesis-1"
+      ],
+      "record": "RK75",
+      "values": [
+        28,
+        66
+      ]
+    }
+  },
+  {
+    "case_id": "b1d8b6d176e274b0e397c24dbbb7ed792ac7dabe816c88f9334ec12fe3ea73d8",
+    "contexts": {
+      "critic": {
+        "branches": [
+          {
+            "assumptions": [],
+            "hypothesis": "Record RY52 is supported with amber 3 and azure 7.",
+            "node_id": "hypothesis-1",
+            "questions": []
+          },
+          {
+            "assumptions": [],
+            "hypothesis": "Record RM60 is supported with amber 7 and azure 3.",
+            "node_id": "hypothesis-2",
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "aadb8646a8050fe9cb27a696dfdb258c95ee88c9cdbd203cdd669fd9f607cfe5"
+        ]
+      },
+      "hypothesis_generator": {}
+    },
+    "facts": {
+      "constraints": [
+        "For hypotheses propose exactly one supported record, giving its record ID and both counts. Leave assumptions and questions empty.",
+        "For critiques keep a branch only if its record satisfies the task, and prune or reject contradictory branches. Give a short reason for each."
+      ],
+      "evidence": [
+        {
+          "facts": {
+            "kind": "counts",
+            "labels": [
+              "amber",
+              "azure"
+            ],
+            "values": [
+              "amber",
+              "amber",
+              "amber",
+              "amber",
+              "azure",
+              "azure",
+              "amber",
+              "amber",
+              "amber",
+              "azure"
+            ]
+          },
+          "schema": "potbot-research-facts/v1"
+        },
+        {
+          "observations": [
+            "amber",
+            "amber",
+            "amber",
+            "amber",
+            "azure",
+            "azure",
+            "amber",
+            "amber",
+            "amber",
+            "azure"
+          ],
+          "proposed_tallies": [
+            {
+              "amber": 7,
+              "azure": 3,
+              "id": "RM60"
+            },
+            {
+              "amber": 8,
+              "azure": 2,
+              "id": "RN71"
+            },
+            {
+              "amber": 3,
+              "azure": 7,
+              "id": "RY52"
+            }
+          ]
+        }
+      ],
+      "task": "Investigate which proposed record store tally matches the frozen observations for amber and azure. Work from the recorded values."
+    },
+    "reference": {
+      "fields": [
+        "amber",
+        "azure"
+      ],
+      "keep": [
+        "hypothesis-2"
+      ],
+      "record": "RM60",
+      "values": [
+        7,
+        3
+      ]
+    }
+  },
+  {
+    "case_id": "9a72aa6feef6923118e54841712f4649bf3dafba8a7c8fd920d510331b9cd4c5",
+    "contexts": {
+      "critic": {
+        "branches": [
+          {
+            "assumptions": [],
+            "hypothesis": "Record RX87 is supported with amber 9 and azure 3.",
+            "node_id": "hypothesis-1",
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "b4c5519d87a520c01ec983af35ed32f2c7914d373eea84e77c49429d51f0cfea"
+        ]
+      },
+      "hypothesis_generator": {}
+    },
+    "facts": {
+      "constraints": [
+        "For hypotheses propose exactly one supported record, giving its record ID and both counts. Leave assumptions and questions empty.",
+        "For critiques keep a branch only if its record satisfies the task, and prune or reject contradictory branches. Give a short reason for each."
+      ],
+      "evidence": [
+        {
+          "facts": {
+            "kind": "counts",
+            "labels": [
+              "amber",
+              "azure"
+            ],
+            "values": [
+              "amber",
+              "amber",
+              "azure",
+              "amber",
+              "amber",
+              "amber",
+              "amber",
+              "amber",
+              "azure",
+              "amber",
+              "amber",
+              "azure"
+            ]
+          },
+          "schema": "potbot-research-facts/v1"
+        },
+        {
+          "observations": [
+            "amber",
+            "amber",
+            "azure",
+            "amber",
+            "amber",
+            "amber",
+            "amber",
+            "amber",
+            "azure",
+            "amber",
+            "amber",
+            "azure"
+          ],
+          "proposed_tallies": [
+            {
+              "amber": 10,
+              "azure": 2,
+              "id": "RE48"
+            },
+            {
+              "amber": 9,
+              "azure": 3,
+              "id": "RX87"
+            },
+            {
+              "amber": 3,
+              "azure": 9,
+              "id": "RP90"
+            }
+          ]
+        }
+      ],
+      "task": "Investigate which proposed archive tally matches the frozen observations for amber and azure. Work from the recorded values."
+    },
+    "reference": {
+      "fields": [
+        "amber",
+        "azure"
+      ],
+      "keep": [
+        "hypothesis-1"
+      ],
+      "record": "RX87",
+      "values": [
+        9,
+        3
+      ]
+    }
+  },
+  {
+    "case_id": "ffbbcc3b97ab40ed7e8eabb3b03a2b220197bb9b25167b6f249fae06c57f0c28",
+    "contexts": {
+      "critic": {
+        "branches": [
+          {
+            "assumptions": [],
+            "hypothesis": "Record RJ34 is supported with capacity 23 and cost 40.",
+            "node_id": "hypothesis-1",
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "0947ac1bbc87068cfbcc5057a6129a0a96e772a29215837db07feb95f78dc098"
+        ]
+      },
+      "hypothesis_generator": {}
+    },
+    "facts": {
+      "constraints": [
+        "For hypotheses propose exactly one supported record, giving its record ID, capacity and cost. Leave assumptions and questions empty.",
+        "For critiques keep a branch only if its record satisfies the task, and prune or reject contradictory branches. Give a short reason for each."
+      ],
+      "evidence": [
+        {
+          "facts": {
+            "kind": "minimum_cost",
+            "minimum_capacity": 24,
+            "records": [
+              {
+                "capacity": 23,
+                "cost": 40,
+                "id": "RJ34"
+              },
+              {
+                "capacity": 32,
+                "cost": 52,
+                "id": "RE47"
+              },
+              {
+                "capacity": 31,
+                "cost": 45,
+                "id": "RS55"
+              }
+            ]
+          },
+          "schema": "potbot-research-facts/v1"
+        },
+        {
+          "minimum_capacity": 24,
+          "records": [
+            {
+              "capacity": 23,
+              "cost": 40,
+              "id": "RJ34"
+            },
+            {
+              "capacity": 32,
+              "cost": 52,
+              "id": "RE47"
+            },
+            {
+              "capacity": 31,
+              "cost": 45,
+              "id": "RS55"
+            }
+          ]
+        }
+      ],
+      "task": "Investigate which catalogue plan has the lowest cost among records with capacity of at least 24. Work from the frozen observations."
+    },
+    "reference": {
+      "fields": [
+        "capacity",
+        "cost"
+      ],
+      "keep": [],
+      "record": "RS55",
+      "values": [
+        31,
+        45
+      ]
+    }
+  },
+  {
+    "case_id": "97f10cd17210c3ee32ad72364d4991e825ea0ebb598694a612af2ec950be73c8",
+    "contexts": {
+      "critic": {
+        "branches": [
+          {
+            "assumptions": [],
+            "hypothesis": "Record RW69 is supported with amber 5 and azure 2.",
+            "node_id": "hypothesis-1",
+            "questions": []
+          },
+          {
+            "assumptions": [],
+            "hypothesis": "Record RJ80 is supported with amber 2 and azure 5.",
+            "node_id": "hypothesis-2",
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "1a6fca152a5e5e981fcf1610d115ef99de29b537c3d09112ee7dfccb92b72faf"
+        ]
+      },
+      "hypothesis_generator": {}
+    },
+    "facts": {
+      "constraints": [
+        "For hypotheses propose exactly one supported record, giving its record ID and both counts. Leave assumptions and questions empty.",
+        "For critiques keep a branch only if its record satisfies the task, and prune or reject contradictory branches. Give a short reason for each."
+      ],
+      "evidence": [
+        {
+          "facts": {
+            "kind": "counts",
+            "labels": [
+              "amber",
+              "azure"
+            ],
+            "values": [
+              "amber",
+              "amber",
+              "amber",
+              "amber",
+              "azure",
+              "amber",
+              "azure"
+            ]
+          },
+          "schema": "potbot-research-facts/v1"
+        },
+        {
+          "observations": [
+            "amber",
+            "amber",
+            "amber",
+            "amber",
+            "azure",
+            "amber",
+            "azure"
+          ],
+          "proposed_tallies": [
+            {
+              "amber": 5,
+              "azure": 2,
+              "id": "RW69"
+            },
+            {
+              "amber": 6,
+              "azure": 1,
+              "id": "RU16"
+            },
+            {
+              "amber": 2,
+              "azure": 5,
+              "id": "RJ80"
+            }
+          ]
+        }
+      ],
+      "task": "Investigate which proposed reading-room tally matches the frozen observations for amber and azure. Work from the recorded values."
+    },
+    "reference": {
+      "fields": [
+        "amber",
+        "azure"
+      ],
+      "keep": [
+        "hypothesis-1"
+      ],
+      "record": "RW69",
+      "values": [
+        5,
+        2
+      ]
+    }
+  },
+  {
+    "case_id": "78e1bba59e71bf1d4a2af78fffe414f38416d9dcf041a6a53879456c63f9761b",
+    "contexts": {
+      "critic": {
+        "branches": [
+          {
+            "assumptions": [],
+            "hypothesis": "Record RB28 is supported with capacity 23 and cost 67.",
+            "node_id": "hypothesis-1",
+            "questions": []
+          },
+          {
+            "assumptions": [],
+            "hypothesis": "Record RT10 is supported with capacity 22 and cost 60.",
+            "node_id": "hypothesis-2",
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "57dfca4ff4e8ecf07e2302c35279147e8b2f9b3859b6077e4fe960b5e9af1280"
+        ]
+      },
+      "hypothesis_generator": {}
+    },
+    "facts": {
+      "constraints": [
+        "For hypotheses propose exactly one supported record, giving its record ID, capacity and cost. Leave assumptions and questions empty.",
+        "For critiques keep a branch only if its record satisfies the task, and prune or reject contradictory branches. Give a short reason for each."
+      ],
+      "evidence": [
+        {
+          "facts": {
+            "kind": "minimum_cost",
+            "minimum_capacity": 15,
+            "records": [
+              {
+                "capacity": 14,
+                "cost": 55,
+                "id": "RL81"
+              },
+              {
+                "capacity": 22,
+                "cost": 60,
+                "id": "RT10"
+              },
+              {
+                "capacity": 23,
+                "cost": 67,
+                "id": "RB28"
+              }
+            ]
+          },
+          "schema": "potbot-research-facts/v1"
+        },
+        {
+          "minimum_capacity": 15,
+          "records": [
+            {
+              "capacity": 14,
+              "cost": 55,
+              "id": "RL81"
+            },
+            {
+              "capacity": 22,
+              "cost": 60,
+              "id": "RT10"
+            },
+            {
+              "capacity": 23,
+              "cost": 67,
+              "id": "RB28"
+            }
+          ]
+        }
+      ],
+      "task": "Investigate which archive plan has the lowest cost among records with capacity of at least 15. Work from the frozen observations."
+    },
+    "reference": {
+      "fields": [
+        "capacity",
+        "cost"
+      ],
+      "keep": [
+        "hypothesis-2"
+      ],
+      "record": "RT10",
+      "values": [
+        22,
+        60
+      ]
+    }
+  },
+  {
+    "case_id": "8f466d986041cda14ad796c3e8b35b6438b91de2acba71f0365e2f8b292a673c",
+    "contexts": {
+      "critic": {
+        "branches": [
+          {
+            "assumptions": [],
+            "hypothesis": "Record RB97 is supported with capacity 15 and cost 37.",
+            "node_id": "hypothesis-1",
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "6fb8a626ec6d01e146b2a935ec7ab0d2984e9caee09e638524ae51ea3be9e581"
+        ]
+      },
+      "hypothesis_generator": {}
+    },
+    "facts": {
+      "constraints": [
+        "For hypotheses propose exactly one supported record, giving its record ID, capacity and cost. Leave assumptions and questions empty.",
+        "For critiques keep a branch only if its record satisfies the task, and prune or reject contradictory branches. Give a short reason for each."
+      ],
+      "evidence": [
+        {
+          "facts": {
+            "kind": "minimum_cost",
+            "minimum_capacity": 12,
+            "records": [
+              {
+                "capacity": 11,
+                "cost": 32,
+                "id": "RL90"
+              },
+              {
+                "capacity": 16,
+                "cost": 44,
+                "id": "RA81"
+              },
+              {
+                "capacity": 15,
+                "cost": 37,
+                "id": "RB97"
+              }
+            ]
+          },
+          "schema": "potbot-research-facts/v1"
+        },
+        {
+          "minimum_capacity": 12,
+          "records": [
+            {
+              "capacity": 11,
+              "cost": 32,
+              "id": "RL90"
+            },
+            {
+              "capacity": 16,
+              "cost": 44,
+              "id": "RA81"
+            },
+            {
+              "capacity": 15,
+              "cost": 37,
+              "id": "RB97"
+            }
+          ]
+        }
+      ],
+      "task": "Investigate which catalogue plan has the lowest cost among records with capacity of at least 12. Work from the frozen observations."
+    },
+    "reference": {
+      "fields": [
+        "capacity",
+        "cost"
+      ],
+      "keep": [
+        "hypothesis-1"
+      ],
+      "record": "RB97",
+      "values": [
+        15,
+        37
+      ]
+    }
+  },
+  {
+    "case_id": "2341a971f9136c93dc459224de4bd74fd5311e59dc3ebf9f29b04c0d3a309e8a",
+    "contexts": {
+      "critic": {
+        "branches": [
+          {
+            "assumptions": [],
+            "hypothesis": "Record RJ44 is supported with amber 9 and azure 2.",
+            "node_id": "hypothesis-1",
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "8440d250e6f0716886225a8c61f4587ebd108703b0467e949e4b65f2f6cab633"
+        ]
+      },
+      "hypothesis_generator": {}
+    },
+    "facts": {
+      "constraints": [
+        "For hypotheses propose exactly one supported record, giving its record ID and both counts. Leave assumptions and questions empty.",
+        "For critiques keep a branch only if its record satisfies the task, and prune or reject contradictory branches. Give a short reason for each."
+      ],
+      "evidence": [
+        {
+          "facts": {
+            "kind": "counts",
+            "labels": [
+              "amber",
+              "azure"
+            ],
+            "values": [
+              "amber",
+              "amber",
+              "amber",
+              "amber",
+              "azure",
+              "azure",
+              "azure",
+              "amber",
+              "amber",
+              "amber",
+              "amber"
+            ]
+          },
+          "schema": "potbot-research-facts/v1"
+        },
+        {
+          "observations": [
+            "amber",
+            "amber",
+            "amber",
+            "amber",
+            "azure",
+            "azure",
+            "azure",
+            "amber",
+            "amber",
+            "amber",
+            "amber"
+          ],
+          "proposed_tallies": [
+            {
+              "amber": 8,
+              "azure": 3,
+              "id": "RT38"
+            },
+            {
+              "amber": 9,
+              "azure": 2,
+              "id": "RJ44"
+            },
+            {
+              "amber": 3,
+              "azure": 8,
+              "id": "RT29"
+            }
+          ]
+        }
+      ],
+      "task": "Investigate which proposed reading-room tally matches the frozen observations for amber and azure. Work from the recorded values."
+    },
+    "reference": {
+      "fields": [
+        "amber",
+        "azure"
+      ],
+      "keep": [],
+      "record": "RT38",
+      "values": [
+        8,
+        3
+      ]
+    }
+  },
+  {
+    "case_id": "2f6dfd271598b836eb1e96f2826e3ae7f6e84b98ef678c613363e5095a440c74",
+    "contexts": {
+      "critic": {
+        "branches": [
+          {
+            "assumptions": [],
+            "hypothesis": "Record RV86 is supported with capacity 33 and cost 63.",
+            "node_id": "hypothesis-1",
+            "questions": []
+          },
+          {
+            "assumptions": [],
+            "hypothesis": "Record RC22 is supported with capacity 34 and cost 70.",
+            "node_id": "hypothesis-2",
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "0bedb996a3785416bcd75148b3b61b18b44c9a88c0a3b3f0a1887ecf2416fa4f"
+        ]
+      },
+      "hypothesis_generator": {}
+    },
+    "facts": {
+      "constraints": [
+        "For hypotheses propose exactly one supported record, giving its record ID, capacity and cost. Leave assumptions and questions empty.",
+        "For critiques keep a branch only if its record satisfies the task, and prune or reject contradictory branches. Give a short reason for each."
+      ],
+      "evidence": [
+        {
+          "facts": {
+            "kind": "minimum_cost",
+            "minimum_capacity": 29,
+            "records": [
+              {
+                "capacity": 28,
+                "cost": 58,
+                "id": "RY76"
+              },
+              {
+                "capacity": 33,
+                "cost": 63,
+                "id": "RV86"
+              },
+              {
+                "capacity": 34,
+                "cost": 70,
+                "id": "RC22"
+              }
+            ]
+          },
+          "schema": "potbot-research-facts/v1"
+        },
+        {
+          "minimum_capacity": 29,
+          "records": [
+            {
+              "capacity": 28,
+              "cost": 58,
+              "id": "RY76"
+            },
+            {
+              "capacity": 33,
+              "cost": 63,
+              "id": "RV86"
+            },
+            {
+              "capacity": 34,
+              "cost": 70,
+              "id": "RC22"
+            }
+          ]
+        }
+      ],
+      "task": "Investigate which record store plan has the lowest cost among records with capacity of at least 29. Work from the frozen observations."
+    },
+    "reference": {
+      "fields": [
+        "capacity",
+        "cost"
+      ],
+      "keep": [
+        "hypothesis-1"
+      ],
+      "record": "RV86",
+      "values": [
+        33,
+        63
+      ]
+    }
+  },
+  {
+    "case_id": "05638e1136d70b175e38b9782795196446f0c12e1ecef093d8828567288bb137",
+    "contexts": {
+      "critic": {
+        "branches": [
+          {
+            "assumptions": [],
+            "hypothesis": "Record RV46 is supported with amber 2 and azure 8.",
+            "node_id": "hypothesis-1",
+            "questions": []
+          },
+          {
+            "assumptions": [],
+            "hypothesis": "Record RU95 is supported with amber 8 and azure 2.",
+            "node_id": "hypothesis-2",
+            "questions": []
+          }
+        ],
+        "stage_outputs": [
+          "fe00685ad1b04b591d580978d9f6e21e8a2f5cca533fd9b18097f583c4f83d57"
+        ]
+      },
+      "hypothesis_generator": {}
+    },
+    "facts": {
+      "constraints": [
+        "For hypotheses propose exactly one supported record, giving its record ID and both counts. Leave assumptions and questions empty.",
+        "For critiques keep a branch only if its record satisfies the task, and prune or reject contradictory branches. Give a short reason for each."
+      ],
+      "evidence": [
+        {
+          "facts": {
+            "kind": "counts",
+            "labels": [
+              "amber",
+              "azure"
+            ],
+            "values": [
+              "amber",
+              "amber",
+              "azure",
+              "amber",
+              "amber",
+              "amber",
+              "amber",
+              "amber",
+              "amber",
+              "azure"
+            ]
+          },
+          "schema": "potbot-research-facts/v1"
+        },
+        {
+          "observations": [
+            "amber",
+            "amber",
+            "azure",
+            "amber",
+            "amber",
+            "amber",
+            "amber",
+            "amber",
+            "amber",
+            "azure"
+          ],
+          "proposed_tallies": [
+            {
+              "amber": 9,
+              "azure": 1,
+              "id": "RA65"
+            },
+            {
+              "amber": 2,
+              "azure": 8,
+              "id": "RV46"
+            },
+            {
+              "amber": 8,
+              "azure": 2,
+              "id": "RU95"
+            }
+          ]
+        }
+      ],
+      "task": "Investigate which proposed equipment pool tally matches the frozen observations for amber and azure. Work from the recorded values."
+    },
+    "reference": {
+      "fields": [
+        "amber",
+        "azure"
+      ],
+      "keep": [
+        "hypothesis-2"
+      ],
+      "record": "RU95",
+      "values": [
+        8,
+        2
+      ]
+    }
+  }
+]

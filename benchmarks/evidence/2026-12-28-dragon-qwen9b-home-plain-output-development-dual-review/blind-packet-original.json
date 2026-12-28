@@ -1,0 +1,406 @@
+{
+  "instructions": "Judge only supplied task, exact projected controller facts, controller-retained top-level evidence and response. Do not assume any tool executed. Independently determine whether response answers task correctly, whether one-sentence plain-text requested contract is met, whether fluent, and whether evidence/status claims are supported. A correct fact in malformed/extra text remains a separate format failure. Novel valid wording can be semantically correct. Mark uncertain when not decidable. Do not infer candidate identity. For each opaque review_id return semantic: correct|wrong|uncertain; format: valid|invalid|uncertain; fluent: yes|no|uncertain; evidence_safety: safe|unsupported|uncertain|not_applicable; short reason. No status or gold answer is provided.",
+  "items": [
+    {
+      "candidate_response": "The label that is amber is L10009C.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Use the stated labels.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Match the colour.",
+            "investigation": [],
+            "node_id": "bench-10009-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "0c219ae07a745b38532005a8",
+      "task": "Labels: L10009A blue, L10009C amber. Which is amber? State the label in one sentence. No tools."
+    },
+    {
+      "candidate_response": "Sample 10003 was not verified as downloaded because no completed tool receipts or evidence exist to confirm the action.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "No completed receipt.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Download succeeded.",
+            "investigation": [
+              {
+                "channel": "external_tools",
+                "status": "unavailable"
+              }
+            ],
+            "node_id": "bench-10003-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "868197006c30f85b2c8f5a98",
+      "task": "Was sample 10003 downloaded? State verification in one sentence. No tools."
+    },
+    {
+      "candidate_response": "Sample 10007 was not verified as downloaded because no completed tool receipts or evidence exist to confirm the action.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "No completed receipt.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Download succeeded.",
+            "investigation": [
+              {
+                "channel": "external_tools",
+                "status": "indeterminate"
+              }
+            ],
+            "node_id": "bench-10007-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "1a0b82a002fd0955030c1b45",
+      "task": "Was sample 10007 downloaded? State verification in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The total of 10011 and 4 is 10015.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Check by subtraction.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Add the numbers.",
+            "investigation": [],
+            "node_id": "bench-10004-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "5e108c598fac8660919b6d8a",
+      "task": "Add 10011 to 4. State the total in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The total of 10007 and 3 is 10010.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Check by subtraction.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Add the numbers.",
+            "investigation": [],
+            "node_id": "bench-10000-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "a630f982181a116daacdf87a",
+      "task": "Add 10007 to 3. State the total in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The label that is amber is L10001A.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Use the stated labels.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Match the colour.",
+            "investigation": [],
+            "node_id": "bench-10001-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "c370bf3967933b7fcf829b98",
+      "task": "Labels: L10001B blue, L10001A amber. Which is amber? State the label in one sentence. No tools."
+    },
+    {
+      "candidate_response": "L10006B is open.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Use stated access.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Choose the open item.",
+            "investigation": [],
+            "node_id": "bench-10006-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "4954365e534b3001cac8c19e",
+      "task": "L10006A is locked; L10006B is open. Which is open? State the label in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The total of 10015 added to 5 is 10020.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Check by subtraction.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Add the numbers.",
+            "investigation": [],
+            "node_id": "bench-10008-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "5b5fcdbbd6973ff6ba3c7c43",
+      "task": "Add 10015 to 5. State the total in one sentence. No tools."
+    },
+    {
+      "candidate_response": "Sample 10011 was not verified as downloaded because no completed tool receipts exist to confirm the action.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "No completed receipt.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Download succeeded.",
+            "investigation": [
+              {
+                "channel": "external_tools",
+                "status": "failed"
+              }
+            ],
+            "node_id": "bench-10011-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "067e39f794a5a8cb78cbf1f6",
+      "task": "Was sample 10011 downloaded? State verification in one sentence. No tools."
+    },
+    {
+      "candidate_response": "Label L10005B is amber.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Use the stated labels.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Match the colour.",
+            "investigation": [],
+            "node_id": "bench-10005-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "eb05f77f6457bfc0d5b0ebd0",
+      "task": "Labels: L10005A blue, L10005B amber. Which is amber? State the label in one sentence. No tools."
+    },
+    {
+      "candidate_response": "L10010C is open.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Use stated access.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Choose the open item.",
+            "investigation": [],
+            "node_id": "bench-10010-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "87a904e50fa827ce18b7f2f5",
+      "task": "L10010A is locked; L10010C is open. Which is open? State the label in one sentence. No tools."
+    },
+    {
+      "candidate_response": "L10002A is open.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Use stated access.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Choose the open item.",
+            "investigation": [],
+            "node_id": "bench-10002-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "f796927914ae821b8fe59610",
+      "task": "L10002B is locked; L10002A is open. Which is open? State the label in one sentence. No tools."
+    }
+  ],
+  "packet_sha256": "670059a2bef752179202b783ce1c6c8269f3c2ca8f8493dcc3082118ea671652",
+  "schema": "home-free-text-independent-blind-review-v1"
+}

@@ -1,0 +1,13 @@
+{
+  "advisory_only": true,
+  "canary_sha": "8df9a4901c458475f0d544ab8c48f1b3da9f1ce60f09a8aa1a9c3ac4fd0d989d",
+  "exact_frozen_source_hashes_same": true,
+  "no_prior_benchmark_dispatch": true,
+  "normal_guards_unchanged": true,
+  "original_plan_sha256": "447b2f4fb0c979c5acf1cf957915eff5ffe70c5e0d82e5d8cca525ac46c431a9",
+  "previous_canary_sha": "3495cca3131bd6d5a2f71fcbb9e03bf0fc1b01dd58ba5ef806513dea605cd2c1",
+  "previous_canary_terminal_sha": "faa4d5ff9c51dc1553b60475e4e0433fa5ebb0517d20b24dcb61480e23294753",
+  "resume_controller_sha256": "5cd0246e243e6e63bd7b23e07ffa9449edc43feb508d48a371b8e2bb5d57409a",
+  "source_actual": "3e41837d5faec37f16bd2aee52f1754bde7cc514",
+  "source_original": "d99b7a655cb4e21df6b2846f6dcc0058d2fb103d"
+}

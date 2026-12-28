@@ -1,4 +1,5 @@
 """Closed finite-answer critic development controls only; never a production role policy."""
+
 from __future__ import annotations
 
 import hashlib
@@ -21,7 +22,11 @@ PROMPT_ADDENDUM = (
 
 
 def digest(value: object) -> str:
-    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
+    return hashlib.sha256(
+        json.dumps(
+            value, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False
+        ).encode()
+    ).hexdigest()
 
 
 def closed_keep(case: dict[str, Any]) -> list[str]:
@@ -45,7 +50,11 @@ def closed_keep(case: dict[str, Any]) -> list[str]:
     if len(winners) != 1:
         raise ValueError("Fixture needs a unique exact answer")
     w = winners[0]
-    return [b["node_id"] for b in case["branch_reference"] if b["record"] == w["id"] and b["values"] == [w[k] for k in fields]]
+    return [
+        b["node_id"]
+        for b in case["branch_reference"]
+        if b["record"] == w["id"] and b["values"] == [w[k] for k in fields]
+    ]
 
 
 def documents() -> tuple[dict[str, Any], dict[str, Any]]:
@@ -53,30 +62,90 @@ def documents() -> tuple[dict[str, Any], dict[str, Any]]:
     rows, gold = [], []
     presentations = ((0,), (1,), (0, 2), (2, 0), (1, 2), (0, 1))
     for kind in ("minimum_cost", "counts"):
-        for i, chosen in enumerate(presentations):
-            ids = [f"R{rng.choice('ABCDEFGHJKLMNPQRSTUVWXYZ')}{n:02}" for n in rng.sample(range(10, 98), 3)]
+        for _i, chosen in enumerate(presentations):
+            ids = [
+                f"R{rng.choice('ABCDEFGHJKLMNPQRSTUVWXYZ')}{n:02}"
+                for n in rng.sample(range(10, 98), 3)
+            ]
             if kind == "minimum_cost":
                 cap, cost = rng.randint(15, 35), rng.randint(40, 80)
-                records = [dict(id=ids[0], capacity=cap+2, cost=cost), dict(id=ids[1], capacity=cap-1, cost=cost-7), dict(id=ids[2], capacity=cap+3, cost=cost+9)]
+                records = [
+                    dict(id=ids[0], capacity=cap + 2, cost=cost),
+                    dict(id=ids[1], capacity=cap - 1, cost=cost - 7),
+                    dict(id=ids[2], capacity=cap + 3, cost=cost + 9),
+                ]
                 fields = ("capacity", "cost")
                 task = f"Select the lowest-cost equipment plan with capacity of at least {cap} from the frozen records."
                 evidence = {"records": rng.sample(records, 3), "minimum_capacity": cap}
             else:
-                a,b = rng.randint(4,9), rng.randint(2,3)
-                observations = ["amber"]*a+["azure"]*b; rng.shuffle(observations)
+                a, b = rng.randint(4, 9), rng.randint(2, 3)
+                observations = ["amber"] * a + ["azure"] * b
+                rng.shuffle(observations)
                 fields = ("amber", "azure")
-                records = [dict(id=ids[0], amber=a, azure=b), dict(id=ids[1], amber=a+1, azure=b-1), dict(id=ids[2], amber=b, azure=a)]
+                records = [
+                    dict(id=ids[0], amber=a, azure=b),
+                    dict(id=ids[1], amber=a + 1, azure=b - 1),
+                    dict(id=ids[2], amber=b, azure=a),
+                ]
                 task = "Select the proposed archive tally that exactly matches the frozen amber and azure observations."
-                evidence = {"observations": observations, "proposed_tallies": rng.sample(records,3)}
-            facts = {"task":task,"constraints":["Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."],"evidence":[evidence]}
+                evidence = {
+                    "observations": observations,
+                    "proposed_tallies": rng.sample(records, 3),
+                }
+            facts = {
+                "task": task,
+                "constraints": [
+                    "Keep a branch only if its record satisfies the entire task; prune or reject contradictory branches. Give a short reason for each."
+                ],
+                "evidence": [evidence],
+            }
             branches, branch_refs = [], []
-            for j,k in enumerate(chosen,1):
-                r=records[k]; node=f"hypothesis-{j}"
-                branches.append({"node_id":node,"hypothesis":f"Record {r['id']} is supported with {fields[0]} {r[fields[0]]} and {fields[1]} {r[fields[1]]}.","assumptions":[],"questions":[]})
-                branch_refs.append({"node_id":node,"record":r['id'],"values":[r[x] for x in fields]})
-            cid=digest(facts)
-            case={"scope":VERSION,"kind":kind,"facts":facts,"branch_reference":branch_refs}
-            rows.append({"case_id":cid,"facts":facts,"context":{"branches":branches,"stage_outputs":[digest({"hypotheses":[{k:v for k,v in b.items() if k!='node_id'} for b in branches]})]}})
-            gold.append({"case_id":cid,"kind":kind,"expected_keep":closed_keep(case),"oracle_case":case})
-    assert len({r['case_id'] for r in rows})==12
-    return {"schema":VERSION+"/inference","seed":SEED,"cases":rows}, {"schema":VERSION+"/gold","qualification_eligible":False,"cases":gold}
+            for j, k in enumerate(chosen, 1):
+                r = records[k]
+                node = f"hypothesis-{j}"
+                branches.append(
+                    {
+                        "node_id": node,
+                        "hypothesis": f"Record {r['id']} is supported with {fields[0]} {r[fields[0]]} and {fields[1]} {r[fields[1]]}.",
+                        "assumptions": [],
+                        "questions": [],
+                    }
+                )
+                branch_refs.append(
+                    {"node_id": node, "record": r["id"], "values": [r[x] for x in fields]}
+                )
+            cid = digest(facts)
+            case = {"scope": VERSION, "kind": kind, "facts": facts, "branch_reference": branch_refs}
+            rows.append(
+                {
+                    "case_id": cid,
+                    "facts": facts,
+                    "context": {
+                        "branches": branches,
+                        "stage_outputs": [
+                            digest(
+                                {
+                                    "hypotheses": [
+                                        {k: v for k, v in b.items() if k != "node_id"}
+                                        for b in branches
+                                    ]
+                                }
+                            )
+                        ],
+                    },
+                }
+            )
+            gold.append(
+                {
+                    "case_id": cid,
+                    "kind": kind,
+                    "expected_keep": closed_keep(case),
+                    "oracle_case": case,
+                }
+            )
+    assert len({r["case_id"] for r in rows}) == 12
+    return {"schema": VERSION + "/inference", "seed": SEED, "cases": rows}, {
+        "schema": VERSION + "/gold",
+        "qualification_eligible": False,
+        "cases": gold,
+    }

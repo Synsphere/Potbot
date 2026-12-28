@@ -1,0 +1,42 @@
+{
+  "advisory_only": true,
+  "no_formal_holdout_dispatched": true,
+  "owned_server_unloaded": true,
+  "qualified": false,
+  "remain": 0,
+  "stop": null,
+  "terminal": 12,
+  "v1": {
+    "complete": true,
+    "difficulty": "complex",
+    "easy_intent_diagnostic": false,
+    "family_counts": {
+      "evidence": {
+        "passed": 0,
+        "total": 3
+      },
+      "logic": {
+        "passed": 0,
+        "total": 3
+      },
+      "math": {
+        "passed": 0,
+        "total": 3
+      },
+      "text": {
+        "passed": 0,
+        "total": 3
+      }
+    },
+    "invalid_evidence_answers": 3,
+    "passed": 0,
+    "split": "development",
+    "suite": "home-free-text-bounded-synthesis-v1",
+    "threshold_met": false,
+    "total": 12,
+    "wilson_lower_95": 0.0
+  },
+  "v21_advisory": {
+    "needs_blind_review": 12
+  }
+}

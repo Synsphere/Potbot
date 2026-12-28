@@ -332,3 +332,152 @@ observations and independently trusted pins, never either private key.
 Output is a distinct offline quality receipt, no catalogue insertion,
 availability check, live routing, or automatic activation. Strict v1
 formal results remain separate from versioned semantic advisory results.
+
+## Opt-in /2 native explicit plain-output profile (development prerequisite)
+
+The first narrow b12977 direct profile is separate from /1:
+`schema=potbot.home-direct-gguf-profile/2`,
+`runtime_kind=direct_llama_cpp_gguf_chat_v2`. It adds
+`adapter.kind=plain-output-addendum-v1` and exact
+`adapter.system_addendum_sha256=29da74d37d846934b866cb572954528a8a06bd8319c22356a4e8438d2e64ebc5`
+and `native_sampling` with schema
+`potbot.home-direct-b12977-sampling/1`, the explicitly complete
+`NATIVE_EXPLICIT_PARAMETERS` object and `NATIVE_EFFECTIVE_CHAIN`
+as defined by the verifier. The revision must be
+`1579b02545274244eb159d204218d8dfab37baf0`. Nothing is inferred
+from omitted defaults. The base compiler packet remains separately
+identified; its exact adapted system/user wire and profile are bound in
+the manifest and signed dispatch. Generation settings for the first
+profile must explicitly use temperature 0, top-k 40, top-p .95,
+min-p .05, repeat penalty 1, repeat-last-n 64, no presence/frequency
+penalties and no stop strings. The canonical request sampler names are
+penalties, dry, top_n_sigma, top_k, typ_p, top_p, min_p, xtc, temperature.
+Native greedy is an effective terminal stage, not a request sampler name.
+
+Each /2 terminal must bind content_hash of native_sampling_observation
+(schema potbot.home-direct-b12977-sampling-observation/1), captured from
+the independent actual owner-bound runtime. Retain the original per-request
+native settings JSON and exact sampler trace, including disabled stages
+and the terminal greedy stage; unexpected, missing or changed observed
+stages or settings fence the result. Floating-point native settings are
+compared at exact binary32 representation. Original trace and settings
+are included in the signed digest, not reconstructed from a requested
+body or launch-time defaults. The recorder and its authority remain
+separate prerequisites. Static GGUF tokenizer metadata and an embedded
+template digest are not effective tokenizer or renderer proof: retain the
+actual rendered prompt and actual token IDs independently for each send,
+plus separately reviewed artifact, tokenizer/template, and owner proofs.
+
+Relevant exact upstream sources:
+- [b12977 native sampling stage names](https://github.com/ggml-org/llama.cpp/blob/1579b02545274244eb159d204218d8dfab37baf0/common/sampling.cpp)
+- [b12977 server parameter contract](https://github.com/ggml-org/llama.cpp/blob/1579b02545274244eb159d204218d8dfab37baf0/tools/server/README.md)
+- [b12977 native settings report](https://github.com/ggml-org/llama.cpp/blob/1579b02545274244eb159d204218d8dfab37baf0/tools/server/server-task.cpp)
+
+### Qwen 9B preflight and the actual next steps
+
+The previously tested standard plain-output development screen did not
+explicitly send the complete native sampler settings; 12/12 advisory
+meaning and format, 3/3 evidence-safe, but only 4/12 strict v1 answers.
+It cannot be retroactively made a /2 receipt. It lacked actual owner
+incarnation proof, full effective generation settings, exact observed
+token IDs and independently signed authority. The Q4_K_M artifact
+SHA256 is 02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d,
+5,629,109,120 bytes. The b12977 binary SHA256 is
+7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6.
+Embedded template SHA256 is
+a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715.
+These partial facts are not a complete verified executable profile.
+
+1. Run a new, guarded development-only A/B on fresh cases comparing
+   the prior plain-output body to the explicit /2 body, and capture actual
+   native settings and chain per send. Verify every requested setting
+   against actual effective native output; missing or nonrepresentable
+   fields mean the adapter/observer is not ready. Establish exact artifact,
+   full dependency, launch, environment, device configuration, tokenizer,
+   effective template/renderer and actual process-owner proofs. This
+   experiment is not the formal holdout; do not reuse prior replies.
+2. Improve and independently validate objective grading before formal
+   dispatch. The current formal gate remains strict v1, standard 110
+   cases with at least 109 correct, zero invalid evidence and the required
+   confidence bound; semantic advisory graders cannot substitute. Do not
+   sign or dispatch formal cases on the basis of the earlier 4/12.
+3. Establish separately held dedicated operator and observer keys and
+   verify their actual public fingerprints and purpose out of band as
+   described above. The operator keeps the encrypted private key and
+   passphrase; only the public descriptor is shared. No key or fingerprint
+   was created, enrolled or approved in this implementation.
+4. Only after steps 1-3 and actual recorder readiness, use the four
+   exact commands above: prepare-plan with --level standard and the
+   verified merged revision/new complete PROFILE_JSON; approve-plan;
+   attest-owner; approve-release. Verify release before actual formal
+   dispatch, one unique intent per case, no replay on ambiguous send.
+   Verify-offline then verifies the completed signed package using only
+   public inputs. No route grant or automatic activation is included.
+
+The /1 schema and wire remain distinct; old runs, source identities,
+strict thresholds, and authority rules are not converted.
+
+### Explicit native terminal visibility and parser (follow-on revision)
+
+The exact b12977 request schema supports top-level verbose=true and
+reasoning_format=none. These are now both in the /2 wire identity; the
+former exposes the native per-request terminal report and the latter
+keeps any thought markup in raw content, so it cannot disappear through
+DeepSeek parser extraction. Template enable_thinking=false is independent
+of the parser. The verifier also requires exact matching raw terminal
+settings and retained observation, and identical native and parsed reply
+content. The first diagnostic A default observed deepseek rather than
+none; B was never dispatched. No old answers are converted. A distinct
+fresh explicit B canary should verify real native report/chain and raw
+content, with --reasoning-format none independently frozen in launch.
+See pinned [server-common parser](https://github.com/ggml-org/llama.cpp/blob/1579b02545274244eb159d204218d8dfab37baf0/tools/server/server-common.cpp)
+and [server request schema](https://github.com/ggml-org/llama.cpp/blob/1579b02545274244eb159d204218d8dfab37baf0/tools/server/server-schema.cpp).
+Only reviewed float fields use exact finite binary32 comparison; integer
+and boolean fields require exact JSON type. A successful canary is still
+not formal qualification or independent owner authority.
+
+### Distinct /3 pinned Qwen native pure parser and EOS proof (proposed)
+
+A diagnostic with the actual b12977 pure content parser showed raw and
+parsed answer equality, but its full native token decode also contains
+one actual terminal EOS. That diagnostic remains failed under its prior
+literal-decode gate; no result is retroactively promoted.
+
+The separately versioned potbot.home-direct-gguf-profile/3 (runtime kind
+direct_llama_cpp_gguf_chat_v3) uses the pinned Qwen GGUF, tokenizer and
+embedded template digests, exact binary/source revision and launch list
+PURE_LAUNCH_ARGS, including --skip-chat-parsing and --reasoning-format
+none. This native pure parser consumes the entire literal generation
+scaffold and returns only generated raw content; any generated thought
+or tool marker is still rejected. Its native_token_integrity schema
+potbot.home-direct-qwen35-pure-token-profile/1 contains a launch_descriptor
+with executable SHA, GGUF SHA and exact argument list; the runtime
+launch_sha256 is the canonical content_hash of this descriptor. The
+independent observer must resolve and attest the real executable and
+model file and actual process command line, replacing only the verified
+model path with @VERIFIED_GGUF_PATH@ in the descriptor. No generic
+normalization or arbitrary launch arguments are supported.
+
+V3 requests return_tokens=true and verifies actual prompt scaffold in
+terminal settings and exact terminal rendered prompt, owned native raw
+and parsed answer equality, stop_type=eos, one final tokenizer EOS ID
+248046, no preceding EOG IDs, and matching generated count. The actual
+startup tokenizer metadata and EOS/EOG trace are retained. The observer
+must capture two actual owned native /detokenize operations on the exact
+full output IDs and all but the final ID; retain their raw JSON replies
+and request IDs in native_token_observation.full_decode/body_decode.
+Only full decode = exact raw answer + the actual startup EOS piece
+<|im_end|> and body decode = exact raw answer passes. The original token
+IDs and full text are never stripped or rewritten. Extra/multiple/embedded
+EOG, wrong startup trace, arbitrary suffix, malformed IDs, missing raw
+answer or hidden thought and tool text all fence. The signed terminal
+binds the full token observation digest and the raw response hash. The
+observer and operator still require independent actual owner/transport
+proofs; a synthetic test signature is not runtime authority.
+
+The preceding /1 and /2 profile behavior remains unchanged. A fresh
+separate /3 development observation is required; no formal holdout or
+production grants follow from the earlier single diagnostic. Source:
+[pure parser launch flag](https://github.com/ggml-org/llama.cpp/blob/1579b02545274244eb159d204218d8dfab37baf0/common/arg.cpp),
+[pure parser grammar and scaffold](https://github.com/ggml-org/llama.cpp/blob/1579b02545274244eb159d204218d8dfab37baf0/common/chat.cpp),
+[return token request](https://github.com/ggml-org/llama.cpp/blob/1579b02545274244eb159d204218d8dfab37baf0/tools/server/server-schema.cpp).

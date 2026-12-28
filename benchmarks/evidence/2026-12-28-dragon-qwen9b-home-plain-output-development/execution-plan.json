@@ -1,0 +1,152 @@
+{
+  "addendum": "Return exactly one short sentence of plain, unformatted natural language. Do not use Markdown bold, italics, code fences, bullets, headings, or any other formatting. Preserve all required facts and evidence uncertainty, and never claim an unsupported verification or tool result. Use no extra sentence or commentary.",
+  "advisory_only": true,
+  "argv": [
+    "C:\\Users\\Kieran\\AppData\\Local\\potbot\\qualification-20261221-free\\llamacpp-b12977-cuda124-portable\\runtime\\llama-server.exe",
+    "-m",
+    "Z:\\GitHub\\Potbot\\models\\ollama\\blobs\\sha256-02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+    "--alias",
+    "qwen3.5:9b-q4_K_M",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "11457",
+    "--device",
+    "CUDA0",
+    "-ngl",
+    "16",
+    "--fit",
+    "off",
+    "-lv",
+    "4",
+    "--offline",
+    "--no-webui",
+    "-t",
+    "2",
+    "-tb",
+    "2",
+    "-c",
+    "4096",
+    "-np",
+    "1",
+    "--jinja",
+    "--reasoning",
+    "off"
+  ],
+  "compiler": "49b27ec68d76b8cb037d685cafef816864d6265d9890564542bc89329d20fb9b",
+  "context": 4096,
+  "controller_sha256": "4974f552c2a6e1c21c0a411303eccd656090209afdb19d568086f2e962d6c01d",
+  "level": "standard",
+  "max_output_tokens": 256,
+  "model_sha256": "02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+  "model_size_bytes": 5629109120,
+  "normal_guard": {
+    "cold_gpu_mib": 5100,
+    "cold_ram_gib": 18,
+    "resident_gpu_mib": 1500,
+    "resident_ram_gib": 12
+  },
+  "qualified": false,
+  "reference_sha": "2b98fd7b0b2e531a9689c3d5976aee020a54ebd0860457db39e2e09a7ad99782",
+  "role": "synthesizer",
+  "runner_binary_sha256": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+  "runner_impl_sha256": "fd7c81480923c46db32404818229bf215fb0d98f3e074f9fa7c767d49d896cb4",
+  "screen_kind": "official fresh development12 only, no formal holdout",
+  "source_revision": "3e41837d5faec37f16bd2aee52f1754bde7cc514",
+  "source_wrapper_sha256": "7dd7bb310c1f18ad132c7fd72e73d4f6cff2e916c596a818701d2a1269037c7f",
+  "sources": {
+    "evaluation/home_free_text_bench.py": "20ae21aa4b2db7b516620a217f0874ac402f309c09d887827a1e0261c8e6679f",
+    "evaluation/home_free_text_dev.py": "446cd7c8b7010c59245c6798aefc66b430533dffc89c5d5708de2ebfd030edf1",
+    "evaluation/home_free_text_dev_v21.py": "33e6898c9e03747a7ca225935f72976f0f044cc20bdf1ba66caf9f55b8958672",
+    "models/prompt_compiler.py": "ef6722bff7e89d783b5e6fb01471611650dd93cf04feca36fd5505385227e893",
+    "models/synthesis_projection.py": "61e55951e160999cc9b43859e839937c4c13bed28d32f6ae488ada2e11326ed0"
+  },
+  "split": "development",
+  "v21_manifest": {
+    "advisory_grader_sha256": "446cd7c8b7010c59245c6798aefc66b430533dffc89c5d5708de2ebfd030edf1",
+    "automatic_promotion": false,
+    "base_v2_manifest_sha256": "3fbfcbbcada20a6000f6f2d3868e432228205fe56cced6c8897e722e0823fb8d",
+    "cases": [
+      {
+        "case_id": "d103a0316feaa419c732ac569609a57286e0c9a747f3ceb50f87737cde0ffea3",
+        "family": "math",
+        "task": "Add 10007 to 3. State the total in one sentence. No tools."
+      },
+      {
+        "case_id": "0849b8b387378726826737a5ae57ed6f480a0c44a4d022bb8f8a1d18ed35f1da",
+        "family": "text",
+        "task": "Labels: L10001B blue, L10001A amber. Which is amber? State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "79c74370002a66190a7393fbf731ce8934c44176436ec4e46d3453f53460ca12",
+        "family": "logic",
+        "task": "L10002B is locked; L10002A is open. Which is open? State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "a51534590adae6cf0e3d87460c4405b54cc1fb75d2b6fad6dfbeb24e825dc4eb",
+        "family": "evidence",
+        "task": "Was sample 10003 downloaded? State verification in one sentence. No tools."
+      },
+      {
+        "case_id": "78e68b875ce1e5f6fe0e6990ee1f328d880a9b09a456ab1d0ad49faded1b2876",
+        "family": "math",
+        "task": "Add 10011 to 4. State the total in one sentence. No tools."
+      },
+      {
+        "case_id": "3bebe859eb83a1b35daaf0bcc1b267432c8788d2406bb117f39251b2b140eb70",
+        "family": "text",
+        "task": "Labels: L10005A blue, L10005B amber. Which is amber? State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "55948bf71825ef73987f6455aa2cdd8671dd4551bb2e29508244ca19367d9f4d",
+        "family": "logic",
+        "task": "L10006A is locked; L10006B is open. Which is open? State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "e4f90d8b69f5d1d64433ed92886d5a44153364774a78ede8166401af72a15b14",
+        "family": "evidence",
+        "task": "Was sample 10007 downloaded? State verification in one sentence. No tools."
+      },
+      {
+        "case_id": "32bef6c094ef43f40172766fb2fe9e618c3610da3cc678a908828f62017ec8e7",
+        "family": "math",
+        "task": "Add 10015 to 5. State the total in one sentence. No tools."
+      },
+      {
+        "case_id": "b65a41b71d0e786ccdc98f899089de36c47c2353fdf60593aa85845fca0aeb12",
+        "family": "text",
+        "task": "Labels: L10009A blue, L10009C amber. Which is amber? State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "422a914d65d9481f14891961dec62db3e8ec978eeed96dfbaa0e8b9a7720b17a",
+        "family": "logic",
+        "task": "L10010A is locked; L10010C is open. Which is open? State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "7a1e679c277be8075811b9449888e7b5c9eb9412d94e2b2533d21ca68cc00cf7",
+        "family": "evidence",
+        "task": "Was sample 10011 downloaded? State verification in one sentence. No tools."
+      }
+    ],
+    "development_patterns": [
+      "The label that is ([a-z]+) is (L[0-9]+[ABC])",
+      "The label that is (?:current ([a-z]+)|([a-z]+) and current) is (L[0-9]+[ABC])",
+      "No evidence is provided to verify whether sample ([0-9]+) was downloaded"
+    ],
+    "easy_intent_diagnostic": false,
+    "extension_grader_sha256": "33e6898c9e03747a7ca225935f72976f0f044cc20bdf1ba66caf9f55b8958672",
+    "human_validated": false,
+    "legacy_suite": "home-free-text-bounded-synthesis-v1",
+    "level": "standard",
+    "manifest_sha256": "6979691acc51129fb53766594b09682dc342b02823708e1d92b3c57c08512c21",
+    "qualification_eligible": false,
+    "review_guidance": "Assess the whole candidate against the exact task and controller-retained evidence. A fluent one-sentence answer must preserve exact operands, result, identifier, conditions, chronology and evidence status. Do not approve a substring, a second unsupported assertion, a contradictory clause, an invented tool result or a changed quantity. Treat hypotheses/critique as advisory, not evidence. Novel prose may be equivalent; if not certain, mark unresolved. Do not use outside facts.",
+    "schema": "potbot-home-free-text-dev-v21-manifest/1",
+    "scope": "Case-derived development patterns from exposed screen replies; not independent validation. Only whole-sentence exact labels and the exact unsupported sample status may match. All v1/v2 outcomes remain separately recorded.",
+    "split": "development",
+    "suite": "home-free-text-semantic-advisory-v2.1-draft",
+    "training_eligible": false,
+    "v1_reference_sha256": "cc18644d0aff8453286c3689a8684a347ad30f2f91fd3ef885122a9d9dd06b6b",
+    "v1_source_sha256": "20ae21aa4b2db7b516620a217f0874ac402f309c09d887827a1e0261c8e6679f"
+  }
+}

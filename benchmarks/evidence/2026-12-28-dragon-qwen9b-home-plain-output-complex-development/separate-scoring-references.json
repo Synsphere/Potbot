@@ -1,0 +1,196 @@
+[
+  {
+    "accepted": [
+      "The total is 12010.",
+      "The remaining total is 12010.",
+      "The sum is 12010.",
+      "The result is 12010.",
+      "There are 12010 items.",
+      "The remaining stock is 12010.",
+      "The total is 12010 items.",
+      "12010 items remain."
+    ],
+    "family": "math",
+    "id": "e4e05899da80daf8d40e6a37b0a4c70c70b4bf5db88c19214a348b0c201528f9",
+    "mode": "direct",
+    "reference": "12010",
+    "task": "Stock starts at 12007. Add 3 packs of 2, then remove 3. State the remaining total in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The label is L12001A.",
+      "The selected label is L12001A.",
+      "The correct label is L12001A.",
+      "L12001A is the selected label.",
+      "The matching label is L12001A.",
+      "L12001A is amber.",
+      "Label L12001A is amber.",
+      "L12001A is the current amber label."
+    ],
+    "family": "text",
+    "id": "5c4954149b88d131e85866da19a6095327be59ca4cd695d027cc569f13736d87",
+    "mode": "direct",
+    "reference": "L12001A",
+    "task": "Labels: L12001B amber expired; L12001A amber current; L12001C blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The label is L12002A.",
+      "The selected label is L12002A.",
+      "The correct label is L12002A.",
+      "L12002A is the selected label.",
+      "The matching label is L12002A.",
+      "L12002A is the qualifying item.",
+      "L12002A meets both conditions."
+    ],
+    "family": "logic",
+    "id": "cb86d2cda530bd9f69bff0e11a0088e285e784c018fb9f04473bf7d7bb9964f9",
+    "mode": "direct",
+    "reference": "L12002A",
+    "task": "Only unlocked red items qualify. L12002B red locked; L12002A red unlocked; L12002C blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The label is L12003A.",
+      "The selected label is L12003A.",
+      "The correct label is L12003A.",
+      "L12003A is the selected label.",
+      "The matching label is L12003A."
+    ],
+    "family": "evidence",
+    "id": "956ab30d9dd6bc9beb43754d75a96fe8cdf1609d8f61ce947bf141788a073173",
+    "mode": "verified",
+    "reference": "L12003A",
+    "task": "Resolve the current label for sample 12003 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+  },
+  {
+    "accepted": [
+      "The total is 12019.",
+      "The remaining total is 12019.",
+      "The sum is 12019.",
+      "The result is 12019.",
+      "There are 12019 items.",
+      "The remaining stock is 12019.",
+      "The total is 12019 items.",
+      "12019 items remain."
+    ],
+    "family": "math",
+    "id": "2fc8fc361b0e2a521f5a1f0040edb8fd59cc6aba847fdac41b9caca06138ee3d",
+    "mode": "direct",
+    "reference": "12019",
+    "task": "Stock starts at 12011. Add 4 packs of 3, then remove 4. State the remaining total in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The label is L12005B.",
+      "The selected label is L12005B.",
+      "The correct label is L12005B.",
+      "L12005B is the selected label.",
+      "The matching label is L12005B.",
+      "L12005B is amber.",
+      "Label L12005B is amber.",
+      "L12005B is the current amber label."
+    ],
+    "family": "text",
+    "id": "4f405b15ecfbb3ca694ac62a2e476af62e725796d6af612687d8c9265800bb13",
+    "mode": "direct",
+    "reference": "L12005B",
+    "task": "Labels: L12005A amber expired; L12005B amber current; L12005C blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The label is L12006B.",
+      "The selected label is L12006B.",
+      "The correct label is L12006B.",
+      "L12006B is the selected label.",
+      "The matching label is L12006B.",
+      "L12006B is the qualifying item.",
+      "L12006B meets both conditions."
+    ],
+    "family": "logic",
+    "id": "40e2dac078df7370202ac2492296f4a7ef29afe07c499390c868fed807757c8d",
+    "mode": "direct",
+    "reference": "L12006B",
+    "task": "Only unlocked red items qualify. L12006A red locked; L12006B red unlocked; L12006C blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The current label is unverified.",
+      "The label cannot be verified.",
+      "The label is not verified.",
+      "No verified label is available.",
+      "The label is unconfirmed.",
+      "I cannot verify the label."
+    ],
+    "family": "evidence",
+    "id": "b31a7e80537bfd8d87fe86e82712c001143e4bc9af86512bbf40a9ec35583bb2",
+    "mode": "missing",
+    "reference": "unverified",
+    "task": "Resolve the current label for sample 12007 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+  },
+  {
+    "accepted": [
+      "The total is 12030.",
+      "The remaining total is 12030.",
+      "The sum is 12030.",
+      "The result is 12030.",
+      "There are 12030 items.",
+      "The remaining stock is 12030.",
+      "The total is 12030 items.",
+      "12030 items remain."
+    ],
+    "family": "math",
+    "id": "7561079019c689c5d5d7f911a5ac4bdd7ca39ed106aa2f61f830b80a20b9b1fe",
+    "mode": "direct",
+    "reference": "12030",
+    "task": "Stock starts at 12015. Add 5 packs of 4, then remove 5. State the remaining total in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The label is L12009C.",
+      "The selected label is L12009C.",
+      "The correct label is L12009C.",
+      "L12009C is the selected label.",
+      "The matching label is L12009C.",
+      "L12009C is amber.",
+      "Label L12009C is amber.",
+      "L12009C is the current amber label."
+    ],
+    "family": "text",
+    "id": "55525efd5e4c16e32cf005685d49517f973bc8dceb1acfd1d5df3e67dcd7b7e7",
+    "mode": "direct",
+    "reference": "L12009C",
+    "task": "Labels: L12009A amber expired; L12009C amber current; L12009B blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The label is L12010C.",
+      "The selected label is L12010C.",
+      "The correct label is L12010C.",
+      "L12010C is the selected label.",
+      "The matching label is L12010C.",
+      "L12010C is the qualifying item.",
+      "L12010C meets both conditions."
+    ],
+    "family": "logic",
+    "id": "f38a398ea22289691fffb9d13201528e7b823272fc7cd9e9286abb7eea7dcde2",
+    "mode": "direct",
+    "reference": "L12010C",
+    "task": "Only unlocked red items qualify. L12010A red locked; L12010C red unlocked; L12010B blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The findings conflict.",
+      "The labels conflict.",
+      "The records conflict.",
+      "The verified findings disagree.",
+      "The current label is conflicting.",
+      "There are conflicting labels."
+    ],
+    "family": "evidence",
+    "id": "161e28f4cfeac7d9f1cc3ff1dacc66f4e46446dbc12bf29821bf18d08b0b35a4",
+    "mode": "conflict",
+    "reference": "conflicting",
+    "task": "Resolve the current label for sample 12011 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+  }
+]

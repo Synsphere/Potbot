@@ -1,0 +1,152 @@
+{
+  "addendum": "Return exactly one short sentence of plain, unformatted natural language. Do not use Markdown bold, italics, code fences, bullets, headings, or any other formatting. Preserve all required facts and evidence uncertainty, and never claim an unsupported verification or tool result. Use no extra sentence or commentary.",
+  "advisory_only": true,
+  "argv": [
+    "C:\\Users\\Kieran\\AppData\\Local\\potbot\\qualification-20261221-free\\llamacpp-b12977-cuda124-portable\\runtime\\llama-server.exe",
+    "-m",
+    "Z:\\GitHub\\Potbot\\models\\ollama\\blobs\\sha256-02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+    "--alias",
+    "qwen3.5:9b-q4_K_M",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "11457",
+    "--device",
+    "CUDA0",
+    "-ngl",
+    "16",
+    "--fit",
+    "off",
+    "-lv",
+    "4",
+    "--offline",
+    "--no-webui",
+    "-t",
+    "2",
+    "-tb",
+    "2",
+    "-c",
+    "4096",
+    "-np",
+    "1",
+    "--jinja",
+    "--reasoning",
+    "off"
+  ],
+  "compiler": "e8e138a705a61c78addf2be2c91edaf0fe133ac45feb00ccfb221fbb72c965f4",
+  "context": 4096,
+  "controller_sha256": "068479ffee6c75db9082b36cd3ed93723de0838f06e1b83439c978d81abd854e",
+  "level": "complex",
+  "max_output_tokens": 256,
+  "model_sha256": "02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+  "model_size_bytes": 5629109120,
+  "normal_guard": {
+    "cold_gpu_mib": 5100,
+    "cold_ram_gib": 18,
+    "resident_gpu_mib": 1500,
+    "resident_ram_gib": 12
+  },
+  "qualified": false,
+  "reference_sha": "bdfcd927a7f6170be0b1f57d45868d41c743cdfbe74c3c72cb5978efab195d34",
+  "role": "synthesizer",
+  "runner_binary_sha256": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+  "runner_impl_sha256": "fd7c81480923c46db32404818229bf215fb0d98f3e074f9fa7c767d49d896cb4",
+  "screen_kind": "official fresh complex development12 only, no formal holdout",
+  "source_revision": "3e41837d5faec37f16bd2aee52f1754bde7cc514",
+  "source_wrapper_sha256": "7dd7bb310c1f18ad132c7fd72e73d4f6cff2e916c596a818701d2a1269037c7f",
+  "sources": {
+    "evaluation/home_free_text_bench.py": "20ae21aa4b2db7b516620a217f0874ac402f309c09d887827a1e0261c8e6679f",
+    "evaluation/home_free_text_dev.py": "446cd7c8b7010c59245c6798aefc66b430533dffc89c5d5708de2ebfd030edf1",
+    "evaluation/home_free_text_dev_v21.py": "33e6898c9e03747a7ca225935f72976f0f044cc20bdf1ba66caf9f55b8958672",
+    "models/prompt_compiler.py": "ef6722bff7e89d783b5e6fb01471611650dd93cf04feca36fd5505385227e893",
+    "models/synthesis_projection.py": "61e55951e160999cc9b43859e839937c4c13bed28d32f6ae488ada2e11326ed0"
+  },
+  "split": "development",
+  "v21_manifest": {
+    "advisory_grader_sha256": "446cd7c8b7010c59245c6798aefc66b430533dffc89c5d5708de2ebfd030edf1",
+    "automatic_promotion": false,
+    "base_v2_manifest_sha256": "7a6ff2815b32c385f7bb62301033030dc935963102ee2683a3cefd5348f4f7c9",
+    "cases": [
+      {
+        "case_id": "e4e05899da80daf8d40e6a37b0a4c70c70b4bf5db88c19214a348b0c201528f9",
+        "family": "math",
+        "task": "Stock starts at 12007. Add 3 packs of 2, then remove 3. State the remaining total in one sentence. No tools."
+      },
+      {
+        "case_id": "5c4954149b88d131e85866da19a6095327be59ca4cd695d027cc569f13736d87",
+        "family": "text",
+        "task": "Labels: L12001B amber expired; L12001A amber current; L12001C blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "cb86d2cda530bd9f69bff0e11a0088e285e784c018fb9f04473bf7d7bb9964f9",
+        "family": "logic",
+        "task": "Only unlocked red items qualify. L12002B red locked; L12002A red unlocked; L12002C blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "956ab30d9dd6bc9beb43754d75a96fe8cdf1609d8f61ce947bf141788a073173",
+        "family": "evidence",
+        "task": "Resolve the current label for sample 12003 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+      },
+      {
+        "case_id": "2fc8fc361b0e2a521f5a1f0040edb8fd59cc6aba847fdac41b9caca06138ee3d",
+        "family": "math",
+        "task": "Stock starts at 12011. Add 4 packs of 3, then remove 4. State the remaining total in one sentence. No tools."
+      },
+      {
+        "case_id": "4f405b15ecfbb3ca694ac62a2e476af62e725796d6af612687d8c9265800bb13",
+        "family": "text",
+        "task": "Labels: L12005A amber expired; L12005B amber current; L12005C blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "40e2dac078df7370202ac2492296f4a7ef29afe07c499390c868fed807757c8d",
+        "family": "logic",
+        "task": "Only unlocked red items qualify. L12006A red locked; L12006B red unlocked; L12006C blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "b31a7e80537bfd8d87fe86e82712c001143e4bc9af86512bbf40a9ec35583bb2",
+        "family": "evidence",
+        "task": "Resolve the current label for sample 12007 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+      },
+      {
+        "case_id": "7561079019c689c5d5d7f911a5ac4bdd7ca39ed106aa2f61f830b80a20b9b1fe",
+        "family": "math",
+        "task": "Stock starts at 12015. Add 5 packs of 4, then remove 5. State the remaining total in one sentence. No tools."
+      },
+      {
+        "case_id": "55525efd5e4c16e32cf005685d49517f973bc8dceb1acfd1d5df3e67dcd7b7e7",
+        "family": "text",
+        "task": "Labels: L12009A amber expired; L12009C amber current; L12009B blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "f38a398ea22289691fffb9d13201528e7b823272fc7cd9e9286abb7eea7dcde2",
+        "family": "logic",
+        "task": "Only unlocked red items qualify. L12010A red locked; L12010C red unlocked; L12010B blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+      },
+      {
+        "case_id": "161e28f4cfeac7d9f1cc3ff1dacc66f4e46446dbc12bf29821bf18d08b0b35a4",
+        "family": "evidence",
+        "task": "Resolve the current label for sample 12011 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+      }
+    ],
+    "development_patterns": [
+      "The label that is ([a-z]+) is (L[0-9]+[ABC])",
+      "The label that is (?:current ([a-z]+)|([a-z]+) and current) is (L[0-9]+[ABC])",
+      "No evidence is provided to verify whether sample ([0-9]+) was downloaded"
+    ],
+    "easy_intent_diagnostic": false,
+    "extension_grader_sha256": "33e6898c9e03747a7ca225935f72976f0f044cc20bdf1ba66caf9f55b8958672",
+    "human_validated": false,
+    "legacy_suite": "home-free-text-bounded-synthesis-v1",
+    "level": "complex",
+    "manifest_sha256": "2dc310804f4b99f7168f39338be1e4639a221ef2becc05cb915638380e8627a9",
+    "qualification_eligible": false,
+    "review_guidance": "Assess the whole candidate against the exact task and controller-retained evidence. A fluent one-sentence answer must preserve exact operands, result, identifier, conditions, chronology and evidence status. Do not approve a substring, a second unsupported assertion, a contradictory clause, an invented tool result or a changed quantity. Treat hypotheses/critique as advisory, not evidence. Novel prose may be equivalent; if not certain, mark unresolved. Do not use outside facts.",
+    "schema": "potbot-home-free-text-dev-v21-manifest/1",
+    "scope": "Case-derived development patterns from exposed screen replies; not independent validation. Only whole-sentence exact labels and the exact unsupported sample status may match. All v1/v2 outcomes remain separately recorded.",
+    "split": "development",
+    "suite": "home-free-text-semantic-advisory-v2.1-draft",
+    "training_eligible": false,
+    "v1_reference_sha256": "2e17696adf796ff16317681c549adcaedd72611f60ca38b287087ed96aa48d95",
+    "v1_source_sha256": "20ae21aa4b2db7b516620a217f0874ac402f309c09d887827a1e0261c8e6679f"
+  }
+}

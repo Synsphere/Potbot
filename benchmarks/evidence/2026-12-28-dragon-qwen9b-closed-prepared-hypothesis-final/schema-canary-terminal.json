@@ -1,0 +1,41 @@
+{
+  "epoch": 1798477277.6423643,
+  "execution_pin": "447b2f4fb0c979c5acf1cf957915eff5ffe70c5e0d82e5d8cca525ac46c431a9",
+  "raw_response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"hypotheses\": [\n    {\n      \"assumptions\": [\n        \t\t\t\n        ],\"hypothesis\": \"The pear is round and yellow.\",\"questions\": [\n        ]\n      }\n    ]\n  }",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798477277,
+    "id": "chatcmpl-81QtkdalrdYMeXQWMw14h29h8Euz2qRM",
+    "model": "qwen3.5:9b-q4_K_M",
+    "object": "chat.completion",
+    "system_fingerprint": "b12977-1579b0254",
+    "timings": {
+      "cache_n": 0,
+      "predicted_ms": 7738.752,
+      "predicted_n": 56,
+      "predicted_per_second": 7.107089101705288,
+      "predicted_per_token_ms": 140.70458181818182,
+      "prompt_ms": 2861.898,
+      "prompt_n": 65,
+      "prompt_per_second": 22.71220008539787,
+      "prompt_per_token_ms": 44.0292
+    },
+    "usage": {
+      "completion_tokens": 56,
+      "prompt_tokens": 65,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 121
+    }
+  },
+  "request_sha256": "8df9a4901c458475f0d544ab8c48f1b3da9f1ce60f09a8aa1a9c3ac4fd0d989d"
+}

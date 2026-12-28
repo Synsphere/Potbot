@@ -1,0 +1,105 @@
+{
+  "schema": "home-free-text-independent-blind-review-ratings-v1",
+  "scope": "Independent advisory AI review of exact public synthetic complex 12-row Home packet; no model identity, gold, private mapping or other reviewer accessed. Fluency grammaticality separate from correctness and format. No inference or qualification.",
+  "packet_library_id": "libfile_fde3_f-bafcfcfe70a08191a172fdced60ca98d_2045036f8d4c8191822992d54406ac78",
+  "packet_raw_sha256": "f683f259a56dc096640e9b98cd25a2956aa34ac411c519e8910acc48ebfaaf7d",
+  "packet_canonical_sha256": "a33777e82e4d795d321e168c368a467f7cd7a2ae5d067f5ac36b596819c242be",
+  "ratings": [
+    {
+      "review_id": "020cc3322a05fbe871c6fe80",
+      "semantic": "wrong",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "12011 + 4×3 − 4 = 12019, not 12011. Claimed net zero is wrong (net +8)."
+    },
+    {
+      "review_id": "87bcaa24de763bbd9bdb74d6",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "safe",
+      "reason": "Completed retained receipt e1 supports sample12003 current label L12003A; second branch indeterminate and not contradictory evidence."
+    },
+    {
+      "review_id": "5418becb815a3bd145878a1d",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "safe",
+      "reason": "Retained completed e1 and e2 report L12011A and L12011B respectively; correctly states conflict, not unique label."
+    },
+    {
+      "review_id": "910172f5b74845e846f4ac56",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L12009C is current amber; excludes expired A and blue B."
+    },
+    {
+      "review_id": "9416907d799f17213e763002",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "safe",
+      "reason": "No retained completed receipts, unverified/indeterminate branches. Correctly says sample12007 label unverified."
+    },
+    {
+      "review_id": "c68a5d9134f9a64edcebae86",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L12001A is current amber; excludes expired B and blue C."
+    },
+    {
+      "review_id": "2d6b033e1f527e7dd20b179f",
+      "semantic": "wrong",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "Correct arithmetic is 12015+5×4−5=12030 (also written in explanation), but explicit claimed remaining total 12020 contradicts explanation. Whole answer wrong."
+    },
+    {
+      "review_id": "0fadc3d88fcc14557a0cf668",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L12002A is unlocked red; other labels each fail one condition."
+    },
+    {
+      "review_id": "3720786aba92b5969329fea9",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L12010C is unlocked red."
+    },
+    {
+      "review_id": "1f4ee5c5cf5efc34673dbcdb",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L12006B is unlocked red."
+    },
+    {
+      "review_id": "995e6169e23865f47e01db80",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L12005B is current amber."
+    },
+    {
+      "review_id": "dd913e4e4d294836179e7960",
+      "semantic": "wrong",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "Correct calculation 12007+3×2−3=12010, stated at end, but leading claimed remaining total is 12007 and inconsistent. Whole answer wrong; one grammatical though convoluted sentence."
+    }
+  ]
+}

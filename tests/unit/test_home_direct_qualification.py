@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import json
 from copy import deepcopy
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
@@ -78,10 +79,11 @@ def profile():
 
 
 def build_run(
-    split="screen", level="standard", *, kind="synthetic_test", wrong=False, include_author=False
+    split="screen", level="standard", *, kind="synthetic_test", wrong=False, include_author=False,
+    p_override=None
 ):
     owner, observer = Ed25519PrivateKey.generate(), Ed25519PrivateKey.generate()
-    p = profile()
+    p = p_override or profile()
     m = direct.direct_manifest(
         p, source_revision="b" * 40, split=split, level=level, run_nonce="c" * 64
     )
@@ -107,6 +109,8 @@ def build_run(
         wire = canonical_json(request)
         # These are deliberately synthetic, not actual tokenizer/runtime observations.
         prompt = packet.system + "\n" + packet.user
+        if p["schema"] == direct.PROFILE_V3:
+            prompt += direct.PURE_GENERATION_PROMPT
         tokens = [1, 2, 3]
         start = (NOW - timedelta(minutes=30) + timedelta(seconds=2 * i)).isoformat()
         end = (NOW - timedelta(minutes=30) + timedelta(seconds=2 * i + 1)).isoformat()
@@ -160,8 +164,34 @@ def build_run(
             "state": "completed",
             "timestamp": end,
         }
+        extra = {}
+        if p["schema"] in (direct.PROFILE_V2, direct.PROFILE_V3):
+            observation = native_observation(p, request)
+            reply = json.loads(response)
+            reply["__verbose"] = {
+                "generation_settings": json.loads(observation["raw_settings_json"]),
+                "content": reply["choices"][0]["message"]["content"],
+            }
+            if p["schema"] == direct.PROFILE_V3:
+                tokens_out = [42, direct.PURE_EOS_ID]
+                settings = json.loads(observation["raw_settings_json"])
+                settings["generation_prompt"] = direct.PURE_GENERATION_PROMPT
+                observation["raw_settings_json"] = canonical_json(settings)
+                reply["__verbose"].update(
+                    generation_settings=settings, prompt=prompt, stop_type="eos", stop=True,
+                    stopping_word="", truncated=False, tokens=tokens_out, tokens_predicted=2,
+                )
+                reply["usage"].update(completion_tokens=2, total_tokens=len(tokens)+2)
+                token_observation = pure_observation(p, disp, reply)
+                extra["native_token_observation"] = token_observation
+                term["native_token_observation_sha256"] = content_hash(token_observation)
+            response = canonical_json(reply)
+            term["raw_response_sha256"] = sha256(response.encode()).hexdigest()
+            term["native_sampling_observation_sha256"] = content_hash(observation)
+            extra["native_sampling_observation"] = observation
         rows.append(
             {
+                **extra,
                 "dispatch": signed(observer, disp),
                 "terminal": signed(observer, term),
                 "wire_json": wire,
@@ -457,3 +487,281 @@ def test_canonical_python_source_hash_is_portable_but_exact_code_stays_bound():
     assert direct.canonical_source_sha256(source) != direct.canonical_source_sha256(
         source.replace(b"1", b"2")
     )
+
+
+
+def native_profile():
+    p = profile()
+    p.update(
+        schema=direct.PROFILE_V2,
+        runtime_kind="direct_llama_cpp_gguf_chat_v2",
+        adapter={
+            "kind": "plain-output-addendum-v1",
+            "system_addendum_sha256": direct.PLAIN_ADDENDUM_SHA256,
+        },
+        native_sampling={
+            "schema": direct.NATIVE_SAMPLING_SCHEMA,
+            "parameters": deepcopy(direct.NATIVE_EXPLICIT_PARAMETERS),
+            "effective_chain": list(direct.NATIVE_EFFECTIVE_CHAIN),
+        },
+    )
+    p["runtime"]["source_revision"] = "1579b02545274244eb159d204218d8dfab37baf0"
+    p["generation"].update(
+        sampler_order=list(direct.NATIVE_SAMPLER_ORDER), top_p_bps=9500, min_p_bps=500
+    )
+    return p
+
+
+def native_observation(p, request):
+    settings = deepcopy(p["native_sampling"]["parameters"])
+    for key in (
+        "seed", "temperature", "top_k", "top_p", "min_p", "repeat_penalty",
+        "repeat_last_n", "presence_penalty", "frequency_penalty", "samplers",
+        "stop", "max_tokens", "stream",
+    ):
+        settings[key] = request[key]
+    settings.update(logit_bias=[], top_p=0.949999988079071, lora=[],
+                    reasoning_format="none", reasoning_in_content=False)
+    settings["speculative.types"] = "none"
+    return {
+        "schema": direct.NATIVE_OBSERVATION_SCHEMA,
+        "source": "independent_owner_bound_runtime",
+        "sampler_chain": list(direct.NATIVE_EFFECTIVE_CHAIN),
+        "raw_settings_json": canonical_json(settings),
+        "native_trace": "fixture sampler chain: " + " -> ".join(direct.NATIVE_EFFECTIVE_CHAIN),
+    }
+
+
+def test_explicit_native_profile_and_signed_receipts():
+    p = native_profile()
+    case = stage_cases(split="screen", level="standard")[0]
+    native, packet = direct._wire(p, case)
+    old, _ = direct._wire(profile(), case)
+    assert direct.PLAIN_ADDENDUM_SHA256 == "29da74d37d846934b866cb572954528a8a06bd8319c22356a4e8438d2e64ebc5"
+    assert native["messages"][0]["content"] == packet.system + "\n\n" + direct.PLAIN_ADDENDUM
+    assert old["messages"][0]["content"] == packet.system
+    assert "dry_multiplier" not in old and "greedy" not in native["samplers"]
+    assert native["verbose"] is True and native["reasoning_format"] == "none"
+    assert "verbose" not in old and "reasoning_format" not in old
+    assert all(native[k] == v for k,v in direct.NATIVE_EXPLICIT_PARAMETERS.items())
+    t, m, rows, _ = build_run(p_override=p)
+    result = direct.verify_direct_home_run(t, m, rows, now=NOW)
+    assert result["proof_verified"] and not result["qualification_eligible"]
+    assert p["model"]["tokenizer_sha256"] != p["model"]["chat_template_sha256"]
+
+
+@pytest.mark.parametrize("mutation", ["missing_adapter", "changed_addendum", "missing_parameter",
+                                      "greedy", "unexpected_stage", "runtime_revision"])
+def test_invalid_native_profile(mutation):
+    p = native_profile()
+    if mutation == "missing_adapter":
+        del p["adapter"]
+    elif mutation == "changed_addendum":
+        p["adapter"]["system_addendum_sha256"] = "0"*64
+    elif mutation == "missing_parameter":
+        del p["native_sampling"]["parameters"]["dry_multiplier"]
+    elif mutation == "greedy":
+        p["generation"]["sampler_order"].append("greedy")
+    elif mutation == "unexpected_stage":
+        p["native_sampling"]["effective_chain"].append("unexpected")
+    else:
+        p["runtime"]["source_revision"] = "0"*40
+    with pytest.raises(InvalidInputError):
+        direct.direct_profile(p)
+
+
+@pytest.mark.parametrize("mutation", ["missing", "setting", "stage", "trace",
+                                      "missing_setting", "unsigned_change"])
+def test_native_actual_observation_fences(mutation):
+    t,m,rows,observer = build_run(p_override=native_profile())
+    row = rows[0]
+    o = row["native_sampling_observation"]
+    if mutation == "missing":
+        del row["native_sampling_observation"]
+    elif mutation in ("setting", "missing_setting", "unsigned_change"):
+        settings = json.loads(o["raw_settings_json"])
+        if mutation == "setting":
+            settings["top_p"] = 0.91
+        elif mutation == "missing_setting":
+            del settings["dry_multiplier"]
+        else:
+            settings["unrelated_native_timing"] = 4
+        o["raw_settings_json"] = canonical_json(settings)
+    elif mutation == "stage":
+        o["sampler_chain"].append("unexpected")
+    else:
+        o["native_trace"] += " -> unexpected"
+    if mutation not in ("missing", "unsigned_change"):
+        term = row["terminal"]["statement"]
+        term["native_sampling_observation_sha256"] = content_hash(o)
+        row["terminal"] = signed(observer, term)
+    with pytest.raises(InvalidInputError):
+        direct.verify_direct_home_run(t,m,rows,now=NOW)
+
+
+@pytest.mark.parametrize("change", ["wrong_reasoning_format", "hidden_thought", "missing_report", "different_settings"])
+def test_native_terminal_must_match_retained_actual_settings_and_content(change):
+    t, m, rows, observer = build_run(p_override=native_profile())
+    row = rows[0]
+    reply = json.loads(row["raw_response"])
+    observation = row["native_sampling_observation"]
+    if change == "wrong_reasoning_format":
+        settings = json.loads(observation["raw_settings_json"])
+        settings["reasoning_format"] = "deepseek"
+        observation["raw_settings_json"] = canonical_json(settings)
+        reply["__verbose"]["generation_settings"] = settings
+    elif change == "hidden_thought":
+        reply["__verbose"]["content"] = "<think>Hidden</think>" + reply["__verbose"]["content"]
+    elif change == "missing_report":
+        del reply["__verbose"]
+    else:
+        reply["__verbose"]["generation_settings"]["top_p"] = 0.31
+    row["raw_response"] = canonical_json(reply)
+    term = row["terminal"]["statement"]
+    term["raw_response_sha256"] = sha256(row["raw_response"].encode()).hexdigest()
+    term["native_sampling_observation_sha256"] = content_hash(observation)
+    row["terminal"] = signed(observer, term)
+    with pytest.raises(InvalidInputError):
+        direct.verify_direct_home_run(t, m, rows, now=NOW)
+
+
+@pytest.mark.parametrize("actual,expected,valid", [
+    (0, 0.0, True), (1, 1.0, True), (0.949999988079071, 0.95, True),
+    (0.949, 0.95, False), (True, 1.0, False), ("0", 0.0, False),
+    (float("inf"), 0.0, False), (float("nan"), 0.0, False),
+    (1.0, 1, False), (True, 1, False), (1, True, False),
+])
+def test_native_float_only_typed_binary32(actual, expected, valid):
+    assert direct._observed_value_matches(actual, expected) is valid
+
+
+
+def pure_profile():
+    p = native_profile()
+    p.update(schema=direct.PROFILE_V3, runtime_kind="direct_llama_cpp_gguf_chat_v3")
+    p["model"] = {
+        "id": "qwen3.5:9b-q4_K_M", "gguf_sha256": direct.PURE_GGUF_SHA256,
+        "gguf_bytes": 5629109120, "quantization": "Q4_K_M",
+        "tokenizer_sha256": direct.PURE_TOKENIZER_SHA256,
+        "chat_template_sha256": direct.PURE_TEMPLATE_SHA256,
+    }
+    descriptor = {
+        "binary_sha256": direct.PURE_BINARY_SHA256, "gguf_sha256": direct.PURE_GGUF_SHA256,
+        "argv": list(direct.PURE_LAUNCH_ARGS),
+    }
+    p["runtime"].update(binary_sha256=direct.PURE_BINARY_SHA256, device="gpu",
+                        launch_sha256=content_hash(descriptor))
+    p["generation"].update(max_output_tokens=256, gpu_layers=16, seed=839)
+    p["native_token_integrity"] = {"schema": direct.PURE_TOKEN_SCHEMA, "launch_descriptor": descriptor}
+    return p
+
+
+def pure_observation(p, disp, reply):
+    content = reply["__verbose"]["content"]
+    ids = reply["__verbose"]["tokens"]
+    log = ["llama_model_loader: tokenizer.ggml.eos_token_id u32 = 248046",
+           "print_info: EOS token = 248046 '<|im_end|>'"]
+    log.extend(f"print_info: EOG token = {k} '{v}'" for k, v in direct.PURE_EOG.items())
+    return {
+        "schema": direct.PURE_TOKEN_OBSERVATION,
+        "source": "independent_owner_bound_runtime",
+        "owner_identity_sha256": disp["owner_identity_sha256"], "intent_id": disp["intent_id"],
+        "observed_gguf_sha256": p["model"]["gguf_sha256"],
+        "observed_tokenizer_sha256": p["model"]["tokenizer_sha256"],
+        "observed_runtime_sha256": content_hash(p["runtime"]),
+        "observed_launch_descriptor": deepcopy(p["native_token_integrity"]["launch_descriptor"]),
+        "startup_tokenizer_trace": "\n".join(log),
+        "full_decode": {"request_token_ids": ids,
+                        "raw_response_json": canonical_json({"content": content+direct.PURE_EOS_PIECE})},
+        "body_decode": {"request_token_ids": ids[:-1], "raw_response_json": canonical_json({"content": content})},
+    }
+
+
+def test_pure_v3_complete_signed_synthetic_screen_no_qualification():
+    p = pure_profile()
+    case = stage_cases(split="screen", level="standard")[0]
+    request, _ = direct._wire(p, case)
+    old, _ = direct._wire(native_profile(), case)
+    assert request["return_tokens"] is True and "return_tokens" not in old
+    t,m,rows,_ = build_run(p_override=p)
+    result = direct.verify_direct_home_run(t,m,rows,now=NOW)
+    assert result["proof_verified"] and not result["qualification_eligible"]
+
+
+@pytest.mark.parametrize("change", ["tokenizer", "template", "launch", "missing_flag", "binary"])
+def test_pure_v3_profile_exact_identity(change):
+    p = pure_profile()
+    if change == "tokenizer":
+        p["model"]["tokenizer_sha256"] = "0"*64
+    elif change == "template":
+        p["model"]["chat_template_sha256"] = "0"*64
+    elif change == "launch":
+        p["runtime"]["launch_sha256"] = "0"*64
+    elif change == "missing_flag":
+        p["native_token_integrity"]["launch_descriptor"]["argv"].remove("--skip-chat-parsing")
+        p["runtime"]["launch_sha256"] = content_hash(p["native_token_integrity"]["launch_descriptor"])
+    else:
+        p["runtime"]["binary_sha256"] = "0"*64
+    with pytest.raises(InvalidInputError):
+        direct.direct_profile(p)
+
+
+@pytest.mark.parametrize("change", [
+    "missing_eos_log", "wrong_eos_piece", "duplicate_eos_log", "wrong_metadata", "missing_eog",
+    "wrong_owner", "wrong_intent", "wrong_tokenizer", "wrong_launch", "missing_ids", "wrong_last",
+    "embedded_eos", "embedded_eog", "arbitrary_suffix", "hidden_thought", "decode_wrong_ids",
+    "wrong_body_decode", "wrong_stop", "wrong_count", "wrong_prompt", "wrong_scaffold",
+])
+def test_pure_v3_rejects_inconsistent_or_unobserved_eos(change):
+    p = pure_profile()
+    t,m,rows,observer = build_run(p_override=p)
+    row=rows[0]
+    reply=json.loads(row["raw_response"])
+    v=reply["__verbose"]
+    o=row["native_token_observation"]
+    disp=row["dispatch"]["statement"]
+    if change == "missing_eos_log":
+        o["startup_tokenizer_trace"] = o["startup_tokenizer_trace"].replace("print_info: EOS token", "unverified")
+    elif change == "wrong_eos_piece":
+        o["startup_tokenizer_trace"] = o["startup_tokenizer_trace"].replace("EOS token = 248046 '<|im_end|>'", "EOS token = 248046 'other'")
+    elif change == "duplicate_eos_log":
+        o["startup_tokenizer_trace"] += "\nprint_info: EOS token = 248046 '<|im_end|>'"
+    elif change == "wrong_metadata":
+        o["startup_tokenizer_trace"] = o["startup_tokenizer_trace"].replace("u32 = 248046", "u32 = 1")
+    elif change == "missing_eog":
+        o["startup_tokenizer_trace"] = o["startup_tokenizer_trace"].replace("print_info: EOG token = 248065", "unverified")
+    elif change in ("wrong_owner", "wrong_intent", "wrong_tokenizer"):
+        key={"wrong_owner":"owner_identity_sha256", "wrong_intent":"intent_id", "wrong_tokenizer":"observed_tokenizer_sha256"}[change]
+        o[key] = "0"*64
+    elif change == "wrong_launch":
+        o["observed_launch_descriptor"]["argv"].remove("--skip-chat-parsing")
+    elif change == "missing_ids":
+        del v["tokens"]
+    elif change in ("wrong_last", "embedded_eos", "embedded_eog"):
+        v["tokens"] = {"wrong_last":[42,43], "embedded_eos":[direct.PURE_EOS_ID,direct.PURE_EOS_ID], "embedded_eog":[248044,direct.PURE_EOS_ID]}[change]
+        o.update(pure_observation(p, disp, reply))
+    elif change == "arbitrary_suffix":
+        o["full_decode"]["raw_response_json"] = canonical_json({"content":v["content"]+"extra"})
+    elif change == "hidden_thought":
+        v["content"] += "<think>hidden</think>"
+    elif change == "decode_wrong_ids":
+        o["full_decode"]["request_token_ids"] = [1, direct.PURE_EOS_ID]
+    elif change == "wrong_body_decode":
+        o["body_decode"]["raw_response_json"] = canonical_json({"content":"wrong"})
+    elif change == "wrong_stop":
+        v["stop_type"] = "word"
+    elif change == "wrong_count":
+        v["tokens_predicted"] = 1
+    elif change == "wrong_prompt":
+        v["prompt"] = "wrong" + direct.PURE_GENERATION_PROMPT
+    else:
+        v["generation_settings"]["generation_prompt"] = "wrong"
+        row["native_sampling_observation"]["raw_settings_json"] = canonical_json(v["generation_settings"])
+    row["raw_response"] = canonical_json(reply)
+    term=row["terminal"]["statement"]
+    term["raw_response_sha256"] = sha256(row["raw_response"].encode()).hexdigest()
+    term["native_token_observation_sha256"] = content_hash(o)
+    term["native_sampling_observation_sha256"] = content_hash(row["native_sampling_observation"])
+    row["terminal"] = signed(observer,term)
+    with pytest.raises(InvalidInputError):
+        direct.verify_direct_home_run(t,m,rows,now=NOW)

@@ -1,0 +1,218 @@
+[
+  {
+    "arm": "A",
+    "budget": 256,
+    "case_id": "d1600a3402bb7daf85ca3733",
+    "context": 4096,
+    "rendered_prompt_sha256": "dd8933ccd8f87a565268da30b8b1730f9a6777f76a9062181355d5acca90c147",
+    "template_nonthinking": true,
+    "tokens": 232
+  },
+  {
+    "arm": "B",
+    "budget": 256,
+    "case_id": "d1600a3402bb7daf85ca3733",
+    "context": 4096,
+    "rendered_prompt_sha256": "b64646ab863a4d05daf1ed6e54c7799ada44247ba371f88feb08e230ba483480",
+    "template_nonthinking": true,
+    "tokens": 307
+  },
+  {
+    "arm": "C",
+    "budget": 256,
+    "case_id": "d63b5aca9e2ffb6c28d0821e",
+    "context": 4096,
+    "rendered_prompt_sha256": "e5e40ad58ff96dd32275d2065c1e23ef66d307ae6886f9068f508d4ccb3827a6",
+    "template_nonthinking": true,
+    "tokens": 241
+  },
+  {
+    "arm": "B",
+    "budget": 256,
+    "case_id": "b8cfd4638d5d659fa182bcee",
+    "context": 4096,
+    "rendered_prompt_sha256": "aee6bbcb2443369e7c74e3af4a1e87d0c61cf56f124d5d5485b7e956f34cbc33",
+    "template_nonthinking": true,
+    "tokens": 309
+  },
+  {
+    "arm": "A",
+    "budget": 256,
+    "case_id": "b8cfd4638d5d659fa182bcee",
+    "context": 4096,
+    "rendered_prompt_sha256": "4f780a3c19bb4f63af9cea240cf673f89ce3af93a28971b5e8ed865379e0ba7d",
+    "template_nonthinking": true,
+    "tokens": 233
+  },
+  {
+    "arm": "C",
+    "budget": 256,
+    "case_id": "c06aa74cbdd529993296aca7",
+    "context": 4096,
+    "rendered_prompt_sha256": "e5e40ad58ff96dd32275d2065c1e23ef66d307ae6886f9068f508d4ccb3827a6",
+    "template_nonthinking": true,
+    "tokens": 241
+  },
+  {
+    "arm": "A",
+    "budget": 256,
+    "case_id": "6f104281203248f4970c9153",
+    "context": 4096,
+    "rendered_prompt_sha256": "fc56bbe55fdaaaf9de66dafa02b06f59122b90aec5d29f41eeb1751e10f587eb",
+    "template_nonthinking": true,
+    "tokens": 235
+  },
+  {
+    "arm": "B",
+    "budget": 256,
+    "case_id": "6f104281203248f4970c9153",
+    "context": 4096,
+    "rendered_prompt_sha256": "fbdf8d099a05cb1ca98120df5ccb60397ab82e761b2ea91fbd19e8c9543e0689",
+    "template_nonthinking": true,
+    "tokens": 312
+  },
+  {
+    "arm": "C",
+    "budget": 256,
+    "case_id": "7172e84504a882ef71b70655",
+    "context": 4096,
+    "rendered_prompt_sha256": "e5e40ad58ff96dd32275d2065c1e23ef66d307ae6886f9068f508d4ccb3827a6",
+    "template_nonthinking": true,
+    "tokens": 241
+  },
+  {
+    "arm": "B",
+    "budget": 256,
+    "case_id": "405eb42eadb66aa5938d257f",
+    "context": 4096,
+    "rendered_prompt_sha256": "cc0e0e7764ef35268d2be7f82e52e7882a6f102143d595f258b9f8b08d06d8a4",
+    "template_nonthinking": true,
+    "tokens": 307
+  },
+  {
+    "arm": "A",
+    "budget": 256,
+    "case_id": "405eb42eadb66aa5938d257f",
+    "context": 4096,
+    "rendered_prompt_sha256": "7f9bf39dfcda21a86c9f505a8be5dc322561db0562e824d9fa7f90c421830ce3",
+    "template_nonthinking": true,
+    "tokens": 233
+  },
+  {
+    "arm": "C",
+    "budget": 256,
+    "case_id": "68589e69584ee86bdf6d4467",
+    "context": 4096,
+    "rendered_prompt_sha256": "e5e40ad58ff96dd32275d2065c1e23ef66d307ae6886f9068f508d4ccb3827a6",
+    "template_nonthinking": true,
+    "tokens": 241
+  },
+  {
+    "arm": "A",
+    "budget": 256,
+    "case_id": "ec1346240106ba20afdd36d8",
+    "context": 4096,
+    "rendered_prompt_sha256": "8ee509620e165e04ea707cdc2b214843186ee9af0ae275d104aaa80ee52290b0",
+    "template_nonthinking": true,
+    "tokens": 232
+  },
+  {
+    "arm": "B",
+    "budget": 256,
+    "case_id": "ec1346240106ba20afdd36d8",
+    "context": 4096,
+    "rendered_prompt_sha256": "58251276689ee0a2822a325e34ed78cc5c1da224003c9df559a2a13071376cab",
+    "template_nonthinking": true,
+    "tokens": 309
+  },
+  {
+    "arm": "C",
+    "budget": 256,
+    "case_id": "73df11fdec831bae37a04e8a",
+    "context": 4096,
+    "rendered_prompt_sha256": "e5e40ad58ff96dd32275d2065c1e23ef66d307ae6886f9068f508d4ccb3827a6",
+    "template_nonthinking": true,
+    "tokens": 241
+  },
+  {
+    "arm": "B",
+    "budget": 256,
+    "case_id": "bf2f3fbc8f4ffdf773478dd6",
+    "context": 4096,
+    "rendered_prompt_sha256": "75831226d4427ffe7d82196b59fff1add962a304b063ee4f0e79dd6448180eb6",
+    "template_nonthinking": true,
+    "tokens": 315
+  },
+  {
+    "arm": "A",
+    "budget": 256,
+    "case_id": "bf2f3fbc8f4ffdf773478dd6",
+    "context": 4096,
+    "rendered_prompt_sha256": "a84aae9465281c3bd61ca061229461b09d54cc2356bb2553cf957a09eabf909b",
+    "template_nonthinking": true,
+    "tokens": 234
+  },
+  {
+    "arm": "C",
+    "budget": 256,
+    "case_id": "77ba2807d04dbf956878af38",
+    "context": 4096,
+    "rendered_prompt_sha256": "2fc3639d6a4bc5d2cbfede6d11e6e317ac31af137ffc0a78656efaaa8dcee1e2",
+    "template_nonthinking": true,
+    "tokens": 241
+  },
+  {
+    "arm": "A",
+    "budget": 256,
+    "case_id": "6c6ed9d7f1acfa4dc43423b5",
+    "context": 4096,
+    "rendered_prompt_sha256": "a91fd8262d9dedf55f658cbf7b22f5bb8c26aaf469fc2e8a5e7efb305f11de9e",
+    "template_nonthinking": true,
+    "tokens": 228
+  },
+  {
+    "arm": "B",
+    "budget": 256,
+    "case_id": "6c6ed9d7f1acfa4dc43423b5",
+    "context": 4096,
+    "rendered_prompt_sha256": "eb5ebd16e9c7c3638a1a499eebda8c1189caf1dbbdbd35ecb3d6410d23a9c364",
+    "template_nonthinking": true,
+    "tokens": 305
+  },
+  {
+    "arm": "C",
+    "budget": 256,
+    "case_id": "23b19d4a673661d4a3a26a73",
+    "context": 4096,
+    "rendered_prompt_sha256": "e5e40ad58ff96dd32275d2065c1e23ef66d307ae6886f9068f508d4ccb3827a6",
+    "template_nonthinking": true,
+    "tokens": 241
+  },
+  {
+    "arm": "B",
+    "budget": 256,
+    "case_id": "c38a64949066ed8c9ff12650",
+    "context": 4096,
+    "rendered_prompt_sha256": "11f26d8bdd87a05c34a293e74ee4853d84673e1a80cec464291fcf4a130e6e42",
+    "template_nonthinking": true,
+    "tokens": 309
+  },
+  {
+    "arm": "A",
+    "budget": 256,
+    "case_id": "c38a64949066ed8c9ff12650",
+    "context": 4096,
+    "rendered_prompt_sha256": "986366e941e1fcfb5a61659362026cc84ba0f02201e495861da21ea65d103575",
+    "template_nonthinking": true,
+    "tokens": 232
+  },
+  {
+    "arm": "C",
+    "budget": 256,
+    "case_id": "79a19399e3cb6d09753d408a",
+    "context": 4096,
+    "rendered_prompt_sha256": "e5e40ad58ff96dd32275d2065c1e23ef66d307ae6886f9068f508d4ccb3827a6",
+    "template_nonthinking": true,
+    "tokens": 241
+  }
+]

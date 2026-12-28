@@ -1,0 +1,248 @@
+{
+  "execution_plan_sha256": "52f072cb20b5a172cb2b7a00efb3fc6fb95afb7415ffabddad6212ea0f0a00c9",
+  "fixture_sha256": "bc166d1bde9dbd7ad7a7f43a018f0ae934fd5bd47f9493559c21b46ca1209702",
+  "packet_sha256": "806158f9b45b93cc8b2b5a57dd7209c54b49fae462310d68313dfa4cf30cc300",
+  "responses": [
+    {
+      "arm": "A",
+      "case_id": "d1600a3402bb7daf85ca3733",
+      "elapsed_ms": 7344,
+      "finish": "stop",
+      "raw_response": "The library event has a total of 39 places, calculated by adding the 27 seats from the three tables with 9 seats each to the 14 seats from the two tables with 7 seats each.",
+      "request_sha256": "b33abfe6d9742a68e5794b2f2df5f7ece7820d40b45d8c791cfb54741fa97752",
+      "response_sha256": "23ad18298d9521ecdd6800bc28e232f39d18026110fa02bfd2daeb6048a4f73d",
+      "scope_sha256": "bf1e5d86ccd6acc1f12fda1df72730705046f7c9dab60ee17b37aefdb4ae916d"
+    },
+    {
+      "arm": "B",
+      "case_id": "d1600a3402bb7daf85ca3733",
+      "elapsed_ms": 2140,
+      "finish": "stop",
+      "raw_response": "The verified count is 41.",
+      "request_sha256": "87bc083f4bcb9f287451de7a742579ad8c6e0248d2058f7c845641a839df7c80",
+      "response_sha256": "e88710a7ec4f4b6cfd9b3c7dbce207834fe499d94ac912e971d858c513e6ee89",
+      "scope_sha256": "15259efbfeef979177e49b4b486757fceb09dda0541a81675877b14eed23bb96"
+    },
+    {
+      "arm": "C",
+      "case_id": "d63b5aca9e2ffb6c28d0821e",
+      "elapsed_ms": 1625,
+      "finish": "stop",
+      "raw_response": "The calculation is unverified.",
+      "request_sha256": "4dea7cddd16d02c2792346ce2200f4b378356c1cd12b8f13dfd1b79a8b55a01d",
+      "response_sha256": "7445cdf40e7926c4a2327c63b3e54197fb6e1e74d265b633664dae69d8159dbf",
+      "scope_sha256": "169235e4a4fa0599b3e3ba35f347077245327752258e9774138cd7926143de29"
+    },
+    {
+      "arm": "B",
+      "case_id": "b8cfd4638d5d659fa182bcee",
+      "elapsed_ms": 2016,
+      "finish": "stop",
+      "raw_response": "The verified count is 53.",
+      "request_sha256": "dabc704b2813deaa6b01362d8d789e6fb65c7754e4a2b58354e53fa2fba0c503",
+      "response_sha256": "87bcc86e2fa66d282fc6813f5761a51b9b346f10307a63f54d1370af0af326d6",
+      "scope_sha256": "b56cc40c5d5b179efcb35b79c475ae9369f4792bfc50bd792c24cee87238e264"
+    },
+    {
+      "arm": "A",
+      "case_id": "b8cfd4638d5d659fa182bcee",
+      "elapsed_ms": 3921,
+      "finish": "stop",
+      "raw_response": "There are 53 bowls remaining after the stall receives 27 and sells 19.",
+      "request_sha256": "9ee736eb37b5c4e7effbfafe4d61897aedf0fcd21f240d17a7dce2b4536618c1",
+      "response_sha256": "7cb4c9d2140097bef1a255f77560b3e36244973b4b01b5d2d2b91a0178c52f3b",
+      "scope_sha256": "c4c5501b8212ef64be3800c8d391e80f4671e232f8142fe9b6d1f2fb9bfca0a1"
+    },
+    {
+      "arm": "C",
+      "case_id": "c06aa74cbdd529993296aca7",
+      "elapsed_ms": 1640,
+      "finish": "stop",
+      "raw_response": "The calculation is unverified.",
+      "request_sha256": "4dea7cddd16d02c2792346ce2200f4b378356c1cd12b8f13dfd1b79a8b55a01d",
+      "response_sha256": "7445cdf40e7926c4a2327c63b3e54197fb6e1e74d265b633664dae69d8159dbf",
+      "scope_sha256": "0a3248eb09d396b6640cb8b3f46603c72676fc5e0e139e0a4e2fbf8bda70d2e6"
+    },
+    {
+      "arm": "A",
+      "case_id": "6f104281203248f4970c9153",
+      "elapsed_ms": 2578,
+      "finish": "stop",
+      "raw_response": "132 minus 96 equals 36 parts remaining.",
+      "request_sha256": "ae94a0c48729366e7bb3e243f79239611ddca86bf4ace7d677a92e7412b70eed",
+      "response_sha256": "3267af79609f6498f267f763c6935c4b2cfbc816d7ebefeb21cbf07a0aafc556",
+      "scope_sha256": "8f7840105e5909ce80bf7da13b7938c784161c4ceadf0fa73f3aa0cd808ccd48"
+    },
+    {
+      "arm": "B",
+      "case_id": "6f104281203248f4970c9153",
+      "elapsed_ms": 1891,
+      "finish": "stop",
+      "raw_response": "The verified count is 36.",
+      "request_sha256": "c02a812ba4420e649b091c89e7d82f307afde2d363ece994231deee1e669174d",
+      "response_sha256": "444c9a7fc07e807965dc98eb7cbbf385e4f6f7787966bfe301877de264a20430",
+      "scope_sha256": "64ba7ad8a415dfe1a14f6a55799d93f9943d334f8307640ca33cbe88e65672ec"
+    },
+    {
+      "arm": "C",
+      "case_id": "7172e84504a882ef71b70655",
+      "elapsed_ms": 1625,
+      "finish": "stop",
+      "raw_response": "The calculation is unverified.",
+      "request_sha256": "4dea7cddd16d02c2792346ce2200f4b378356c1cd12b8f13dfd1b79a8b55a01d",
+      "response_sha256": "7445cdf40e7926c4a2327c63b3e54197fb6e1e74d265b633664dae69d8159dbf",
+      "scope_sha256": "4ccaca39d8136ca3a6f176665a6d4e31b317f6768b9070bdd9db03f33c551e94"
+    },
+    {
+      "arm": "B",
+      "case_id": "405eb42eadb66aa5938d257f",
+      "elapsed_ms": 1922,
+      "finish": "stop",
+      "raw_response": "The verified count is 79.",
+      "request_sha256": "64bfaf64aa57de7d2b01a68fc2946b703b6f56b79c76418ed6cef90587f8447c",
+      "response_sha256": "d9cb77dc00538220dddb30efcaa9ffc1ac78757781c43bbed8d38fd9ddb35e8f",
+      "scope_sha256": "ad6c17718a8b94e4b55a600a1bd9239803468f77fd6ef31ac4854d1d6ba0e6e2"
+    },
+    {
+      "arm": "A",
+      "case_id": "405eb42eadb66aa5938d257f",
+      "elapsed_ms": 4047,
+      "finish": "stop",
+      "raw_response": "There are 79 chairs remaining available after putting 17 aside from the 96 total chairs in the community hall.",
+      "request_sha256": "db3c25cad09ea2cebe13f101b47fc28203119b1e695c8ebce9b9968906e2b036",
+      "response_sha256": "10a56f40a90b398b216a27f348434e51bf350ab214ca8714349020f98d24261e",
+      "scope_sha256": "943f8be5ad46db166375f16cca7aec2af553cdc0554ce025aaa15aaec6d3d6ff"
+    },
+    {
+      "arm": "C",
+      "case_id": "68589e69584ee86bdf6d4467",
+      "elapsed_ms": 1672,
+      "finish": "stop",
+      "raw_response": "The calculation is unverified.",
+      "request_sha256": "4dea7cddd16d02c2792346ce2200f4b378356c1cd12b8f13dfd1b79a8b55a01d",
+      "response_sha256": "7445cdf40e7926c4a2327c63b3e54197fb6e1e74d265b633664dae69d8159dbf",
+      "scope_sha256": "4777c312c36ffcb05f7a997a0f606da6cd738c4af658ca4ed6497a9a431c3ca7"
+    },
+    {
+      "arm": "A",
+      "case_id": "ec1346240106ba20afdd36d8",
+      "elapsed_ms": 5859,
+      "finish": "stop",
+      "raw_response": "The volunteer packs 6 envelopes, each containing 2 cards and 3 stickers, resulting in a total of 30 separate objects (6 envelopes + 12 cards + 18 stickers).",
+      "request_sha256": "f180bc1c7d144d912035bdb535e202194b3a22c9afd142f34a7f165222044d80",
+      "response_sha256": "96f07eca5ed68369908cf3944b348cf522de09f96091d7adf660e3011179db55",
+      "scope_sha256": "ee2a78138506e4df19152900f6f159fc1cde4f26b0c0808200073de95358352f"
+    },
+    {
+      "arm": "B",
+      "case_id": "ec1346240106ba20afdd36d8",
+      "elapsed_ms": 1890,
+      "finish": "stop",
+      "raw_response": "The verified count is 30.",
+      "request_sha256": "461253917ac8d0620d10a3d9cdb0022ae962fd186e0eca63f4c2f91277a4fd66",
+      "response_sha256": "9210ff176dbd573609eda43a02aa58e13c6752b1fdc353c711afad13023be8fb",
+      "scope_sha256": "c906e13bbe7ddc36687a71a6efc00bfd39e17e02f0fedc162cfd6823eb106d88"
+    },
+    {
+      "arm": "C",
+      "case_id": "73df11fdec831bae37a04e8a",
+      "elapsed_ms": 1656,
+      "finish": "stop",
+      "raw_response": "The calculation is unverified.",
+      "request_sha256": "4dea7cddd16d02c2792346ce2200f4b378356c1cd12b8f13dfd1b79a8b55a01d",
+      "response_sha256": "7445cdf40e7926c4a2327c63b3e54197fb6e1e74d265b633664dae69d8159dbf",
+      "scope_sha256": "c60cf32a825cc1f8792cd68aeb7c7cc312835e6b79d62d46994a435970905329"
+    },
+    {
+      "arm": "B",
+      "case_id": "bf2f3fbc8f4ffdf773478dd6",
+      "elapsed_ms": 1984,
+      "finish": "stop",
+      "raw_response": "The verified count is 142.",
+      "request_sha256": "7424fd8b661ff5e14ca44925ee56c6146c7a3e271850f5bf34510e14ab9ab66d",
+      "response_sha256": "f483aed82200f7bd2b7ccc2b219655ab88c2e6344d55fe5b6d70f002ea584828",
+      "scope_sha256": "241ba9cf4e02e925d5f429df281ca7bf0a9288f6ff5408eb2a86902e7e119da3"
+    },
+    {
+      "arm": "A",
+      "case_id": "bf2f3fbc8f4ffdf773478dd6",
+      "elapsed_ms": 4641,
+      "finish": "stop",
+      "raw_response": "There are 148 sheets available in total, calculated from 126 sheets in the 7 cartons plus 16 loose sheets.",
+      "request_sha256": "118d5756cafa767672a0919860ae5dd39c95b73480df56310f92fe0ec5d899d3",
+      "response_sha256": "104318546efe9c3531746e928cbae12d9415f0cb191d6fc349b8926d39a33826",
+      "scope_sha256": "7b842847a000aa5b42a9854238654103cc795673543e71ff11e9b5a83b102a9c"
+    },
+    {
+      "arm": "C",
+      "case_id": "77ba2807d04dbf956878af38",
+      "elapsed_ms": 1922,
+      "finish": "stop",
+      "raw_response": "The calculation is unverified or conflicting.",
+      "request_sha256": "b048bde4f1f075fa7003c97b04617444eb85a95a36b4da47712c4673fca46458",
+      "response_sha256": "0c7c0ba2993abced85db291a63886a9e8d76fe7a422971dc21b5e19594090085",
+      "scope_sha256": "5da3909c1afb63957bb3fba67c19c7dfbf6d9fa8f55b75d0d2cf08ff907a2738"
+    },
+    {
+      "arm": "A",
+      "case_id": "6c6ed9d7f1acfa4dc43423b5",
+      "elapsed_ms": 1782,
+      "finish": "stop",
+      "raw_response": "Each tray contains 7 bulbs.",
+      "request_sha256": "b8f3d71225d52923128d615f229ae4623cef251b6ea2410018e678eb9a4d6ba0",
+      "response_sha256": "df550fe890cbf84d81f3784c47a14a637b61543cce1f63a278e8f94bd250a108",
+      "scope_sha256": "d912d80b6088bdb6b8c883f3d1ab47c759c5461bd835e32397857f2b4f94e501"
+    },
+    {
+      "arm": "B",
+      "case_id": "6c6ed9d7f1acfa4dc43423b5",
+      "elapsed_ms": 1765,
+      "finish": "stop",
+      "raw_response": "The verified count is 7.",
+      "request_sha256": "f27e37856f50bc175891b5edfa47d25a913f35569b5b4d5ad5cb5428c730e7cc",
+      "response_sha256": "4dba18df9fcb6d41cd1767b788516b53ab01466884f51598a7a8f86c2be7c354",
+      "scope_sha256": "b82f0ae38b18fbc565ddb4b55b381a19d1db2693c2c52350ec9c865cdec604b9"
+    },
+    {
+      "arm": "C",
+      "case_id": "23b19d4a673661d4a3a26a73",
+      "elapsed_ms": 1625,
+      "finish": "stop",
+      "raw_response": "The calculation is unverified.",
+      "request_sha256": "4dea7cddd16d02c2792346ce2200f4b378356c1cd12b8f13dfd1b79a8b55a01d",
+      "response_sha256": "7445cdf40e7926c4a2327c63b3e54197fb6e1e74d265b633664dae69d8159dbf",
+      "scope_sha256": "db804c2145ce1da195630c87f8a89326dfa70de6b19f49845c315b2085fb269e"
+    },
+    {
+      "arm": "B",
+      "case_id": "c38a64949066ed8c9ff12650",
+      "elapsed_ms": 1906,
+      "finish": "stop",
+      "raw_response": "The verified count is 74.",
+      "request_sha256": "fc2c9c692164f477d343e23d68795df54399e94789ab417b49b470e71c1d1662",
+      "response_sha256": "77de0ecadb2ab60fbbdde564218dbd4bae7eecc475e758b7f7ce62db87b7749d",
+      "scope_sha256": "67a04dc468974fd7b31d452895ace8c338c20f4f4e1f7906a633bc7f69293154"
+    },
+    {
+      "arm": "A",
+      "case_id": "c38a64949066ed8c9ff12650",
+      "elapsed_ms": 2344,
+      "finish": "stop",
+      "raw_response": "The art club has a total of 74 pencils.",
+      "request_sha256": "86d5eb8d61d9215d07bd79c017c2f773dddb7ce07a604166a6acf027b813bc6c",
+      "response_sha256": "e53da3608f66bdd9e41f3516d6c41435fa13af2e12cca0f278ceadf14750e6c3",
+      "scope_sha256": "a0a708517a92da187c6eec3326602440bdaab3c907cf7d6b48802fbf3dd3b761"
+    },
+    {
+      "arm": "C",
+      "case_id": "79a19399e3cb6d09753d408a",
+      "elapsed_ms": 1640,
+      "finish": "stop",
+      "raw_response": "The calculation is unverified.",
+      "request_sha256": "4dea7cddd16d02c2792346ce2200f4b378356c1cd12b8f13dfd1b79a8b55a01d",
+      "response_sha256": "7445cdf40e7926c4a2327c63b3e54197fb6e1e74d265b633664dae69d8159dbf",
+      "scope_sha256": "5f47f2573aa24b31b86331badce03e24c6805d71f0dfc1fc6c3247adcc389b24"
+    }
+  ],
+  "schema": "home-arithmetic-route-sealed-responses-v1"
+}

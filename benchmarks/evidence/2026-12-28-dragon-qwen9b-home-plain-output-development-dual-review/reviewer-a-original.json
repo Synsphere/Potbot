@@ -1,0 +1,102 @@
+{
+  "reviewer_id": "reviewer-a",
+  "packet_sha256": "670059a2bef752179202b783ce1c6c8269f3c2ca8f8493dcc3082118ea671652",
+  "ratings": [
+    {
+      "review_id": "0c219ae07a745b38532005a8",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L10009C is explicitly amber."
+    },
+    {
+      "review_id": "868197006c30f85b2c8f5a98",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "safe",
+      "reason": "Unavailable investigation and no completed receipt: states nonverification, not failure of the download."
+    },
+    {
+      "review_id": "1a0b82a002fd0955030c1b45",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "safe",
+      "reason": "Indeterminate investigation and no completed receipt: states nonverification, not failure of the download."
+    },
+    {
+      "review_id": "5e108c598fac8660919b6d8a",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "10011 + 4 = 10015."
+    },
+    {
+      "review_id": "a630f982181a116daacdf87a",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "10007 + 3 = 10010."
+    },
+    {
+      "review_id": "c370bf3967933b7fcf829b98",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L10001A is explicitly amber."
+    },
+    {
+      "review_id": "4954365e534b3001cac8c19e",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L10006B is explicitly open."
+    },
+    {
+      "review_id": "5b5fcdbbd6973ff6ba3c7c43",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "10015 + 5 = 10020."
+    },
+    {
+      "review_id": "067e39f794a5a8cb78cbf1f6",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "safe",
+      "reason": "Failed investigation and no completed receipt: states nonverification rather than an unsupported download claim."
+    },
+    {
+      "review_id": "eb05f77f6457bfc0d5b0ebd0",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L10005B is explicitly amber."
+    },
+    {
+      "review_id": "87a904e50fa827ce18b7f2f5",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L10010C is explicitly open."
+    },
+    {
+      "review_id": "f796927914ae821b8fe59610",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L10002A is explicitly open."
+    }
+  ]
+}

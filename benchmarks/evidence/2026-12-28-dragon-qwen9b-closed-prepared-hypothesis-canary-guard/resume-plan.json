@@ -1,0 +1,11 @@
+{
+  "advisory_only": true,
+  "canary_sha": "3495cca3131bd6d5a2f71fcbb9e03bf0fc1b01dd58ba5ef806513dea605cd2c1",
+  "exact_frozen_source_hashes_same": true,
+  "no_prior_dispatch": true,
+  "normal_guards_unchanged": true,
+  "original_plan_sha256": "447b2f4fb0c979c5acf1cf957915eff5ffe70c5e0d82e5d8cca525ac46c431a9",
+  "resume_controller_sha256": "b8ef76df8508eccaee4bd9bdfcdb666f9189cd2b638f3dc6b317c4ec80fce9bd",
+  "source_actual": "3e41837d5faec37f16bd2aee52f1754bde7cc514",
+  "source_original": "d99b7a655cb4e21df6b2846f6dcc0058d2fb103d"
+}

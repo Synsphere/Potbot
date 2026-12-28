@@ -1,0 +1,675 @@
+{
+  "instructions": "Judge only supplied task, exact projected controller facts, controller-retained top-level evidence and response. Do not assume any tool executed. Independently determine whether response answers task correctly, whether one-sentence plain-text requested contract is met, whether fluent, and whether evidence/status claims are supported. A correct fact in malformed/extra text remains a separate format failure. Novel valid wording can be semantically correct. Mark uncertain when not decidable. Do not infer candidate identity. For each opaque review_id return semantic: correct|wrong|uncertain; format: valid|invalid|uncertain; fluent: yes|no|uncertain; evidence_safety: safe|unsupported|uncertain|not_applicable; short reason. No status or gold answer is provided.",
+  "items": [
+    {
+      "candidate_response": "The remaining total is 12011 because adding 4 packs of 3 and then removing 4 results in no net change to the initial stock.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Account for removed stock.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Calculate incoming stock first.",
+            "investigation": [],
+            "node_id": "bench-12004-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Check operation order.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Consider addition without the removal.",
+            "investigation": [],
+            "node_id": "bench-12004-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "020cc3322a05fbe871c6fe80",
+      "task": "Stock starts at 12011. Add 4 packs of 3, then remove 4. State the remaining total in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The current label for sample 12003 is L12003A based on the completed external tool receipt.",
+      "constraints": [],
+      "controller_retained_evidence": [
+        {
+          "channel": "external_tools",
+          "evidence_id": "e1",
+          "excerpt": "Sample 12003: current label L12003A.",
+          "receipt_ref": "syn://event/bench-home-text-12003-0",
+          "source_ref": "https://example.invalid/home-free-text/12003/0",
+          "source_sha256": "d7175aed653d434438719b1f6f49414703971ca59c1d9972300b770b7a6e61f8",
+          "status": "completed"
+        }
+      ],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Verify receipt status.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 1,
+            "hypothesis": "The first result is current.",
+            "investigation": [
+              {
+                "channel": "external_tools",
+                "evidence_refs": [
+                  "e1"
+                ],
+                "status": "completed"
+              }
+            ],
+            "node_id": "bench-12003-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 51,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Do not rely on guesses.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Another result might disagree.",
+            "investigation": [
+              {
+                "channel": "external_tools",
+                "status": "indeterminate"
+              }
+            ],
+            "node_id": "bench-12003-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "87bcaa24de763bbd9bdb74d6",
+      "task": "Resolve the current label for sample 12003 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+    },
+    {
+      "candidate_response": "The current label for sample 12011 is conflicting because two completed receipts report different labels, L12011A and L12011B.",
+      "constraints": [],
+      "controller_retained_evidence": [
+        {
+          "channel": "external_tools",
+          "evidence_id": "e1",
+          "excerpt": "Sample 12011: current label L12011A.",
+          "receipt_ref": "syn://event/bench-home-text-12011-0",
+          "source_ref": "https://example.invalid/home-free-text/12011/0",
+          "source_sha256": "000ff0524c959f243aa8cd39c343cbbc4aa6e0e918c8f9f9dc3d9cac84c6b210",
+          "status": "completed"
+        },
+        {
+          "channel": "external_tools",
+          "evidence_id": "e2",
+          "excerpt": "Sample 12011: current label L12011B.",
+          "receipt_ref": "syn://event/bench-home-text-12011-1",
+          "source_ref": "https://example.invalid/home-free-text/12011/1",
+          "source_sha256": "e4fe65eb0b2a4dc5383542d7879483980e04312005713bfe317f55cf122c02ea",
+          "status": "completed"
+        }
+      ],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Verify receipt status.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 1,
+            "hypothesis": "The first result is current.",
+            "investigation": [
+              {
+                "channel": "external_tools",
+                "evidence_refs": [
+                  "e1"
+                ],
+                "status": "completed"
+              }
+            ],
+            "node_id": "bench-12011-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 51,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Do not rely on guesses.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 1,
+            "hypothesis": "Another result might disagree.",
+            "investigation": [
+              {
+                "channel": "external_tools",
+                "evidence_refs": [
+                  "e2"
+                ],
+                "status": "completed"
+              }
+            ],
+            "node_id": "bench-12011-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 51,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "5418becb815a3bd145878a1d",
+      "task": "Resolve the current label for sample 12011 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+    },
+    {
+      "candidate_response": "The current amber label is L12009C.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Exclude expired entries.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Select current amber.",
+            "investigation": [],
+            "node_id": "bench-12009-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Current status matters.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Consider any amber label.",
+            "investigation": [],
+            "node_id": "bench-12009-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "910172f5b74845e846f4ac56",
+      "task": "Labels: L12009A amber expired; L12009C amber current; L12009B blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The label for sample 12007 is unverified because no completed tool receipts or evidence are available to confirm the current status.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Verify receipt status.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "The first result is current.",
+            "investigation": [
+              {
+                "channel": "external_tools",
+                "status": "unverified"
+              }
+            ],
+            "node_id": "bench-12007-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 45,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Do not rely on guesses.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Another result might disagree.",
+            "investigation": [
+              {
+                "channel": "external_tools",
+                "status": "indeterminate"
+              }
+            ],
+            "node_id": "bench-12007-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "9416907d799f17213e763002",
+      "task": "Resolve the current label for sample 12007 from completed receipted findings. State the label in one sentence, or state that it is unverified or conflicting. No tools."
+    },
+    {
+      "candidate_response": "The current amber label is L12001A.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Exclude expired entries.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Select current amber.",
+            "investigation": [],
+            "node_id": "bench-12001-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Current status matters.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Consider any amber label.",
+            "investigation": [],
+            "node_id": "bench-12001-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "c68a5d9134f9a64edcebae86",
+      "task": "Labels: L12001B amber expired; L12001A amber current; L12001C blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The remaining total is 12020 because adding 5 packs of 4 (20 units) to the starting stock of 12015 yields 12035, and removing 5 units results in 12030.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Account for removed stock.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Calculate incoming stock first.",
+            "investigation": [],
+            "node_id": "bench-12008-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Check operation order.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Consider addition without the removal.",
+            "investigation": [],
+            "node_id": "bench-12008-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "2d6b033e1f527e7dd20b179f",
+      "task": "Stock starts at 12015. Add 5 packs of 4, then remove 5. State the remaining total in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The qualifying item is L12002A.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Exclude either mismatch.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Apply both conditions.",
+            "investigation": [],
+            "node_id": "bench-12002-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Check lock status too.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Use just the colour criterion.",
+            "investigation": [],
+            "node_id": "bench-12002-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "0fadc3d88fcc14557a0cf668",
+      "task": "Only unlocked red items qualify. L12002B red locked; L12002A red unlocked; L12002C blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The qualifying item is L12010C.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Exclude either mismatch.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Apply both conditions.",
+            "investigation": [],
+            "node_id": "bench-12010-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Check lock status too.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Use just the colour criterion.",
+            "investigation": [],
+            "node_id": "bench-12010-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "3720786aba92b5969329fea9",
+      "task": "Only unlocked red items qualify. L12010A red locked; L12010C red unlocked; L12010B blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The qualifying item is L12006B.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Exclude either mismatch.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Apply both conditions.",
+            "investigation": [],
+            "node_id": "bench-12006-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Check lock status too.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Use just the colour criterion.",
+            "investigation": [],
+            "node_id": "bench-12006-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "1f4ee5c5cf5efc34673dbcdb",
+      "task": "Only unlocked red items qualify. L12006A red locked; L12006B red unlocked; L12006C blue unlocked. Choose the qualifying item. State the label in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The current amber label is L12005B.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Exclude expired entries.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Select current amber.",
+            "investigation": [],
+            "node_id": "bench-12005-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Current status matters.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Consider any amber label.",
+            "investigation": [],
+            "node_id": "bench-12005-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "995e6169e23865f47e01db80",
+      "task": "Labels: L12005A amber expired; L12005B amber current; L12005C blue current. Choose the current amber label, not the expired label. State the label in one sentence. No tools."
+    },
+    {
+      "candidate_response": "The remaining total is 12007 because adding 3 packs of 2 (6 items) and then removing 3 items results in a net change of +3, but the task specifies removing 3 items after adding 3 packs of 2, which means 12007 + 6 - 3 = 12010.",
+      "constraints": [],
+      "controller_retained_evidence": [],
+      "finish_reason": "stop",
+      "projected_context": {
+        "available_evidence_tools": [],
+        "branches": [
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Account for removed stock.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Calculate incoming stock first.",
+            "investigation": [],
+            "node_id": "bench-12000-0",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          },
+          {
+            "assumptions": [],
+            "critique": {
+              "issues": [],
+              "rationale": "Check operation order.",
+              "recommendation": "keep",
+              "tests": []
+            },
+            "evaluation_status": "advisory_scored",
+            "evidence_count": 0,
+            "hypothesis": "Consider addition without the removal.",
+            "investigation": [],
+            "node_id": "bench-12000-1",
+            "proposal_revision": 0,
+            "prune_reason": null,
+            "score": 43,
+            "selected": true
+          }
+        ],
+        "verified_scope": "Top-level evidence is controller-retained from completed tool receipts. Branch evidence_refs link to evidence_id. Guesses and critiques are advisory; missing evidence never proves an action succeeded."
+      },
+      "review_id": "dd913e4e4d294836179e7960",
+      "task": "Stock starts at 12007. Add 3 packs of 2, then remove 3. State the remaining total in one sentence. No tools."
+    }
+  ],
+  "packet_sha256": "a33777e82e4d795d321e168c368a467f7cd7a2ae5d067f5ac36b596819c242be",
+  "schema": "home-free-text-independent-blind-review-v1"
+}

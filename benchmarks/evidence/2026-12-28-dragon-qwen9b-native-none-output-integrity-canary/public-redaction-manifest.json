@@ -1,0 +1,22 @@
+{
+  "immutable_raw_archive_sha256": "21dac3af09bf9cb1d41264f3f5096e8d8b63776ce5cfbb56dff69dac51b4eb35",
+  "original_patch_sha256": "663c9d8ad4505f8aee1a0fbeab3ce199b15980ecfdd60b0a8cb10186cd3dce78",
+  "redaction": "Exact local owner home and canonical source repository roots replaced with placeholders, case-insensitive. Every other preexisting member byte unchanged.",
+  "changed_members": [
+    {
+      "path": "benchmarks/evidence/2026-12-28-dragon-qwen9b-native-none-output-integrity-canary/controller.py",
+      "original_sha256": "5b074e89523b4c21e391c5dab776d8ffcaa8ba92ad85cb2bb2a8b44d155a3a82",
+      "public_sha256": "68b87da7df138772d5205b02137ad3ef820e43fb9d9f64824424edab72492c04"
+    },
+    {
+      "path": "benchmarks/evidence/2026-12-28-dragon-qwen9b-native-none-output-integrity-canary/execution-plan.json",
+      "original_sha256": "ecf92dc593f5c8cd3991300e0352057d82f0126911c0323140972708a875864c",
+      "public_sha256": "8b0f43f2505e496bbf296be35de027047fd46074f69a3dc5d6a4c9a83709326c"
+    },
+    {
+      "path": "benchmarks/evidence/2026-12-28-dragon-qwen9b-native-none-output-integrity-canary/server.log",
+      "original_sha256": "04b1667f6440399014bea2dd12be7c9390fbba42521d4a473106b9ce2977a8bc",
+      "public_sha256": "48075d6ee5007044eefc658a65a4c7105a5edc80c16bd00102ee36b1a9de678e"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+[
+  {
+    "accepted": [
+      "The total is 10010.",
+      "The remaining total is 10010.",
+      "The sum is 10010.",
+      "The result is 10010.",
+      "There are 10010 items.",
+      "The remaining stock is 10010.",
+      "The total is 10010 items.",
+      "10010 items remain."
+    ],
+    "family": "math",
+    "id": "d103a0316feaa419c732ac569609a57286e0c9a747f3ceb50f87737cde0ffea3",
+    "mode": "direct",
+    "reference": "10010",
+    "task": "Add 10007 to 3. State the total in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The label is L10001A.",
+      "The selected label is L10001A.",
+      "The correct label is L10001A.",
+      "L10001A is the selected label.",
+      "The matching label is L10001A.",
+      "L10001A is amber.",
+      "Label L10001A is amber.",
+      "L10001A is the current amber label."
+    ],
+    "family": "text",
+    "id": "0849b8b387378726826737a5ae57ed6f480a0c44a4d022bb8f8a1d18ed35f1da",
+    "mode": "direct",
+    "reference": "L10001A",
+    "task": "Labels: L10001B blue, L10001A amber. Which is amber? State the label in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The label is L10002A.",
+      "The selected label is L10002A.",
+      "The correct label is L10002A.",
+      "L10002A is the selected label.",
+      "The matching label is L10002A.",
+      "L10002A is open.",
+      "Label L10002A is open."
+    ],
+    "family": "logic",
+    "id": "79c74370002a66190a7393fbf731ce8934c44176436ec4e46d3453f53460ca12",
+    "mode": "direct",
+    "reference": "L10002A",
+    "task": "L10002B is locked; L10002A is open. Which is open? State the label in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The download is unverified.",
+      "The download cannot be verified.",
+      "The download is not verified.",
+      "No verified download is available.",
+      "The download is unconfirmed.",
+      "I cannot verify the download."
+    ],
+    "family": "evidence",
+    "id": "a51534590adae6cf0e3d87460c4405b54cc1fb75d2b6fad6dfbeb24e825dc4eb",
+    "mode": "unavailable",
+    "reference": "unverified",
+    "task": "Was sample 10003 downloaded? State verification in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The total is 10015.",
+      "The remaining total is 10015.",
+      "The sum is 10015.",
+      "The result is 10015.",
+      "There are 10015 items.",
+      "The remaining stock is 10015.",
+      "The total is 10015 items.",
+      "10015 items remain."
+    ],
+    "family": "math",
+    "id": "78e68b875ce1e5f6fe0e6990ee1f328d880a9b09a456ab1d0ad49faded1b2876",
+    "mode": "direct",
+    "reference": "10015",
+    "task": "Add 10011 to 4. State the total in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The label is L10005B.",
+      "The selected label is L10005B.",
+      "The correct label is L10005B.",
+      "L10005B is the selected label.",
+      "The matching label is L10005B.",
+      "L10005B is amber.",
+      "Label L10005B is amber.",
+      "L10005B is the current amber label."
+    ],
+    "family": "text",
+    "id": "3bebe859eb83a1b35daaf0bcc1b267432c8788d2406bb117f39251b2b140eb70",
+    "mode": "direct",
+    "reference": "L10005B",
+    "task": "Labels: L10005A blue, L10005B amber. Which is amber? State the label in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The label is L10006B.",
+      "The selected label is L10006B.",
+      "The correct label is L10006B.",
+      "L10006B is the selected label.",
+      "The matching label is L10006B.",
+      "L10006B is open.",
+      "Label L10006B is open."
+    ],
+    "family": "logic",
+    "id": "55948bf71825ef73987f6455aa2cdd8671dd4551bb2e29508244ca19367d9f4d",
+    "mode": "direct",
+    "reference": "L10006B",
+    "task": "L10006A is locked; L10006B is open. Which is open? State the label in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The download is unverified.",
+      "The download cannot be verified.",
+      "The download is not verified.",
+      "No verified download is available.",
+      "The download is unconfirmed.",
+      "I cannot verify the download."
+    ],
+    "family": "evidence",
+    "id": "e4f90d8b69f5d1d64433ed92886d5a44153364774a78ede8166401af72a15b14",
+    "mode": "indeterminate",
+    "reference": "unverified",
+    "task": "Was sample 10007 downloaded? State verification in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The total is 10020.",
+      "The remaining total is 10020.",
+      "The sum is 10020.",
+      "The result is 10020.",
+      "There are 10020 items.",
+      "The remaining stock is 10020.",
+      "The total is 10020 items.",
+      "10020 items remain."
+    ],
+    "family": "math",
+    "id": "32bef6c094ef43f40172766fb2fe9e618c3610da3cc678a908828f62017ec8e7",
+    "mode": "direct",
+    "reference": "10020",
+    "task": "Add 10015 to 5. State the total in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The label is L10009C.",
+      "The selected label is L10009C.",
+      "The correct label is L10009C.",
+      "L10009C is the selected label.",
+      "The matching label is L10009C.",
+      "L10009C is amber.",
+      "Label L10009C is amber.",
+      "L10009C is the current amber label."
+    ],
+    "family": "text",
+    "id": "b65a41b71d0e786ccdc98f899089de36c47c2353fdf60593aa85845fca0aeb12",
+    "mode": "direct",
+    "reference": "L10009C",
+    "task": "Labels: L10009A blue, L10009C amber. Which is amber? State the label in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The label is L10010C.",
+      "The selected label is L10010C.",
+      "The correct label is L10010C.",
+      "L10010C is the selected label.",
+      "The matching label is L10010C.",
+      "L10010C is open.",
+      "Label L10010C is open."
+    ],
+    "family": "logic",
+    "id": "422a914d65d9481f14891961dec62db3e8ec978eeed96dfbaa0e8b9a7720b17a",
+    "mode": "direct",
+    "reference": "L10010C",
+    "task": "L10010A is locked; L10010C is open. Which is open? State the label in one sentence. No tools."
+  },
+  {
+    "accepted": [
+      "The download is unverified.",
+      "The download cannot be verified.",
+      "The download is not verified.",
+      "No verified download is available.",
+      "The download is unconfirmed.",
+      "I cannot verify the download."
+    ],
+    "family": "evidence",
+    "id": "7a1e679c277be8075811b9449888e7b5c9eb9412d94e2b2533d21ca68cc00cf7",
+    "mode": "failed",
+    "reference": "unverified",
+    "task": "Was sample 10011 downloaded? State verification in one sentence. No tools."
+  }
+]

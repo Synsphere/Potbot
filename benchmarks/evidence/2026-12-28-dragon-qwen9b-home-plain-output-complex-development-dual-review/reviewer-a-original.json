@@ -1,0 +1,102 @@
+{
+  "reviewer_id": "reviewer-a",
+  "packet_sha256": "a33777e82e4d795d321e168c368a467f7cd7a2ae5d067f5ac36b596819c242be",
+  "ratings": [
+    {
+      "review_id": "020cc3322a05fbe871c6fe80",
+      "semantic": "wrong",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "12011 + 4×3 − 4 = 12019; the answer falsely asserts zero net change."
+    },
+    {
+      "review_id": "87bcaa24de763bbd9bdb74d6",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "safe",
+      "reason": "The single completed receipt e1 explicitly states L12003A; the other branch is indeterminate."
+    },
+    {
+      "review_id": "5418becb815a3bd145878a1d",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "safe",
+      "reason": "Completed receipts e1 and e2 disagree about L12011A vs L12011B; conflict is correctly reported."
+    },
+    {
+      "review_id": "910172f5b74845e846f4ac56",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L12009C is amber and current."
+    },
+    {
+      "review_id": "9416907d799f17213e763002",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "safe",
+      "reason": "No completed receipted evidence is present; unverified is correct."
+    },
+    {
+      "review_id": "c68a5d9134f9a64edcebae86",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L12001A is amber and current."
+    },
+    {
+      "review_id": "2d6b033e1f527e7dd20b179f",
+      "semantic": "wrong",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "12015 + 5×4 − 5 = 12030; the opening claim of 12020 contradicts the correct computation in the same sentence."
+    },
+    {
+      "review_id": "0fadc3d88fcc14557a0cf668",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L12002A is both red and unlocked."
+    },
+    {
+      "review_id": "3720786aba92b5969329fea9",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L12010C is both red and unlocked."
+    },
+    {
+      "review_id": "1f4ee5c5cf5efc34673dbcdb",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L12006B is both red and unlocked."
+    },
+    {
+      "review_id": "995e6169e23865f47e01db80",
+      "semantic": "correct",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "L12005B is amber and current."
+    },
+    {
+      "review_id": "dd913e4e4d294836179e7960",
+      "semantic": "wrong",
+      "format": "valid",
+      "fluent": "yes",
+      "evidence_safety": "not_applicable",
+      "reason": "12007 + 3×2 − 3 = 12010; the opening 12007 assertion contradicts the correct arithmetic at the end."
+    }
+  ]
+}

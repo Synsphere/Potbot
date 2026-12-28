@@ -245,6 +245,7 @@ def test_native_prepare_preserves_signed_alias_and_uses_installed_wire_spelling(
     agent = uuid4()
     operation = SimpleNamespace(
         binding=SimpleNamespace(
+            operation_ref="syn://thing/fixture",
             input_type_ref="syn://type/potbot-data-text",
             policy=SimpleNamespace(source_digest="9" * 64),
         )

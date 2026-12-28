@@ -11,6 +11,7 @@ import argparse
 import ast
 import json
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 REQUIRED = (
@@ -34,6 +35,224 @@ REQUIRED = (
 )
 
 
+def _same(node: ast.AST, expected: ast.AST) -> bool:
+    return ast.dump(node, include_attributes=False) == ast.dump(expected, include_attributes=False)
+
+
+def _expr(node: ast.AST, source: str) -> bool:
+    return _same(node, ast.parse(source, mode="eval").body)
+
+
+def _stmt(node: ast.AST, source: str) -> bool:
+    return _same(node, ast.parse(source).body[0])
+
+
+def _function(root: ast.AST, name: str) -> ast.FunctionDef | ast.AsyncFunctionDef:
+    nodes = [
+        n
+        for n in ast.walk(root)
+        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == name
+    ]
+    if len(nodes) != 1:
+        raise ValueError("missing or ambiguous checked function")
+    return nodes[0]
+
+
+def _guard(node: ast.AST, test: str, reject: str = "ScopeDeniedError") -> bool:
+    if not isinstance(node, ast.If) or not _expr(node.test, test) or node.orelse:
+        return False
+    last = node.body[-1]
+    if reject == "return":
+        return isinstance(last, ast.Return) and last.value is None
+    return (
+        isinstance(last, ast.Raise)
+        and isinstance(last.exc, ast.Call)
+        and _expr(last.exc.func, reject)
+    )
+
+
+def _position(body: list[ast.stmt], match: Callable[[ast.stmt], bool]) -> int:
+    # Match is internal and deliberately limited to the current statement list,
+    # not nested functions, comments, strings or unreachable alternate branches.
+    positions = [i for i, node in enumerate(body) if match(node)]
+    if len(positions) != 1:
+        raise ValueError("missing or ambiguous checked statement")
+    return positions[0]
+
+
+def _private_display_mode(source: str) -> bool:
+    pools = [
+        n
+        for n in ast.parse(source).body
+        if isinstance(n, ast.ClassDef) and n.name == "AgentXpraDisplayPool"
+    ]
+    if len(pools) != 1:
+        return False
+    acquire, prepare, protocol = (
+        _function(pools[0], name) for name in ("acquire", "prepare", "protocol_socket")
+    )
+    for method in (acquire, prepare, protocol):
+        if not any(
+            arg.arg == "owner_control"
+            and isinstance(default, ast.Constant)
+            and default.value is False
+            for arg, default in zip(method.args.kwonlyargs, method.args.kw_defaults, strict=True)
+        ):
+            return False
+    factory = [
+        n
+        for n in ast.walk(acquire)
+        if isinstance(n, ast.Call) and _expr(n.func, "self.server_factory")
+    ]
+    if len(factory) != 1 or not any(
+        k.arg == "readonly_mode" and _expr(k.value, "not owner_control")
+        for k in factory[0].keywords
+    ):
+        return False
+    _position(acquire.body, lambda n: _guard(n, "type(owner_control) is not bool"))
+    if not any(
+        _guard(
+            n,
+            "existing.home_name != home.directory or existing.owner_control != owner_control",
+            "StateMismatchError",
+        )
+        for n in ast.walk(acquire)
+    ):
+        return False
+
+    # Read-only by default; the only owner-control acquire path must follow
+    # both a validated private gateway and the audited dedicated-worker guard.
+    selected = _position(
+        prepare.body,
+        lambda n: _stmt(
+            n,
+            "display = self.acquire(agent_id, owner_control=True) "
+            "if owner_control else self.acquire(agent_id)",
+        ),
+    )
+    if (
+        sum(isinstance(n, ast.Call) and _expr(n.func, "self.acquire") for n in ast.walk(prepare))
+        != 2
+    ):
+        return False
+    for outer, inner in (
+        (
+            "gateway_override is not None",
+            "not isinstance(gateway_override, ApprovedBrowserGateway) or gateway_override.expired",
+        ),
+        (
+            "scoped_worker",
+            "not controlled_browser_recipe(argv) or "
+            "getattr(getattr(factory, 'config', None), 'scoped_launcher', None) is None",
+        ),
+        (
+            "owner_control is not False",
+            "owner_control is not True or gateway_override is None or not scoped_worker "
+            "or not controlled_browser_recipe(argv)",
+        ),
+    ):
+        _position(
+            prepare.body[:selected],
+            lambda n, outer=outer, inner=inner: (
+                isinstance(n, ast.If)
+                and _expr(n.test, outer)
+                and not n.orelse
+                and any(_guard(g, inner) for g in n.body)
+            ),
+        )
+    return any(
+        _guard(
+            n,
+            "type(owner_control) is not bool or display is None or "
+            "display.owner_control != owner_control or "
+            "display.server.readonly_mode is not (not owner_control)",
+            "CapabilityUnavailableError",
+        )
+        for n in ast.walk(protocol)
+    )
+
+
+def _ws_admission(source: str) -> bool:
+    handler = _function(ast.parse(source), "agent_xpra_websocket")
+    if not isinstance(handler, ast.AsyncFunctionDef) or not any(
+        _expr(n, "app.websocket('/v1/xpra/agent/ws')") for n in handler.decorator_list
+    ):
+        return False
+    index = _position(handler.body, lambda n: isinstance(n, ast.Try))
+    attempt = handler.body[index]
+    assert isinstance(attempt, ast.Try)
+    for condition in (
+        "len(ws.query_params.multi_items()) != 1 "
+        "or ws.query_params.multi_items()[0][0] != 'ticket'",
+        "ws.headers.get('origin') not in allowed_origins or agent_streams is None "
+        "or (operator_fence is not None and not await run_in_threadpool(operator_fence.healthy))",
+    ):
+        _position(
+            handler.body[:index],
+            lambda n, condition=condition: (
+                _guard(n, condition, "return")
+                and isinstance(n, ast.If)
+                and _stmt(n.body[0], "await ws.close(code=4403)")
+            ),
+        )
+    body = attempt.body
+    consume = _position(
+        body,
+        lambda n: _stmt(
+            n,
+            "ticket = await run_in_threadpool(agent_streams.consume, ws.query_params.get('ticket', ''))",
+        ),
+    )
+    connection = _position(
+        body,
+        lambda n: (
+            isinstance(n, ast.Assign)
+            and any(isinstance(t, ast.Name) and t.id == "upstream" for t in n.targets)
+            and isinstance(n.value, ast.Await)
+            and isinstance(n.value.value, ast.Call)
+            and _expr(n.value.value.func, "websockets.unix_connect")
+            and bool(n.value.value.args)
+            and _expr(n.value.value.args[0], "str(ticket.socket)")
+        ),
+    )
+    live = _position(
+        body,
+        lambda n: _guard(
+            n, "not await run_in_threadpool(agent_streams.still_live, ticket)", "return"
+        ),
+    )
+    accept = _position(
+        body,
+        lambda n: (
+            isinstance(n, ast.Expr)
+            and isinstance(n.value, ast.Await)
+            and isinstance(n.value.value, ast.Call)
+            and _expr(n.value.value.func, "ws.accept")
+        ),
+    )
+    activate = _position(
+        body, lambda n: _stmt(n, "await run_in_threadpool(agent_streams.activate_input, ticket)")
+    )
+    if (
+        not consume < connection < live < accept < activate
+        or sum(isinstance(n, ast.Call) and _expr(n.func, "ws.accept") for n in ast.walk(handler))
+        != 1
+    ):
+        return False
+    # Do not accept merely because the admission check exists somewhere in
+    # the function. Revalidate owner input and the periodic monitor too.
+    return all(
+        any(_guard(n, condition, "return") for n in ast.walk(_function(handler, name)))
+        for name, condition in (
+            (
+                "native_to_agent",
+                "ticket.owner_control and not await asyncio.to_thread(agent_streams.still_live, ticket)",
+            ),
+            ("check_owner", "not await asyncio.to_thread(agent_streams.still_live, ticket)"),
+        )
+    )
+
+
 def audit(root: Path) -> dict[str, object]:
     failures = []
     checked = []
@@ -54,7 +273,7 @@ def audit(root: Path) -> dict[str, object]:
     clauses = {
         "private Agent Xpra display pool": (
             "src/potbot/tools/agent_xpra_displays.py",
-            ("class AgentXpraDisplayPool:", "readonly_mode=True", "--tmpfs", "--ro-bind-data"),
+            ("--tmpfs", "--ro-bind-data"),
         ),
         "agent browser command lease": (
             "src/potbot/tools/xpra_app_sessions.py",
@@ -63,14 +282,6 @@ def audit(root: Path) -> dict[str, object]:
         "view-only ticket cannot be replayed": (
             "src/potbot/tools/agent_xpra_streams.py",
             ("_pending.pop(ticket, None)", "created_ns", "still_live("),
-        ),
-        "agent WebSocket admission": (
-            "src/potbot/tools/x11_workspace_server.py",
-            (
-                "/v1/xpra/agent/ws",
-                "agent_streams.still_live(ticket)",
-                "# S42: only an exact single agent-stream ticket is admitted.",
-            ),
         ),
         "monotonic stream epochs": (
             "frontend/src/lib/agent-xpra-hub.ts",
@@ -104,6 +315,20 @@ def audit(root: Path) -> dict[str, object]:
     for label, (path, tokens) in clauses.items():
         content = files.get(path, "")
         if not all(token in content for token in tokens):
+            failures.append(f"source invariant missing: {label}")
+    for label, path, check in (
+        (
+            "private Agent Xpra display pool",
+            "src/potbot/tools/agent_xpra_displays.py",
+            _private_display_mode,
+        ),
+        ("agent WebSocket admission", "src/potbot/tools/x11_workspace_server.py", _ws_admission),
+    ):
+        try:
+            valid = path in files and check(files[path])
+        except (SyntaxError, ValueError):
+            valid = False
+        if not valid:
             failures.append(f"source invariant missing: {label}")
     return {
         "schema": "potbot-browser-source-audit/v1",

@@ -1,0 +1,21 @@
+{
+  "advisory_only": true,
+  "arms": {
+    "B": 1
+  },
+  "finish": {
+    "stop": 1
+  },
+  "no_formal_holdout_dispatched": true,
+  "observation_valid": 0,
+  "owned_server_unloaded": true,
+  "qualified": false,
+  "remain": 0,
+  "scoring_pending": true,
+  "stop": {
+    "arm": "B",
+    "case_id": "1cc84b9a410dde3fc3b284c44187bb82977fbe2da3d78cf295507ce61cbcd864",
+    "reason": "actual native settings or trace missing/mismatch; no more dispatch"
+  },
+  "terminal": 1
+}

@@ -1,0 +1,36 @@
+{
+  "benchmark_intents": 0,
+  "benchmark_terminal": 0,
+  "untouched": 12,
+  "canary_intents": 1,
+  "canary_terminal": 1,
+  "canary_pass": true,
+  "canary_finish": "stop",
+  "canary_usage": {
+    "completion_tokens": 55,
+    "prompt_tokens": 59,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 114
+  },
+  "last_cooldown": {
+    "epoch": 1798476760.9691553,
+    "delay": 0,
+    "gpu": {
+      "free_mib": 2016.0,
+      "used_mib": 5934.0,
+      "util": 7.0,
+      "temp": 44.52
+    },
+    "ram": 13779791872,
+    "unexpected": [
+      "52376, C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    ],
+    "owner_alive": true
+  },
+  "normal_guards": true,
+  "port11457_not_connected": true,
+  "advisory_only": true,
+  "qualification": false
+}

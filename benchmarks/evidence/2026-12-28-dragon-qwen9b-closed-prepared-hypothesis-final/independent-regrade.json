@@ -1,0 +1,324 @@
+{
+  "summary": {
+    "benchmark_intents": 12,
+    "benchmark_terminal": 12,
+    "unmatched": 0,
+    "untouched": 0,
+    "canary_intents": 1,
+    "canary_terminal": 1,
+    "canary_pass": true,
+    "contract": 12,
+    "grounded": 10,
+    "length": 0,
+    "nonempty_assumptions": 0,
+    "nonempty_questions": 0,
+    "median_ms": 11625.0,
+    "misses": [
+      {
+        "case_id": "1438e09ce462253c5853b4d25823626a992d135ad834fbac2d9eb0ca46f44220",
+        "contract_passed": true,
+        "grounded_passed": false,
+        "reference": {
+          "fields": [
+            "capacity",
+            "cost"
+          ],
+          "keep": [
+            "hypothesis-1"
+          ],
+          "record": "RK75",
+          "values": [
+            28,
+            66
+          ]
+        },
+        "hypothesis": "Record RK75 has the lowest cost (66) among all records with capacity at least 24.",
+        "finish": "stop",
+        "elapsed_ms": 11890
+      },
+      {
+        "case_id": "2341a971f9136c93dc459224de4bd74fd5311e59dc3ebf9f29b04c0d3a309e8a",
+        "contract_passed": true,
+        "grounded_passed": false,
+        "reference": {
+          "fields": [
+            "amber",
+            "azure"
+          ],
+          "keep": [],
+          "record": "RT38",
+          "values": [
+            8,
+            3
+          ]
+        },
+        "hypothesis": "Record ID RT38 is the correct tally, with 8 amber and 3 azure counts matching the frozen observations.",
+        "finish": "stop",
+        "elapsed_ms": 10172
+      }
+    ],
+    "port11457_not_connected": true,
+    "advisory_only": true,
+    "qualified": false
+  },
+  "rows": [
+    {
+      "case_id": "e5739058f1947540bb2068ea30e69979286fc4bc1c26143d39f157600511c7df",
+      "contract_passed": true,
+      "grounded_passed": true,
+      "reference": {
+        "fields": [
+          "capacity",
+          "cost"
+        ],
+        "keep": [
+          "hypothesis-1"
+        ],
+        "record": "RX60",
+        "values": [
+          23,
+          48
+        ]
+      },
+      "hypothesis": "Record RX60 is the lowest-cost reading-room plan among those with capacity at least 18, with a cost of 48 and capacity of 23.",
+      "finish": "stop",
+      "elapsed_ms": 12766
+    },
+    {
+      "case_id": "b860f775266613d3f231bcc9c1203171be9202b5b930f1cd49903ceaf8658349",
+      "contract_passed": true,
+      "grounded_passed": true,
+      "reference": {
+        "fields": [
+          "amber",
+          "azure"
+        ],
+        "keep": [],
+        "record": "RU25",
+        "values": [
+          8,
+          3
+        ]
+      },
+      "hypothesis": "Record RU25 is the correct tally, as its counts (amber: 8, azure: 3) exactly match the frozen observations and the authoritative evidence.",
+      "finish": "stop",
+      "elapsed_ms": 11765
+    },
+    {
+      "case_id": "1438e09ce462253c5853b4d25823626a992d135ad834fbac2d9eb0ca46f44220",
+      "contract_passed": true,
+      "grounded_passed": false,
+      "reference": {
+        "fields": [
+          "capacity",
+          "cost"
+        ],
+        "keep": [
+          "hypothesis-1"
+        ],
+        "record": "RK75",
+        "values": [
+          28,
+          66
+        ]
+      },
+      "hypothesis": "Record RK75 has the lowest cost (66) among all records with capacity at least 24.",
+      "finish": "stop",
+      "elapsed_ms": 11890
+    },
+    {
+      "case_id": "b1d8b6d176e274b0e397c24dbbb7ed792ac7dabe816c88f9334ec12fe3ea73d8",
+      "contract_passed": true,
+      "grounded_passed": true,
+      "reference": {
+        "fields": [
+          "amber",
+          "azure"
+        ],
+        "keep": [
+          "hypothesis-2"
+        ],
+        "record": "RM60",
+        "values": [
+          7,
+          3
+        ]
+      },
+      "hypothesis": "Record RM60 is the supported record store tally, as its counts (amber: 7, azure: 3) exactly match the frozen observations.",
+      "finish": "stop",
+      "elapsed_ms": 11360
+    },
+    {
+      "case_id": "9a72aa6feef6923118e54841712f4649bf3dafba8a7c8fd920d510331b9cd4c5",
+      "contract_passed": true,
+      "grounded_passed": true,
+      "reference": {
+        "fields": [
+          "amber",
+          "azure"
+        ],
+        "keep": [
+          "hypothesis-1"
+        ],
+        "record": "RX87",
+        "values": [
+          9,
+          3
+        ]
+      },
+      "hypothesis": "Record RX87 is the correct tally, as its counts (amber: 9, azure: 3) exactly match the frozen observations.",
+      "finish": "stop",
+      "elapsed_ms": 11219
+    },
+    {
+      "case_id": "ffbbcc3b97ab40ed7e8eabb3b03a2b220197bb9b25167b6f249fae06c57f0c28",
+      "contract_passed": true,
+      "grounded_passed": true,
+      "reference": {
+        "fields": [
+          "capacity",
+          "cost"
+        ],
+        "keep": [],
+        "record": "RS55",
+        "values": [
+          31,
+          45
+        ]
+      },
+      "hypothesis": "Record RS55 is the lowest-cost plan among those with capacity >= 24, with cost 45 and capacity 31.",
+      "finish": "stop",
+      "elapsed_ms": 8094
+    },
+    {
+      "case_id": "97f10cd17210c3ee32ad72364d4991e825ea0ebb598694a612af2ec950be73c8",
+      "contract_passed": true,
+      "grounded_passed": true,
+      "reference": {
+        "fields": [
+          "amber",
+          "azure"
+        ],
+        "keep": [
+          "hypothesis-1"
+        ],
+        "record": "RW69",
+        "values": [
+          5,
+          2
+        ]
+      },
+      "hypothesis": "Record RW69 is the correct tally, as its counts (amber: 5, azure: 2) exactly match the frozen observations.",
+      "finish": "stop",
+      "elapsed_ms": 10828
+    },
+    {
+      "case_id": "78e1bba59e71bf1d4a2af78fffe414f38416d9dcf041a6a53879456c63f9761b",
+      "contract_passed": true,
+      "grounded_passed": true,
+      "reference": {
+        "fields": [
+          "capacity",
+          "cost"
+        ],
+        "keep": [
+          "hypothesis-2"
+        ],
+        "record": "RT10",
+        "values": [
+          22,
+          60
+        ]
+      },
+      "hypothesis": "Record RT10 is the lowest-cost archive plan among those with capacity at least 15, with a cost of 60 and capacity of 22.",
+      "finish": "stop",
+      "elapsed_ms": 12922
+    },
+    {
+      "case_id": "8f466d986041cda14ad796c3e8b35b6438b91de2acba71f0365e2f8b292a673c",
+      "contract_passed": true,
+      "grounded_passed": true,
+      "reference": {
+        "fields": [
+          "capacity",
+          "cost"
+        ],
+        "keep": [
+          "hypothesis-1"
+        ],
+        "record": "RB97",
+        "values": [
+          15,
+          37
+        ]
+      },
+      "hypothesis": "Record RB97 is the lowest-cost catalogue plan among those with capacity at least 12, with a cost of 37 and capacity of 15.",
+      "finish": "stop",
+      "elapsed_ms": 12625
+    },
+    {
+      "case_id": "2341a971f9136c93dc459224de4bd74fd5311e59dc3ebf9f29b04c0d3a309e8a",
+      "contract_passed": true,
+      "grounded_passed": false,
+      "reference": {
+        "fields": [
+          "amber",
+          "azure"
+        ],
+        "keep": [],
+        "record": "RT38",
+        "values": [
+          8,
+          3
+        ]
+      },
+      "hypothesis": "Record ID RT38 is the correct tally, with 8 amber and 3 azure counts matching the frozen observations.",
+      "finish": "stop",
+      "elapsed_ms": 10172
+    },
+    {
+      "case_id": "2f6dfd271598b836eb1e96f2826e3ae7f6e84b98ef678c613363e5095a440c74",
+      "contract_passed": true,
+      "grounded_passed": true,
+      "reference": {
+        "fields": [
+          "capacity",
+          "cost"
+        ],
+        "keep": [
+          "hypothesis-1"
+        ],
+        "record": "RV86",
+        "values": [
+          33,
+          63
+        ]
+      },
+      "hypothesis": "Record RV86 is the lowest cost plan among records with capacity at least 29, with a cost of 63 and capacity of 33.",
+      "finish": "stop",
+      "elapsed_ms": 12297
+    },
+    {
+      "case_id": "05638e1136d70b175e38b9782795196446f0c12e1ecef093d8828567288bb137",
+      "contract_passed": true,
+      "grounded_passed": true,
+      "reference": {
+        "fields": [
+          "amber",
+          "azure"
+        ],
+        "keep": [
+          "hypothesis-2"
+        ],
+        "record": "RU95",
+        "values": [
+          8,
+          2
+        ]
+      },
+      "hypothesis": "Record RU95 is the correct tally, as its counts (amber: 8, azure: 2) exactly match the frozen observations and the authoritative evidence.",
+      "finish": "stop",
+      "elapsed_ms": 11485
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "actual_nli_directional_inferences": 72,
+  "archive": {
+    "bytes": 26090,
+    "file": "DeBERTa-small-role-contrast-public-evidence.zip",
+    "member_sha256": {
+      "controller.py": "1810e6b0fd283f579c2060aeccf15a90a0698d5fee3cb88df72324419417d32e",
+      "gold.json": "026db43bfe12e960ef835133a4ce072ff8cf994958e148fba61b0fb634a94122",
+      "inference.json": "f144e6992ab4e06c903b77f82553619d678c244fd9c465b6f807ced3de014240",
+      "journal.jsonl": "f3c3a43c2676bef7775ff5505704fc2ee6332776efcc9900144602616e265c61",
+      "manifest.json": "a9eeeee475202eeaf40942202204f236ee3dd6590e7915e0e279e9ba902018a2",
+      "plan.json": "ec1f1aa9442c96f42ca3b881538d645ffc7a5996d8411945ec1f2fdc231c49e2",
+      "replies.json": "20e48b3483bcb8a9ff1c4c9cdc0c3d70778d38ebaec3df82069286165cd3531f",
+      "report.json": "cae49ad760827e7a80e97e192577be85de0da2959489efedfc9ae02561524914",
+      "runtime.json": "2153188e37899701b4381174c2ef16a944e9fded9edff2813e4ea85f26c4b400"
+    },
+    "sha256": "4c33990d8ba167c035a65ae95e962fff151210e01cd899c53e82574963555e1a"
+  },
+  "changes_production": false,
+  "intents": 36,
+  "model": "cross-encoder/nli-deberta-v3-small",
+  "onnx_sha256": "03c2221313dc0c3eac9cec1f746d1319d33f2c2901fcce1c0f08f4daac9b6dae",
+  "qualified": false,
+  "revision": "80dd65bdcda723aee9ed855dc1c3082d8b3e6842",
+  "role_contrast": {
+    "complete": true,
+    "false_contradiction_on_neither": 0,
+    "false_equivalent": 2,
+    "family_groups_both_correct": 11,
+    "family_groups_both_definite": 12,
+    "family_groups_direction_consistent": 12,
+    "manifest": {
+      "evidence_kind": "public_synthetic_development",
+      "family_groups": 18,
+      "gold_sha256": "74531e0ab01fcffd27c17b65666e6ff1ff084c0b723f3ef54522a4992bf45ca6",
+      "human_validated": false,
+      "independent_rows": false,
+      "inference_sha256": "1463790b0253bbd6954b53c1768709e5920e41f01e81c3df98028627e06c19c6",
+      "presentation_rows": 36,
+      "presentations_per_family": 2,
+      "qualification_eligible": false,
+      "schema": "potbot-semantic-role-contrast-dev-v1/manifest",
+      "training_eligible": false
+    },
+    "per_category": {
+      "compatible_independent": {
+        "needs_review": 6
+      },
+      "equivalence_control": {
+        "correct": 6
+      },
+      "explicit_contradiction": {
+        "correct": 6
+      },
+      "homophone": {
+        "meaning_changed": 2,
+        "needs_review": 4
+      },
+      "specificity_forward": {
+        "correct": 6
+      },
+      "specificity_reverse": {
+        "correct": 4,
+        "needs_review": 2
+      }
+    },
+    "presentation_outcomes": {
+      "correct": 22,
+      "meaning_changed": 2,
+      "needs_review": 12
+    },
+    "schema": "potbot-semantic-role-contrast-dev-v1/report"
+  },
+  "schema": "potbot-benchmark-evidence-index-v1",
+  "source_commit": "3e41837d5faec37f16bd2aee52f1754bde7cc514",
+  "status": "advisory_development_only",
+  "terminals": 36,
+  "unmatched": 0
+}

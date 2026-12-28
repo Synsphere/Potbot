@@ -1,0 +1,11 @@
+[
+  {
+    "arm": "B",
+    "budget": 256,
+    "case_id": "9ca723443676c1c02fd109407b1a13381b7557fe2671511127c1e0b55c964f5b",
+    "context": 4096,
+    "rendered_prompt_sha256": "73749dd519bb36ae467e5bafc68aaf8cab45decb49408a00fb610c895fda0dfc",
+    "template_nonthinking": true,
+    "tokens": 417
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "epoch": 1798476760.843646,
+  "execution_pin": "447b2f4fb0c979c5acf1cf957915eff5ffe70c5e0d82e5d8cca525ac46c431a9",
+  "raw_response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "{\n  \"hypotheses\": [\n    {\n      \"assumptions\": [\n        \t\t\t\n        ],\"hypothesis\": \"Apples are red.\",\"questions\": [\n        ]\n      }\n    ]\n  }",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798476760,
+    "id": "chatcmpl-47DkkKiqIYP7uegFkSrlObuXQaKYQPfI",
+    "model": "qwen3.5:9b-q4_K_M",
+    "object": "chat.completion",
+    "system_fingerprint": "b12977-1579b0254",
+    "timings": {
+      "cache_n": 0,
+      "predicted_ms": 7988.164,
+      "predicted_n": 55,
+      "predicted_per_second": 6.760001422104003,
+      "predicted_per_token_ms": 147.92896296296297,
+      "prompt_ms": 1760.9,
+      "prompt_n": 59,
+      "prompt_per_second": 33.50559373047873,
+      "prompt_per_token_ms": 29.84576271186441
+    },
+    "usage": {
+      "completion_tokens": 55,
+      "prompt_tokens": 59,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 114
+    }
+  },
+  "request_sha256": "3495cca3131bd6d5a2f71fcbb9e03bf0fc1b01dd58ba5ef806513dea605cd2c1"
+}

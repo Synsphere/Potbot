@@ -1,0 +1,3 @@
+{"epoch": 1798476748.247299, "delay": 0, "gpu": {"free_mib": 2468.0, "used_mib": 5482.0, "util": 5.0, "temp": 42.86}, "ram": 14694666240, "unexpected": [], "owner_alive": true}
+{"epoch": 1798476749.739536, "delay": 0, "gpu": {"free_mib": 2462.0, "used_mib": 5488.0, "util": 5.0, "temp": 42.72}, "ram": 14699110400, "unexpected": [], "owner_alive": true}
+{"epoch": 1798476760.9691553, "delay": 0, "gpu": {"free_mib": 2016.0, "used_mib": 5934.0, "util": 7.0, "temp": 44.52}, "ram": 13779791872, "unexpected": ["52376, C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"], "owner_alive": true}

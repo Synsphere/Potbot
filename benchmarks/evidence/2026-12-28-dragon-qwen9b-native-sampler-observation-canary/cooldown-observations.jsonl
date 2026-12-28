@@ -1,0 +1,2 @@
+{"epoch": 1798480000.5669148, "delay": 0, "gpu": {"free_mib": 2429.0, "used_mib": 5521.0, "util": 1.0, "temp": 42.5}, "ram": 14248562688, "unexpected": [], "owner_alive": true}
+{"epoch": 1798480002.0988188, "delay": 0, "gpu": {"free_mib": 2429.0, "used_mib": 5521.0, "util": 3.0, "temp": 42.01}, "ram": 14249537536, "unexpected": [], "owner_alive": true}

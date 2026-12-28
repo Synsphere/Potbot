@@ -1,0 +1,102 @@
+{
+  "raw_archive_sha256": "de3224b0b2b16539aab2fb9f270056f7346e9137619baac312849438de349d73",
+  "redaction": "case-insensitive replacement of exact local owner home and canonical source repo roots with placeholders; line endings normalized for patch",
+  "changed": [
+    {
+      "file": "actual-gguf-tokenizer-metadata-proof.json",
+      "original_sha256": "5a82726871e91c718fdfdfd9603e1d7c94a043e2e1d0ce7ad88fd7eeaf71ff77",
+      "public_sha256": "a7153703667941bc077f4134b5163632e23c229e80535c2b6c2444e3b6847b85",
+      "redaction_or_line_end_normalization": true
+    },
+    {
+      "file": "actual-owner-before-unload.json",
+      "original_sha256": "43dd86b1aca7826aa3ded56edd0171f1064588a8a750a31f17101c732bd6e5fb",
+      "public_sha256": "a68bff8d8bc2728d607641846294b22faf2cd36f38fa34610e1fdacdbf9fe560",
+      "redaction_or_line_end_normalization": true
+    },
+    {
+      "file": "actual-owner-startup-tokenizer-proof.json",
+      "original_sha256": "e160fed3b77c90f489ffdbc80349f00b80a8e04f116d5429e1ca02678bbb5100",
+      "public_sha256": "abaabc47901491dab9279bb7df0bc9f5f318e79efcc4d625d0179e33aaa4cd12",
+      "redaction_or_line_end_normalization": true
+    },
+    {
+      "file": "cold-preflight.json",
+      "original_sha256": "f6b2aa7877fd7e798c7c4e3bdf766685c02cbd7fbb21366cc01d6db0729b6d95",
+      "public_sha256": "913b80cb854ae10af6fc31430fc2e6667289dc73838448a7c2996026ccf92b2d",
+      "redaction_or_line_end_normalization": true
+    },
+    {
+      "file": "cold-start.json",
+      "original_sha256": "f9da6c47f7968d0089bb4accca85e308e3c23f5c4fdfb3b4f6f89bdc323bc32d",
+      "public_sha256": "af9d318c6ef6e75ed83db170884a51e248e653b91cb1783dcac9d87e09e94f89",
+      "redaction_or_line_end_normalization": true
+    },
+    {
+      "file": "controller.py",
+      "original_sha256": "d8d86e6f6c043f5f45858c15895ef09b0589da1cb7590227a11b0c61530d0207",
+      "public_sha256": "56e0a01031dcd41d032e1b4f1b49afb17b4404d4ad7aa2a0adf4cede9601fcd1",
+      "redaction_or_line_end_normalization": true
+    },
+    {
+      "file": "cooldown-observations.jsonl",
+      "original_sha256": "819b30caa6475a2c7d1a266aa63bb70a24bd9f9e7fe49d06081849883ecc8d85",
+      "public_sha256": "82b127643dad5c7c7b89fb713582497b57786f971551593ce08448f38b7189a0",
+      "redaction_or_line_end_normalization": true
+    },
+    {
+      "file": "execution-plan.json",
+      "original_sha256": "d0f449e29f8bba76bef99169765f9147761fc20e4de30a070ab22e959fd4b786",
+      "public_sha256": "29048825f83d696bb741ef8bc2ea48405589362a40e8868e657b27ac00922cdb",
+      "redaction_or_line_end_normalization": true
+    },
+    {
+      "file": "frozen-inputs.json",
+      "original_sha256": "672c4e38605eb01bd6a232c23b058ae18a3cfaf45c95c1f797a4216cce6b61b3",
+      "public_sha256": "78854f1216655f6e72b4f49b53cb0dd59ad393c9809a15742c58a09a8c35559e",
+      "redaction_or_line_end_normalization": true
+    },
+    {
+      "file": "independent-observation-regrade.json",
+      "original_sha256": "f099874be9080a1f0ae1729906aac5c4cc074c3e8f3094a283dc21bd8fc8517b",
+      "public_sha256": "425baeb87f17985990255b562d1059460f16d6de80e30ede75d45cc4e96ea013",
+      "redaction_or_line_end_normalization": true
+    },
+    {
+      "file": "journal.jsonl",
+      "original_sha256": "a27e45833e4ebbf438b7e6f9f783d3aff63273e30b855caf349dd8d047611e9e",
+      "public_sha256": "fe96e5c7d50c5d0511f5a83a0a3443d34c21b9047d441546c5f34cab02d9bfdd",
+      "redaction_or_line_end_normalization": true
+    },
+    {
+      "file": "native-template-budget-proof.json",
+      "original_sha256": "edf27e45f8d557efdb77d1b6ecff9c693eb30de418a75cdfc025299385346f5e",
+      "public_sha256": "5f2c6c1314a3d0d431a840b50eedfd62c3614ce28dad6d4ecf17515461bdc107",
+      "redaction_or_line_end_normalization": true
+    },
+    {
+      "file": "report.json",
+      "original_sha256": "5e38c1bf52bf21af7b46feb8ba9f700c9e209e35bfcee2e9cb9231fe6023ccc8",
+      "public_sha256": "73ddc3edc0bd5885ae3c6aabd441e036e98121299a3a623bc166b4fc1fed007c",
+      "redaction_or_line_end_normalization": true
+    },
+    {
+      "file": "server.json",
+      "original_sha256": "8c5572e72977945067bc4c76ab98e698d0d49728b7c13045b23bfaf9513ab403",
+      "public_sha256": "0ee83bb23f616aad40e9d547ef6205c574decedd58a0ac4f4a399f2eb7534c7c",
+      "redaction_or_line_end_normalization": true
+    },
+    {
+      "file": "server.log",
+      "original_sha256": "f2fc219b2a6c75443e5338383aa13aaa946918fcdd12c4a80068ce142f9aac3c",
+      "public_sha256": "996ad2630f2241e9564a77d633ac452d0ab0002b0595496d2c7efe78cd5bc0ce",
+      "redaction_or_line_end_normalization": true
+    },
+    {
+      "file": "verify-gguf-tokenizer-raw-v1.py",
+      "original_sha256": "67436fa940b6f93e602af3367f244f06dd4b4a3a1a79a83409ab2423397a0629",
+      "public_sha256": "3777fc3a325f409fed1d9f110fe192bef9481350215522fd5c70b818ca369882",
+      "redaction_or_line_end_normalization": true
+    }
+  ]
+}

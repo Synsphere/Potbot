@@ -1,0 +1,22 @@
+{
+  "immutable_raw_archive_sha256": "b0a6ea92eeb9b213d5f99a85238406562c0e3a5e9631f936402b2c6e329e34eb",
+  "original_patch_sha256": "d305042cf2bbba1e608dcab1d77849185088016e5051d669431e76d1b0c2908a",
+  "redaction": "Exact local owner home and canonical source repository roots replaced with placeholders, case-insensitive. Every other preexisting member byte unchanged.",
+  "changed_members": [
+    {
+      "path": "benchmarks/evidence/2026-12-28-dragon-qwen9b-native-pure-parser-eos-canary/controller.py",
+      "original_sha256": "f92c0540f9e630df94bfe6e4a3978b6cc1624c6767c5459823d187e1b7751e68",
+      "public_sha256": "5f5398a2bf8f8b8b44a35e80cc53f66c3616ba7e717ffbb6a7ffd9876b234638"
+    },
+    {
+      "path": "benchmarks/evidence/2026-12-28-dragon-qwen9b-native-pure-parser-eos-canary/execution-plan.json",
+      "original_sha256": "f024b6326b659a0ef3055494d8a391db2973ebd425b2c5997e606b2655384f8a",
+      "public_sha256": "e8fcf9c492e48f385aa14c2a1d8ece35a3993f8c777d61f473a66ff804bb6e5e"
+    },
+    {
+      "path": "benchmarks/evidence/2026-12-28-dragon-qwen9b-native-pure-parser-eos-canary/server.log",
+      "original_sha256": "6a25606d13053f386520d304e177b9ba03aa57028964db9841841818538e6706",
+      "public_sha256": "2801e60f8a42bd6b20b9ed8daca1a49767f6dae636a97ac2611d1ef681316d77"
+    }
+  ]
+}

@@ -10,18 +10,33 @@ from potbot.evaluation.advanced_semantic_probes import calibration_cases, narrat
 from potbot.evaluation.lexical_confusion_probes import lexical_cases
 from potbot.evaluation.paraphrase_probes import TIERS, cases, normalize
 from potbot.evaluation.semantic_probes import entailment_cases
-from potbot.evaluation.semantic_role_contrast_dev import REVERSE, VERSION, digest, documents, grade, main
+from potbot.evaluation.semantic_role_contrast_dev import (
+    REVERSE,
+    VERSION,
+    digest,
+    documents,
+    grade,
+    main,
+)
 
 
 class RoleContrastDevelopmentTests(unittest.TestCase):
     def setUp(self) -> None:
         self.inference, self.gold, self.manifest = documents()
         self.refs = {row["case_id"]: row for row in self.gold["cases"]}
-        self.good = {cid: json.dumps({"relation": row["relation"]}) for cid, row in self.refs.items()}
+        self.good = {
+            cid: json.dumps({"relation": row["relation"]}) for cid, row in self.refs.items()
+        }
 
     def test_pinned_manifest_and_no_gold_fields_in_inputs(self) -> None:
-        self.assertEqual(self.manifest["inference_sha256"], "1463790b0253bbd6954b53c1768709e5920e41f01e81c3df98028627e06c19c6")
-        self.assertEqual(self.manifest["gold_sha256"], "74531e0ab01fcffd27c17b65666e6ff1ff084c0b723f3ef54522a4992bf45ca6")
+        self.assertEqual(
+            self.manifest["inference_sha256"],
+            "1463790b0253bbd6954b53c1768709e5920e41f01e81c3df98028627e06c19c6",
+        )
+        self.assertEqual(
+            self.manifest["gold_sha256"],
+            "74531e0ab01fcffd27c17b65666e6ff1ff084c0b723f3ef54522a4992bf45ca6",
+        )
         self.assertEqual(self.manifest["inference_sha256"], digest(self.inference))
         self.assertEqual(self.manifest["gold_sha256"], digest(self.gold))
         self.assertFalse(self.manifest["qualification_eligible"])
@@ -35,7 +50,7 @@ class RoleContrastDevelopmentTests(unittest.TestCase):
             self.assertEqual(set(row), {"case_id", "a", "b", "prompt"})
             self.assertEqual(len(row["case_id"]), 64)
             self.assertNotIn(row["case_id"], row["prompt"])
-            self.assertTrue(row["prompt"].endswith(f'A: {row["a"]}\nB: {row["b"]}'))
+            self.assertTrue(row["prompt"].endswith(f"A: {row['a']}\nB: {row['b']}"))
 
     def test_reverse_presentations_are_grouped_not_independent(self) -> None:
         by_id = {row["case_id"]: row for row in self.inference["cases"]}
@@ -44,13 +59,27 @@ class RoleContrastDevelopmentTests(unittest.TestCase):
             self.assertNotIn(ref["direction"], groups[ref["family_id"]])
             groups[ref["family_id"]][ref["direction"]] = ref
         self.assertEqual(len(groups), 18)
-        self.assertEqual(Counter(refs[0]["category"] for refs in groups.values()), {
-            "compatible_independent": 3, "homophone": 3, "explicit_contradiction": 3,
-            "equivalence_control": 3, "specificity_forward": 3, "specificity_reverse": 3,
-        })
-        self.assertEqual(Counter(ref["relation"] for ref in self.gold["cases"]), {
-            "equivalent": 6, "forward_only": 6, "reverse_only": 6, "contradiction": 6, "neither": 12,
-        })
+        self.assertEqual(
+            Counter(refs[0]["category"] for refs in groups.values()),
+            {
+                "compatible_independent": 3,
+                "homophone": 3,
+                "explicit_contradiction": 3,
+                "equivalence_control": 3,
+                "specificity_forward": 3,
+                "specificity_reverse": 3,
+            },
+        )
+        self.assertEqual(
+            Counter(ref["relation"] for ref in self.gold["cases"]),
+            {
+                "equivalent": 6,
+                "forward_only": 6,
+                "reverse_only": 6,
+                "contradiction": 6,
+                "neither": 12,
+            },
+        )
         distinct_sentences = set()
         for pair in groups.values():
             self.assertEqual(set(pair), {0, 1})
@@ -74,7 +103,9 @@ class RoleContrastDevelopmentTests(unittest.TestCase):
                 for case in narrative_cases(tier, split):
                     prior.add(normalize(case.source))
                 for case in cases(tier, split):
-                    prior.update(normalize(x) for x in (case.source, *case.positives, *case.negatives))
+                    prior.update(
+                        normalize(x) for x in (case.source, *case.positives, *case.negatives)
+                    )
         actual = {normalize(x[k]) for x in self.inference["cases"] for k in ("a", "b")}
         self.assertFalse(actual & prior)
 
@@ -113,8 +144,17 @@ class RoleContrastDevelopmentTests(unittest.TestCase):
 
     def test_missing_abstention_and_invalid_envelope_remain_distinct(self) -> None:
         ids = list(self.refs)
-        report = grade({ids[0]: '{"relation":"uncertain"}', ids[1]: '{"relation":"neither","relation":"equivalent"}', ids[2]: '{"relation":"neither","extra":1}'})
-        self.assertEqual(report["presentation_outcomes"], {"needs_review": 1, "invalid_format": 2, "unscored": 33})
+        report = grade(
+            {
+                ids[0]: '{"relation":"uncertain"}',
+                ids[1]: '{"relation":"neither","relation":"equivalent"}',
+                ids[2]: '{"relation":"neither","extra":1}',
+            }
+        )
+        self.assertEqual(
+            report["presentation_outcomes"],
+            {"needs_review": 1, "invalid_format": 2, "unscored": 33},
+        )
         self.assertFalse(report["complete"])
         self.assertEqual(report["family_groups_both_correct"], 0)
         with self.assertRaises(ValueError):
@@ -124,7 +164,9 @@ class RoleContrastDevelopmentTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             p = Path(temp) / "new"
             self.assertEqual(main(["export", str(p)]), 0)
-            for name, expected in zip(("inference.json", "gold.json", "manifest.json"), documents(), strict=True):
+            for name, expected in zip(
+                ("inference.json", "gold.json", "manifest.json"), documents(), strict=True
+            ):
                 self.assertEqual(json.loads((p / name).read_text()), expected)
             with self.assertRaises(FileExistsError):
                 main(["export", str(p)])
@@ -135,8 +177,15 @@ class RoleContrastDevelopmentTests(unittest.TestCase):
                 main(["grade", str(duplicate)])
 
     def test_committed_artifacts_match_generator(self) -> None:
-        p = Path(__file__).resolve().parents[2] / "benchmarks" / "fixtures" / "semantic-role-contrast-dev-v1"
-        for name, expected in zip(("inference.json", "gold.json", "manifest.json"), documents(), strict=True):
+        p = (
+            Path(__file__).resolve().parents[2]
+            / "benchmarks"
+            / "fixtures"
+            / "semantic-role-contrast-dev-v1"
+        )
+        for name, expected in zip(
+            ("inference.json", "gold.json", "manifest.json"), documents(), strict=True
+        ):
             self.assertEqual(json.loads((p / name).read_text()), expected)
         self.assertEqual(self.manifest["schema"], VERSION + "/manifest")
 

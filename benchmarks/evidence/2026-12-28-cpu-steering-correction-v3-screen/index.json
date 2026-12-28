@@ -1,0 +1,49 @@
+{
+  "archive": {
+    "bytes": 65578,
+    "file": "steering-correction-v3-screen-public-evidence.zip",
+    "member_sha256": {
+      "checkpoint.json": "92c9613f3bb00f8ba8d610948732be00fa6302e0c0faa88d09bd4e2efdf87f31",
+      "contrast-training.json": "640e73ba440776e484980443712596434840aaf53815ef06fbf4f4f51fa8d2d4",
+      "controller.py": "6ef608f585e22b9a3b1f83a5b5f3a7e41e36dbe1879be325230f4009a99ffca3",
+      "feature-config.json": "4baf690d68e99c985d397cd5b6c929db67ccfd5dcbe58bbc6146bb088ae62542",
+      "screen-journal.jsonl": "ddc89f8fb2bf130565609df84566cfbefdea69741da8b8f5db4eeb7233c0f379",
+      "screen-predictions.json": "4b078d3c3f98b055f1b18bb280bd61a4ca22dc1b6765869e8eb31f9be106647a",
+      "train-journal.jsonl": "0c191cff76fa96e7a0792d4948b5845d21934155a1c075cfafa5c2b28559d1cb"
+    },
+    "sha256": "9c807052c55b6a5b248da84b5d4db02206dbf402e4cf8e62fbb56deccbcb86fe"
+  },
+  "changes_production": false,
+  "extended": {
+    "dispatched": 0,
+    "opened": false,
+    "planned": 48
+  },
+  "intents": 12,
+  "new_training_count": 96,
+  "new_training_families": 48,
+  "preblind_archive_sha256": "bf9ad2c29b220b5150344e3f198ec0febe2e61a72786ff728e1d11ee0a2272e1",
+  "preferred_development_candidate": "v2",
+  "qualified": false,
+  "redactions": "none needed for selected seven original members; exact byte copy. Independent input text, gold, case-level score audit and unopened 48 omitted completely; input hash only.",
+  "schema": "potbot-benchmark-evidence-index-v1",
+  "score_source": "separate independent evaluator aggregate only",
+  "screen": {
+    "count": 12,
+    "explicit_fallback_correct": 6,
+    "gate_minimum": 11,
+    "gate_passed": false,
+    "v1_correct": 7,
+    "v2_correct": 11,
+    "v3_correct": 9
+  },
+  "screen_packet_canonical_sha256": "2a4e24a66e583a28c225a1ff1472e2590a87ba156325c967a8321fce3487d60f",
+  "screen_packet_sha256": "d92c7189132c2c15739af09c64de7cb1d7c99ce076efd6ea52e38cf7f4471621",
+  "status": "advisory_development_only",
+  "terminals": 12,
+  "training_cases": 276,
+  "unmatched": 0,
+  "v1_checkpoint_sha256": "cec0c96cce2e11818335f9f9fbd2643bcc59eef6d405f7fe9a1dd36900f8a20c",
+  "v2_checkpoint_sha256": "0f25ff968cfaf27fe59387908c0e44a1ca327a237861521e63201f1d873629a0",
+  "v3_checkpoint_sha256": "92c9613f3bb00f8ba8d610948732be00fa6302e0c0faa88d09bd4e2efdf87f31"
+}

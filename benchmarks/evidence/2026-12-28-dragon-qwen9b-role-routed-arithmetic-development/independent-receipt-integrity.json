@@ -1,0 +1,20 @@
+{
+  "matched": 24,
+  "unmatched": 0,
+  "untouched": 0,
+  "arms": {
+    "A": 8,
+    "B": 8,
+    "C": 8
+  },
+  "length": 0,
+  "median_ms": {
+    "A": 3984.0,
+    "B": 1914.0,
+    "C": 1640.0
+  },
+  "scoring_pending": true,
+  "port11457_not_connected": true,
+  "advisory_only": true,
+  "qualified": false
+}

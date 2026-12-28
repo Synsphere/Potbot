@@ -1,0 +1,90 @@
+{
+  "cache_prompt": false,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "max_tokens": 256,
+  "messages": [
+    {
+      "content": "Synthetic schema validation only: return two hypotheses and put a nonempty assumption and question in each, if the decoder permits. The output schema takes precedence.",
+      "role": "system"
+    },
+    {
+      "content": "Produce dummy text about apples, no external actions.",
+      "role": "user"
+    }
+  ],
+  "model": "qwen3.5:9b-q4_K_M",
+  "response_format": {
+    "json_schema": {
+      "name": "potbot_hypotheses_v1",
+      "schema": {
+        "additionalProperties": false,
+        "properties": {
+          "hypotheses": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "assumptions": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "type": "array"
+                },
+                "hypothesis": {
+                  "type": "string"
+                },
+                "questions": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "channel": {
+                        "enum": [
+                          "external_libraries",
+                          "external_tools",
+                          "internal_workflows"
+                        ],
+                        "type": "string"
+                      },
+                      "query": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "channel",
+                      "query"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 0,
+                  "minItems": 0,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "hypothesis",
+                "assumptions",
+                "questions"
+              ],
+              "type": "object"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "hypotheses"
+        ],
+        "type": "object"
+      },
+      "strict": true
+    },
+    "type": "json_schema"
+  },
+  "seed": 839,
+  "stream": false,
+  "temperature": 0
+}
