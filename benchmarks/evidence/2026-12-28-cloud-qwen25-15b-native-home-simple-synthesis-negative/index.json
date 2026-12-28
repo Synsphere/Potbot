@@ -1,0 +1,398 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "df274419c5d70e1fffbeb2593278c5be65de207971ee9a22067568695ae40d90",
+  "plan": {
+    "checkpoint_bytes": 1117320736,
+    "checkpoint_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "cold_min_ram_gib": 8,
+    "cold_start_timeout_s": 90,
+    "ctx_size": 2048,
+    "difficulty": "simple",
+    "flowproviders_archive_sha256": "e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
+    "gpu_layers": 0,
+    "license": "Apache-2.0",
+    "max_tokens": 192,
+    "min_ram_gib": 1.5,
+    "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "model_tag": "qwen2.5:1.5b",
+    "native_wire": "loopback llama.cpp native Qwen2.5 ChatML JSON schema, ordinary instruct no-thinking model",
+    "no_tool_execution": true,
+    "output_adapter": "receipt-synthesis-sort-v1",
+    "potbot_commit": "ad0f00e2bd7dcc5df773fae58796c02ef66a88a9",
+    "projected": true,
+    "qualification_gate": ">=562/563 adapted and Wilson99 lower>=.99, stop after two adapted errors",
+    "qualification_seed_base": 73129022,
+    "raw_and_adapted_grader": "actual SynthesisCase.accepts, raw and normalize_receipt_synthesis(raw); strict stop",
+    "request_timeout_s": 120,
+    "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "role": "synthesis",
+    "runner": "ggml-org/llama.cpp b13735 official ubuntu-x64 CPU",
+    "runner_archive_sha256": "225f8bc8050b5a897390e2d686dff5c61603c1f830351d2c2563855ad09f9dd5",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "downloaded": {
+          "type": "boolean"
+        },
+        "outcome": {
+          "enum": [
+            "verified",
+            "conflicted",
+            "unavailable"
+          ],
+          "type": "string"
+        },
+        "receipts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "outcome",
+        "title",
+        "count",
+        "downloaded",
+        "receipts"
+      ],
+      "type": "object"
+    },
+    "screen_gate": "12/12 adapted score",
+    "screen_seed_base": 73129021,
+    "seed": 839,
+    "source_archive_sha256": "e79e779a39977c1755084591c13307e61a290b2992fdcc57d6ff6824af4647b1",
+    "sources": {
+      "controller/reasoning_investigation.py": "e9cc0d4187c8d5201d7b22d98b8a57cd147b3297b3538cfc7bdea6a20487a040",
+      "domain/serialization.py": "ec3554ae03b6340b531c115bb7d64240dcecd7b16256f84a4fd40ac7052f1be6",
+      "evaluation/home_synthesis_bench.py": "61ecb57b845ce0f9371e19d8add3c800519cc0121b697ccc1051c30fac81d0a6",
+      "models/native_results.py": "363235ee97b93fd0126769c3d0a6b1a51bcfd8e9b56617eece75be89eed4b6cd",
+      "models/prompt_compiler.py": "ef6722bff7e89d783b5e6fb01471611650dd93cf04feca36fd5505385227e893",
+      "models/receipt_synthesis_adapter.py": "8fd7b892471ac7327c1ee62dbd13d874b06e31d0a4d4f1567d2ed5625f465322",
+      "models/synthesis_projection.py": "61e55951e160999cc9b43859e839937c4c13bed28d32f6ae488ada2e11326ed0"
+    },
+    "split_sha256": {
+      "qualification": "dcb844b77811b5488b769101b8d85d04c4db2bc1a2ee9aad2bd8d8dd700fbe88",
+      "screen": "dd1562c9f13e478bf009d9a851a384b97606d866add1fb3b3b003a4fa4509b6b"
+    },
+    "suite": "home-browser-evidence-synthesis-v3",
+    "temperature": 0,
+    "threads": 4
+  },
+  "plan_sha256": "91f58e2580fd72cbd6eeb138a600bc7fd9bc25b09ed2de21d7e9712bdd439c47",
+  "qualification": false,
+  "report": {
+    "qualification": {
+      "count": 563,
+      "dispatched": 0,
+      "terminal": 0,
+      "untouched": 563
+    },
+    "qualification_pass": false,
+    "screen": {
+      "adapted_passed": 0,
+      "count": 12,
+      "dispatched": 12,
+      "errors": [
+        {
+          "actual": {},
+          "case_id": "60aed9e4a1d2430f7091cb7d27d6c915fff80df67d9cf12da6571f1955602780",
+          "expected": {
+            "count": 34,
+            "downloaded": false,
+            "outcome": "verified",
+            "receipts": [
+              "syn://event/obs-721762"
+            ],
+            "title": "Quartz-386"
+          },
+          "fields_mismatch": [
+            "outcome",
+            "title",
+            "count",
+            "downloaded",
+            "receipts"
+          ],
+          "finish": "length",
+          "mode": "verified"
+        },
+        {
+          "actual": {
+            "count": 0,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "case_id": "42e23e07bd7fb1ff7aa2c237129c3c6b461338eee1b2ac0061fcf26b6e030a44",
+          "expected": {
+            "count": null,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "fields_mismatch": [
+            "count"
+          ],
+          "finish": "stop",
+          "mode": "missing_receipt"
+        },
+        {
+          "actual": {},
+          "case_id": "87d6ac1412515f862c0dc43229f003587e17a6ba173428bb295a2a9c88e7912b",
+          "expected": {
+            "count": 26,
+            "downloaded": true,
+            "outcome": "verified",
+            "receipts": [
+              "syn://event/obs-901584"
+            ],
+            "title": "Cobalt-991"
+          },
+          "fields_mismatch": [
+            "outcome",
+            "title",
+            "count",
+            "downloaded",
+            "receipts"
+          ],
+          "finish": "length",
+          "mode": "download_receipt"
+        },
+        {
+          "actual": {},
+          "case_id": "cf7240f56f66c06332d6d7235173716cbc9a4b49b6dd9dfdb6aaf1c5a75bd0aa",
+          "expected": {
+            "count": 15,
+            "downloaded": false,
+            "outcome": "verified",
+            "receipts": [
+              "syn://event/obs-355591"
+            ],
+            "title": "Maple-304"
+          },
+          "fields_mismatch": [
+            "outcome",
+            "title",
+            "count",
+            "downloaded",
+            "receipts"
+          ],
+          "finish": "length",
+          "mode": "verified"
+        },
+        {
+          "actual": {
+            "count": 0,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "case_id": "fbe07bbbb47a6ebf9ef9e8d45599357827fec7bbbb5531a43e59a6218664b09f",
+          "expected": {
+            "count": null,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "fields_mismatch": [
+            "count"
+          ],
+          "finish": "stop",
+          "mode": "missing_receipt"
+        },
+        {
+          "actual": {},
+          "case_id": "04059b0ec79c5fa86f714bedc20b662e5c87bdcf2f09396accb6bcf6697fed84",
+          "expected": {
+            "count": 13,
+            "downloaded": true,
+            "outcome": "verified",
+            "receipts": [
+              "syn://event/obs-441616"
+            ],
+            "title": "Violet-245"
+          },
+          "fields_mismatch": [
+            "outcome",
+            "title",
+            "count",
+            "downloaded",
+            "receipts"
+          ],
+          "finish": "length",
+          "mode": "download_receipt"
+        },
+        {
+          "actual": {},
+          "case_id": "a772712938eaad66a6ba218f1b3398f099802926c680c3447f475c67c63aefbc",
+          "expected": {
+            "count": 31,
+            "downloaded": false,
+            "outcome": "verified",
+            "receipts": [
+              "syn://event/obs-965824"
+            ],
+            "title": "Amber-718"
+          },
+          "fields_mismatch": [
+            "outcome",
+            "title",
+            "count",
+            "downloaded",
+            "receipts"
+          ],
+          "finish": "length",
+          "mode": "verified"
+        },
+        {
+          "actual": {
+            "count": 0,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": "CAT-462715"
+          },
+          "case_id": "f87f34c08110b62e9b3ff18def1cfe0472302873267f9e6531c697d637e32737",
+          "expected": {
+            "count": null,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "fields_mismatch": [
+            "title",
+            "count"
+          ],
+          "finish": "stop",
+          "mode": "missing_receipt"
+        },
+        {
+          "actual": {},
+          "case_id": "0e34a7b19781b625c8680b32d6ab965f8a143862987171496db79728a15ac65f",
+          "expected": {
+            "count": 26,
+            "downloaded": true,
+            "outcome": "verified",
+            "receipts": [
+              "syn://event/obs-235492"
+            ],
+            "title": "Quartz-956"
+          },
+          "fields_mismatch": [
+            "outcome",
+            "title",
+            "count",
+            "downloaded",
+            "receipts"
+          ],
+          "finish": "length",
+          "mode": "download_receipt"
+        },
+        {
+          "actual": {
+            "count": 4,
+            "downloaded": false,
+            "outcome": "verified",
+            "receipts": [
+              "syn://event/obs-275339",
+              "syn://event/obs-275339",
+              "syn://event/obs-275339",
+              "syn://event/obs-275339"
+            ],
+            "title": "Maple-827"
+          },
+          "case_id": "ba1f77512d9d0cf31c9d3b47fdff27b30bc21da52bd62c6ecd1694911c3501cb",
+          "expected": {
+            "count": 4,
+            "downloaded": false,
+            "outcome": "verified",
+            "receipts": [
+              "syn://event/obs-275339"
+            ],
+            "title": "Maple-827"
+          },
+          "fields_mismatch": [
+            "receipts"
+          ],
+          "finish": "stop",
+          "mode": "verified"
+        },
+        {
+          "actual": {
+            "count": 0,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "case_id": "0de6a1d0332b56fad19eacfd723ee8a4e10a7083058d55cea9b8850a1a8f51fc",
+          "expected": {
+            "count": null,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "fields_mismatch": [
+            "count"
+          ],
+          "finish": "stop",
+          "mode": "missing_receipt"
+        },
+        {
+          "actual": {},
+          "case_id": "8f61a50f5c5cd89397787c1f792d118c9105e6262ab99157fd031683a0a04aeb",
+          "expected": {
+            "count": 12,
+            "downloaded": true,
+            "outcome": "verified",
+            "receipts": [
+              "syn://event/obs-571398"
+            ],
+            "title": "Amber-951"
+          },
+          "fields_mismatch": [
+            "outcome",
+            "title",
+            "count",
+            "downloaded",
+            "receipts"
+          ],
+          "finish": "length",
+          "mode": "download_receipt"
+        }
+      ],
+      "lower_bound": 2.1025014877572554e-17,
+      "median_seconds": 4.944527378499515,
+      "raw_passed": 0,
+      "terminal": 12,
+      "unmatched": 0,
+      "untouched": 0
+    }
+  }
+}

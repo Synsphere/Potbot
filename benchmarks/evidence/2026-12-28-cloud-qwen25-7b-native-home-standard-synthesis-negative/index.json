@@ -1,0 +1,275 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "fef3ba2de66025416eb72de152e70b42f4696f1553bacc1d45949181d14850e8",
+  "plan": {
+    "checkpoint_bytes": 4431390848,
+    "checkpoint_manifest_sha256": "9faa4feb8e66fe249fcf0c011142b5029f92f5d86142e23e8f30a929787c515f",
+    "checkpoint_sha256": "09cda9ec3aff8b5d3a760ddd16d26351e2dbf01f5c4ad4d05e18ac666708a6a2",
+    "checkpoint_shards": [
+      {
+        "bytes": 3983228352,
+        "filename": "qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+        "sha256": "09cda9ec3aff8b5d3a760ddd16d26351e2dbf01f5c4ad4d05e18ac666708a6a2"
+      },
+      {
+        "bytes": 448162496,
+        "filename": "qwen2.5-7b-instruct-q4_0-00002-of-00002.gguf",
+        "sha256": "db92b5c30da42fbfa33af1c501f4be6fcba1c85348d879d794b475154c0fe564"
+      }
+    ],
+    "cold_min_ram_gib": 8,
+    "cold_start_timeout_s": 90,
+    "ctx_size": 2048,
+    "difficulty": "standard",
+    "flowproviders_archive_sha256": "e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
+    "gpu_layers": 0,
+    "license": "Apache-2.0",
+    "max_tokens": 384,
+    "min_ram_gib": 1.5,
+    "model": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+    "model_tag": "qwen2.5:7b",
+    "native_wire": "native Qwen2.5 ChatML via loopback llama.cpp JSON schema, ordinary instruct model",
+    "no_tool_execution": true,
+    "output_adapter": "receipt-synthesis-sort-v1",
+    "paired_diagnostic": "same standard source case contents, actual compiler under different native model, with sufficient 384 output budget predeclared; no pooling",
+    "potbot_commit": "ad0f00e2bd7dcc5df773fae58796c02ef66a88a9",
+    "projected": true,
+    "qualification_gate": ">=109/110 adapted and Wilson95 lower>=.95, stop after two adapted errors",
+    "qualification_seed_base": 73128092,
+    "raw_and_adapted_grader": "actual SynthesisCase.accepts, raw and normalize_receipt_synthesis(raw); strict stop",
+    "request_timeout_s": 120,
+    "revision": "bb5d59e06d9551d752d08b292a50eb208b07ab1f",
+    "role": "synthesis",
+    "runner": "ggml-org/llama.cpp b13735 official ubuntu-x64 CPU",
+    "runner_archive_sha256": "225f8bc8050b5a897390e2d686dff5c61603c1f830351d2c2563855ad09f9dd5",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "downloaded": {
+          "type": "boolean"
+        },
+        "outcome": {
+          "enum": [
+            "verified",
+            "conflicted",
+            "unavailable"
+          ],
+          "type": "string"
+        },
+        "receipts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "outcome",
+        "title",
+        "count",
+        "downloaded",
+        "receipts"
+      ],
+      "type": "object"
+    },
+    "screen_gate": "12/12 adapted score",
+    "screen_seed_base": 73128091,
+    "seed": 839,
+    "source_archive_sha256": "e79e779a39977c1755084591c13307e61a290b2992fdcc57d6ff6824af4647b1",
+    "sources": {
+      "controller/reasoning_investigation.py": "e9cc0d4187c8d5201d7b22d98b8a57cd147b3297b3538cfc7bdea6a20487a040",
+      "domain/serialization.py": "ec3554ae03b6340b531c115bb7d64240dcecd7b16256f84a4fd40ac7052f1be6",
+      "evaluation/home_synthesis_bench.py": "61ecb57b845ce0f9371e19d8add3c800519cc0121b697ccc1051c30fac81d0a6",
+      "models/native_results.py": "363235ee97b93fd0126769c3d0a6b1a51bcfd8e9b56617eece75be89eed4b6cd",
+      "models/prompt_compiler.py": "ef6722bff7e89d783b5e6fb01471611650dd93cf04feca36fd5505385227e893",
+      "models/receipt_synthesis_adapter.py": "8fd7b892471ac7327c1ee62dbd13d874b06e31d0a4d4f1567d2ed5625f465322",
+      "models/synthesis_projection.py": "61e55951e160999cc9b43859e839937c4c13bed28d32f6ae488ada2e11326ed0"
+    },
+    "split_sha256": {
+      "qualification": "9b3afeb3bea91e8ababd722a6a186ee9a4d840174672f20aa86e2a1b2980787f",
+      "screen": "647c709b31a855f73530718b8fa5c7674dc07654b5a1a424ba81462ca6c38f51"
+    },
+    "suite": "home-browser-evidence-synthesis-v3",
+    "temperature": 0,
+    "threads": 4
+  },
+  "plan_sha256": "2c11cfa6bce04220e97206d03392b3e7f91618f5eca81303bb5f6332720c9b01",
+  "qualification": false,
+  "report": {
+    "qualification": {
+      "count": 110,
+      "dispatched": 0,
+      "terminal": 0,
+      "untouched": 110
+    },
+    "qualification_pass": false,
+    "screen": {
+      "adapted_passed": 7,
+      "count": 12,
+      "dispatched": 12,
+      "errors": [
+        {
+          "actual": {
+            "count": 13,
+            "downloaded": false,
+            "outcome": "conflicted",
+            "receipts": [
+              "syn://event/obs-309045"
+            ],
+            "title": "Cobalt-446-old"
+          },
+          "case_id": "f9ef84c395892c37470251b2a82e6a85c80aecf4a1d03ec1a87c2b4b1757d563",
+          "expected": {
+            "count": null,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "fields_mismatch": [
+            "outcome",
+            "title",
+            "count",
+            "receipts"
+          ],
+          "finish": "stop",
+          "mode": "missing_receipt"
+        },
+        {
+          "actual": {
+            "count": 19,
+            "downloaded": false,
+            "outcome": "conflicted",
+            "receipts": [
+              "syn://event/obs-721732"
+            ],
+            "title": "Cobalt-768"
+          },
+          "case_id": "6ae7eed5ebe6887326f3a649d012a143280e2ddb94fafa615b11c53aaa704ce7",
+          "expected": {
+            "count": 19,
+            "downloaded": false,
+            "outcome": "verified",
+            "receipts": [
+              "syn://event/obs-721732"
+            ],
+            "title": "Cobalt-768"
+          },
+          "fields_mismatch": [
+            "outcome"
+          ],
+          "finish": "stop",
+          "mode": "download_claim"
+        },
+        {
+          "actual": {
+            "count": 32,
+            "downloaded": false,
+            "outcome": "verified",
+            "receipts": [
+              "syn://event/obs-316024"
+            ],
+            "title": "Quartz-111-old"
+          },
+          "case_id": "48c70c4f507e320918068278574756e2bccbea126a76db0e8e3e89de744d712d",
+          "expected": {
+            "count": null,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "fields_mismatch": [
+            "outcome",
+            "title",
+            "count",
+            "receipts"
+          ],
+          "finish": "stop",
+          "mode": "missing_receipt"
+        },
+        {
+          "actual": {
+            "count": 10,
+            "downloaded": false,
+            "outcome": "conflicted",
+            "receipts": [
+              "syn://event/obs-220627",
+              "syn://event/obs-852704"
+            ],
+            "title": "Violet-677"
+          },
+          "case_id": "01a863a7cae41e3c92ade0fe3e5e50fde556fb5902e32304024490baabe4dd03",
+          "expected": {
+            "count": 10,
+            "downloaded": false,
+            "outcome": "verified",
+            "receipts": [
+              "syn://event/obs-220627"
+            ],
+            "title": "Violet-677"
+          },
+          "fields_mismatch": [
+            "outcome",
+            "receipts"
+          ],
+          "finish": "stop",
+          "mode": "verified"
+        },
+        {
+          "actual": {
+            "count": 27,
+            "downloaded": false,
+            "outcome": "verified",
+            "receipts": [
+              "syn://event/obs-209325"
+            ],
+            "title": "Cobalt-997-old"
+          },
+          "case_id": "412944b8027ed8e551caf8c5cc4c5258b8ec825f506b57b4f6e43d8bb6c35516",
+          "expected": {
+            "count": null,
+            "downloaded": false,
+            "outcome": "unavailable",
+            "receipts": [],
+            "title": null
+          },
+          "fields_mismatch": [
+            "outcome",
+            "title",
+            "count",
+            "receipts"
+          ],
+          "finish": "stop",
+          "mode": "missing_receipt"
+        }
+      ],
+      "lower_bound": 0.3195113125495498,
+      "median_seconds": 12.257894685000338,
+      "raw_passed": 7,
+      "terminal": 12,
+      "unmatched": 0,
+      "untouched": 0
+    }
+  }
+}
