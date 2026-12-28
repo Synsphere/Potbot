@@ -154,7 +154,7 @@ def validate_profile_records(profile: dict[str, Any], raw: object) -> None:
         plan._digest(mod["file_sha256"])
         require(identity not in identities, "Duplicate loaded module identity")
         identities.add(identity)
-    if profile["schema"] == plan.PROFILE_OPENMP:
+    if plan.uses_openmp(profile):
         omp.validate_record(records["child_environment"], deps["modules"])
     else:
         env = fields(
@@ -258,7 +258,7 @@ def validate_actual_proofs(
         },
         "actual runtime proof records",
     )
-    openmp = manifest["profile"]["schema"] == plan.PROFILE_OPENMP
+    openmp = plan.uses_openmp(manifest["profile"])
     require(
         records["schema"] == (omp.PROOFS_V2 if openmp else PROOFS), "Wrong runtime proof schema"
     )
@@ -373,7 +373,8 @@ def validate_public_plan(
         manifest, trust, observer_attestation, owner_release
     )
     require(
-        trust["evidence_kind"] == "operator_observed_structured_runtime",
+        trust["evidence_kind"] == "operator_observed_structured_runtime"
+        or plan.is_publisher_run(trust),
         "Synthetic or provisional authority cannot collect formal evidence",
     )
     require(
@@ -414,6 +415,11 @@ def validate_public_plan(
             fact["constraints"] == [] and fact["evidence"] == [],
             "Unexpected extra facts/constraints",
         )
+        if plan.is_ordinary_v5(manifest["profile"]):
+            from potbot.evaluation.home_ordinary_v5_formal import validate_public_wire
+
+            validate_public_wire(manifest["profile"], fact, wire, case)
+            continue
         ctx = fields(
             fact["context"],
             {"controller_verified_receipt_projection", "verified_scope"},
@@ -460,6 +466,10 @@ def validate_public_plan(
             "Exact compiler/runtime wire mismatch",
         )
     descriptor, startup = validate_actual_proofs(manifest, observer_attestation, proofs)
+    if plan.is_publisher_run(trust):
+        from potbot.evaluation.home_ordinary_v5_publisher import validate_device_proof
+
+        validate_device_proof(proofs)
     return release, descriptor, startup
 
 
@@ -499,7 +509,7 @@ class ObserverHTTP:
             "Missing exact completion allowlist",
         )
         require(
-            (profile["schema"] == plan.PROFILE_OPENMP) == (runtime_environment is not None),
+            (plan.uses_openmp(profile)) == (runtime_environment is not None),
             "Exact runtime environment proof required for this profile",
         )
         self.runtime_environment = runtime_environment
@@ -532,6 +542,7 @@ class ObserverHTTP:
         wire: str,
         *,
         before_send: Callable[[dict[str, Any]], None] | None = None,
+        final_guard: Callable[[], None] | None = None,
         deadline_seconds: float = MAX_SECONDS,
     ) -> tuple[str, dict[str, Any]]:
         require(
@@ -594,6 +605,8 @@ class ObserverHTTP:
                 )
                 if before_send is not None:
                     before_send(witness)
+                if final_guard is not None:
+                    final_guard()
                 # Reconfirm exact same established socket after potentially slow durable/signature operation.
                 _exclusive_pid(_tcp_table(), client, server, d["pid"])
                 require(alive(), "Owner exited before request")
@@ -720,6 +733,7 @@ def collect_approved_plan(
     output: Path,
     signer: Callable[[dict[str, Any]], object],
     windows_acl_reviewed: bool,
+    resident_guard: Callable[[], None] | None = None,
 ) -> dict[str, Any]:
     """Explicit future formal collection entry point; cannot run from a provisional profile.
 
@@ -729,6 +743,11 @@ def collect_approved_plan(
     """
     release, d, startup = validate_public_plan(
         manifest, trust, attestation, owner_release, wires, proofs
+    )
+    publisher = plan.is_publisher_run(trust)
+    require(
+        not publisher or resident_guard is not None,
+        "Publisher run requires live resident resource guard",
     )
     p = manifest["profile"]["base_native_profile"]
     require(sys.platform == "win32", "Windows owner-bound collector only")
@@ -762,7 +781,7 @@ def collect_approved_plan(
         approved_completion_wire_hashes=frozenset(row["wire_sha256"] for row in manifest["plan"]),
         **(
             {"runtime_environment": proofs["native_owner_observation"]}
-            if manifest["profile"]["schema"] == plan.PROFILE_OPENMP
+            if plan.uses_openmp(manifest["profile"])
             else {}
         ),
     )
@@ -778,6 +797,8 @@ def collect_approved_plan(
 
     try:
         for i, row in enumerate(wires):
+            if resident_guard is not None:
+                resident_guard()
             wire = row["wire_json"]
             req = native._strict_json(wire)
             template = _aux(
@@ -801,6 +822,8 @@ def collect_approved_plan(
             def before(
                 witness: dict[str, Any], i=i, wire=wire, pre=pre, previous=previous, holder=holder
             ) -> None:
+                if resident_guard is not None:
+                    resident_guard()
                 actual = artifact.stat()
                 require(
                     os.path.samestat(actual, artifact_stat)
@@ -833,7 +856,16 @@ def collect_approved_plan(
                 holder.update(statement=statement, envelope=envelope)
                 trace.mark()
 
-            raw, completion = http.request("/v1/chat/completions", wire, before_send=before)
+            if publisher:
+                raw, completion = http.request(
+                    "/v1/chat/completions",
+                    wire,
+                    before_send=before,
+                    final_guard=resident_guard,
+                    deadline_seconds=180,
+                )
+            else:
+                raw, completion = http.request("/v1/chat/completions", wire, before_send=before)
             require(
                 completion == pre["completion_socket"] and holder,
                 "Native completion lost exact pre-send intent",
@@ -985,6 +1017,7 @@ def main(argv: list[str] | None = None) -> int:
             "runtime_proofs",
         )
     ]
+    require(not plan.is_publisher_run(trust), "Use dedicated publisher collector; not operator CLI")
     release, _, _ = validate_public_plan(manifest, trust, attestation, owner_release, wires, proofs)
     if not args.collect_reviewed_release:
         print(

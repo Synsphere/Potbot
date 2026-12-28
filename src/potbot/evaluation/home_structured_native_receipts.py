@@ -46,7 +46,7 @@ def _sha(text: str) -> str:
 
 def process_identity(profile: dict[str, Any], descriptor: object) -> str:
     """Check a retained independently observed process incarnation descriptor."""
-    openmp = profile["schema"] == plan.PROFILE_OPENMP
+    openmp = plan.uses_openmp(profile)
     d = fields(
         descriptor,
         {
@@ -130,7 +130,7 @@ def capture_socket_witness(
     require(pid == descriptor["pid"], "Observed established socket has a different process")
     plan._digest(connection_nonce)
     native._utc(observed_at)
-    openmp = profile["schema"] == plan.PROFILE_OPENMP
+    openmp = plan.uses_openmp(profile)
     require(
         (environment_witness_sha256 is not None) == openmp,
         "Missing or unexpected runtime environment witness",
@@ -169,7 +169,7 @@ def _socket(
     latest: datetime,
     seen: set[str],
 ) -> dict[str, Any]:
-    openmp = profile["schema"] == plan.PROFILE_OPENMP
+    openmp = plan.uses_openmp(profile)
     s = fields(
         raw,
         {
@@ -766,7 +766,7 @@ def verify_structured_native_run(
         adapter_audit=adapter_audit,
         now=current,
     )
-    if manifest["profile"]["schema"] == plan.PROFILE_OPENMP:
+    if plan.uses_openmp(manifest["profile"]):
         from potbot.evaluation.home_structured_observer_collect import validate_actual_proofs
 
         require(
@@ -794,7 +794,13 @@ def verify_structured_native_run(
     )
     require(type(owner_reviews) is dict, "Expected owner review index")
     observer_pin = trust["registered_observer_signer_sha256"]
-    owner_pin = trust["registered_owner_signer_sha256"]
+    publisher = plan.is_publisher_run(trust)
+    if publisher:
+        from potbot.evaluation.home_ordinary_v5_publisher import validate_device_proof
+
+        validate_device_proof(runtime_proofs)
+    require(not publisher or not owner_reviews, "Publisher V5 forbids owner output review override")
+    owner_pin = "" if publisher else trust["registered_owner_signer_sha256"]
     owner = observer_envelope["statement"]["owner_identity_sha256"]
     previous = native._utc(owner_envelope["statement"]["released_at"])
     seen_connections: set[str] = set()
@@ -834,13 +840,23 @@ def verify_structured_native_run(
         receipt_hashes.append(content_hash({"dispatch": disp, "terminal": term}))
         expected_journal.extend((journal_event(d), journal_event(d, t)))
         cid = manifest["plan"][index]["draft_id"]
-        grade = plan.objective_answer_grade(
-            mapping["requested_scope"],
-            mapping["receipts"],
-            raw,
-            finish,
-            frozen_forms_sha256=manifest["plan"][index]["objective_forms_sha256"],
-        )
+        if plan.is_ordinary_v5(manifest["profile"]):
+            from potbot.evaluation.home_ordinary_v5_formal import grade_case
+
+            grade = grade_case(
+                mapping,
+                raw,
+                finish,
+                frozen_slot_sha256=manifest["plan"][index]["objective_forms_sha256"],
+            )
+        else:
+            grade = plan.objective_answer_grade(
+                mapping["requested_scope"],
+                mapping["receipts"],
+                raw,
+                finish,
+                frozen_forms_sha256=manifest["plan"][index]["objective_forms_sha256"],
+            )
         if grade == "objective_exact_pass":
             passed += 1
             objective_pass += 1
@@ -896,16 +912,26 @@ def verify_structured_native_run(
     met = lower >= review.TARGET and invalid == 0
     real = trust["evidence_kind"] == "operator_observed_structured_runtime"
     draft = None
-    if met and real:
+    if met and (real or publisher):
         draft = {
-            "schema": RECEIPT_DRAFT,
-            "suite": review.SUITE,
+            "schema": "potbot.home-v5-publisher-qualification-candidate/1"
+            if publisher
+            else RECEIPT_DRAFT,
+            "suite": manifest["suite"],
             "difficulty": review.DIFFICULTY,
             "manifest_sha256": release["manifest_sha256"],
             "profile_sha256": release["profile_sha256"],
             "predispatch_release_sha256": release["release_sha256"],
             "observer_signer_sha256": observer_pin,
-            "registered_owner_signer_sha256": owner_pin,
+            **(
+                {
+                    "publisher_scope_sha256": trust["publisher_scope_sha256"],
+                    "publisher_release_attested": False,
+                    "independently_regraded": False,
+                }
+                if publisher
+                else {"registered_owner_signer_sha256": owner_pin}
+            ),
             "signed_receipts_sha256": content_hash(receipt_hashes),
             "journal_sha256": content_hash(list(journal_events)),
             "run_end_sha256": content_hash(run_end_envelope),
@@ -921,7 +947,7 @@ def verify_structured_native_run(
             "live_routing_granted": False,
         }
     return {
-        "suite": review.SUITE,
+        "suite": manifest["suite"],
         "difficulty": review.DIFFICULTY,
         "complete": True,
         "native_receipt_bindings_verified": True,

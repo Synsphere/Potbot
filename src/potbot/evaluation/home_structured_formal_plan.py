@@ -195,7 +195,51 @@ def project_fixture_receipts(scope: object, rows: object) -> dict[str, Any]:
     }
 
 
+def is_ordinary_v5(profile: object) -> bool:
+    from potbot.evaluation import home_ordinary_v5_formal as ordinary
+
+    return type(profile) is dict and profile.get("schema") == ordinary.PROFILE
+
+
+def uses_openmp(profile: dict[str, Any]) -> bool:
+    return profile["schema"] == PROFILE_OPENMP or is_ordinary_v5(profile)
+
+
+def _scope_manifest_schema(profile: dict[str, Any]) -> str:
+    from potbot.evaluation import home_ordinary_v5_formal as ordinary
+
+    return ordinary.MANIFEST if is_ordinary_v5(profile) else MANIFEST
+
+
+def _scope_suite(profile: dict[str, Any]) -> str:
+    from potbot.evaluation import home_ordinary_v5_formal as ordinary
+
+    return ordinary.SUITE if is_ordinary_v5(profile) else SUITE
+
+
+def review_policy_for_manifest(manifest: dict[str, Any]) -> str:
+    from potbot.evaluation import home_ordinary_v5_formal as ordinary
+
+    return ordinary.REVIEW_POLICY if is_ordinary_v5(manifest.get("profile")) else REVIEW_POLICY
+
+
+def _scope_validation_counts_valid(profile: dict[str, Any], counts: object) -> bool:
+    from potbot.evaluation import home_ordinary_v5_formal as ordinary
+
+    if is_ordinary_v5(profile):
+        return (
+            type(counts) is dict
+            and set(counts) == {"objective_typed"}
+            and (type(counts["objective_typed"]) is int and counts == ordinary.COUNTS)
+        )
+    return _validation_counts_valid(counts)
+
+
 def structured_native_profile(raw: object) -> dict[str, Any]:
+    if is_ordinary_v5(raw):
+        from potbot.evaluation.home_ordinary_v5_formal import checked_profile
+
+        return checked_profile(raw)
     p = fields(raw, {"schema", "base_native_profile", "system_suffix_sha256"}, "structured profile")
     require(
         p["schema"] in (PROFILE, PROFILE_OPENMP) and p["system_suffix_sha256"] == SUFFIX_SHA,
@@ -304,13 +348,24 @@ def _request(profile: dict[str, Any], scope: dict[str, Any], projection: dict[st
 def _source_hashes() -> dict[str, str]:
     # Use actual imported source paths, including the independent raw-case adapter
     # identity separately in the manifest; no caller-supplied source digests.
+    from potbot.controller import (
+        bounded_logic_projection,
+        home_ordinary_answer,
+        ordinary_v3_slot_renderer,
+        ordinary_verified_projection_v5,
+    )
     from potbot.evaluation import (
         home_direct_qualification,
+        home_direct_signing,
+        home_ordinary_v5_cli,
+        home_ordinary_v5_formal,
+        home_ordinary_v5_publisher,
         home_structured_native_receipts,
         home_structured_observer_collect,
         home_structured_openmp,
         home_structured_signing,
         home_structured_state_review,
+        publisher_resident_guard,
         routing_probes,
     )
     from potbot.models import owner_bound_transport, prompt_compiler
@@ -321,10 +376,19 @@ def _source_hashes() -> dict[str, str]:
         home_structured_native_receipts,
         home_structured_observer_collect,
         home_structured_openmp,
+        home_ordinary_v5_formal,
+        home_ordinary_v5_cli,
         home_structured_signing,
+        home_direct_signing,
+        home_ordinary_v5_publisher,
+        publisher_resident_guard,
         routing_probes,
         prompt_compiler,
         owner_bound_transport,
+        home_ordinary_answer,
+        ordinary_v3_slot_renderer,
+        ordinary_verified_projection_v5,
+        bounded_logic_projection,
     )
     hashes = {
         module.__name__: canonical_source_sha256(Path(module.__file__).read_bytes())
@@ -352,6 +416,21 @@ def prepare_manifest(
     The returned manifest contains hashes and IDs only; wires contain only
     model-facing task/projection, not gold/manual approvals.
     """
+    if is_ordinary_v5(profile):
+        from potbot.evaluation.home_ordinary_v5_formal import prepare_manifest as prepare_v5
+
+        return prepare_v5(
+            profile,
+            mapping_rows,
+            sealed_references,
+            validation_records,
+            source_revision=source_revision,
+            run_nonce=run_nonce,
+            queue_sha256=queue_sha256,
+            sealed_key_sha256=sealed_key_sha256,
+            adapter_audit=adapter_audit,
+            source_hashes=_source_hashes(),
+        )
     p = structured_native_profile(profile)
     require(
         type(source_revision) is str and re.fullmatch(r"[a-f0-9]{40}", source_revision) is not None,
@@ -557,7 +636,10 @@ def prepare_manifest(
 
 
 def signing_message(statement: dict[str, Any]) -> str:
-    require(statement.get("schema") in (ATTESTATION, RELEASE), "Wrong structured signing scope")
+    require(
+        statement.get("schema") in (ATTESTATION, RELEASE, PUBLISHER_RELEASE),
+        "Wrong structured signing scope",
+    )
     data = canonical_json(statement)
     require(len(data.encode()) <= 262144, "Oversized structured statement")
     return "Potbot structured Home predispatch authority v1\n" + data + "\n"
@@ -640,6 +722,15 @@ def verify_predispatch_release(
     )
 
 
+PUBLISHER_AUTHORITY = "potbot.home-v5-publisher-run-custody/1"
+PUBLISHER_EVIDENCE = "publisher_observed_candidate_runtime"
+PUBLISHER_RELEASE = "potbot.home-v5-publisher-run-freeze/1"
+
+
+def is_publisher_run(trust: object) -> bool:
+    return type(trust) is dict and trust.get("schema") == PUBLISHER_AUTHORITY
+
+
 def validate_registered_scope(
     manifest: dict[str, Any], trust: object, *, now: datetime | None = None
 ) -> tuple[dict[str, Any], datetime, datetime]:
@@ -648,12 +739,14 @@ def validate_registered_scope(
         type(manifest) is dict and manifest.get("source_sha256") == _source_hashes(),
         "Current structured collector/source pins differ",
     )
+    publisher = is_publisher_run(trust)
     t = fields(
         trust,
         {
             "schema",
             "evidence_kind",
-            "registered_owner_signer_sha256",
+            "publisher_scope_sha256" if publisher else "registered_owner_signer_sha256",
+            *({"cold_baseline_sha256"} if publisher else set()),
             "registered_observer_signer_sha256",
             "manifest_sha256",
             "profile_sha256",
@@ -662,20 +755,39 @@ def validate_registered_scope(
         "registered structured trust",
     )
     require(
-        t["schema"] == AUTHORITY
-        and t["evidence_kind"] in ("synthetic_test", "operator_observed_structured_runtime"),
+        (
+            publisher
+            and t["evidence_kind"] == PUBLISHER_EVIDENCE
+            and is_ordinary_v5(manifest.get("profile"))
+            and t["publisher_scope_sha256"]
+            == content_hash(
+                {
+                    "schema": PUBLISHER_AUTHORITY,
+                    "manifest_sha256": content_hash(manifest),
+                    "observer_signer_sha256": t["registered_observer_signer_sha256"],
+                    "cold_baseline_sha256": _digest(t["cold_baseline_sha256"]),
+                }
+            )
+        )
+        or (
+            t["schema"] == AUTHORITY
+            and t["evidence_kind"] in ("synthetic_test", "operator_observed_structured_runtime")
+        ),
         "Unregistered structured authority",
     )
-    owner = _digest(t["registered_owner_signer_sha256"])
     observer = _digest(t["registered_observer_signer_sha256"])
-    require(owner != observer, "Native runtime observer must be independent")
+    if not publisher:
+        owner = _digest(t["registered_owner_signer_sha256"])
+        require(owner != observer, "Native runtime observer must be independent")
+    require(type(manifest.get("profile")) is dict, "Missing exact manifest profile")
     require(
-        manifest.get("schema") == MANIFEST
-        and manifest.get("suite") == SUITE
+        manifest.get("schema") == _scope_manifest_schema(manifest["profile"])
+        and manifest.get("suite") == _scope_suite(manifest["profile"])
+        and manifest.get("review_policy") == review_policy_for_manifest(manifest)
         and manifest.get("split") == "holdout"
         and manifest.get("horizon") == HORIZON
         and manifest.get("target_bps") == int(TARGET * 10000)
-        and _validation_counts_valid(manifest.get("validation_counts"))
+        and _scope_validation_counts_valid(manifest["profile"], manifest.get("validation_counts"))
         and len(manifest.get("plan", [])) == HORIZON
         and t["manifest_sha256"] == content_hash(manifest)
         and t["profile_sha256"] == manifest["profile_sha256"]
@@ -772,7 +884,7 @@ def release_statement(
     released = _utc(release["released_at"])
     require(observed <= released <= current, "Owner release chronology mismatch")
     expected_release = {
-        "schema": RELEASE,
+        "schema": PUBLISHER_RELEASE if is_publisher_run(t) else RELEASE,
         "trust_sha256": content_hash(t),
         "manifest_sha256": t["manifest_sha256"],
         "profile_sha256": t["profile_sha256"],
@@ -780,7 +892,7 @@ def release_statement(
         "validation_sha256": manifest["validation_sha256"],
         "validation_counts": manifest["validation_counts"],
         "observer_attestation_sha256": content_hash(observer_envelope),
-        "review_policy": REVIEW_POLICY,
+        "review_policy": review_policy_for_manifest(manifest),
         "target_bps": int(TARGET * 10000),
         "horizon": HORIZON,
         "released_at": release["released_at"],
@@ -813,7 +925,14 @@ def verify_signed_predispatch_bindings(
         fields(owner_envelope, {"statement", "proof"}, "owner envelope")["statement"],
         now=current,
     )
-    _signed(owner_envelope, t["registered_owner_signer_sha256"], expected_release)
+    # Publisher run freeze is signed by the isolated run observer itself.
+    # It is NOT an operator approval, independent review, or release attestation.
+    signer_pin = (
+        t["registered_observer_signer_sha256"]
+        if is_publisher_run(t)
+        else t["registered_owner_signer_sha256"]
+    )
+    _signed(owner_envelope, signer_pin, expected_release)
     return {
         "manifest_sha256": t["manifest_sha256"],
         "profile_sha256": t["profile_sha256"],

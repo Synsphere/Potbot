@@ -131,7 +131,7 @@ def owner_release_statement(
         "validation_sha256": manifest["validation_sha256"],
         "validation_counts": manifest["validation_counts"],
         "observer_attestation_sha256": content_hash(observer),
-        "review_policy": plan.REVIEW_POLICY,
+        "review_policy": plan.review_policy_for_manifest(manifest),
         "target_bps": int(plan.TARGET * 10000),
         "horizon": plan.HORIZON,
         "released_at": released_at,
@@ -245,7 +245,7 @@ def run(args: argparse.Namespace) -> None:
                 "validation_counts": m["validation_counts"],
                 "horizon": m["horizon"],
                 "target_bps": m["target_bps"],
-                "review_policy": plan.REVIEW_POLICY,
+                "review_policy": plan.review_policy_for_manifest(m),
                 "quality_verified": False,
                 "live_routing_granted": False,
             }
