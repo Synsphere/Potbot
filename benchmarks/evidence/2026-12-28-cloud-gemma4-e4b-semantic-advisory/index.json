@@ -1,0 +1,51 @@
+{
+  "scope": "Development advisory only, not formal qualification or human calibration. Authored cohorts and separate profiles; no role promotion.",
+  "model": {
+    "id": "Gemma4 E4B IT Q4_K_M",
+    "repo": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF",
+    "revision": "bfc15c382204943c3a8fff0c750b94ae2364d7a3",
+    "sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
+    "size_bytes": 4977171584,
+    "license": "Apache-2.0 (published quantization; declared google/gemma-4-E4B-it base)"
+  },
+  "runner": {
+    "repo": "https://github.com/ggml-org/llama.cpp",
+    "tag": "b11600",
+    "commit": "ace20f679e30a39c09a7b17bec14199855469633",
+    "archive_sha256": "a5ce0dfd864e2acad5922e0d508fe56aaa18298e79327f511efa93b16dcbfbcc",
+    "device": "cpu only, no mmap, lazy off"
+  },
+  "semantic_source_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+  "terminal_receipts": 93,
+  "closed_entailment": {
+    "easy_baseline": {
+      "correct": 12,
+      "total": 15
+    },
+    "paired_untouched_easy_extended": {
+      "same_15_case_cohort": true,
+      "baseline_correct": 12,
+      "wrapper_correct": 9,
+      "gains": 0,
+      "losses": 3,
+      "total_per_arm": 15
+    }
+  },
+  "paraphrase": {
+    "easy_authored_correct": 36,
+    "easy_total": 36,
+    "easy_generation_correct": 18,
+    "easy_recognition_correct": 18,
+    "easy_extended_untouched": 48,
+    "medium_definite_accepted": 10,
+    "medium_unresolved": 2,
+    "medium_total": 12,
+    "medium_generation_unanimous_accepted": 4,
+    "medium_recognition_authored_correct": 6
+  },
+  "archive": {
+    "file": "Potbot-cloud-Gemma4-E4B-93-terminal-reviewed-checkpoint.zip",
+    "sha256": "4351f8b799b87b078989060988f6cbd1b987ee1f093ded1aa1ad7963745ed766",
+    "bytes": 392144
+  }
+}

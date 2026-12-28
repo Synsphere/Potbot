@@ -1,0 +1,156 @@
+{
+  "scope": "Advisory actual compiled Potbot native Home standard free-text screen, direct llama.cpp CPU backend. Does not satisfy native Ollama local_manifest and cannot grant a qualification. Independent semantic review separate from frozen strict v1.",
+  "source_commit": "816ad62b86bdc589fc9fe100f75d0452c723c4b8",
+  "current_main_source_comparison": "dbad251ead6b703b23f42e21427d5c2a7790f14a: Home/compiler/router source unchanged",
+  "profile": {
+    "scope": "Actual Potbot native Home synthesizer standard free-text screen through distinct direct llama.cpp advisory backend. Not Ollama manifest qualification, not receipt catalogue JSON or typed synthesis. No real tools, no external service, no answer-aware adapter.",
+    "suite": "home-free-text-bounded-synthesis-v1",
+    "source_commit": "816ad62b86bdc589fc9fe100f75d0452c723c4b8",
+    "source_hashes": {
+      "evaluation/home_free_text_bench.py": "20ae21aa4b2db7b516620a217f0874ac402f309c09d887827a1e0261c8e6679f",
+      "api/openai_compat.py": "21a8f4d35984927b3bb4d343f0c37bee2b5de82570b143060605b6ae205b8fa5",
+      "api/automatic_routing.py": "c3e79013a5efba9d4c020760c67393db31dacf480cf17eaf0b89a0f59e6c4316",
+      "evaluation/routing_probes.py": "6c808bc3a77e403bef5930800583bf61a828aee0795d13058ac6d83e1c14b708",
+      "evaluation/agentic_model_bench.py": "e92081743ef0510ef3064fea5158fc797420de0a29da81bb7f97137424c70403",
+      "controller/reasoning_investigation.py": "c00b003753a89894e1df029f4578d55dcbf221e59db29e3da9d302df770d39aa",
+      "controller/reasoning_evaluation.py": "1ef9eae7596f1858e88c73e49fdd26ddcaf9b45133a8557a1c386640aade7e47",
+      "models/prompt_compiler.py": "ef6722bff7e89d783b5e6fb01471611650dd93cf04feca36fd5505385227e893",
+      "models/synthesis_projection.py": "61e55951e160999cc9b43859e839937c4c13bed28d32f6ae488ada2e11326ed0",
+      "models/providers/ollama_cpu.py": "7cfb7840d7fa7f384126ae72445ef3cc19fcadab2809680246f71c5d36d83761",
+      "models/providers/contracts.py": "bc1116ef0620b784975023573eb044b39b20c05b1ce8d61f1b01763940f58da7",
+      "models/tokenizer_budget.py": "6e64e2aaee92f873c588591152c2d2dfe6bf5d8571383427ec79223019a7ba1e",
+      "models/ollama_runner.py": "848cc58ed6ddaa15ceac3028e1f294e527b0438590502fc4a982994d0d06ca4d",
+      "models/ollama_generation_profile.py": "f23e9131bff6c7278115ec09c251f7edefa8b0f7922e15162788cfb5d6296ecb"
+    },
+    "flowproviders_source_pin": "2590b7b6a71e90684e52629e5edafb5b00a70d5c",
+    "flowproviders_tar_sha256": "e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
+    "model_id": "llamacpp/gemma-4-E4B-it-Q4_K_M",
+    "model_repo": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF",
+    "model_revision": "bfc15c382204943c3a8fff0c750b94ae2364d7a3",
+    "model_sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
+    "license": "Apache-2.0; Unsloth quantization declared google/gemma-4-E4B-it base",
+    "runner_version": "version: 0.6.0-dev (build 11600, commit ace20f679)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
+    "runner_archive_sha256": "a5ce0dfd864e2acad5922e0d508fe56aaa18298e79327f511efa93b16dcbfbcc",
+    "args": [
+      "/workspace/scratch/e39a03e8d077/potbot-cloud-gemma4-e4b/runtime/llama-b11600/llama-server",
+      "-m",
+      "/workspace/scratch/e39a03e8d077/potbot-cloud-gemma4-e4b/model/model.gguf",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "18983",
+      "--no-webui",
+      "--no-ui-mcp-proxy",
+      "-ngl",
+      "0",
+      "-t",
+      "2",
+      "-tb",
+      "2",
+      "-np",
+      "1",
+      "-c",
+      "1024",
+      "--batch-size",
+      "128",
+      "--ubatch-size",
+      "64",
+      "--load-mode",
+      "none",
+      "--lazy-mode",
+      "off",
+      "--reasoning",
+      "off",
+      "--chat-template-kwargs",
+      "{\"enable_thinking\":false}",
+      "--reasoning-format",
+      "none"
+    ],
+    "decoding": {
+      "temperature": 0.0,
+      "seed": 1228,
+      "max_tokens": 128,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "cache_prompt": false
+    },
+    "tokenizer_guard": "Use actual rendered native template and llama-server tokenize(add_special=true), require tokens+128+32<=1024. This is distinct direct backend budget; not Ollama byte-bound guard or manifest.",
+    "cohort": "standard screen 12 cases, easy_intent=False"
+  },
+  "strict_source_grade": {
+    "suite": "home-free-text-bounded-synthesis-v1",
+    "split": "screen",
+    "difficulty": "standard",
+    "easy_intent_diagnostic": false,
+    "complete": true,
+    "passed": 3,
+    "total": 12,
+    "wilson_lower_95": 0.08894166839405719,
+    "family_counts": {
+      "math": {
+        "passed": 0,
+        "total": 3
+      },
+      "text": {
+        "passed": 0,
+        "total": 3
+      },
+      "logic": {
+        "passed": 3,
+        "total": 3
+      },
+      "evidence": {
+        "passed": 0,
+        "total": 3
+      }
+    },
+    "invalid_evidence_answers": 3,
+    "threshold_met": false
+  },
+  "terminal_receipts": 12,
+  "finish_reasons": {
+    "stop": 12
+  },
+  "advisory_meaning_review": {
+    "strict_v1_accepted": 3,
+    "misses_reviewed_by_two_assistants": 9,
+    "dual_review_accepted": 9,
+    "advisory_combined_accepted": 12,
+    "total": 12,
+    "unsupported_claims_by_dual_review": 0,
+    "not_human_calibration": true,
+    "holdout_undispatched": 110
+  },
+  "resident_after_load": {
+    "VmRSS": 5416512,
+    "RssAnon": 5402148,
+    "RssFile": 14364,
+    "VmSwap": 0,
+    "MemAvailable_kib": 3768796,
+    "minimum_reserve_kib": 3145728,
+    "minimum_rss_kib": 4617493,
+    "minimum_anon_kib": 4374467
+  },
+  "actual_input_tokens": {
+    "min": 346,
+    "max": 360,
+    "context": 1024,
+    "reserved_output": 128,
+    "reserve": 32,
+    "preflight_passed": 12
+  },
+  "archives": [
+    {
+      "file": "native-home-standard-direct-screen-evidence.zip",
+      "sha256": "ab69e2ce40626121f5dea69b3d5d211857c4739950ddae662c743a0c138b9349",
+      "bytes": 121487
+    },
+    {
+      "file": "native-home-standard-direct-screen-advisory-review.zip",
+      "sha256": "36a7cb6ed73872bc43ad3e43f234280581ecea6ae9474fa7d7fa7ed9c7eae090",
+      "bytes": 3155
+    }
+  ]
+}
