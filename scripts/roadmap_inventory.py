@@ -27,6 +27,8 @@ MAX_SOURCE_BYTES = 16 * 1024 * 1024
 MAX_XML_BYTES = 8 * 1024 * 1024
 DOC_SUFFIXES = {".md", ".rst", ".adoc", ".docx"}
 MEDIA_SUFFIXES = {".png", ".svg", ".webm", ".mp4", ".jpg", ".jpeg"}
+ARCHIVE_SUFFIXES = {".zip"}
+IDENTITY_ONLY_KINDS = {"media", "archive"}
 WORD_NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
 REQUIRED_PROGRAMMES = {
     "plan-1.0",
@@ -131,12 +133,29 @@ def source_record(root: Path, name: str) -> dict[str, Any]:
     }
     if suffix in MEDIA_SUFFIXES:
         row.update(kind="media", interpretation="asset_identity_only")
+    elif suffix in ARCHIVE_SUFFIXES:
+        # Evidence archives are retained by exact byte identity. Verify the
+        # declared container without opening or interpreting its members.
+        from io import BytesIO
+
+        require(raw.startswith((b"PK\x03\x04", b"PK\x05\x06")), f"Invalid ZIP source: {name}")
+        try:
+            # Opening parses the ZIP central directory; never read, test,
+            # extract, import, or execute any member.
+            with zipfile.ZipFile(BytesIO(raw)):
+                pass
+        except (zipfile.BadZipFile, UnicodeDecodeError, OSError) as error:
+            raise ValueError(f"Invalid ZIP source: {name}") from error
+        row.update(kind="archive", interpretation="asset_identity_only")
     else:
         if suffix == ".docx":
             text = "\n".join(word_paragraphs(raw))
             kind = "word_document_text"
         else:
-            text = raw.decode("utf-8-sig", errors="strict").replace("\r\n", "\n")
+            try:
+                text = raw.decode("utf-8-sig", errors="strict").replace("\r\n", "\n")
+            except UnicodeDecodeError as error:
+                raise ValueError(f"Invalid UTF-8 text source: {name}") from error
             kind = "structured_text" if suffix in {".json", ".csv"} else "narrative_text"
         row.update(
             kind=kind,
@@ -254,7 +273,7 @@ def narrative_units(root: Path, source: dict[str, Any]) -> list[dict[str, Any]]:
     include cells. Structured artifacts are covered as a whole, with their
     explicit requirements separately selected by the existing programme policy.
     """
-    if source["kind"] == "media":
+    if source["kind"] in IDENTITY_ONLY_KINDS:
         return []
     raw = safe_source(root, source["path"]).read_bytes()
     is_word = source["kind"] == "word_document_text"

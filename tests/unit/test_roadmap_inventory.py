@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import subprocess
 import zipfile
@@ -138,6 +139,47 @@ def test_new_unignored_document_is_discovered_without_staging(tmp_path: Path) ->
     assert audit.documentation_paths(tmp_path) == ["docs/new-plan.md"]
 
 
+def test_zip_evidence_is_retained_by_byte_identity_and_not_interpreted(tmp_path: Path) -> None:
+    subprocess.run(["git", "init", "--quiet", str(tmp_path)], check=True)
+    (tmp_path / "docs").mkdir()
+    target = tmp_path / "docs/evidence.zip"
+    with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("untrusted.md", b"\xff\x85binary member; do not interpret")
+    subprocess.run(["git", "-C", str(tmp_path), "add", "docs/evidence.zip"], check=True)
+    assert audit.documentation_paths(tmp_path) == ["docs/evidence.zip"]
+    raw = target.read_bytes()
+    row = audit.source_record(tmp_path, "docs/evidence.zip")
+    assert row == {
+        "path": "docs/evidence.zip",
+        "bytes": len(raw),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+        "kind": "archive",
+        "interpretation": "asset_identity_only",
+    }
+    assert audit.narrative_units(tmp_path, row) == []
+    assert target.read_bytes() == raw
+
+
+def test_invalid_zip_and_invalid_text_still_fail_closed(tmp_path: Path) -> None:
+    (tmp_path / "invalid.zip").write_bytes(b"not a ZIP")
+    with pytest.raises(ValueError, match="Invalid ZIP source: invalid.zip"):
+        audit.source_record(tmp_path, "invalid.zip")
+    # A ZIP with a surviving end marker but invalid central directory must
+    # also fail, not be silently accepted based on magic or suffix alone.
+    data = BytesIO()
+    with zipfile.ZipFile(data, "w") as archive:
+        archive.writestr("example.txt", "public example")
+    damaged = data.getvalue().replace(b"PK\x01\x02", b"BAD!", 1)
+    assert zipfile.is_zipfile(BytesIO(damaged))
+    (tmp_path / "damaged.zip").write_bytes(damaged)
+    with pytest.raises(ValueError, match="Invalid ZIP source: damaged.zip"):
+        audit.source_record(tmp_path, "damaged.zip")
+    # Never use a generic binary or replacement-character fallback for text.
+    (tmp_path / "invalid.md").write_bytes(b"\xff")
+    with pytest.raises(ValueError, match="Invalid UTF-8 text source: invalid.md"):
+        audit.source_record(tmp_path, "invalid.md")
+
+
 def test_missing_tracked_document_and_source_mutation_are_not_a_pass(tmp_path: Path) -> None:
     (tmp_path / "plan.md").write_text("Before", encoding="utf-8")
     before = audit.source_record(tmp_path, "plan.md")
@@ -216,7 +258,9 @@ def test_complete_review_closes_only_audit_and_keeps_planned_work_visible(review
     assert by_key["syn-release:SYN-R06"]["evidence_state"] == "reviewed_planned"
     assert all(r["assessment"] and r["blockers"] and r["next_action"] for r in by_key.values())
     covered = {u["source"] for u in inventory["narrative_coverage"]}
-    assert covered == {s["path"] for s in inventory["sources"] if s["kind"] != "media"}
+    assert covered == {
+        s["path"] for s in inventory["sources"] if s["kind"] not in audit.IDENTITY_ONLY_KINDS
+    }
     assert {"guest-logs", "tool-upgrade", "journal"} <= {
         f for u in inventory["narrative_coverage"] for f in u["review_families"]
     }
