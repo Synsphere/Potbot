@@ -302,17 +302,20 @@ def _source_hashes() -> dict[str, str]:
     from potbot.evaluation import (
         home_direct_qualification,
         home_structured_native_receipts,
+        home_structured_observer_collect,
         home_structured_state_review,
         routing_probes,
     )
-    from potbot.models import prompt_compiler
+    from potbot.models import owner_bound_transport, prompt_compiler
 
     modules = (
         home_direct_qualification,
         home_structured_state_review,
         home_structured_native_receipts,
+        home_structured_observer_collect,
         routing_probes,
         prompt_compiler,
+        owner_bound_transport,
     )
     hashes = {
         module.__name__: canonical_source_sha256(Path(module.__file__).read_bytes())
@@ -604,6 +607,29 @@ def verify_predispatch_release(
     require(
         canonical_json(expected_manifest) == canonical_json(manifest),
         "Manifest is not exact rederived structured cohort",
+    )
+    return verify_signed_predispatch_bindings(
+        manifest, trust, observer_envelope, owner_envelope, now=now
+    )
+
+
+def verify_signed_predispatch_bindings(
+    manifest: dict[str, Any],
+    trust: object,
+    observer_envelope: object,
+    owner_envelope: object,
+    *,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Verify the public signed bindings for a collector with no sealed labels.
+
+    This never replaces full private manifest rederivation at final verification.
+    Independent registered authority must have verified private proofs before
+    signing the exact manifest hash. No dispatch or quality grant is issued.
+    """
+    require(
+        type(manifest) is dict and manifest.get("source_sha256") == _source_hashes(),
+        "Current structured collector/source pins differ",
     )
     t = fields(
         trust,

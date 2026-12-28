@@ -35,10 +35,10 @@ response leaves the durable intent unsettled; no replay.
 When exact terminal proof is captured and validated, append terminal only;
 the full set is exactly 110 ordered pairs. A separately signed observer
 run-end statement must bind the complete journal, receipt hashes, scope
-and chronology. Actual data collection must be wired into the independently
-registered observer-owned HTTP transport before formal dispatch. These
-builders and journal do not open sockets, call the model or claim to observe
-the OS themselves; an independently signed witness is still an attestation,
+and chronology. The opt-in source collector now wires the independently registered observer-owned
+HTTP transport and explicit durable receipt command, documented in
+home-structured-observer-collector.md. The builders and journal alone do not
+open sockets, call the model or claim to observe the OS themselves; an independently signed witness is still an attestation,
 not cryptographic proof that a recorder was honest. The existing separately
 reviewed artifact/runtime/socket/owner proof records must be authentic.
 
