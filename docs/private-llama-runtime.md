@@ -1,0 +1,126 @@
+# Private llama.cpp CPU placement candidate (not qualified)
+
+The private stdio broker requires real exclusive custody. The optional worker in
+`native/placement_llama` is a concrete candidate, not an Ollama alias. It has no
+HTTP server, listening socket, tool calls, child commands, or external model
+retrieval. It accepts only the manager's bounded correlated private pipe
+protocol. It exposes separately named `private-llamacpp:...` inventory and version
+`private-llamacpp-b12977-cpu-v1`, explicitly incompatible with native Ollama
+qualification authority. Production registrations are still empty.
+
+The native C++ bridge dynamically resolves symbols using declarations from exact
+upstream llama.cpp headers. ctypes sees only this small bridge's primitive C
+ABI, never guessed upstream struct offsets or struct-by-value structures. The
+CPU-only path chooses precisely the x64 CPU plugin, verifies the registered
+backend list is CPU-only, requests zero GPU layers and disables KQV/operation
+offloading. It implements explicit GGUF load, context creation, memory reset
+between requests, bounded template-based plain text greedy generation, and
+context/model free. No automatic fallback to a different model or engine.
+Unsupported templates, structured output, non-greedy sampling or thinking mode
+are not supported; errors terminate the child and leave the broker uncertain.
+The reported `size` is llama.cpp's logical model allocation size, not an
+independent measured physical working set. It must not substitute for the
+host's physical resource admission/settling observation.
+
+The Python worker verifies exact pinned runtime artifacts, retains Windows
+read-only handles denying write/delete throughout use, and pins the GGUF at
+explicit load. No model is loaded at child startup. It holds the GGUF pin until
+unload. Only a reviewed manager-owned launch is trusted; this tool is not a
+general executable or arbitrary manifest authority.
+
+## Exact development ABI and build
+
+Reviewed public headers from
+[ggml-org/llama.cpp commit 1579b02545274244eb159d204218d8dfab37baf0](https://github.com/ggml-org/llama.cpp/tree/1579b02545274244eb159d204218d8dfab37baf0)
+matching the installed b12977 build. Retrieve explicitly from that commit's
+`include/llama.h` and `ggml/include/` into a dedicated header folder, then verify
+the SHA-256 values before compiling:
+
+```text
+c959c06ffe64453f92101420bcd152dae5874a7751232b84679bb637322580a0 llama.h
+d114067f9099c4a0e2bbc0625c676d4894d9cf0ea27168ee072c7de0e71bb51d ggml-alloc.h
+31879e16308b7894f2156d34d0fb4fbf62e919c11799ebe656e5f9b2d2415052 ggml-backend.h
+316279e004cdeb8e6ef78599acb602bf79a8abdf897fed9fd1914808c1518c6e ggml-cpu.h
+3586de1bc8a934b5c72339e2b6937b0641e8f149b512231e666f67de0736eea2 ggml-opt.h
+b9d78326a718c78caadb2d64663026853f3995587bbce6faf1a35baf1057cbc1 ggml.h
+108cb431b4e2c04e1ff1f1f21a8588a019da7d1f24ceca610d0d1ff0e24769fa gguf.h
+```
+
+Compile from an x64 MSVC developer prompt (no linking against an inferred import
+library; use the explicit DLL symbol resolver):
+
+```cmd
+cl /nologo /std:c++17 /EHsc /LD /I"<verified-headers>" /Fo"<scratch>\bridge.obj" /Fe"<scratch>\bridge.dll" native\placement_llama\bridge.cpp /link /IMPLIB:"<scratch>\bridge.lib"
+```
+
+No binary is distributed in this patch. Re-pin the built bridge for every
+build. The development build passed native export resolution and actual calls
+to the model/context default struct-return ABI without initializing a backend.
+The observed local b12977 CPU library hashes were:
+
+```text
+cb05b45b711db2a108badc576c64f27252e4ad8d570c5f83487c6728f3a18a8d llama.dll
+8d9e6adfdc1487c62e729402cf6f4647f2a6adf323f7fd96aaf77ff3a2b2112e ggml.dll
+1197154fccbceb288ef002e27b5901b034c9c3cb2ce488e125ba26599aae6636 ggml-base.dll
+781d113b75a4c09ae71fbca659fd34122b4eb350ca5df6cc257f007f80c3a9ee ggml-cpu-x64.dll
+1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40 libomp.dll
+```
+
+The exact symbol `ggml_backend_dev_type` is exported by ggml-base.dll, not
+ggml.dll, verified against the installed binary. Dumpbin import dependencies
+for the five model DLLs showed the other pinned libraries and Windows/MSVC
+runtime libraries. CPU plugin loading itself and real model operations are
+not yet verified with this bridge.
+
+## Isolated candidate manifest
+
+This is not a live Potbot config. All absolute paths and hashes must match
+the reviewed artifacts. The manifest itself, worker script, bridge, model
+identity and all DLLs must be pinned in the eventual manager registration.
+Example schema (placeholder paths and SHA-256 values are intentionally invalid):
+
+```json
+{
+  "profile": "private-llamacpp-b12977-cpu-v1",
+  "name": "private-llamacpp:example",
+  "gguf": "C:\\Operator\\model.gguf",
+  "gguf_sha256": "<actual-sha256>",
+  "context": 4096,
+  "threads": 2,
+  "seed": 7,
+  "bridge": "C:\\Operator\\bridge.dll",
+  "bridge_sha256": "<actual-sha256>",
+  "dlls": {
+    "llama.dll": {"path": "C:\\Runtime\\llama.dll", "sha256": "<actual-sha256>"},
+    "ggml.dll": {"path": "C:\\Runtime\\ggml.dll", "sha256": "<actual-sha256>"},
+    "ggml-base.dll": {"path": "C:\\Runtime\\ggml-base.dll", "sha256": "<actual-sha256>"},
+    "ggml-cpu-x64.dll": {"path": "C:\\Runtime\\ggml-cpu-x64.dll", "sha256": "<actual-sha256>"},
+    "libomp.dll": {"path": "C:\\Runtime\\libomp.dll", "sha256": "<actual-sha256>"}
+  }
+}
+```
+
+`python -B native/placement_llama/worker.py <verified-manifest> --abi-probe`
+verifies the pinned native ABI without loading a model. Without the probe
+flag it starts the private child protocol; do not use it to send inference
+outside the broker. The actual private child passed read-only version,
+inventory, and empty residency metadata checks on Dragon using the compiled
+bridge and exact native binaries. The fixture tests cover load/unload/generate
+lifecycle, profile rejection, wrong artifact hash, duplicate fields, and the
+real Windows deny-write lock. These tests use a non-model fixture and mock
+engine; no real model weight loading or GPU execution occurred.
+
+## Remaining before activation
+
+This candidate must undergo independent CPU-only real load/generate/unload
+verification with a spare lane and measured physical resource gates; then
+independently benchmark the exact runtime, template, context, CPU plugin,
+model digest, output behavior, role and difficulty (prior native Ollama
+receipts do not transfer). In particular, ensure actual rendered chat template
+does not imply unsupported thinking behavior, and evaluate output on stop and
+length limits. Add distinct qualification authority/provider registration for
+the resulting new runtime, prove dedicated process lifetime and absence of
+alternative ingress, and integrate service assembly only after those checks.
+Do not enable strict managed mode expecting this candidate to be automatically
+available. No GPU implementation is included; a separately reviewed measured
+GPU path is needed for GPU placements.
