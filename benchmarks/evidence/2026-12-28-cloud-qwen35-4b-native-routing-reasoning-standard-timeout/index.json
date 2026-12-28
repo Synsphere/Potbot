@@ -1,0 +1,342 @@
+{
+  "archive": "evidence.zip",
+  "archive_sha256": "ada3dbf2a0aa1c865b898922dab3f11e215231e3ffd56796f631af26d43b058b",
+  "plan": {
+    "benchmark_role": "reasoning routing",
+    "checkpoint_bytes": 3032091584,
+    "checkpoint_sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+    "cold_min_ram_gib": 8,
+    "context_size": 4096,
+    "conversion_provenance": "ggml-org automatically converted Qwen/Qwen3.5-4B source; exact conversion repo and hash pinned, upstream source revision not inferred",
+    "difficulty": "standard",
+    "flowproviders_archive_sha256": "e10b379b58c2a3dbedc8d0dcf36182a625d214cba33ead832e2e53d3137331fb",
+    "gpu_layers": 0,
+    "license": "Apache-2.0",
+    "max_tokens": 384,
+    "min_ram_gib": 1.5,
+    "model_repo": "ggml-org/Qwen3.5-4B-GGUF",
+    "model_revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+    "native_wire": "native Qwen3.5 thinking enable_thinking true, separated reasoning_content, no grammar, source exact qwen35-native-chat-v1 input/output adapter",
+    "paired_diagnostic": "same standard source case IDs and oracle, different official-family adapter and exact modern quant, no pooling or answer-aware input",
+    "profile": "qwen35-native-chat-v1",
+    "qualification_gate": "110 terminal, >=109 exact and Wilson>=.95, stop after two failures",
+    "reasoning_budget": 256,
+    "request_timeout_s": 180,
+    "runner_archive_sha256": "225f8bc8050b5a897390e2d686dff5c61603c1f830351d2c2563855ad09f9dd5",
+    "screen_gate": "12/12 with actual separated reasoning",
+    "seed": 839,
+    "source_archive_sha256": "e79e779a39977c1755084591c13307e61a290b2992fdcc57d6ff6824af4647b1",
+    "source_commit": "ad0f00e2bd7dcc5df773fae58796c02ef66a88a9",
+    "sources": {
+      "evaluation/agentic_model_bench.py": "e92081743ef0510ef3064fea5158fc797420de0a29da81bb7f97137424c70403",
+      "evaluation/benchmark_journal.py": "b57c2be8a3a48ba87d5e363cad9ba3f1f9c94d40a41303f813e608239bccc013",
+      "evaluation/fork_benchmark.py": "772f01c28178dd840c553e2c249246493803bee17531bbd0e0c9acc64b136476",
+      "evaluation/model_adapter_benchmark.py": "cbbadfc96830d5413418816feacf9f23b8f80ef13c4fc2978e31af2c1de97b0b",
+      "evaluation/routing_probes.py": "6c808bc3a77e403bef5930800583bf61a828aee0795d13058ac6d83e1c14b708",
+      "models/model_io_adapters.py": "a811fdecff862df4f95906ff91c551091e89b7b7150c97f9948958ef0e105daa"
+    },
+    "split": {
+      "qualification": {
+        "count": 110,
+        "frozen_sha256": "94e4e9036d060dc862658755650a6dc3c5713d6cc430d2e14b194fdb0efcbee9",
+        "identity": "b039249c308ae55325f0afa27729938e64de3ee579cd91ffec351a0a8c6989bd",
+        "plan_file_sha256": "25ff808766552afebc61420890017e6f18ffcc4fdbf9516697de30a63d4c2732"
+      },
+      "screen": {
+        "count": 12,
+        "frozen_sha256": "ec64a8ae3a69e58b3d0211772138132598e5449483e989057c5d12f904180454",
+        "identity": "e8c52159dbece07004481442e211c3a564a8b24e6c0cdbb2fe1456f11d28be97",
+        "plan_file_sha256": "e89a342a4c65e5d30a5f3e644940aaa14dd5b26a26d917961518435e3126e23f"
+      }
+    },
+    "target": {
+      "backend": "loopback_openai",
+      "base_url": "http://127.0.0.1:19287/v1",
+      "id": "cloud-qwen35-4b-native-thinking-standard-384",
+      "max_output_tokens": 384,
+      "model": "qwen3.5:4b",
+      "provider": null,
+      "revision": "sha256:217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+      "roles": [
+        "hypothesis"
+      ],
+      "tier": "small"
+    },
+    "temperature": 0,
+    "threads": 4
+  },
+  "plan_sha256": "f0e99e1b9dfcee1b5dd6508328c09e106c6b93d85aa5013d4c43a10e0e5e5a72",
+  "qualification": false,
+  "regrade": {
+    "qualification": {
+      "adapted_passed": 17,
+      "count": 110,
+      "dispatched": 19,
+      "length": 0,
+      "lower_bound": 0.7424269921812741,
+      "median_seconds": 29.159874672,
+      "raw_passed": 13,
+      "rows": [
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0000",
+          "latency_s": 28.208491432000073,
+          "raw": true,
+          "reasoning_chars": 763
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0001",
+          "latency_s": 28.81439817499995,
+          "raw": true,
+          "reasoning_chars": 815
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0002",
+          "latency_s": 27.675818745000015,
+          "raw": true,
+          "reasoning_chars": 794
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0003",
+          "latency_s": 29.403570657000046,
+          "raw": false,
+          "reasoning_chars": 837
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0004",
+          "latency_s": 28.17951478000009,
+          "raw": true,
+          "reasoning_chars": 847
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0005",
+          "latency_s": 27.71008794499994,
+          "raw": true,
+          "reasoning_chars": 774
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0006",
+          "latency_s": 29.24782565700002,
+          "raw": true,
+          "reasoning_chars": 770
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0007",
+          "latency_s": 29.899902153000085,
+          "raw": false,
+          "reasoning_chars": 841
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0008",
+          "latency_s": 28.26687657399998,
+          "raw": true,
+          "reasoning_chars": 817
+        },
+        {
+          "correct": false,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0009",
+          "latency_s": 30.43461986300008,
+          "raw": false,
+          "reasoning_chars": 702
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0010",
+          "latency_s": 31.537534817999813,
+          "raw": true,
+          "reasoning_chars": 762
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0011",
+          "latency_s": 30.74475495999991,
+          "raw": false,
+          "reasoning_chars": 897
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0012",
+          "latency_s": 29.625140730999874,
+          "raw": true,
+          "reasoning_chars": 696
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0013",
+          "latency_s": 29.07192368699998,
+          "raw": true,
+          "reasoning_chars": 700
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0014",
+          "latency_s": 28.894536965999805,
+          "raw": true,
+          "reasoning_chars": 753
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0015",
+          "latency_s": 30.50434988400002,
+          "raw": false,
+          "reasoning_chars": 767
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0016",
+          "latency_s": 28.959936212000002,
+          "raw": true,
+          "reasoning_chars": 779
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0017",
+          "latency_s": 34.36960267900008,
+          "raw": true,
+          "reasoning_chars": 748
+        }
+      ],
+      "terminal": 18,
+      "unmatched": 1,
+      "untouched": 91
+    },
+    "qualification_pass": false,
+    "screen": {
+      "adapted_passed": 12,
+      "count": 12,
+      "dispatched": 12,
+      "length": 0,
+      "lower_bound": 0.7575059933447591,
+      "median_seconds": 29.346524337000062,
+      "raw_passed": 9,
+      "rows": [
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0564",
+          "latency_s": 29.55303394000009,
+          "raw": true,
+          "reasoning_chars": 738
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0565",
+          "latency_s": 27.90477131700004,
+          "raw": true,
+          "reasoning_chars": 740
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0566",
+          "latency_s": 28.079284431000133,
+          "raw": true,
+          "reasoning_chars": 776
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0567",
+          "latency_s": 30.741182292999838,
+          "raw": false,
+          "reasoning_chars": 814
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0568",
+          "latency_s": 27.924824357000034,
+          "raw": true,
+          "reasoning_chars": 807
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0569",
+          "latency_s": 29.140014734000033,
+          "raw": true,
+          "reasoning_chars": 795
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0570",
+          "latency_s": 29.84490718899997,
+          "raw": true,
+          "reasoning_chars": 752
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0571",
+          "latency_s": 31.73018223300005,
+          "raw": false,
+          "reasoning_chars": 846
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0572",
+          "latency_s": 30.031202582000105,
+          "raw": true,
+          "reasoning_chars": 820
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0573",
+          "latency_s": 28.17176105600015,
+          "raw": true,
+          "reasoning_chars": 785
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0574",
+          "latency_s": 27.982640560999926,
+          "raw": true,
+          "reasoning_chars": 782
+        },
+        {
+          "correct": true,
+          "finish": "stop",
+          "id": "reasoning-routing-standard-0575",
+          "latency_s": 30.87937114400006,
+          "raw": false,
+          "reasoning_chars": 861
+        }
+      ],
+      "terminal": 12,
+      "unmatched": 0,
+      "untouched": 0
+    }
+  },
+  "unmatched_case": "reasoning-routing-standard-0018"
+}

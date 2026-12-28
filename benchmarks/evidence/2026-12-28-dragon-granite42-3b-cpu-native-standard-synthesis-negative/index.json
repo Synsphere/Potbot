@@ -1,0 +1,29 @@
+{
+  "archive_sha256": "d6a5be851a7adc908194ed4dccce6e0fddea07b2f1fafc8c41fb1e79c3b98ca5",
+  "difficulty": "standard",
+  "held_cases": 0,
+  "holdout_untouched": 110,
+  "length": 11,
+  "manifest_sha256": "40577dc168a3a9ad34e9a1234e0c2570be86097fa75a236d4574ae985705d3c4",
+  "model": "granite4.2:3b",
+  "notes": "Earlier unsupported granite native profile was rejected during no-dispatch preflight. Actual raw-v1 profile started fresh. Raw journal retained; local-only traceback/queue paths omitted. Synthetic benchmark only.",
+  "profile": "raw-v1",
+  "qualification": false,
+  "role": "synthesis",
+  "runtime": "ollama-0.40.17 explicit CPU-only",
+  "schema": "potbot-benchmark-diagnostic-v1",
+  "screen_adapted_passed": 1,
+  "screen_raw_passed": 1,
+  "screen_scored": 12,
+  "source_sha256": {
+    "controller-raw.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "controller-raw.stdout.log": "88e899aadcf1088c580e3458a10a25c93b923f132bc0eec8010b4bdb207b9861",
+    "controller.py": "56bb68ed0ea3c0313023183934a71db5d7b9bb332646d0d0eec9f67cc7362b1a",
+    "execution-settings.json": "01bb919c82cc8b6bf3179c7922c2648b5197af90f7ea619c14f4686ab61c75a1",
+    "model-pin.json": "c2a206a545b4084fb461d5d9bb91a7893036dec0d553cafd83183fe7e6a301b3",
+    "runs/75124c80618ad498537ce51d7b63c3acfb99c929b0f92fb6a48f4877aa9af407/screen.json": "b28fc714f691789d09e1937094fb3b4d2e17439aa4851220bbec0bc923c012c9",
+    "runs/75124c80618ad498537ce51d7b63c3acfb99c929b0f92fb6a48f4877aa9af407/screen/journal.jsonl": "8b4d01da9af6b88cc6b0c82883df958217c092414ed8ec7d9e1fe3459805f803",
+    "runs/75124c80618ad498537ce51d7b63c3acfb99c929b0f92fb6a48f4877aa9af407/screen/manifest.json": "583141faae34ddee68000a87c106414fdbbb97b64a56ba99de09762e08dbd305",
+    "runs/75124c80618ad498537ce51d7b63c3acfb99c929b0f92fb6a48f4877aa9af407/screen/report.json": "d32b67043bebb64671ba011ae595900ddb00d50a8ed8d61937eef87cd1fa21dc"
+  }
+}
