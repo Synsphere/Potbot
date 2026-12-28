@@ -47,6 +47,7 @@ from potbot.tools.temporary import create_directory
 
 if TYPE_CHECKING:
     from potbot.controller.home_evidence_answer import HomeEvidenceAnswer
+    from potbot.controller.home_ordinary_answer import OrdinaryFactAnswer, SuppliedFactRequest
     from potbot.domain.auth import WorkspaceContext
     from potbot.models.action_receipt_projection import ExpectedActionScope
     from potbot.models.provider_outcome_verification import IndependentOutcomeAuthority
@@ -394,6 +395,31 @@ class ReasoningInvestigator:
         self.max_tool_calls = max_tool_calls
         self.token_budget = token_budget
         self.steering_inbox = steering_inbox or SteeringInbox(self.root)
+
+    def answer_supplied_fact(
+        self,
+        *,
+        actor: WorkspaceContext,
+        request: SuppliedFactRequest,
+        candidate_raw: str | None = None,
+        finish_reason: str | None = None,
+        allow_controller_fallback: bool = False,
+    ) -> OrdinaryFactAnswer:
+        """Explicit typed supplied-context Home answer, not external verification.
+
+        Trusted host assembly provides the exact typed source, independently
+        of any candidate model output. This method invokes no model or tool and
+        changes neither default run() routing nor model qualification.
+        """
+        from potbot.controller.home_ordinary_answer import answer_supplied_fact
+
+        return answer_supplied_fact(
+            actor,
+            request,
+            candidate_raw=candidate_raw,
+            finish_reason=finish_reason,
+            allow_controller_fallback=allow_controller_fallback,
+        )
 
     def answer_scoped_action(
         self,
