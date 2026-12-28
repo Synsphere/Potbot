@@ -1,0 +1,65 @@
+{
+  "schema": "potbot.semantic-trust/1",
+  "evidence_kind": "human_validated_natural",
+  "scope": {
+    "suite": "potbot-bytefables-repeat-v1",
+    "mode": "generation",
+    "tier": "complex",
+    "unit": "clause",
+    "target": {
+      "id": null,
+      "model": null,
+      "backend": null,
+      "roles": [
+        "synthesis"
+      ],
+      "revision": null,
+      "provider": null,
+      "base_url": null,
+      "max_output_tokens": null,
+      "tier": null
+    },
+    "profile": null,
+    "model_configuration_sha256": null,
+    "runtime_sha256": null,
+    "transport_sha256": null,
+    "sampling_sha256": null,
+    "grader_sha256": null
+  },
+  "criteria": {
+    "minimum_class_groups": 10,
+    "maximum_class_imbalance": 2,
+    "minimum_class_accuracy_bps": 9000,
+    "review_control_groups_per_class": 10,
+    "review_control_accuracy_bps": 9000,
+    "diversity": {
+      "attempts_per_source": 3,
+      "minimum_distinct": 2,
+      "minimum_mean_source_edit_bps": 2000
+    }
+  },
+  "holdout_sha256": null,
+  "frozen_at": null,
+  "author": {
+    "id": null,
+    "signer_sha256": null
+  },
+  "gold_reviewer": {
+    "id": null,
+    "signer_sha256": null
+  },
+  "run_observer": {
+    "id": null,
+    "signer_sha256": null
+  },
+  "output_reviewers": [
+    {
+      "id": null,
+      "signer_sha256": null
+    },
+    {
+      "id": null,
+      "signer_sha256": null
+    }
+  ]
+}
