@@ -1,0 +1,1 @@
+Earlier interpreter StemLab import failed before any model load or dispatch: ModuleNotFoundError flowproviders. Verified Potbot venv imports exact benchmark, new preflight required.

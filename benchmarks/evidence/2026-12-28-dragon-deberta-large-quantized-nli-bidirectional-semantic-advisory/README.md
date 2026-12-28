@@ -1,0 +1,3 @@
+# Official DeBERTa-v3-large quantized NLI CPU advisory screen
+
+Pinned official MIT MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli revision 0de4830e69aa5710af98b05f2c4d001d0edc0e52, model_quantized.onnx 642587601 bytes SHA2eb57451c9d94a868c3468182177ce75f20ca80cfa41f851af1d7e7e4dc57228. CPU only ORT, exact 120 comparative authored cases, first 15 gate13/15 passed. All 120 terminal: 80 correct,9 changed,31 uncertain. All120 extended untouched. Fixed mapping and predeclared .70/.15 threshold; no training or holdout tuning. Advisory only, no production route changes or formal qualification. Includes source/weights pin and exact raw logits independent regrade.

@@ -1,0 +1,173 @@
+{
+  "advisory_only": true,
+  "cold_vram_mib": 4800,
+  "correct": 7,
+  "exact_prior_qwen4b_decisions_match": 10,
+  "extended_untouched": 10,
+  "meaning_changed": 3,
+  "median_inference_s": 2.1954999999143183,
+  "owned_server_unloaded": true,
+  "permanent_policy_changed": false,
+  "port11457_closed": true,
+  "qualified": false,
+  "raw_receipts_regraded": true,
+  "recovered_ram_gib": 16.61721420288086,
+  "resident_vram_mib": 1500,
+  "rows": [
+    {
+      "case_id": "lex-standard-2-1",
+      "category": "specificity",
+      "correct": true,
+      "elapsed_s": 4.734999999869615,
+      "expected": "forward_only",
+      "gpu_after": {
+        "free_mib": 1718.0,
+        "temp": 37.43,
+        "used_mib": 6232.0,
+        "util": 15.0
+      },
+      "predicted": "forward_only",
+      "ram_after": 12008251392
+    },
+    {
+      "case_id": "lex-standard-1-1",
+      "category": "directional_verb",
+      "correct": false,
+      "elapsed_s": 2.7660000000614673,
+      "expected": "reverse_only",
+      "gpu_after": {
+        "free_mib": 2008.0,
+        "temp": 38.53,
+        "used_mib": 5942.0,
+        "util": 3.0
+      },
+      "predicted": "equivalent",
+      "ram_after": 11938754560
+    },
+    {
+      "case_id": "lex-standard-2-0",
+      "category": "specificity",
+      "correct": false,
+      "elapsed_s": 2.1719999997876585,
+      "expected": "reverse_only",
+      "gpu_after": {
+        "free_mib": 2069.0,
+        "temp": 38.39,
+        "used_mib": 5881.0,
+        "util": 9.0
+      },
+      "predicted": "forward_only",
+      "ram_after": 11943256064
+    },
+    {
+      "case_id": "lex-standard-3-1",
+      "category": "complement",
+      "correct": true,
+      "elapsed_s": 2.422000000020489,
+      "expected": "contradiction",
+      "gpu_after": {
+        "free_mib": 2075.0,
+        "temp": 38.14,
+        "used_mib": 5875.0,
+        "util": 14.0
+      },
+      "predicted": "contradiction",
+      "ram_after": 11948843008
+    },
+    {
+      "case_id": "lex-standard-0-1",
+      "category": "contextual_synonym",
+      "correct": true,
+      "elapsed_s": 2.5619999999180436,
+      "expected": "equivalent",
+      "gpu_after": {
+        "free_mib": 2058.0,
+        "temp": 38.75,
+        "used_mib": 5892.0,
+        "util": 6.0
+      },
+      "predicted": "equivalent",
+      "ram_after": 11934650368
+    },
+    {
+      "case_id": "lex-standard-0-0",
+      "category": "contextual_synonym",
+      "correct": true,
+      "elapsed_s": 2.140000000130385,
+      "expected": "equivalent",
+      "gpu_after": {
+        "free_mib": 2027.0,
+        "temp": 37.45,
+        "used_mib": 5923.0,
+        "util": 15.0
+      },
+      "predicted": "equivalent",
+      "ram_after": 11927433216
+    },
+    {
+      "case_id": "lex-standard-4-1",
+      "category": "contextual_sense",
+      "correct": true,
+      "elapsed_s": 2.125,
+      "expected": "neither",
+      "gpu_after": {
+        "free_mib": 2027.0,
+        "temp": 38.84,
+        "used_mib": 5923.0,
+        "util": 12.0
+      },
+      "predicted": "neither",
+      "ram_after": 11965935616
+    },
+    {
+      "case_id": "lex-standard-4-0",
+      "category": "contextual_sense",
+      "correct": true,
+      "elapsed_s": 2.077999999979511,
+      "expected": "neither",
+      "gpu_after": {
+        "free_mib": 2044.0,
+        "temp": 39.28,
+        "used_mib": 5906.0,
+        "util": 13.0
+      },
+      "predicted": "neither",
+      "ram_after": 11943698432
+    },
+    {
+      "case_id": "lex-standard-3-0",
+      "category": "complement",
+      "correct": true,
+      "elapsed_s": 2.219000000040978,
+      "expected": "contradiction",
+      "gpu_after": {
+        "free_mib": 2027.0,
+        "temp": 38.75,
+        "used_mib": 5923.0,
+        "util": 3.0
+      },
+      "predicted": "contradiction",
+      "ram_after": 11944136704
+    },
+    {
+      "case_id": "lex-standard-1-0",
+      "category": "directional_verb",
+      "correct": false,
+      "elapsed_s": 2.1100000001024455,
+      "expected": "forward_only",
+      "gpu_after": {
+        "free_mib": 2027.0,
+        "temp": 40.21,
+        "used_mib": 5923.0,
+        "util": 14.0
+      },
+      "predicted": "equivalent",
+      "ram_after": 11946229760
+    }
+  ],
+  "scored": 10,
+  "temporary_cold_ram": 15,
+  "temporary_permission_consumed": true,
+  "temporary_resident_ram": 10,
+  "unmatched": 0
+}

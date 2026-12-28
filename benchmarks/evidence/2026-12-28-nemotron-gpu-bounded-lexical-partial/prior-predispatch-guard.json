@@ -1,0 +1,23 @@
+{
+  "cold_gpu_floor_mib": 4800,
+  "controller_sha256": "1c13391c0376f82a0dfcb98510b0fd0c57ee8b152426cc1357139c24641b7ce5",
+  "dispatch_count": 0,
+  "extended_untouched": 10,
+  "final_gpu_free_mib": 4527,
+  "final_gpu_temperature_c": 39.33,
+  "final_gpu_util_pct": 18,
+  "final_guard_epoch": 1798431936.8676732,
+  "initial_gpu_free_mib": 4984,
+  "initial_ram_gib": 16.20794677734375,
+  "production_policy_changed": false,
+  "qualified": false,
+  "reason": "authoritative preflight GPU free VRAM below unchanged cold floor; no model load or dispatch",
+  "resident_gpu_floor_mib": 1500,
+  "schema": "potbot-local-qualification-predispatch-guard-v1",
+  "screen_untouched": 10,
+  "source_prior_plan_sha256": "837b5b0a8abbf8116b8807f7ab993658ea8d60a782ba038b594873b48468ca44",
+  "temporary_cold_ram_floor_gib": 15,
+  "temporary_guard_requested": true,
+  "temporary_load_attempt_consumed": false,
+  "temporary_resident_ram_floor_gib": 10
+}

@@ -1,0 +1,98 @@
+{
+  "advisory_only": true,
+  "correct": 1,
+  "extended_untouched": 10,
+  "guard_stop": {
+    "epoch": 1798432001.217053,
+    "gpu_free_mib": 1743,
+    "gpu_used_mib": 6207,
+    "reason": "GPU utilization92% exceeds unchanged85% contention guard",
+    "temp": 50.34
+  },
+  "meaning_changed": 3,
+  "median_inference_s": 0.23449999990407377,
+  "owned_server_unloaded": true,
+  "permanent_policy_changed": false,
+  "port11457_closed": true,
+  "qualified": false,
+  "raw_receipts_regraded": true,
+  "recovered_ram_gib": 15.875782012939453,
+  "resident_vram_mib": 1500,
+  "rows": [
+    {
+      "case_id": "lex-standard-2-1",
+      "category": "specificity",
+      "correct": false,
+      "elapsed_s": 0.8910000000614673,
+      "expected": "forward_only",
+      "gpu_after": {
+        "free_mib": 1658.0,
+        "temp": 44.66,
+        "used_mib": 6292.0,
+        "util": 53.0
+      },
+      "predicted": "equivalent",
+      "ram_after": 13753102336
+    },
+    {
+      "case_id": "lex-standard-1-1",
+      "category": "directional_verb",
+      "correct": false,
+      "elapsed_s": 0.20399999991059303,
+      "expected": "reverse_only",
+      "gpu_after": {
+        "free_mib": 1746.0,
+        "temp": 42.53,
+        "used_mib": 6204.0,
+        "util": 3.0
+      },
+      "predicted": "equivalent",
+      "ram_after": 13747556352
+    },
+    {
+      "case_id": "lex-standard-2-0",
+      "category": "specificity",
+      "correct": false,
+      "elapsed_s": 0.21899999980814755,
+      "expected": "reverse_only",
+      "gpu_after": {
+        "free_mib": 1755.0,
+        "temp": 48.07,
+        "used_mib": 6195.0,
+        "util": 84.0
+      },
+      "predicted": "forward_only",
+      "ram_after": 13694775296
+    },
+    {
+      "case_id": "lex-standard-3-1",
+      "category": "complement",
+      "correct": true,
+      "elapsed_s": 0.25,
+      "expected": "contradiction",
+      "gpu_after": {
+        "free_mib": 1743.0,
+        "temp": 50.34,
+        "used_mib": 6207.0,
+        "util": 92.0
+      },
+      "predicted": "contradiction",
+      "ram_after": 13752561664
+    }
+  ],
+  "scored": 4,
+  "screen_untouched": 6,
+  "screen_untouched_ids": [
+    "lex-standard-0-0",
+    "lex-standard-0-1",
+    "lex-standard-1-0",
+    "lex-standard-3-0",
+    "lex-standard-4-0",
+    "lex-standard-4-1"
+  ],
+  "temporary_cold_ram": 15,
+  "temporary_cold_vram_mib": 4500,
+  "temporary_permission_consumed": true,
+  "temporary_resident_ram": 10,
+  "unmatched": 0
+}

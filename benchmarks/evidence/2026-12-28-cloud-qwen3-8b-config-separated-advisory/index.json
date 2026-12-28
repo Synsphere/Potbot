@@ -1,0 +1,151 @@
+{
+  "schema": "potbot-cloud-qwen3-8b-config-separated-advisory-v1",
+  "qualification_status": "failed_development_gate_no_qualification",
+  "promoted": false,
+  "archive": "Potbot-cloud-Qwen3-8B-config-separated-95-receipts-reviewed.zip",
+  "archive_sha256": "5550e969bdbb7218343f2b351db81a3b228a7bc7e8e402e37fa1d477445ec13d",
+  "source_main_at_absence_check": "482013a79cebacba4afff9bc14a20862b5954a4a",
+  "source_fixture_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+  "terminal_receipts_all_profiles": 95,
+  "generic_profile_failed_intents": 1,
+  "raw_terminal_diagnostic": 15,
+  "prospective_adapter_terminal": 80,
+  "results": {
+    "scope": "Configuration-separated evidence for one failed generic grammar pre-launch intent, 15 strict raw terminal entailment receipts and separately labeled post-run diagnostic adapter regrade, 80 prospective adapted terminal receipts on distinct untouched authored cohorts; standalone independent assistant novel-only advisory review no human calibration or formal qualification.",
+    "generic_json_profile": {
+      "intent": 1,
+      "terminal_receipts": 0,
+      "case_id": "simple-00-gen",
+      "status": "HTTP400 failed sampler initialization before slot launch; uncertain generic journal, no replay."
+    },
+    "raw_none_profile": {
+      "entailment_simple_strict_raw_correct": 0,
+      "invalid_format": 15,
+      "terminal_receipts": 15,
+      "postrun_diagnostic_adapter_correct": 14,
+      "postrun_diagnostic_adapter_wrong": 1,
+      "not_prospective": true
+    },
+    "prospective_adapter_profile": {
+      "entailment": {
+        "easy_extended": {
+          "correct": 14,
+          "wrong": 1,
+          "total": 15
+        },
+        "medium_screen": {
+          "correct": 14,
+          "wrong": 1,
+          "total": 15
+        },
+        "difficult_screen": {
+          "correct": 10,
+          "wrong": 5,
+          "total": 15,
+          "false_equivalent": 1
+        },
+        "total": {
+          "correct": 38,
+          "wrong": 7,
+          "total": 45
+        }
+      },
+      "paraphrase": {
+        "simple_screen": {
+          "definite_accepted": 10,
+          "known_wrong": 1,
+          "total": 11,
+          "original_assigned": 12,
+          "excluded_prior_failed_intent": 1
+        },
+        "medium_screen": {
+          "definite_accepted": 10,
+          "known_wrong": 0,
+          "unresolved": 2,
+          "total": 12
+        },
+        "difficult_screen": {
+          "definite_accepted": 9,
+          "known_wrong": 1,
+          "unresolved_exact_relation_disagreement": 2,
+          "total": 12
+        },
+        "total": {
+          "definite_accepted": 29,
+          "known_wrong": 2,
+          "unresolved": 4,
+          "total": 35
+        }
+      },
+      "total": {
+        "definite_accepted": 67,
+        "known_wrong": 9,
+        "unresolved": 4,
+        "total": 80
+      }
+    },
+    "complex_review": {
+      "scope": "Standalone novel-only independent assistant advisory review; not human/formal V4 calibrated packet.",
+      "packet_sha256": "f175bec5209a75a79c1208597e8b2da735855a239c137c3f8f8561cefceee2aa",
+      "authored_correct": 6,
+      "novel_unanimous_accepted": 3,
+      "unanimous_changed": 1,
+      "unresolved_exact_relation_disagreement": 2,
+      "definite_accepted": 9,
+      "total": 12,
+      "reconciled": [
+        {
+          "review_id": "400647511fa2dd8d89067d4074cee7b06e15067f59dace0aee9e7db8d403e135",
+          "case_id": "complex-04-gen",
+          "reviewer_a": "reverse_only",
+          "reviewer_c": "neither",
+          "fluent_both": true,
+          "result": "unresolved_exact_relation_disagreement"
+        },
+        {
+          "review_id": "42b23b2d44961932027be135950a836d47d3c0911ecd757d6ad138effac48ac3",
+          "case_id": "complex-00-gen",
+          "reviewer_a": "equivalent",
+          "reviewer_c": "equivalent",
+          "fluent_both": true,
+          "result": "accepted"
+        },
+        {
+          "review_id": "483cdfa2c8f3183633984c8ba13f8c9c88f0bd9fd2178cbccedea8bda5d0880a",
+          "case_id": "complex-02-gen",
+          "reviewer_a": "equivalent",
+          "reviewer_c": "equivalent",
+          "fluent_both": true,
+          "result": "accepted"
+        },
+        {
+          "review_id": "95f8d74d689926aab5976ac646927bdf1c15be59ca83926df6f1fa7810f15d7c",
+          "case_id": "complex-01-gen",
+          "reviewer_a": "reverse_only",
+          "reviewer_c": "neither",
+          "fluent_both": true,
+          "result": "unresolved_exact_relation_disagreement"
+        },
+        {
+          "review_id": "b982e2233ae907a7b4e5516fdcc34afa6d1423c6f3f31965f6f2a7483d722daa",
+          "case_id": "complex-03-gen",
+          "reviewer_a": "equivalent",
+          "reviewer_c": "equivalent",
+          "fluent_both": true,
+          "result": "accepted"
+        },
+        {
+          "review_id": "d0098f815fbba77cd0e9b68a06e48f5f113527939e97fb2fd01ecd647d7a5853",
+          "case_id": "complex-05-gen",
+          "reviewer_a": "forward_only",
+          "reviewer_c": "forward_only",
+          "fluent_both": true,
+          "result": "agreed_non_equivalent"
+        }
+      ]
+    },
+    "terminal_receipts_all_profiles": 95,
+    "adapter_sha256": "508bc4646bb50e190b1776243a5d38c987336f2e35905066e33b2d6fde991ab8",
+    "decision": "No formal promotion; stop 8B extension. Prospective difficult entailment materially failed and paraphrase still loses semantic constraints. Distinct raw/envelope profiles not conflated. Actual resident post-load reserves all passed, native hard-nonthinking template verified, no nonempty reasoning stripped."
+  }
+}

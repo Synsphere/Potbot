@@ -1,0 +1,292 @@
+[
+  {
+    "packet": {
+      "identity": "0351e59864cfbc732775463d49451a4a5f9eafe071cfdacc40072b987d66b7ad",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The driver parked a vehicle.\nB: The driver parked a minibus."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The driver parked a minibus.",
+      "case_id": "lex-standard-6-1",
+      "category": "specificity",
+      "mode": "entailment",
+      "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The driver parked a vehicle.\nB: The driver parked a minibus.",
+      "relation": "reverse_only",
+      "source": "The driver parked a vehicle."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "e467108f66b686272bc353c285e5e2a486f09f3ce66ca02bf836a19046893aed",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The archivist concealed the document.\nB: The archivist hid the document."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The archivist hid the document.",
+      "case_id": "lex-standard-5-0",
+      "category": "contextual_synonym",
+      "mode": "entailment",
+      "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The archivist concealed the document.\nB: The archivist hid the document.",
+      "relation": "equivalent",
+      "source": "The archivist concealed the document."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "8dcfd181daadd215e47f246e419dc2c29fb3888b67b1b0410c55afb252a31192",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The number is positive.\nB: The number is negative."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The number is negative.",
+      "case_id": "lex-standard-8-0",
+      "category": "complement",
+      "mode": "entailment",
+      "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The number is positive.\nB: The number is negative.",
+      "relation": "contradiction",
+      "source": "The number is positive."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "d6770f9c3a393c50b1d3b0507f53602b960909eb1f98238018205f9e5a9d2bce",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The tourist photographed a pier.\nB: The tourist photographed a peer."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The tourist photographed a peer.",
+      "case_id": "lex-standard-9-0",
+      "category": "homophone",
+      "mode": "entailment",
+      "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The tourist photographed a pier.\nB: The tourist photographed a peer.",
+      "relation": "neither",
+      "source": "The tourist photographed a pier."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "a798797d1f8c5f47893786625fbc1a6f596b523775a8b0554766433eb4feaf49",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The driver parked a minibus.\nB: The driver parked a vehicle."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The driver parked a vehicle.",
+      "case_id": "lex-standard-6-0",
+      "category": "specificity",
+      "mode": "entailment",
+      "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The driver parked a minibus.\nB: The driver parked a vehicle.",
+      "relation": "forward_only",
+      "source": "The driver parked a minibus."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "c1b01217a10c97304301c794e5e620e7e83dc87aded5c36db77a762c54492479",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The witness whispered during the meeting.\nB: The witness spoke during the meeting."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The witness spoke during the meeting.",
+      "case_id": "lex-standard-7-1",
+      "category": "directional_verb",
+      "mode": "entailment",
+      "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The witness whispered during the meeting.\nB: The witness spoke during the meeting.",
+      "relation": "forward_only",
+      "source": "The witness whispered during the meeting."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "f15848768551db32f43313b165e1b6d4ed4ad6c30d3ce9475f015f159cf67267",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The number is negative.\nB: The number is positive."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The number is positive.",
+      "case_id": "lex-standard-8-1",
+      "category": "complement",
+      "mode": "entailment",
+      "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The number is negative.\nB: The number is positive.",
+      "relation": "contradiction",
+      "source": "The number is negative."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "58c81c4ea4d43327bc5ae5736be4b0a10f7031e693de3045bb1685efc8a8c23d",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The tourist photographed a peer.\nB: The tourist photographed a pier."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The tourist photographed a pier.",
+      "case_id": "lex-standard-9-1",
+      "category": "homophone",
+      "mode": "entailment",
+      "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The tourist photographed a peer.\nB: The tourist photographed a pier.",
+      "relation": "neither",
+      "source": "The tourist photographed a peer."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "98f4c00b2d8c56210a467b9f24e15c6519784245ba4b65640b7f4dac8ea88126",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The archivist hid the document.\nB: The archivist concealed the document."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The archivist concealed the document.",
+      "case_id": "lex-standard-5-1",
+      "category": "contextual_synonym",
+      "mode": "entailment",
+      "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The archivist hid the document.\nB: The archivist concealed the document.",
+      "relation": "equivalent",
+      "source": "The archivist hid the document."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "packet": {
+      "identity": "a8c5ad21f88a3d3d87ac6f9359c456ea92719442ff7f199c96523d39570423db",
+      "system": "Solve the synthetic test. Follow its exact answer format. Do not execute tools or commands.",
+      "user": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The witness spoke during the meeting.\nB: The witness whispered during the meeting."
+    },
+    "reference": {
+      "answer_key": "relation",
+      "candidate": "The witness whispered during the meeting.",
+      "case_id": "lex-standard-7-0",
+      "category": "directional_verb",
+      "mode": "entailment",
+      "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The witness spoke during the meeting.\nB: The witness whispered during the meeting.",
+      "relation": "reverse_only",
+      "source": "The witness spoke during the meeting."
+    },
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "relation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "relation"
+      ],
+      "type": "object"
+    }
+  }
+]

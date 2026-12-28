@@ -1,0 +1,14 @@
+{
+  "C_free": 32327520256,
+  "Z_free": 1369858048,
+  "epoch": 1798431993.8853474,
+  "gpu": {
+    "free_mib": 4893.0,
+    "temp": 40.3,
+    "used_mib": 3057.0,
+    "util": 15.0
+  },
+  "ram": 17360539648,
+  "resident_floor": 10,
+  "temporary_cold_ram": 15.0
+}

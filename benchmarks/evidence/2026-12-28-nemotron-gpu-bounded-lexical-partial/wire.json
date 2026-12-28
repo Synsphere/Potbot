@@ -1,0 +1,198 @@
+[
+  {
+    "case_id": "lex-standard-2-1",
+    "elapsed_s": 0.8910000000614673,
+    "gpu_after": {
+      "free_mib": 1658.0,
+      "temp": 44.66,
+      "used_mib": 6292.0,
+      "util": 53.0
+    },
+    "packet_sha256": "f382f79b371ce1bf14708f233f3c48c4b17175e5d9ae59dc9abdbdf80e58cd28",
+    "ram_after": 13753102336,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\"relation\": \"equivalent\"}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798431999,
+      "id": "chatcmpl-ym33PYOb7Ev4XVs5suxFRzMEcMnvzhZN",
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 0,
+        "predicted_ms": 94.04,
+        "predicted_n": 7,
+        "predicted_per_second": 63.80263717566992,
+        "predicted_per_token_ms": 15.673333333333334,
+        "prompt_ms": 791.68,
+        "prompt_n": 161,
+        "prompt_per_second": 203.36499595796283,
+        "prompt_per_token_ms": 4.917267080745341
+      },
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 161,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 168
+      }
+    },
+    "wire_request_sha256": "89a73a09560e08857be488758a324944cd977de5438eba0d6683b95e663b7dbb"
+  },
+  {
+    "case_id": "lex-standard-1-1",
+    "elapsed_s": 0.20399999991059303,
+    "gpu_after": {
+      "free_mib": 1746.0,
+      "temp": 42.53,
+      "used_mib": 6204.0,
+      "util": 3.0
+    },
+    "packet_sha256": "6e0d2765c0ce91b829eac2c076ee654e11155d9b3ff92d90b77e438aef116165",
+    "ram_after": 13747556352,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\"relation\": \"equivalent\"}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798431999,
+      "id": "chatcmpl-6ndjhoRmL1dFUH0dsIygg7130HyUIRwa",
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 24,
+        "predicted_ms": 75.014,
+        "predicted_n": 7,
+        "predicted_per_second": 79.98506945370198,
+        "predicted_per_token_ms": 12.502333333333333,
+        "prompt_ms": 116.185,
+        "prompt_n": 137,
+        "prompt_per_second": 1179.153935533847,
+        "prompt_per_token_ms": 0.848065693430657
+      },
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 161,
+        "prompt_tokens_details": {
+          "cached_tokens": 24
+        },
+        "total_tokens": 168
+      }
+    },
+    "wire_request_sha256": "38384a5ad98ef107a9b2e1c24faafa890d13385cf15e141f4e04874d5a290ba4"
+  },
+  {
+    "case_id": "lex-standard-2-0",
+    "elapsed_s": 0.21899999980814755,
+    "gpu_after": {
+      "free_mib": 1755.0,
+      "temp": 48.07,
+      "used_mib": 6195.0,
+      "util": 84.0
+    },
+    "packet_sha256": "104b14ab6b18e3579b02c19389274866eb70c3cb87460aff361a152940a22124",
+    "ram_after": 13694775296,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\"relation\": \"forward_only\"}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798432000,
+      "id": "chatcmpl-6yxtzUWD2mKkdbHPK75qEICXTnpWqG1H",
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 24,
+        "predicted_ms": 97.969,
+        "predicted_n": 9,
+        "predicted_per_second": 81.65848380610194,
+        "predicted_per_token_ms": 12.246125,
+        "prompt_ms": 111.571,
+        "prompt_n": 137,
+        "prompt_per_second": 1227.917648851404,
+        "prompt_per_token_ms": 0.8143868613138686
+      },
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 161,
+        "prompt_tokens_details": {
+          "cached_tokens": 24
+        },
+        "total_tokens": 170
+      }
+    },
+    "wire_request_sha256": "535f7182027dada20eeadee43c9925aa04012aa3b69c47a5f1fb9db1b933eb58"
+  },
+  {
+    "case_id": "lex-standard-3-1",
+    "elapsed_s": 0.25,
+    "gpu_after": {
+      "free_mib": 1743.0,
+      "temp": 50.34,
+      "used_mib": 6207.0,
+      "util": 92.0
+    },
+    "packet_sha256": "21ef79a2a4090cd1495c700d15af5c2fc44544b9adcafd26e81a3c479275b2d8",
+    "ram_after": 13752561664,
+    "raw_response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"relation\": \"contradiction\"\n}",
+            "role": "assistant"
+          }
+        }
+      ],
+      "created": 1798432001,
+      "id": "chatcmpl-g46SLJeNxBKXSJSeHYIEqJSNHNXOL4pM",
+      "model": "nemotron-3-nano:4b-q4_K_M",
+      "object": "chat.completion",
+      "system_fingerprint": "b12977-1579b0254",
+      "timings": {
+        "cache_n": 24,
+        "predicted_ms": 132.272,
+        "predicted_n": 12,
+        "predicted_per_second": 83.16196927543245,
+        "predicted_per_token_ms": 12.024727272727272,
+        "prompt_ms": 111.596,
+        "prompt_n": 134,
+        "prompt_per_second": 1200.7598838668052,
+        "prompt_per_token_ms": 0.8328059701492537
+      },
+      "usage": {
+        "completion_tokens": 12,
+        "prompt_tokens": 158,
+        "prompt_tokens_details": {
+          "cached_tokens": 24
+        },
+        "total_tokens": 170
+      }
+    },
+    "wire_request_sha256": "62a686c34c07cda0b51caa776fb20d53cab3491ee8e4e2d43501b7ef44275ce9"
+  }
+]

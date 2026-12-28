@@ -1,0 +1,32 @@
+{
+  "candidate": "nemotron-3-nano:4b-q4_K_M",
+  "cold_gpu_free_mib": 4800,
+  "cold_ram_gib": 15.0,
+  "dispatch_count": 0,
+  "extended_untouched": 10,
+  "gpu_pass": false,
+  "load_attempted": false,
+  "managed_residents": {
+    "11438": [],
+    "11441": [],
+    "11453": [],
+    "11455": []
+  },
+  "observed_gpu_free_mib": 4721,
+  "observed_ram_available_gib": 15.19955062866211,
+  "one_off_user_authorization": "lower temporary cold RAM threshold only from 15.3 to 15.0 GiB; all other guards unchanged",
+  "owned_11457_absent": true,
+  "prior_plan_sha256": "837b5b0a8abbf8116b8807f7ab993658ea8d60a782ba038b594873b48468ca44",
+  "production_policy_changed": false,
+  "qualified": false,
+  "ram_pass": true,
+  "reason": "GPU cold-start free VRAM below unchanged 4800MiB guard",
+  "recorded_utc": "2026-12-28T04:12:51.964337+00:00",
+  "resident_gpu_free_mib": 1500,
+  "resident_ram_gib": 12,
+  "retry": false,
+  "schema": "potbot-local-qualification-predispatch-guard-v1",
+  "screen_untouched": 10,
+  "source_model_sha256": "527db2cf6c705d8fabb95693d038d9c06b4a2b0b8b0a4bbdbd01212d37242970",
+  "terminal_count": 0
+}

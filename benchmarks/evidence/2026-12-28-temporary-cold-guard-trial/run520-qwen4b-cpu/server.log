@@ -1,0 +1,10 @@
+0.00.136.078 I srv  llama_server: initializing ...
+0.00.136.087 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.136.246 I srv  init_listene: The UI is disabled
+0.00.136.250 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.136.346 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.148.043 I srv    load_model: loading model 'C:\Users\Kieran\AppData\Local\potbot\qualification-20261221-free\run274-promising-small-gpu-models\ollama-models\blobs\sha256-a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50'
+0.04.903.986 I cmn          init: llama threadpool init, n_threads = 2
+0.07.068.870 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 1536, kv_unified = 'false'
+0.07.073.489 I srv  server_run_i: model loaded
+0.07.073.565 I srv  server_on_li: listening on http://127.0.0.1:11457

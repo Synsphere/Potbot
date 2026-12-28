@@ -1,0 +1,92 @@
+{
+  "advisory_only": true,
+  "argv": [
+    "C:\\Users\\Kieran\\AppData\\Local\\potbot\\qualification-20261221-free\\llamacpp-b12977-cuda124-portable\\runtime\\llama-server.exe",
+    "-m",
+    "C:\\Users\\Kieran\\AppData\\Local\\potbot\\qualification-20261221-free\\run274-promising-small-gpu-models\\ollama-models\\blobs\\sha256-a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50",
+    "--alias",
+    "qwen3.5:4b-q4_K_M",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "11457",
+    "--device",
+    "none",
+    "-ngl",
+    "0",
+    "--no-op-offload",
+    "--offline",
+    "--no-webui",
+    "-t",
+    "2",
+    "-tb",
+    "2",
+    "-c",
+    "1536",
+    "-np",
+    "1",
+    "--jinja",
+    "--reasoning",
+    "off"
+  ],
+  "artifact_sha256_verified_preflight": "a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50",
+  "authorization_scope": "one bounded CPU trial only; reset guard immediately afterward; user explicitly requested run despite prior resource headroom",
+  "bank_sha256": null,
+  "cold_guard_gib": 15.0,
+  "context": 1536,
+  "disk_guard_c_gib": 10,
+  "disk_guard_z_gib": 0.3,
+  "gpu_layers": 0,
+  "manifest_sha256": "0bfd9b30a103a15f8293afaf1846a5073890afad5248553f3ea978626372c586",
+  "max_tokens": 96,
+  "prior_conservative_cold_ram_gib": 17,
+  "prior_resident_ram_gib": 12,
+  "provenance": "official Ollama library Qwen3.5 4B Q4_K_M verified existing C blob; direct text GGUF CPU-only distinct profile",
+  "registry_manifest_sha256": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "resident_guard_gib": 10,
+  "runner_binary": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+  "runner_impl": "fd7c81480923c46db32404818229bf215fb0d98f3e074f9fa7c767d49d896cb4",
+  "runtime_receipt": "93248f36c7ce5bb128b670ccc974853a03f408e73bba73babcd2a78725f573da",
+  "screen_only": true,
+  "seed": 839,
+  "source_commit": "482013a79cebacba4afff9bc14a20862b5954a4a",
+  "sources": {
+    "evaluation/agentic_model_bench.py": "e92081743ef0510ef3064fea5158fc797420de0a29da81bb7f97137424c70403",
+    "evaluation/benchmark_journal.py": "b57c2be8a3a48ba87d5e363cad9ba3f1f9c94d40a41303f813e608239bccc013",
+    "evaluation/fork_benchmark.py": "772f01c28178dd840c553e2c249246493803bee17531bbd0e0c9acc64b136476",
+    "evaluation/lexical_confusion_probes.py": "b338c2eb99d14feb76e209ba8eb9d0bf36bc69a4dd76659c0b78e12da8f2c4ac",
+    "evaluation/paraphrase_benchmark.py": "9c37a056e7de0593e3f418719509b0ab09fc6d7cc72ada4b47398abca60878df",
+    "evaluation/paraphrase_probes.py": "713390c615eaa94d73f4aea39539e380f0c8a39fe1647086011055cc166fe121",
+    "evaluation/semantic_probes.py": "9dffc38cba3b2bbf44e7a79e94f8f516a682c1e0dc4a0239c5fa517b4c25ce47",
+    "models/model_io_adapters.py": "a811fdecff862df4f95906ff91c551091e89b7b7150c97f9948958ef0e105daa"
+  },
+  "split": {
+    "extended": {
+      "count": 10,
+      "sha256": "628235243a39057017afc7d62ccf1117de165cb078aa56a1ccf288250e02189e"
+    },
+    "screen": {
+      "count": 10,
+      "sha256": "b787e0d8a488aadeac2fa2aca4640d25407f5fe58355e900d3ba2e21fe745fa6"
+    }
+  },
+  "suite": "potbot-contextual-lexical-v1",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-qwen35-4b-cpu-lexical-standard",
+    "max_output_tokens": 96,
+    "model": "qwen3.5:4b-q4_K_M",
+    "provider": null,
+    "revision": "sha256:a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  },
+  "temperature": 0,
+  "temporary_user_authorized_cold_guard": true,
+  "temporary_user_authorized_resident_guard": true,
+  "threads": 2,
+  "unit": "clause"
+}

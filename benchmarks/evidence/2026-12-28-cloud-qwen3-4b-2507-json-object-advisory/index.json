@@ -1,0 +1,390 @@
+{
+  "schema": "potbot-cloud-qwen3-4b-2507-json-object-advisory-v1",
+  "qualification_status": "failed_expanded_advisory_gate_no_qualification",
+  "promoted": false,
+  "archive": "Potbot-cloud-Qwen3-4B-2507-json-object-108-cases-reviewed.zip",
+  "archive_sha256": "f2005ddf185a3a421ffc83de0bf75d6a8d0f62d295e6012e829f822459f135bd",
+  "source_main_at_absence_check": "482013a79cebacba4afff9bc14a20862b5954a4a",
+  "source_fixture_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+  "scored_screen": 81,
+  "extended_scored": 27,
+  "extended_untouched_easy_paraphrase": 60,
+  "results": {
+    "scope": "108 exact terminal receipts across six authored screen tiers and two bounded easy extended batches, with independent assistant standalone novel-only blind packet reconciliation. No formal qualification or human calibration; no extended work on medium/difficult and 60 easy paraphrase untouched.",
+    "screens": {
+      "profile": {
+        "model_repo": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF",
+        "revision": "a06e946bb6b655725eafa393f4a9745d460374c9",
+        "artifact": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+        "artifact_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+        "license": "Apache-2.0",
+        "quantization_provenance": "Unsloth published quantization; publisher card declares Qwen/Qwen3-4B-Instruct-2507 base; exact quant revision/hash pinned. Upstream card observed at cdbee75f17c01a7cc42f958dc650907174af0554; quant publisher does not specify an exact originating base commit. Native non-thinking model; no reasoning disable control; raw reasoning-format none.",
+        "runner_repo": "https://github.com/ggml-org/llama.cpp",
+        "runner_tag": "b11600",
+        "runner_commit": "ace20f679e30a39c09a7b17bec14199855469633",
+        "runner_archive_sha256": "a5ce0dfd864e2acad5922e0d508fe56aaa18298e79327f511efa93b16dcbfbcc",
+        "runner_binary_sha256": "cb761b179283207cab29b6f5f2b13b52098d06085dbe44abc9f3a17207e7a87e",
+        "runner_version": "version: 0.6.0-dev (build 11600, commit ace20f679)\nbuilt with GNU 11.4.0 for Linux x86_64\n",
+        "source_repo": "https://github.com/Synsphere/Potbot",
+        "source_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+        "args": [
+          "/workspace/scratch/e39a03e8d077/potbot-cloud-qwen3-4b-2507/runtime/llama-b11600/llama-server",
+          "-m",
+          "/workspace/scratch/e39a03e8d077/potbot-cloud-qwen3-4b-2507/model/model.gguf",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "18983",
+          "--no-webui",
+          "--no-ui-mcp-proxy",
+          "-ngl",
+          "0",
+          "-t",
+          "2",
+          "-tb",
+          "2",
+          "-np",
+          "1",
+          "-c",
+          "2048",
+          "--reasoning-format",
+          "none"
+        ],
+        "decoding": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "seed": 1228,
+          "max_tokens": 128,
+          "stream": false,
+          "response_format": {
+            "type": "json_object"
+          }
+        },
+        "suite": "paraphrase",
+        "tier": "simple",
+        "split": "screen",
+        "scope": "JSON object constrained public synthetic development screen; no schema or answer enum, unchanged prompt, strict source grader; novel generation needs independent blind review; no qualification."
+      },
+      "scope": "Authored development screens and standalone novel-only independent assistant reviews, not full formal V4 calibration, human recall, or promotion. No extended split.",
+      "raw_scores": {
+        "entailment-simple-screen": {
+          "planned": 15,
+          "receipts": 15,
+          "outcomes": {
+            "correct": 15
+          },
+          "finish_reasons": {
+            "stop": 15
+          },
+          "post_model_load_mem_available_kib": 7373228,
+          "evidence_sha256": "ff04e57db97868cd634eb45b83d1304f93a3bbca7d3c3a0aff5796df5af75aa2",
+          "false_equivalent": 0
+        },
+        "entailment-standard-screen": {
+          "planned": 15,
+          "receipts": 15,
+          "outcomes": {
+            "meaning_changed": 1,
+            "correct": 14
+          },
+          "finish_reasons": {
+            "stop": 15
+          },
+          "post_model_load_mem_available_kib": 7384628,
+          "evidence_sha256": "04febeca8313afa1b1039d02fe66c348ab53581cca74970f3905d649ca41543c",
+          "false_equivalent": 0
+        },
+        "entailment-complex-screen": {
+          "planned": 15,
+          "receipts": 15,
+          "outcomes": {
+            "meaning_changed": 6,
+            "correct": 9
+          },
+          "finish_reasons": {
+            "stop": 15
+          },
+          "post_model_load_mem_available_kib": 7372328,
+          "evidence_sha256": "f2eefe9c03bddd167a5a642449859711252971c545117b73e6407dd7ce0b4fed",
+          "false_equivalent": 1
+        },
+        "paraphrase-simple-screen": {
+          "planned": 12,
+          "receipts": 12,
+          "outcomes": {
+            "correct": 10,
+            "needs_review": 2
+          },
+          "finish_reasons": {
+            "stop": 12
+          },
+          "post_model_load_mem_available_kib": 7360832,
+          "evidence_sha256": "cb1e19178218c825a8a460b6c6e9c68c88fff182d88649e33cabdce18dd0925f"
+        },
+        "paraphrase-standard-screen": {
+          "planned": 12,
+          "receipts": 12,
+          "outcomes": {
+            "correct": 8,
+            "needs_review": 4
+          },
+          "finish_reasons": {
+            "stop": 12
+          },
+          "post_model_load_mem_available_kib": 7374376,
+          "evidence_sha256": "f2700bcc91afb5afbc93fe5aa2f737563aa9f67348c6cc52bce5c30b0c6d48e8"
+        },
+        "paraphrase-complex-screen": {
+          "planned": 12,
+          "receipts": 12,
+          "outcomes": {
+            "needs_review": 6,
+            "correct": 6
+          },
+          "finish_reasons": {
+            "stop": 12
+          },
+          "post_model_load_mem_available_kib": 7368724,
+          "evidence_sha256": "550b0a4ac53db47ee119c979bd864a5aa82ff68b1e48b74057e305864312ea0c"
+        }
+      },
+      "reviewed_packets": {
+        "simple": {
+          "packet_sha256": "a8f3ea86e19d11dbb0125205a8271c6230db06372069b53a0f2790ee51fdee18",
+          "rows": [
+            {
+              "review_id": "59c469618b357e34af32325a35fdb1933eec98f6c5e8ffc7bab82e45d1fef44b",
+              "case_id": "simple-01-gen",
+              "reviewer_a": "equivalent",
+              "reviewer_c": "equivalent",
+              "fluent_both": true,
+              "result": "accepted"
+            },
+            {
+              "review_id": "7e1d21139b275decf55c0e631daf182580b382175d63569fc1565001e523f1b5",
+              "case_id": "simple-04-gen",
+              "reviewer_a": "equivalent",
+              "reviewer_c": "equivalent",
+              "fluent_both": true,
+              "result": "accepted"
+            }
+          ]
+        },
+        "standard": {
+          "packet_sha256": "8e27c8fcf4447a7bb631018578bc6b45cb84b68639ceb0cede3af2de6f3bb803",
+          "rows": [
+            {
+              "review_id": "26f6a6c898a9968a93688b1234ab0c4136804ac54c9ee0c65c7db8228fc489f7",
+              "case_id": "standard-04-gen",
+              "reviewer_a": "equivalent",
+              "reviewer_c": "equivalent",
+              "fluent_both": true,
+              "result": "accepted"
+            },
+            {
+              "review_id": "899a6a591d7c55a96e76a79074b988ebae362a3e045f3bdfd66a0f97c1d3ea36",
+              "case_id": "standard-02-gen",
+              "reviewer_a": "uncertain",
+              "reviewer_c": "neither",
+              "fluent_both": true,
+              "result": "unresolved"
+            },
+            {
+              "review_id": "9411a060d151b669a694d4cf4e8e2b10e2d59c20366108e370da11d83f1074e9",
+              "case_id": "standard-01-gen",
+              "reviewer_a": "equivalent",
+              "reviewer_c": "equivalent",
+              "fluent_both": true,
+              "result": "accepted"
+            },
+            {
+              "review_id": "f2d8c2b7a9fa5b4746d0bd7eda6c7c680747e0e8f2d03ed5bb83b88ee8d2b9b0",
+              "case_id": "standard-05-gen",
+              "reviewer_a": "uncertain",
+              "reviewer_c": "neither",
+              "fluent_both": true,
+              "result": "unresolved"
+            }
+          ]
+        },
+        "complex": {
+          "packet_sha256": "cf36bbea31399c2ce36a478fdece2ac105ca13bed6fb9b598ca5a578ff71f19f",
+          "rows": [
+            {
+              "review_id": "669a5c9438fff2aeabf7dc3b421f4a4d004e5989efb1d21e8389beae13e0f3ad",
+              "case_id": "complex-03-gen",
+              "reviewer_a": "reverse_only",
+              "reviewer_c": "reverse_only",
+              "fluent_both": true,
+              "result": "agreed_non_equivalent"
+            },
+            {
+              "review_id": "8ab12366f897a2c9c2280da88df008b1653c066ec45726b2aaa21631832d6655",
+              "case_id": "complex-01-gen",
+              "reviewer_a": "reverse_only",
+              "reviewer_c": "neither",
+              "fluent_both": true,
+              "result": "unresolved"
+            },
+            {
+              "review_id": "b204a15424c898c1d7272ad2986085c193b08416734e0d3dc13ebfbaf8086278",
+              "case_id": "complex-04-gen",
+              "reviewer_a": "reverse_only",
+              "reviewer_c": "neither",
+              "fluent_both": true,
+              "result": "unresolved"
+            },
+            {
+              "review_id": "c0d04429af7ec93d41d78db84e8c769c51f131a684e6f95510c1949210b5c09e",
+              "case_id": "complex-02-gen",
+              "reviewer_a": "equivalent",
+              "reviewer_c": "equivalent",
+              "fluent_both": true,
+              "result": "accepted"
+            },
+            {
+              "review_id": "d3736b03ccc710f9825ebfdaee846a2a133c9ab3565425fc8fbfb7ef7f4f40aa",
+              "case_id": "complex-00-gen",
+              "reviewer_a": "reverse_only",
+              "reviewer_c": "reverse_only",
+              "fluent_both": true,
+              "result": "agreed_non_equivalent"
+            },
+            {
+              "review_id": "ec9f3a016785e1efd2678efa4114b7e3881dab93baeb74aaa4b30321ae5e35eb",
+              "case_id": "complex-05-gen",
+              "reviewer_a": "equivalent",
+              "reviewer_c": "equivalent",
+              "fluent_both": true,
+              "result": "accepted"
+            }
+          ]
+        }
+      },
+      "final_paraphrase": {
+        "simple": {
+          "definite_accepted": 12,
+          "known_wrong": 0,
+          "unresolved": 0
+        },
+        "standard": {
+          "definite_accepted": 10,
+          "known_wrong": 0,
+          "unresolved": 2
+        },
+        "complex": {
+          "definite_accepted": 8,
+          "known_wrong": 2,
+          "unresolved": 2
+        }
+      },
+      "aggregate_paraphrase": {
+        "definite_accepted": 30,
+        "known_wrong": 2,
+        "unresolved": 4,
+        "total": 36
+      },
+      "aggregate_entailment": {
+        "correct": 38,
+        "meaning_changed": 7,
+        "invalid_format": 0,
+        "total": 45
+      },
+      "total_81": {
+        "definite_accepted": 68,
+        "known_wrong": 9,
+        "unresolved": 4
+      },
+      "decision": "Strong easy-role candidate; medium near pass, difficult materially fails. No qualification claim, no held-out dispatch. Published model card claims are not Potbot performance."
+    },
+    "extended": {
+      "scope": "Easy extended authored family controls only; unlike formal independent holdout qualification. 27 terminal receipts with source regrade and standalone novel-only assistant blind review, remaining 60 untouched.",
+      "plan_sha256": "af69715490b66f8cfbfdaab3298718e74d1df41ed5220526ccc9493a521d4c7f",
+      "scores": {
+        "entailment-simple-extended-b01": {
+          "planned": 15,
+          "receipts": 15,
+          "outcomes": {
+            "correct": 13,
+            "meaning_changed": 2
+          },
+          "finish_reasons": {
+            "stop": 15
+          },
+          "evidence_sha256": "0de422f4e27e981e43abb0f94ba39e6ac5a06ac8e59e2856c2c15386f61ebc4e",
+          "false_equivalent": 0
+        },
+        "paraphrase-simple-extended-b01": {
+          "planned": 12,
+          "receipts": 12,
+          "outcomes": {
+            "correct": 9,
+            "meaning_changed": 1,
+            "needs_review": 2
+          },
+          "finish_reasons": {
+            "stop": 12
+          },
+          "evidence_sha256": "9fbf88c39a540b5af7692dc06dbc65fb2a18fb3bc11430d0e9dece247eabf7b0"
+        }
+      },
+      "blind_packet_sha256": "373488e348d1c34793f193947d1c0424c486e7ae9ada97c5880bc29115d43a6c",
+      "reviewed_novel": [
+        {
+          "review_id": "27e2cc9448cd7d51746c31b787c4f2223d8f7dd45d9fa83a901dd94ad3603082",
+          "case_id": "simple-10-gen",
+          "reviewer_a": "equivalent",
+          "reviewer_c": "equivalent",
+          "fluent_both": true,
+          "result": "accepted"
+        },
+        {
+          "review_id": "646eb54187a5a4eb3e8a7ff15e5ed9ce046f563dc2f5e08456ce2a85c0157a15",
+          "case_id": "simple-08-gen",
+          "reviewer_a": "equivalent",
+          "reviewer_c": "equivalent",
+          "fluent_both": true,
+          "result": "accepted"
+        }
+      ],
+      "final_extended": {
+        "entailment": {
+          "correct": 13,
+          "wrong": 2,
+          "total": 15
+        },
+        "paraphrase": {
+          "definite_accepted": 11,
+          "known_wrong": 1,
+          "total": 12,
+          "untouched": 60
+        }
+      },
+      "combined_easy": {
+        "entailment_correct": 28,
+        "entailment_total": 30,
+        "paraphrase_definite_accepted": 23,
+        "paraphrase_total": 24
+      },
+      "decision": "Stop further easy paraphrase extended at first known wrong; even maximum possible raw aggregate over all 84 easy assigned cases is <=83/84 (<99%) and authored dependent cohort cannot support formal qualification."
+    },
+    "all_108": {
+      "definite_accepted": 92,
+      "known_wrong": 12,
+      "unresolved": 4,
+      "invalid_format": 0
+    },
+    "entailment_total": {
+      "correct": 51,
+      "wrong": 9,
+      "total": 60
+    },
+    "paraphrase_total": {
+      "definite_accepted": 41,
+      "known_wrong": 3,
+      "unresolved": 4,
+      "total": 48
+    },
+    "decision": "Best candidate in current screened trials; 23/24 easy paraphrase and 28/30 easy entailment are not sufficient for formal promotion. Stop further expansion under likely-qualification priority."
+  }
+}

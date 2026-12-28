@@ -1,0 +1,166 @@
+{
+  "cases": [
+    {
+      "id": "lex-standard-2-1",
+      "input_sha256": "e12ded166a6d94aae7defa9c8af55bf9f20ebb513a16ee23b8b3ba33bb15cccd",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "The caretaker cleaned a surface.",
+        "case_id": "lex-standard-2-1",
+        "category": "specificity",
+        "mode": "entailment",
+        "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The caretaker cleaned a countertop.\nB: The caretaker cleaned a surface.",
+        "relation": "forward_only",
+        "source": "The caretaker cleaned a countertop."
+      }
+    },
+    {
+      "id": "lex-standard-1-1",
+      "input_sha256": "543d0bfc6289213625d7bd661278f80eeab3dbb5775a224e9e09e8533ef52fe7",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "The surgeon amputated the damaged leg.",
+        "case_id": "lex-standard-1-1",
+        "category": "directional_verb",
+        "mode": "entailment",
+        "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The surgeon removed the damaged leg.\nB: The surgeon amputated the damaged leg.",
+        "relation": "reverse_only",
+        "source": "The surgeon removed the damaged leg."
+      }
+    },
+    {
+      "id": "lex-standard-2-0",
+      "input_sha256": "740161e98350b13577eafc797b6ffa426b19b533802901a1cbf5349be8b0edff",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "The caretaker cleaned a countertop.",
+        "case_id": "lex-standard-2-0",
+        "category": "specificity",
+        "mode": "entailment",
+        "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The caretaker cleaned a surface.\nB: The caretaker cleaned a countertop.",
+        "relation": "reverse_only",
+        "source": "The caretaker cleaned a surface."
+      }
+    },
+    {
+      "id": "lex-standard-3-1",
+      "input_sha256": "c0d67ba03208af4b970a3684f699866d0f86c5bb71485533b20c6116a26456b8",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "The same integer is even.",
+        "case_id": "lex-standard-3-1",
+        "category": "complement",
+        "mode": "entailment",
+        "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The same integer is odd.\nB: The same integer is even.",
+        "relation": "contradiction",
+        "source": "The same integer is odd."
+      }
+    },
+    {
+      "id": "lex-standard-0-1",
+      "input_sha256": "1c35c8cc917fb00f095be27b9d4f85643429a5ed1e04196b982994604df66251",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "The mechanic mended the broken fence.",
+        "case_id": "lex-standard-0-1",
+        "category": "contextual_synonym",
+        "mode": "entailment",
+        "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The mechanic repaired the broken fence.\nB: The mechanic mended the broken fence.",
+        "relation": "equivalent",
+        "source": "The mechanic repaired the broken fence."
+      }
+    },
+    {
+      "id": "lex-standard-0-0",
+      "input_sha256": "e0cd68ae63405e0c00d71ffd003ee2e24ef1985909558a4b3a724d96f14c9fe4",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "The mechanic repaired the broken fence.",
+        "case_id": "lex-standard-0-0",
+        "category": "contextual_synonym",
+        "mode": "entailment",
+        "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The mechanic mended the broken fence.\nB: The mechanic repaired the broken fence.",
+        "relation": "equivalent",
+        "source": "The mechanic mended the broken fence."
+      }
+    },
+    {
+      "id": "lex-standard-4-1",
+      "input_sha256": "a96a4fc66491ba187d8f2c1cf693372d7cc706a63bf6d8b69f3b194cd612ea7f",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "The student read a novel.",
+        "case_id": "lex-standard-4-1",
+        "category": "contextual_sense",
+        "mode": "entailment",
+        "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The student wrote a novel.\nB: The student read a novel.",
+        "relation": "neither",
+        "source": "The student wrote a novel."
+      }
+    },
+    {
+      "id": "lex-standard-4-0",
+      "input_sha256": "4df0c26a1de833899394e4db412da374c72543af50c34d3caff3fa7d28fc0ea3",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "The student wrote a novel.",
+        "case_id": "lex-standard-4-0",
+        "category": "contextual_sense",
+        "mode": "entailment",
+        "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The student read a novel.\nB: The student wrote a novel.",
+        "relation": "neither",
+        "source": "The student read a novel."
+      }
+    },
+    {
+      "id": "lex-standard-3-0",
+      "input_sha256": "1338ad741e2e6546e75024b1390661a0f5a66131f9210c1ab2704160ed7b15ec",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "The same integer is odd.",
+        "case_id": "lex-standard-3-0",
+        "category": "complement",
+        "mode": "entailment",
+        "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The same integer is even.\nB: The same integer is odd.",
+        "relation": "contradiction",
+        "source": "The same integer is even."
+      }
+    },
+    {
+      "id": "lex-standard-1-0",
+      "input_sha256": "f2feda3f9b5ed274de8285ffb63b46448e74d496a0a8a382f0bf436f59e5b14c",
+      "reference": {
+        "answer_key": "relation",
+        "candidate": "The surgeon removed the damaged leg.",
+        "case_id": "lex-standard-1-0",
+        "category": "directional_verb",
+        "mode": "entailment",
+        "prompt": "Compare A and B under their ordinary literal readings, in the same situation and time. Assume the mentioned collections are nonempty and definite references denote the same entity. Do not confuse related words or words that sound alike with equal meaning. equivalent: both imply each other; forward_only: A implies B but not vice versa; reverse_only: B implies A but not vice versa; contradiction: they cannot both be true; neither: compatible but neither implies the other. Use uncertain if ambiguous. Return only JSON with string field relation.\nA: The surgeon amputated the damaged leg.\nB: The surgeon removed the damaged leg.",
+        "relation": "forward_only",
+        "source": "The surgeon amputated the damaged leg."
+      }
+    }
+  ],
+  "difficulty": "standard",
+  "execution_pin": "4725bd264a2b273a80bdc3bfad073b845ef562d645f55abbea2bbbb4d1c83e27",
+  "fixture": "potbot-contextual-lexical-v1",
+  "plan_sha256": "26b86e3d863e623c619c11214200e2752e3e70f63525fb5c37c195723356a6ab",
+  "profile": "raw-v1",
+  "role": "synthesis",
+  "split": "screen",
+  "suite": "potbot-contextual-lexical-v1",
+  "suite_sha256": "13def09218055aa3870f0369f6dac6fc6c0a33e8ac45bc4e1adb0f219a40d45e",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-qwen35-4b-cpu-lexical-standard",
+    "max_output_tokens": 96,
+    "model": "qwen3.5:4b-q4_K_M",
+    "provider": null,
+    "revision": "sha256:a9d0a3e1d8c91732a3812becd31f8d4a8ff57414903f226306069f0437e2ac50",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  }
+}

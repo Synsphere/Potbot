@@ -1,0 +1,101 @@
+{
+  "advisory_only": true,
+  "correct": 7,
+  "extended_untouched": 10,
+  "meaning_changed": 3,
+  "median_inference_s": 4.508499999996275,
+  "owned_server_unloaded": true,
+  "permanent_policy_changed": false,
+  "port11457_closed": true,
+  "qualified": false,
+  "raw_receipts_regraded": true,
+  "recovered_ram_gib": 15.896873474121094,
+  "resident_guard_verified_at_cold_and_before_dispatch": "controller checks; per-request physical RAM snapshots not persisted",
+  "rows": [
+    {
+      "case_id": "lex-standard-2-1",
+      "category": "specificity",
+      "correct": true,
+      "elapsed_s": 5.093000000109896,
+      "expected": "forward_only",
+      "predicted": "forward_only"
+    },
+    {
+      "case_id": "lex-standard-1-1",
+      "category": "directional_verb",
+      "correct": false,
+      "elapsed_s": 4.452999999979511,
+      "expected": "reverse_only",
+      "predicted": "equivalent"
+    },
+    {
+      "case_id": "lex-standard-2-0",
+      "category": "specificity",
+      "correct": false,
+      "elapsed_s": 4.437000000150874,
+      "expected": "reverse_only",
+      "predicted": "forward_only"
+    },
+    {
+      "case_id": "lex-standard-3-1",
+      "category": "complement",
+      "correct": true,
+      "elapsed_s": 4.562999999849126,
+      "expected": "contradiction",
+      "predicted": "contradiction"
+    },
+    {
+      "case_id": "lex-standard-0-1",
+      "category": "contextual_synonym",
+      "correct": true,
+      "elapsed_s": 4.375,
+      "expected": "equivalent",
+      "predicted": "equivalent"
+    },
+    {
+      "case_id": "lex-standard-0-0",
+      "category": "contextual_synonym",
+      "correct": true,
+      "elapsed_s": 4.4850000001024455,
+      "expected": "equivalent",
+      "predicted": "equivalent"
+    },
+    {
+      "case_id": "lex-standard-4-1",
+      "category": "contextual_sense",
+      "correct": true,
+      "elapsed_s": 4.358999999938533,
+      "expected": "neither",
+      "predicted": "neither"
+    },
+    {
+      "case_id": "lex-standard-4-0",
+      "category": "contextual_sense",
+      "correct": true,
+      "elapsed_s": 4.531999999890104,
+      "expected": "neither",
+      "predicted": "neither"
+    },
+    {
+      "case_id": "lex-standard-3-0",
+      "category": "complement",
+      "correct": true,
+      "elapsed_s": 4.578999999910593,
+      "expected": "contradiction",
+      "predicted": "contradiction"
+    },
+    {
+      "case_id": "lex-standard-1-0",
+      "category": "directional_verb",
+      "correct": false,
+      "elapsed_s": 4.608999999938533,
+      "expected": "forward_only",
+      "predicted": "equivalent"
+    }
+  ],
+  "scored": 10,
+  "temporary_cold_guard": 15.0,
+  "temporary_permission_consumed": true,
+  "temporary_resident_guard": 10.0,
+  "unmatched": 0
+}

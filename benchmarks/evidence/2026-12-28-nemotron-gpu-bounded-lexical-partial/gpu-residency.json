@@ -1,0 +1,33 @@
+{
+  "all_layers_cuda": true,
+  "baseline": {
+    "free_mib": 4893.0,
+    "temp": 40.3,
+    "used_mib": 3057.0,
+    "util": 15.0
+  },
+  "gpu_log_lines": [
+    "0.00.241.314 I cmn  common_param:   - CUDA0   : NVIDIA GeForce RTX 4060 Ti (8187 MiB, 7075 MiB free)",
+    "0.00.283.133 I llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce RTX 4060 Ti) (0000:01:00.0) - 7075 MiB free",
+    "0.00.680.606 I load_tensors: offloaded 43/43 layers to GPU",
+    "0.00.680.611 I load_tensors:   CPU_Mapped model buffer size =   269.50 MiB",
+    "0.00.680.612 I load_tensors:        CUDA0 model buffer size =  2428.65 MiB",
+    "0.03.402.617 I llama_context:  CUDA_Host  output buffer size =     0.50 MiB",
+    "0.03.404.241 I llama_kv_cache:      CUDA0 KV buffer size =    32.00 MiB",
+    "0.03.407.577 I llama_memory_recurrent:      CUDA0 RS buffer size =    81.09 MiB",
+    "0.03.415.592 I sched_reserve:      CUDA0 compute buffer size =   113.81 MiB",
+    "0.03.415.599 I sched_reserve:  CUDA_Host compute buffer size =    26.52 MiB"
+  ],
+  "offloaded_layers": [
+    [
+      "43",
+      "43"
+    ]
+  ],
+  "resident": {
+    "free_mib": 1952.0,
+    "temp": 41.57,
+    "used_mib": 5998.0,
+    "util": 15.0
+  }
+}

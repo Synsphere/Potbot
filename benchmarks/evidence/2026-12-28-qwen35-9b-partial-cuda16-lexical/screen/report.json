@@ -1,0 +1,260 @@
+{
+  "schema": "potbot-contextual-lexical-v1",
+  "fixture_sha256": "69f4c35898eb6d40ced350d63287dc1946f31917845de5a9ac822d7487b466eb",
+  "identity": "ccc06e8f79963b758163d9c34986184e5c610ecf5acff7df656388cb6daaf375",
+  "suite_sha256": "13def09218055aa3870f0369f6dac6fc6c0a33e8ac45bc4e1adb0f219a40d45e",
+  "target": {
+    "backend": "loopback_openai",
+    "base_url": "http://127.0.0.1:11457/v1",
+    "id": "dragon-qwen35-9b-partial-cuda16-lexical-standard",
+    "max_output_tokens": 96,
+    "model": "qwen3.5:9b-q4_K_M",
+    "provider": null,
+    "revision": "sha256:02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+    "roles": [
+      "synthesis"
+    ],
+    "tier": "small"
+  },
+  "profile": "raw-v1",
+  "tier": "standard",
+  "split": "screen",
+  "scored": 10,
+  "horizon": 10,
+  "remaining": 0,
+  "held_cases": [],
+  "modes": {
+    "entailment": {
+      "planned": 10,
+      "scored": 10,
+      "outcomes": {
+        "correct": 7,
+        "meaning_changed": 3,
+        "copied": 0,
+        "invalid_format": 0,
+        "needs_review": 0
+      },
+      "known_correct_fraction_of_scored": 0.7,
+      "unreviewed_fraction_of_scored": 0.0,
+      "elapsed_ms_total": 25329,
+      "confusion": {
+        "equivalent": {
+          "equivalent": 2,
+          "forward_only": 0,
+          "reverse_only": 0,
+          "contradiction": 0,
+          "neither": 0,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "forward_only": {
+          "equivalent": 1,
+          "forward_only": 1,
+          "reverse_only": 0,
+          "contradiction": 0,
+          "neither": 0,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "reverse_only": {
+          "equivalent": 1,
+          "forward_only": 1,
+          "reverse_only": 0,
+          "contradiction": 0,
+          "neither": 0,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "contradiction": {
+          "equivalent": 0,
+          "forward_only": 0,
+          "reverse_only": 0,
+          "contradiction": 2,
+          "neither": 0,
+          "uncertain": 0,
+          "invalid": 0
+        },
+        "neither": {
+          "equivalent": 0,
+          "forward_only": 0,
+          "reverse_only": 0,
+          "contradiction": 0,
+          "neither": 2,
+          "uncertain": 0,
+          "invalid": 0
+        }
+      },
+      "lexical_diagnostics": {
+        "categories": {
+          "complement": {
+            "correct": 2
+          },
+          "contextual_sense": {
+            "correct": 2
+          },
+          "contextual_synonym": {
+            "correct": 2
+          },
+          "directional_verb": {
+            "meaning_changed": 2
+          },
+          "specificity": {
+            "correct": 1,
+            "meaning_changed": 1
+          }
+        },
+        "pairs_planned": 5,
+        "pairs_both_correct": 3,
+        "pairs_both_definite": 5,
+        "pairs_direction_consistent": 4,
+        "warning": "Direction consistency is not correctness; authored semantic judgements are not human confusion probabilities."
+      }
+    }
+  },
+  "grades": [
+    {
+      "case_id": "lex-standard-2-1",
+      "mode": "entailment",
+      "category": "specificity",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 4735,
+      "input_tokens": 162,
+      "output_tokens": 13,
+      "billed_microunits": null,
+      "adapted": "{\n  \"relation\": \"forward_only\"\n}",
+      "expected_relation": "forward_only",
+      "predicted_relation": "forward_only"
+    },
+    {
+      "case_id": "lex-standard-1-1",
+      "mode": "entailment",
+      "category": "directional_verb",
+      "outcome": "meaning_changed",
+      "strict_outcome": "meaning_changed",
+      "elapsed_ms": 2766,
+      "input_tokens": 163,
+      "output_tokens": 13,
+      "billed_microunits": null,
+      "adapted": "{\n  \"relation\": \"equivalent\"\n}",
+      "expected_relation": "reverse_only",
+      "predicted_relation": "equivalent"
+    },
+    {
+      "case_id": "lex-standard-2-0",
+      "mode": "entailment",
+      "category": "specificity",
+      "outcome": "meaning_changed",
+      "strict_outcome": "meaning_changed",
+      "elapsed_ms": 2172,
+      "input_tokens": 162,
+      "output_tokens": 13,
+      "billed_microunits": null,
+      "adapted": "{\n  \"relation\": \"forward_only\"\n}",
+      "expected_relation": "reverse_only",
+      "predicted_relation": "forward_only"
+    },
+    {
+      "case_id": "lex-standard-3-1",
+      "mode": "entailment",
+      "category": "complement",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2422,
+      "input_tokens": 159,
+      "output_tokens": 14,
+      "billed_microunits": null,
+      "adapted": "{\n  \"relation\": \"contradiction\"\n}",
+      "expected_relation": "contradiction",
+      "predicted_relation": "contradiction"
+    },
+    {
+      "case_id": "lex-standard-0-1",
+      "mode": "entailment",
+      "category": "contextual_synonym",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2562,
+      "input_tokens": 162,
+      "output_tokens": 13,
+      "billed_microunits": null,
+      "adapted": "{\n  \"relation\": \"equivalent\"\n}",
+      "expected_relation": "equivalent",
+      "predicted_relation": "equivalent"
+    },
+    {
+      "case_id": "lex-standard-0-0",
+      "mode": "entailment",
+      "category": "contextual_synonym",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2140,
+      "input_tokens": 162,
+      "output_tokens": 13,
+      "billed_microunits": null,
+      "adapted": "{\n  \"relation\": \"equivalent\"\n}",
+      "expected_relation": "equivalent",
+      "predicted_relation": "equivalent"
+    },
+    {
+      "case_id": "lex-standard-4-1",
+      "mode": "entailment",
+      "category": "contextual_sense",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2125,
+      "input_tokens": 159,
+      "output_tokens": 13,
+      "billed_microunits": null,
+      "adapted": "{\n  \"relation\": \"neither\"\n}",
+      "expected_relation": "neither",
+      "predicted_relation": "neither"
+    },
+    {
+      "case_id": "lex-standard-4-0",
+      "mode": "entailment",
+      "category": "contextual_sense",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2078,
+      "input_tokens": 159,
+      "output_tokens": 13,
+      "billed_microunits": null,
+      "adapted": "{\n  \"relation\": \"neither\"\n}",
+      "expected_relation": "neither",
+      "predicted_relation": "neither"
+    },
+    {
+      "case_id": "lex-standard-3-0",
+      "mode": "entailment",
+      "category": "complement",
+      "outcome": "correct",
+      "strict_outcome": "correct",
+      "elapsed_ms": 2219,
+      "input_tokens": 159,
+      "output_tokens": 14,
+      "billed_microunits": null,
+      "adapted": "{\n  \"relation\": \"contradiction\"\n}",
+      "expected_relation": "contradiction",
+      "predicted_relation": "contradiction"
+    },
+    {
+      "case_id": "lex-standard-1-0",
+      "mode": "entailment",
+      "category": "directional_verb",
+      "outcome": "meaning_changed",
+      "strict_outcome": "meaning_changed",
+      "elapsed_ms": 2110,
+      "input_tokens": 163,
+      "output_tokens": 13,
+      "billed_microunits": null,
+      "adapted": "{\n  \"relation\": \"equivalent\"\n}",
+      "expected_relation": "forward_only",
+      "predicted_relation": "equivalent"
+    }
+  ],
+  "qualified": false,
+  "advisory_only": true,
+  "ollama_deployment": null,
+  "limitations": "Finite reference matches; novel paraphrases need independent review. Templated fixtures do not establish open-ended model quality."
+}
