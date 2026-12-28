@@ -17,6 +17,10 @@ from potbot.evaluation.agentic_model_transport import BenchmarkTransport
 from potbot.evaluation.benchmark_journal import CheckpointRequested, run_grid, save_json
 from potbot.evaluation.fork_benchmark import SYSTEM, _packet, _terminal
 from potbot.evaluation.paraphrase_probes import OUTCOMES, SCHEMA, TIERS, cases
+from potbot.evaluation.semantic_probes import (
+    DIVERSITY, ENTAILMENT, RELATIONS, diversity_cases, entailment_cases,
+)
+from potbot.evaluation.paraphrase_probes import parse_answer
 from potbot.models.model_io_adapters import (
     TEXT_ADAPTERS,
     adapt_input,
@@ -38,6 +42,9 @@ def run_screen(
     max_new_cases: int | None = None,
     execution_pin: str | None = None,
     can_start: Callable[[], bool] | None = None,
+    suite: str = SCHEMA,
+    bank: dict[str, Any] | None = None,
+    unit: str = "clause",
 ) -> dict[str, Any]:
     if (
         target.backend == "deterministic" or "synthesis" not in target.roles
@@ -45,7 +52,15 @@ def run_screen(
         or (max_new_cases is not None and (type(max_new_cases) is not int or max_new_cases < 1))
     ):
         raise InvalidInputError("Invalid paraphrase screen plan")
-    probes = {c.case_id: c for c in cases(tier, split)}
+    if suite == SCHEMA and bank is None:
+        selected = cases(tier, split)
+    elif suite == ENTAILMENT and bank is None:
+        selected = entailment_cases(tier, split)
+    elif suite == DIVERSITY and bank is not None and tier == "standard":
+        selected = diversity_cases(bank, split, unit)
+    else:
+        raise InvalidInputError("Invalid semantic benchmark suite/bank combination")
+    probes = {c.case_id: c for c in selected}
     directory.mkdir(parents=True, exist_ok=True)
     lock = directory / "active.lock"
     try:
@@ -55,7 +70,7 @@ def run_screen(
     os.close(fd)
     try:
         return _run(target, tier, split, profile, directory, generate, probes,
-                    max_new_cases, execution_pin, can_start)
+                    max_new_cases, execution_pin, can_start, suite)
     finally:
         lock.unlink()
 
@@ -64,9 +79,11 @@ def _run(
     target: ModelTarget, tier: str, split: str, profile: str, directory: Path,
     generate: Callable[[ModelTarget, CompiledPrompt], Generation],
     probes: dict[str, Any], max_new_cases: int | None, execution_pin: str | None,
-    can_start: Callable[[], bool] | None,
+    can_start: Callable[[], bool] | None, suite: str = SCHEMA,
 ) -> dict[str, Any]:
-    identity = content_hash([SCHEMA, asdict(target), tier, split, profile])
+    fixture_digest = content_hash([asdict(c) for c in probes.values()])
+    identity = content_hash([SCHEMA, asdict(target), tier, split, profile] if suite == SCHEMA
+                            else [suite, asdict(target), tier, split, profile, fixture_digest])
     packets = {}
     contracts = {}
     cells = []
@@ -84,9 +101,9 @@ def _run(
         })
         frozen.append({"id": cid, "reference": asdict(case), "input_sha256": adapted.digest})
     manifest = {
-        "suite": SCHEMA, "plan_sha256": identity,
+        "suite": suite, "plan_sha256": identity,
         "target": json.loads(canonical_json(asdict(target))), "profile": profile,
-        "role": "synthesis", "difficulty": tier, "split": split, "fixture": SCHEMA,
+        "role": "synthesis", "difficulty": tier, "split": split, "fixture": suite,
         "cases": frozen, "suite_sha256": content_hash(frozen), "execution_pin": execution_pin,
     }
     count = 0
@@ -141,10 +158,13 @@ def _run(
                     "elapsed_ms": gen.elapsed_ms, "input_tokens": gen.input_tokens,
                     "output_tokens": gen.output_tokens, "billed_microunits": gen.billed_microunits,
                     "adapted": adapted,
+                    **({"expected_relation": case.relation,
+                        "predicted_relation": parse_answer(adapted, "relation")}
+                       if case.mode == "entailment" else {}),
                 })
     held.update(dispatched - {r["case_id"] for r in grades})
     modes = {}
-    for mode in ("generation", "recognition"):
+    for mode in dict.fromkeys(c.mode for c in probes.values()):
         selected = [g for g in grades if g["mode"] == mode]
         planned = sum(c.mode == mode for c in probes.values())
         counts = {key: sum(g["outcome"] == key for g in selected) for key in OUTCOMES}
@@ -154,8 +174,17 @@ def _run(
             "unreviewed_fraction_of_scored": counts["needs_review"] / len(selected) if selected else None,
             "elapsed_ms_total": sum(g["elapsed_ms"] for g in selected),
         }
+    if "entailment" in modes:
+        selected = [g for g in grades if g["mode"] == "entailment"]
+        modes["entailment"]["confusion"] = {
+            gold: {pred: sum(g["expected_relation"] == gold and
+                             (g["predicted_relation"] if g["predicted_relation"] in (*RELATIONS, "uncertain")
+                              else "invalid") == pred for g in selected)
+                   for pred in (*RELATIONS, "uncertain", "invalid")}
+            for gold in RELATIONS
+        }
     report = {
-        "schema": SCHEMA, "identity": identity, "suite_sha256": manifest["suite_sha256"],
+        "schema": suite, "fixture_sha256": fixture_digest, "identity": identity, "suite_sha256": manifest["suite_sha256"],
         "target": manifest["target"], "profile": profile, "tier": tier, "split": split,
         "scored": len(grades), "horizon": len(probes), "remaining": len(probes) - len(dispatched),
         "held_cases": sorted(held), "modes": modes, "grades": grades,
@@ -169,7 +198,7 @@ def _run(
          "source": probes[g["case_id"]].source, "candidate": json.loads(g["adapted"])["paraphrase"]}
         for g in grades if g["mode"] == "generation" and g["outcome"] == "needs_review"
     ]
-    save_json(directory / "review.json", {"schema": SCHEMA + "-review", "items": review})
+    save_json(directory / "review.json", {"schema": suite + "-review", "items": review})
     return report
 
 
@@ -179,6 +208,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--tier", choices=TIERS, required=True)
     parser.add_argument("--split", choices=("screen", "extended"), default="screen")
     parser.add_argument("--profile", default="raw-v1")
+    parser.add_argument("--suite", choices=(SCHEMA, ENTAILMENT, DIVERSITY), default=SCHEMA)
+    parser.add_argument("--bank", type=Path, help="Verified public ByteFables bank, never private data")
+    parser.add_argument("--unit", choices=("clause", "story"), default="clause")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--provider-policy", type=Path)
     parser.add_argument("--max-new-cases", type=int)
@@ -202,6 +234,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         rule = policy.rule(target.provider, target.model, "synthesis")
         if rule.input_microunits_per_million or rule.output_microunits_per_million:
             parser.error("Paraphrase screening permits free hosted calls only")
+    bank = None
+    if args.bank:
+        with args.bank.open("rb") as stream:
+            raw_bank = stream.read(1_000_001)
+        if len(raw_bank) > 1_000_000:
+            parser.error("Fixture bank exceeds bound")
+        bank = json.loads(raw_bank)
+    if (args.suite == DIVERSITY) != (bank is not None):
+        parser.error("Diversity suite requires the public bank; other suites forbid it")
     transport = BenchmarkTransport(policy=policy, credentials=ServiceCredentials() if policy else None)
 
     def can_start() -> bool:
@@ -210,7 +251,8 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     report = run_screen(target, args.tier, args.split, args.profile, args.output,
                         transport.request, max_new_cases=args.max_new_cases,
-                        execution_pin=policy.fingerprint if policy else None, can_start=can_start)
+                        execution_pin=policy.fingerprint if policy else None, can_start=can_start,
+                        suite=args.suite, bank=bank, unit=args.unit)
     print(json.dumps({k: v for k, v in report.items() if k != "grades"}, sort_keys=True))
     return 0
 
