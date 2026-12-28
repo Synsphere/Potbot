@@ -5,6 +5,8 @@ import argparse
 import hashlib
 import json
 import math
+import re
+from itertools import combinations
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -92,6 +94,33 @@ def prepare(runs: list[tuple[dict, dict]]) -> tuple[dict, dict]:
     return packet, private
 
 
+def _tokens(value: str) -> tuple[str, ...]:
+    return tuple(re.findall(r"[a-z0-9]+", value.casefold()))
+
+
+def _edit_distance(a: tuple[str, ...], b: tuple[str, ...]) -> int:
+    previous = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        current = [i]
+        for j, y in enumerate(b, 1):
+            current.append(min(previous[j]+1, current[-1]+1, previous[j-1]+int(x != y)))
+        previous = current
+    return previous[-1]
+
+
+def _diversity(source, alternatives):
+    """Surface metrics only, on independently accepted candidates."""
+    a = _tokens(source)
+    tokens = [_tokens(s) for s in sorted(alternatives)]
+    def difference(x, y):
+        return _edit_distance(x, y) / max(len(x), len(y), 1)
+    changes = [difference(a, b) for b in tokens]
+    pairs = [difference(x, y) for x,y in combinations(tokens, 2)]
+    return {"accepted_distinct_wordings": len(tokens),
+            "mean_source_token_edit_distance": sum(changes)/len(changes) if changes else None,
+            "mean_pair_token_edit_distance": sum(pairs)/len(pairs) if pairs else None}
+
+
 def score(packet: dict, private: dict, reviews: list[dict]) -> dict:
     if private["packet_sha256"] != digest(packet):
         raise ValueError("Review packet does not match private index")
@@ -135,16 +164,28 @@ def score(packet: dict, private: dict, reviews: list[dict]) -> dict:
             consensus[rid] = "nonfluent"
         else:
             consensus[rid] = "meaning_changed"
+    # Explicit pairwise agreement and coverage. This is not an independent
+    # validation of a model judge or a chance-corrected agreement estimate.
+    agreement = []
+    for (i, a), (j, b) in combinations(enumerate(votes), 2):
+        shared = set(a) & set(b)
+        agreement.append({"reviewer_a": calibration[i]["reviewer_id"],
+                          "reviewer_b": calibration[j]["reviewer_id"],
+                          "shared_ratings": len(shared),
+                          "relation_agreement": sum(a[k][0] == b[k][0] for k in shared)/len(shared) if shared else None,
+                          "fluency_agreement": sum(a[k][1] == b[k][1] for k in shared)/len(shared) if shared else None})
     results = []
     for run in private["runs"]:
         counts: Counter = Counter()
         unique = defaultdict(set)
+        source_texts = {}
         sources = {a["source_id"] for a in run["attempts"]}
         for a in run["attempts"]:
             status = consensus[a["review_id"]] if a["status"] == "review" else a["status"]
             counts[status] += 1
             if status == "accepted":
                 unique[a["source_id"]].add(normalize(items[a["review_id"]]["candidate"]))
+                source_texts[a["source_id"]] = items[a["review_id"]]["source"]
         n = len(run["attempts"])
         costs = {}
         for key in ("elapsed_ms", "input_tokens", "output_tokens", "billed_microunits"):
@@ -153,13 +194,18 @@ def score(packet: dict, private: dict, reviews: list[dict]) -> dict:
                           "p50": values[math.ceil(len(values)*.5)-1] if values else None,
                           "p95": values[math.ceil(len(values)*.95)-1] if values else None}
         unresolved = counts["unreviewed"] + counts["unresolved"] + counts["unscored"]
+        diversity = [_diversity(source_texts[k], v) for k,v in unique.items()]
         results.append({"identity": run["identity"], "target": run["target"], "profile": run["profile"],
                         "planned": n, "outcomes": dict(counts),
                         "accepted_fraction_bounds": [counts["accepted"]/n, (counts["accepted"]+unresolved)/n],
                         "sources": len(sources), "mean_distinct_accepted_per_source": sum(map(len, unique.values()))/len(sources),
-                        "sources_with_accepted": len(unique), "efficiency": costs})
+                        "sources_with_accepted": len(unique), "surface_diversity": {
+                            key: {"reported_sources": len(values), "mean": sum(values)/len(values) if values else None}
+                            for key in ("mean_source_token_edit_distance", "mean_pair_token_edit_distance")
+                            for values in [[d[key] for d in diversity if d[key] is not None]]},
+                        "efficiency": costs})
     return {"schema": "potbot-blind-paraphrase-results-v1", "fixture": private["fixture"], "reviewer_calibration": calibration,
-            "runs": results, "advisory_only": True, "ranked": False,
+            "runs": results, "reviewer_agreement": agreement, "advisory_only": True, "ranked": False,
             "limitations": "Authored controls and unanimous review are not validated human-memory evidence. Bounds are unresolved-outcome bounds, not confidence intervals. No automatic reviewer qualification or model promotion."}
 
 

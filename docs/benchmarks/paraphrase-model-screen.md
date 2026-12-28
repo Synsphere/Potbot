@@ -162,3 +162,161 @@ not arbitrary claims received from third parties.
 
 This patch adds offline controls and analysis tooling, not measured model
 rankings. Full Potbot integration CI and actual model inference remain necessary.
+
+## Contextual lexical relation screen (v1)
+
+Run the advisory `potbot-contextual-lexical-v1` suite with the same transport:
+
+```sh
+uv run python -m potbot.evaluation.paraphrase_benchmark --target target.json \
+  --suite potbot-contextual-lexical-v1 --tier standard --split screen \
+  --output runs/lexical/candidate/standard --confirm-inference
+```
+
+There are 30 authored minimal-pair groups, 60 directed judgements overall:
+10 per tier/split, two per semantic relation. Both directions are separately
+queried and the order is deterministically shuffled. Cases include contextual
+synonyms, specificity, direction-sensitive verbs, complements, quantifiers,
+related but non-equivalent words and homophones. Interpret literal readings in
+the same context, with the explicit nonempty-collection assumption. Some pairs
+may have alternative readings; `uncertain` is an abstention, not a gold match.
+No relation label measures actual human substitution probability. The test
+measures contextual semantic judgement, not whether someone would make the
+error or how readily it would be corrected. The category breakdown includes
+unscored attempts; pair correctness and reversal consistency are separate.
+A consistently incorrect model must not receive correctness credit. Existing
+suite versions, manifests, routing permissions and live inference defaults are
+unchanged. Use distinct output directories. No automatic promotion.
+
+Next: independently review all authored pairs, add family-disjoint natural
+language holdouts and actual grammar-constrained ByteFables alternatives;
+qualify contextual generation and judgement separately. Study human confusion
+probability only with approved observed recall data. Narrative reconstruction
+and repeated stochastic sampling remain separate planned workloads.
+
+## Consolidated benchmark matrix (v4)
+
+This update includes the contextual lexical suite above; **do not apply the
+separate v3 lexical patch as well**. The prior generation, entailment and
+ByteFables diversity suite definitions remain frozen. Use `semantic_benchmark_matrix`
+for a serial, resumable batch. With no `--confirm-inference` it prints the plan
+and makes no model calls. Use the same exact ModelTarget JSON, output directory,
+profile, and bank when resuming. Each workload retains its own journal. The
+matrix stops on an incomplete run or unresolved dispatch; it does not retry a
+possibly dispatched request. It does not start/download models, change routing
+permissions, or authorize paid calls. Targets must already be available through
+the normal Potbot transport. The existing free-hosted policy still applies.
+
+```sh
+uv run python -m potbot.evaluation.semantic_benchmark_matrix \
+  --targets targets/model-a.json targets/model-b.json \
+  --bank paraphrase-bank.json --output runs/semantic-v4
+```
+
+Inspect the plan, then add `--confirm-inference` to run it. Optional flags:
+`--extended` runs both screen and extended suites; `--repeats` enables explicit
+sampling for local OpenAI-compatible targets; `--max-new-cases-per-run N` caps
+new dispatches before the matrix pauses. `--measure-process-memory` enables
+existing native Ollama lifetime runner peak-RSS evidence, and
+`--measure-device-vram` samples whole-device NVIDIA memory for local targets.
+Memory instrumentation changes the run identity; use a fresh output root.
+
+| Workload | Screen per target | Extended only | Scope |
+|---|---:|---:|---|
+| Original generation/recognition | 36 | 216 | Three tiers |
+| Entailment | 45 | 45 | Three tiers |
+| Contextual lexical relation | 30 | 30 | Three tiers; both directions |
+| Evaluator calibration | 45 | 45 | New public authored families, three tiers |
+| Narrative reconstruction | 9 | 9 | Three tiers, partial orders |
+| ByteFables diversity | 96 | 288 | Both story and clause units, bank required |
+| Repeated ByteFables sampling | 96 | 288 | Both units; optional loopback OpenAI only |
+| **Total with bank and repeats** | **357** | **921** | 1,278 calls if both splits run |
+
+The calibration suite (`potbot-evaluator-calibration-v1`) has 90 balanced
+five-way semantic cases from 18 separately written premise groups, disjoint
+from the original entailment premises and split by family. These are public
+authored controls, not independently human-validated natural-language data.
+The narrative suite (`potbot-narrative-order-v1`) has 18 authored ordering
+cases; an answer is correct if it includes every event exactly once and
+satisfies all explicitly stipulated precedence edges. Multiple valid linear
+orders are accepted; the model need not guess a single canonical order.
+Uncertainty is an abstention. These tasks measure explicit temporal reasoning,
+not natural narrative recall or human lexical confusion probabilities.
+
+The repeat suite (`potbot-bytefables-repeat-v1`) uses the same natural-wording
+prompt three times per source, with distinct trial IDs and requested temperature
+0.7, seeds 4200, 4201, 4202. Settings are journalled with each request. Only the
+ordinary local OpenAI-compatible transport supports explicit repeat sampling in
+this release; backend compliance is not independently verified, and repeated
+samples are not independent source texts. Hosted/native Ollama sampling and
+cross-provider reproducibility still require adapter validation. Existing
+non-repeat requests are untouched. Use the blind-review tooling to assess the
+outputs; finite reference matches are not true paraphrase accuracy.
+
+### Blinded model-assisted review and evaluator screening
+
+Use the existing `paraphrase_review prepare` command to produce `blind.json` and
+`private.json`. After testing a candidate on separate calibration controls, it
+can produce an advisory rating file using the same durable model runner:
+
+```sh
+uv run python -m potbot.evaluation.paraphrase_benchmark \
+  --target evaluator.json --suite potbot-blind-evaluator-v1 --tier standard \
+  --split screen --bank blind.json --review-index private.json \
+  --output runs/reviewer --confirm-inference
+```
+
+Only public source and candidate text is sent to the model; the private index
+is used locally for packet binding and explicit model/revision self-review
+checks. `model-ratings.json` is compatible with `paraphrase_review score`.
+Use independent reviewers (human and/or separately validated model judges).
+Exact matching declared IDs, model aliases or revisions are blocked; distinct
+declared identities do not establish independence or eliminate shared-model
+bias. The coordinator must ensure independence and human-audit the controls.
+No review outcome is labelled correct merely because it parses. Missing,
+malformed and uncertain judgements remain unresolved. Reviewed results now
+include pairwise agreement, source-to-accepted and between-accepted normalized
+token edit distances, as surface diversity metrics separate from semantic
+acceptance. No claim of syntactic tree diversity or human recall accuracy.
+
+### Matched comparisons and evaluator shortlist
+
+```sh
+uv run python -m potbot.evaluation.semantic_comparison \
+  --runs runs/model-a-calibration runs/model-b-calibration \
+  --output comparison.json
+```
+
+Compare one identical suite/tier/split/fixture and output budget at a time.
+Reports validate the retained manifest and case identities, preserve
+all-assigned correctness bounds, latency/token/cost coverage, and use complete
+matched fixture groups for descriptive group-bootstrap differences on closed
+judgements. Unknown generation outputs must be independently reviewed; a
+reference-match bound is not an estimated semantic accuracy. The bootstrap
+summarizes sensitivity over the finite authored groups, not population-level
+confidence or evidence of real-world generalization.
+
+For a calibration-only shortlist, add both `--minimum-class-accuracy` and
+`--minimum-groups` with operator-selected thresholds. Use extended calibration
+runs only. Incomplete evidence cannot pass; the worst class controls the gate.
+The report is per tier and revision and **never grants a production role**.
+Human review, a sufficiently large independent external holdout, model
+identity/pinning checks, repeated measurements, and an explicit routing-policy
+review are still required before deployment.
+
+### Resource evidence and remaining live validation
+
+Native Ollama deployment measurements are no longer discarded during journal
+regrading. Reports include observed loaded VRAM/model size, load time and
+existing OS-specific runner peak RSS when supported. These are resident-model
+and lifetime process observations, not exact per-request memory increments.
+Optional NVIDIA polling records before/during/after whole-device usage and
+maximum observed bytes; it includes other processes, is not model-attributed,
+and may miss shorter peaks. Unsupported telemetry stays unreported. No GPU
+performance is inferred from synthetic tests. The matrix is serial and uses
+existing RAM admission checks; it is not yet wired into the automatic live
+qualification queue, model residency manager, or specialist router. For this
+last stage, run the real integration tests, verify backend settings and
+receipts, independently review held-out labels and evaluator outputs, and
+approve per-speciality routing thresholds. No automatic promotion, private
+mnemonic ingestion, or change to the ByteFables human-study protocol follows.
