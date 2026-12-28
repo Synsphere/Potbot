@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import os
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -209,11 +210,35 @@ def main() -> None:
     p.add_argument("--manifest-sha256", required=True)
     p.add_argument("--cold-baseline", type=Path, required=True)
     p.add_argument("--cold-baseline-sha256", required=True)
+    p.add_argument("--resume-original-manifest", type=Path)
+    p.add_argument("--resume-custody", type=Path)
+    p.add_argument("--resume-custody-sha256")
     p.add_argument("--reviewed-private-acl", action="store_true")
     p.add_argument("--collect-publisher-run", action="store_true")
     args = p.parse_args()
     require(args.collect_publisher_run, "Explicit publisher benchmark collection required")
     manifest, wires, proofs = _json(args.manifest), _json(args.wires), _json(args.runtime_proofs)
+    from potbot.evaluation.home_publisher_resume import POLICY, segment_range, validate_continuation
+
+    start, end = segment_range(manifest)
+    if start:
+        require(
+            args.resume_original_manifest is not None
+            and args.resume_custody is not None
+            and type(args.resume_custody_sha256) is str,
+            "Exact continuation custody arguments required",
+        )
+        original = _json(args.resume_original_manifest)
+        custody = _json(args.resume_custody)
+        validate_continuation(manifest, wires, original, custody, args.resume_custody_sha256)
+    else:
+        require(
+            args.resume_original_manifest is None
+            and args.resume_custody is None
+            and args.resume_custody_sha256 is None,
+            "Unexpected continuation evidence",
+        )
+        original = custody = None
     # Dedicated process owns the ephemeral key; only public descriptor/signatures
     # are serialized. No persistent secret or operator permission is created.
     key = Ed25519PrivateKey.generate()
@@ -225,7 +250,15 @@ def main() -> None:
     )
     baseline_record = _json(args.cold_baseline)
     baseline = guard.validate_cold_baseline(
-        baseline_record, args.cold_baseline_sha256, descriptor["creation_ticks"], datetime.now(UTC)
+        baseline_record,
+        args.cold_baseline_sha256,
+        descriptor["creation_ticks"],
+        datetime.now(UTC),
+        cold_gpu_floor_mib=guard.manifest_cold_gpu_floor(manifest),
+        resource_policy=POLICY if start else None,
+        manifest_sha256=args.manifest_sha256
+        if "publisher_cold_gpu_floor_mib" in manifest or start
+        else None,
     )
     native_owner = guard.Owner(
         descriptor["pid"],
@@ -233,7 +266,36 @@ def main() -> None:
         args.binary,
         descriptor["binary_sha256"],
     )
-    observed = guard.resident_admission(native_owner, baseline)
+    _private_directory(args.output, windows_acl_reviewed=args.reviewed_private_acl)
+    args.output.mkdir(mode=0o700, exist_ok=False)
+
+    def record_sample(observation: guard.HostObservation) -> None:
+        # Persist only measured resource values and counts, never prompts,
+        # unrelated process names, environment values or credentials.
+        sample = {
+            "observed_at": datetime.now(UTC).isoformat(),
+            "resource_policy": POLICY if start else "default_resident",
+            "ram_available_bytes": observation.ram_available_bytes,
+            "c_available_bytes": observation.c_available_bytes,
+            "z_available_bytes": observation.z_available_bytes,
+            "gpu_free_mib": observation.gpu_free_mib,
+            "gpu_util_percent": observation.gpu_util_percent,
+            "gpu_temp_c": observation.gpu_temp_c,
+            "compute_pid_count": len(observation.gpu_compute_pids),
+            "model_pid_count": len(observation.model_process_pids),
+            "listener_count": len(observation.listeners),
+        }
+        with (args.output / "resource-observations.jsonl").open("ab") as stream:
+            stream.write((canonical_json(sample) + "\n").encode())
+            stream.flush()
+            os.fsync(stream.fileno())
+
+    observed = guard.resident_admission(
+        native_owner,
+        baseline,
+        resource_policy=POLICY if start else None,
+        observer=record_sample if start else None,
+    )
     require(
         guard.observed_device_record(startup, observed)
         == proofs["native_owner_observation"]["actual_profile_records"]["device"],
@@ -241,10 +303,13 @@ def main() -> None:
     )
 
     def resident_guard() -> None:
-        guard.resident_admission(native_owner, baseline)
+        guard.resident_admission(
+            native_owner,
+            baseline,
+            resource_policy=POLICY if start else None,
+            observer=record_sample if start else None,
+        )
 
-    _private_directory(args.output, windows_acl_reviewed=args.reviewed_private_acl)
-    args.output.mkdir(mode=0o700, exist_ok=False)
     # A canonical manifest path receives a single durable claim before dispatch.
     # An unsettled run must not be replayed using a new output directory.
     claim = args.manifest.parent / (
@@ -286,6 +351,9 @@ def main() -> None:
         signer=sign,
         windows_acl_reviewed=args.reviewed_private_acl,
         resident_guard=resident_guard,
+        continuation_original=original,
+        continuation_custody=custody,
+        continuation_custody_sha256=args.resume_custody_sha256,
     )
     print(canonical_json(result))
 

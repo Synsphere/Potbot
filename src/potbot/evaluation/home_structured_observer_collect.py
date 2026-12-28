@@ -734,6 +734,9 @@ def collect_approved_plan(
     signer: Callable[[dict[str, Any]], object],
     windows_acl_reviewed: bool,
     resident_guard: Callable[[], None] | None = None,
+    continuation_original: object = None,
+    continuation_custody: object = None,
+    continuation_custody_sha256: str | None = None,
 ) -> dict[str, Any]:
     """Explicit future formal collection entry point; cannot run from a provisional profile.
 
@@ -745,6 +748,28 @@ def collect_approved_plan(
         manifest, trust, attestation, owner_release, wires, proofs
     )
     publisher = plan.is_publisher_run(trust)
+    from potbot.evaluation.home_publisher_resume import segment_range, validate_continuation
+
+    start, end = segment_range(manifest)
+    if start:
+        require(
+            type(continuation_custody_sha256) is str,
+            "Missing exact independent continuation custody",
+        )
+        validate_continuation(
+            manifest,
+            list(wires),
+            continuation_original,
+            continuation_custody,
+            continuation_custody_sha256,
+        )
+    else:
+        require(
+            continuation_original is None
+            and continuation_custody is None
+            and continuation_custody_sha256 is None,
+            "Unexpected continuation evidence",
+        )
     require(
         not publisher or resident_guard is not None,
         "Publisher run requires live resident resource guard",
@@ -769,7 +794,7 @@ def collect_approved_plan(
     _private_directory(output, windows_acl_reviewed=windows_acl_reviewed)
     output.mkdir(mode=0o700, exist_ok=False)
     journal = receipts.DurableIntentJournal(
-        output / "journal.jsonl", release["manifest_sha256"], release["release_sha256"]
+        output / "journal.jsonl", release["manifest_sha256"], release["release_sha256"], start=start
     )
     trace = TraceWindow(
         native_log, proofs["native_owner_observation"]["native_log_identity_sha256"]
@@ -778,7 +803,9 @@ def collect_approved_plan(
         manifest["profile"],
         d,
         binary,
-        approved_completion_wire_hashes=frozenset(row["wire_sha256"] for row in manifest["plan"]),
+        approved_completion_wire_hashes=frozenset(
+            row["wire_sha256"] for row in manifest["plan"][start:end]
+        ),
         **(
             {"runtime_environment": proofs["native_owner_observation"]}
             if plan.uses_openmp(manifest["profile"])
@@ -796,7 +823,7 @@ def collect_approved_plan(
         return envelope
 
     try:
-        for i, row in enumerate(wires):
+        for i, row in enumerate(wires[start:end], start=start):
             if resident_guard is not None:
                 resident_guard()
             wire = row["wire_json"]
@@ -953,8 +980,21 @@ def collect_approved_plan(
             json.loads(line)
             for line in (output / "journal.jsonl").read_text(encoding="utf-8").splitlines()
         ]
-        statement = receipts.run_end_statement(
-            manifest, release["release_sha256"], owner, events, hashes, completed_at=_now()
+        statement = (
+            receipts.segment_end_statement(
+                manifest,
+                release["release_sha256"],
+                owner,
+                events,
+                hashes,
+                start=start,
+                end=end,
+                completed_at=_now(),
+            )
+            if start
+            else receipts.run_end_statement(
+                manifest, release["release_sha256"], owner, events, hashes, completed_at=_now()
+            )
         )
         end = signed(statement)
         _publish(output / "run-end.json", end)
@@ -967,6 +1007,38 @@ def collect_approved_plan(
         }
     except BaseException as error:
         # No retry/replay; preserve already fsync'd intent and raw artifacts.
+        # Future publisher partial stop is signed only for a verified matched
+        # prefix with no extra intent files and no pending/poisoned journal.
+        if publisher:
+            try:
+                settled = journal.settled_prefix
+                if settled is not None and settled == start + len(hashes):
+                    expected = {f"dispatch-{i:03}.json" for i in range(start, settled)}
+                    observed = {p.name for p in output.glob("dispatch-*.json")}
+                    attempts = {p.name for p in output.glob("attempt-*.json")}
+                    if observed == expected and attempts == {
+                        f"attempt-{i:03}.json" for i in range(start, settled)
+                    }:
+                        events = [
+                            json.loads(line)
+                            for line in (output / "journal.jsonl")
+                            .read_text(encoding="utf-8")
+                            .splitlines()
+                        ]
+                        partial = receipts.segment_end_statement(
+                            manifest,
+                            release["release_sha256"],
+                            owner,
+                            events,
+                            hashes,
+                            start=start,
+                            end=settled,
+                            completed_at=_now(),
+                        )
+                        _publish(output / "segment-stopped-signed.json", signed(partial))
+            except Exception:
+                # Any failed recovery proof remains uncertain; never mask original failure.
+                pass
         try:
             _publish(
                 output / "collection-stopped.json",

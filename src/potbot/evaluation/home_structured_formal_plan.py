@@ -360,6 +360,7 @@ def _source_hashes() -> dict[str, str]:
         home_ordinary_v5_cli,
         home_ordinary_v5_formal,
         home_ordinary_v5_publisher,
+        home_publisher_resume,
         home_structured_native_receipts,
         home_structured_observer_collect,
         home_structured_openmp,
@@ -381,6 +382,7 @@ def _source_hashes() -> dict[str, str]:
         home_structured_signing,
         home_direct_signing,
         home_ordinary_v5_publisher,
+        home_publisher_resume,
         publisher_resident_guard,
         routing_probes,
         prompt_compiler,
@@ -409,6 +411,8 @@ def prepare_manifest(
     queue_sha256: str,
     sealed_key_sha256: str,
     adapter_audit: object,
+    publisher_cold_gpu_floor_mib: int | None = None,
+    publisher_segment: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], tuple[dict[str, Any], ...]]:
     """Build exact full cohort and separate wire bodies; no dispatch or formal claim.
 
@@ -430,7 +434,13 @@ def prepare_manifest(
             sealed_key_sha256=sealed_key_sha256,
             adapter_audit=adapter_audit,
             source_hashes=_source_hashes(),
+            publisher_cold_gpu_floor_mib=publisher_cold_gpu_floor_mib,
+            publisher_segment=publisher_segment,
         )
+    require(
+        publisher_cold_gpu_floor_mib is None and publisher_segment is None,
+        "Publisher allowance/continuation is V5 only",
+    )
     p = structured_native_profile(profile)
     require(
         type(source_revision) is str and re.fullmatch(r"[a-f0-9]{40}", source_revision) is not None,
@@ -684,6 +694,8 @@ def verify_private_manifest(
         queue_sha256=manifest["queue_sha256"],
         sealed_key_sha256=manifest["sealed_key_sha256"],
         adapter_audit=adapter_audit,
+        publisher_cold_gpu_floor_mib=manifest.get("publisher_cold_gpu_floor_mib"),
+        publisher_segment=manifest.get("publisher_segment"),
     )
     require(
         canonical_json(expected_manifest) == canonical_json(manifest),
@@ -740,6 +752,18 @@ def validate_registered_scope(
         "Current structured collector/source pins differ",
     )
     publisher = is_publisher_run(trust)
+    if "publisher_segment" in manifest:
+        from potbot.evaluation.home_publisher_resume import segment_range
+
+        require(publisher, "Continuation only under publisher custody")
+        segment_range(manifest)
+    if "publisher_cold_gpu_floor_mib" in manifest:
+        from potbot.evaluation.publisher_resident_guard import manifest_cold_gpu_floor
+
+        require(
+            publisher and manifest_cold_gpu_floor(manifest) == 4500,
+            "Bounded cold allowance is publisher V5 only",
+        )
     t = fields(
         trust,
         {

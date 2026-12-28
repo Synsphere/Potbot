@@ -31,6 +31,11 @@ def _parser() -> argparse.ArgumentParser:
         sub.add_argument("--reviewed-private-acl", action="store_true")
         if command == "prepare":
             sub.add_argument("--profile", type=Path, required=True)
+            sub.add_argument("--publisher-cold-gpu-floor-mib", type=int, choices=[4500])
+            sub.add_argument("--resume-original-manifest", type=Path)
+            sub.add_argument("--resume-original-wires", type=Path)
+            sub.add_argument("--resume-custody", type=Path)
+            sub.add_argument("--resume-custody-sha256")
             sub.add_argument("--source-revision", required=True)
             sub.add_argument("--queue-sha256", required=True)
             sub.add_argument("--sealed-key-sha256", required=True)
@@ -38,6 +43,9 @@ def _parser() -> argparse.ArgumentParser:
         else:
             sub.add_argument("--publisher-manifest-sha256")
             sub.add_argument("--publisher-cold-baseline", type=Path)
+            sub.add_argument("--resume-original-manifest", type=Path)
+            sub.add_argument("--resume-custody", type=Path)
+            sub.add_argument("--resume-custody-sha256")
             for name in (
                 "manifest",
                 "registered-trust",
@@ -66,6 +74,27 @@ def run(args: argparse.Namespace) -> None:
             not args.wires_output.exists() and args.wires_output != args.output,
             "Separate new public wire file required",
         )
+        segment = None
+        resume_args = (
+            args.resume_original_manifest,
+            args.resume_original_wires,
+            args.resume_custody,
+            args.resume_custody_sha256,
+        )
+        if any(a is not None for a in resume_args):
+            require(
+                all(a is not None for a in resume_args)
+                and args.publisher_cold_gpu_floor_mib is None,
+                "Complete continuation custody and original public wire set required",
+            )
+            from potbot.evaluation.home_publisher_resume import make_segment
+
+            segment = make_segment(
+                _json(args.resume_original_manifest),
+                _json(args.resume_original_wires),
+                _json(args.resume_custody),
+                args.resume_custody_sha256,
+            )
         manifest, wires = plan.prepare_manifest(
             v.checked_profile(_json(args.profile)),
             mapping,
@@ -76,7 +105,19 @@ def run(args: argparse.Namespace) -> None:
             queue_sha256=args.queue_sha256,
             sealed_key_sha256=args.sealed_key_sha256,
             adapter_audit=audit,
+            publisher_cold_gpu_floor_mib=args.publisher_cold_gpu_floor_mib,
+            publisher_segment=segment,
         )
+        if segment is not None:
+            from potbot.evaluation.home_publisher_resume import validate_continuation
+
+            validate_continuation(
+                manifest,
+                list(wires),
+                _json(args.resume_original_manifest),
+                _json(args.resume_custody),
+                args.resume_custody_sha256,
+            )
         _publish(args.output, manifest)
         _publish(args.wires_output, list(wires))
         print(
@@ -97,10 +138,16 @@ def run(args: argparse.Namespace) -> None:
         type(manifest) is dict and manifest.get("schema") == v.MANIFEST,
         "Verify requires exact V5 manifest",
     )
+    from potbot.evaluation.home_publisher_resume import POLICY, segment_range
+
+    start, end = segment_range(manifest)
     trust = _json(args.registered_trust)
     if plan.is_publisher_run(trust):
         from potbot.evaluation.home_direct_qualification import _utc
-        from potbot.evaluation.publisher_resident_guard import validate_cold_baseline
+        from potbot.evaluation.publisher_resident_guard import (
+            manifest_cold_gpu_floor,
+            validate_cold_baseline,
+        )
 
         require(
             args.publisher_cold_baseline is not None,
@@ -111,6 +158,11 @@ def run(args: argparse.Namespace) -> None:
             trust["cold_baseline_sha256"],
             _json(args.runtime_proofs)["native_owner_observation"]["descriptor"]["creation_ticks"],
             _utc(trust["registered_at"]),
+            cold_gpu_floor_mib=manifest_cold_gpu_floor(manifest),
+            resource_policy=POLICY if start else None,
+            manifest_sha256=content_hash(manifest)
+            if "publisher_cold_gpu_floor_mib" in manifest or start
+            else None,
         )
         require(
             content_hash(manifest) == plan._digest(args.publisher_manifest_sha256),
@@ -128,12 +180,12 @@ def run(args: argparse.Namespace) -> None:
         and directory.is_dir(),
         "Canonical collector directory required",
     )
-    observations = [_json(directory / f"attempt-{i:03}.json") for i in range(v.HORIZON)]
+    observations = [_json(directory / f"attempt-{i:03}.json") for i in range(start, end)]
     journal = _read_bytes(_canonical_file(directory / "journal.jsonl"), 4 * 1024 * 1024).decode(
         "utf-8"
     )
     events = [_strict_json(line) for line in journal.splitlines()]
-    require(len(events) == 2 * v.HORIZON, "Incomplete or extra native journal events")
+    require(len(events) == 2 * (end - start), "Incomplete or extra native journal events")
     final = receipts.verify_structured_native_run(
         manifest,
         trust,
@@ -148,8 +200,11 @@ def run(args: argparse.Namespace) -> None:
         journal_events=events,
         run_end_envelope=_json(directory / "run-end.json"),
         runtime_proofs=_json(args.runtime_proofs),
+        continuation_original=_json(args.resume_original_manifest) if start else None,
+        continuation_custody=_json(args.resume_custody) if start else None,
+        continuation_custody_sha256=args.resume_custody_sha256 if start else None,
     )
-    if plan.is_publisher_run(trust) and final["strict_threshold_met"]:
+    if not start and plan.is_publisher_run(trust) and final["strict_threshold_met"]:
         from potbot.evaluation.home_ordinary_v5_publisher import proposed_catalogue_entry
 
         final["publisher_catalogue_proposal"] = proposed_catalogue_entry(manifest, final)

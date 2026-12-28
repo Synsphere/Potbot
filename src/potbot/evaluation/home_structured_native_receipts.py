@@ -222,7 +222,7 @@ def _socket(
 
 def signing_message(statement: dict[str, Any]) -> str:
     require(
-        statement.get("schema") in (DISPATCH, TERMINAL, RUN_END, POST_REVIEW),
+        statement.get("schema") in (DISPATCH, TERMINAL, RUN_END, POST_REVIEW, SEGMENT_END),
         "Wrong structured native receipt domain",
     )
     return "Potbot structured Home native receipt v1\n" + canonical_json(statement) + "\n"
@@ -528,6 +528,9 @@ def receipt_statements(
     return dispatch, terminal, content, finish
 
 
+SEGMENT_END = "potbot.home-v5-native-segment-end/1"
+
+
 def journal_event(
     dispatch: dict[str, Any], terminal: dict[str, Any] | None = None
 ) -> dict[str, Any]:
@@ -559,7 +562,9 @@ class DurableIntentJournal:
     cannot be opened for a new run or retried by this class. No network action.
     """
 
-    def __init__(self, path: Path, manifest_sha256: str, release_sha256: str) -> None:
+    def __init__(
+        self, path: Path, manifest_sha256: str, release_sha256: str, *, start: int = 0
+    ) -> None:
         require(
             path.is_absolute()
             and path.parent.resolve(strict=True) == path.parent
@@ -573,7 +578,9 @@ class DurableIntentJournal:
             "wb",
         )
         self._pending: dict[str, Any] | None = None
-        self._sequence = 0
+        require(type(start) is int and 0 <= start < review.HORIZON, "Invalid segment start")
+        self._sequence = start
+        self._start = start
         self._poisoned = False
         self._lock = Lock()
 
@@ -628,6 +635,11 @@ class DurableIntentJournal:
             self._stream.close()
 
     @property
+    def settled_prefix(self) -> int | None:
+        with self._lock:
+            return self._sequence if not self._poisoned and self._pending is None else None
+
+    @property
     def complete(self) -> bool:
         with self._lock:
             return not self._poisoned and self._pending is None and self._sequence == review.HORIZON
@@ -657,6 +669,56 @@ def run_end_statement(
         "signed_receipts_sha256": content_hash(list(signed_receipt_hashes)),
         "dispatch_count": review.HORIZON,
         "terminal_count": review.HORIZON,
+        "unmatched_count": 0,
+        "extra_count": 0,
+        "uncertain_count": 0,
+        "completed_at": completed_at,
+    }
+
+
+def segment_end_statement(
+    manifest: dict[str, Any],
+    release_sha256: str,
+    owner: str,
+    journal: Sequence[object],
+    signed_receipt_hashes: Sequence[str],
+    *,
+    start: int,
+    end: int,
+    completed_at: str,
+) -> dict[str, Any]:
+    from potbot.evaluation.home_publisher_resume import segment_range
+
+    segment_start, target = segment_range(manifest)
+    require(
+        start == segment_start
+        and start <= end <= target
+        and len(journal) == 2 * (end - start)
+        and len(signed_receipt_hashes) == end - start,
+        "Invalid complete matched segment prefix",
+    )
+    require(
+        all(
+            type(row) is dict and row["sequence"] == i and row["phase"] == phase
+            for i, pair in enumerate(zip(journal[::2], journal[1::2], strict=True), start=start)
+            for row, phase in zip(pair, ("possibly_dispatched", "terminal"), strict=True)
+        ),
+        "Segment journal not a contiguous settled prefix",
+    )
+    return {
+        "schema": SEGMENT_END,
+        "manifest_sha256": content_hash(manifest),
+        "release_sha256": plan._digest(release_sha256),
+        "owner_identity_sha256": plan._digest(owner),
+        "run_nonce": manifest["run_nonce"],
+        "journal_sha256": content_hash(list(journal)),
+        "signed_receipts_sha256": content_hash(list(signed_receipt_hashes)),
+        "start": start,
+        "end": end,
+        "target_end": target,
+        "complete": end == target,
+        "dispatch_count": end - start,
+        "terminal_count": end - start,
         "unmatched_count": 0,
         "extra_count": 0,
         "uncertain_count": 0,
@@ -745,6 +807,9 @@ def verify_structured_native_run(
     journal_events: Sequence[object],
     run_end_envelope: object,
     runtime_proofs: object = None,
+    continuation_original: object = None,
+    continuation_custody: object = None,
+    continuation_custody_sha256: str | None = None,
     now: datetime | None = None,
 ) -> dict[str, Any]:
     """Verify the full structured cohort and prepare an *unsigned* quality draft if eligible.
@@ -786,10 +851,34 @@ def verify_structured_native_run(
         queue_sha256=manifest["queue_sha256"],
         sealed_key_sha256=manifest["sealed_key_sha256"],
         adapter_audit=adapter_audit,
+        publisher_cold_gpu_floor_mib=manifest.get("publisher_cold_gpu_floor_mib"),
+        publisher_segment=manifest.get("publisher_segment"),
     )
     require(canonical_json(rebuilt) == canonical_json(manifest), "Manifest changed")
+    from potbot.evaluation.home_publisher_resume import segment_range, validate_continuation
+
+    start, end = segment_range(manifest)
+    if start:
+        require(
+            type(continuation_custody_sha256) is str,
+            "Missing exact independent continuation custody",
+        )
+        validate_continuation(
+            manifest,
+            list(wires),
+            continuation_original,
+            continuation_custody,
+            continuation_custody_sha256,
+        )
+    else:
+        require(
+            continuation_original is None
+            and continuation_custody is None
+            and continuation_custody_sha256 is None,
+            "Unexpected continuation evidence",
+        )
     require(
-        type(observations) in (list, tuple) and len(observations) == review.HORIZON,
+        type(observations) in (list, tuple) and len(observations) == end - start,
         "Incomplete or uncertain native cohort",
     )
     require(type(owner_reviews) is dict, "Expected owner review index")
@@ -808,8 +897,9 @@ def verify_structured_native_run(
     expected_journal = []
     review_used = set()
     passed = invalid = objective_pass = owner_pass = unreviewed = 0
+    grade_rows = []
     for index, (record, wire, mapping) in enumerate(
-        zip(observations, wires, mapping_rows, strict=True)
+        zip(observations, wires[start:end], mapping_rows[start:end], strict=True), start=start
     ):
         require(type(record) is dict, "Malformed native attempt")
         disp = fields(record.get("dispatch"), {"statement", "proof"}, "native dispatch envelope")
@@ -857,6 +947,15 @@ def verify_structured_native_run(
                 finish,
                 frozen_forms_sha256=manifest["plan"][index]["objective_forms_sha256"],
             )
+        if start:
+            grade_rows.append(
+                {
+                    "index": index,
+                    "draft_id": cid,
+                    "grade": grade,
+                    "signed_receipt_sha256": receipt_hashes[-1],
+                }
+            )
         if grade == "objective_exact_pass":
             passed += 1
             objective_pass += 1
@@ -898,16 +997,53 @@ def verify_structured_native_run(
         previous <= native._utc(complete_time) <= current,
         "Native final journal chronology mismatch",
     )
-    expected_end = run_end_statement(
-        manifest,
-        release["release_sha256"],
-        owner,
-        journal_events,
-        receipt_hashes,
-        completed_at=complete_time,
+    expected_end = (
+        segment_end_statement(
+            manifest,
+            release["release_sha256"],
+            owner,
+            journal_events,
+            receipt_hashes,
+            start=start,
+            end=end,
+            completed_at=complete_time,
+        )
+        if start
+        else run_end_statement(
+            manifest,
+            release["release_sha256"],
+            owner,
+            journal_events,
+            receipt_hashes,
+            completed_at=complete_time,
+        )
     )
     _signed(run_end, observer_pin, expected_end)
     require(set(owner_reviews) == review_used, "Unknown, redundant or unbound owner review")
+    if start:
+        return {
+            "schema": "potbot.home-v5-publisher-segment-grade/1",
+            "suite": manifest["suite"],
+            "manifest_sha256": content_hash(manifest),
+            "profile_sha256": manifest["profile_sha256"],
+            "original_manifest_sha256": manifest["publisher_segment"]["original_manifest_sha256"],
+            "custody_sha256": manifest["publisher_segment"]["custody_sha256"],
+            "start": start,
+            "end": end,
+            "case_count": end - start,
+            "passed": passed,
+            "invalid_evidence_answers": invalid,
+            "objective_exact_pass": objective_pass,
+            "grade_rows": grade_rows,
+            "journal_sha256": content_hash(list(journal_events)),
+            "signed_receipts_sha256": content_hash(receipt_hashes),
+            "run_end_sha256": content_hash(run_end_envelope),
+            "native_receipt_bindings_verified": True,
+            "strict_threshold_met": False,
+            "offline_quality_verified": False,
+            "live_routing_granted": False,
+            "offline_quality_receipt_draft": None,
+        }
     lower = _wilson_lower(passed, review.HORIZON)
     met = lower >= review.TARGET and invalid == 0
     real = trust["evidence_kind"] == "operator_observed_structured_runtime"

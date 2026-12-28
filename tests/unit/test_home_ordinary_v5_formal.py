@@ -276,7 +276,7 @@ def test_v5_public_wire_reject_unknown_or_injected_projection(tmp_path):
         v.validate_public_wire(profile, fact, wires[0]["wire_json"], manifest["plan"][0])
 
 
-@pytest.mark.parametrize("publisher_run", [False, True])
+@pytest.mark.parametrize("publisher_run", [False, True, "segment"])
 def test_v5_collector_full_synthetic_native_receipt_dataflow(tmp_path, monkeypatch, publisher_run):
     if publisher_run:
         profile, records, baseline = publisher_profile_and_proofs(tmp_path)
@@ -284,6 +284,61 @@ def test_v5_collector_full_synthetic_native_receipt_dataflow(tmp_path, monkeypat
         profile, records = profile_and_proofs(tmp_path)
     data = cohort(profile)
     manifest, wires = manifest_for(data)
+    segment = publisher_run == "segment"
+    start = 8 if segment else 0
+    original = custody = custody_sha = None
+    if segment:
+        from datetime import UTC, datetime, timedelta
+
+        from potbot.evaluation import home_publisher_resume as resume
+        from potbot.evaluation import publisher_resident_guard as guard
+        from tests.unit.test_publisher_resident_guard import cold
+
+        original = manifest
+        custody = {k: "a" * 64 for k in resume.CUSTODY_HASHES}
+        custody.update({k: True for k in resume.CUSTODY_FLAGS})
+        custody.update(
+            schema=resume.CUSTODY,
+            original_manifest_sha256=content_hash(original),
+            original_wires_sha256=content_hash(list(wires)),
+            profile_sha256=original["profile_sha256"],
+            original_stop_signed=False,
+            prefix_start=0,
+            prefix_end=start,
+            completed_ids=[p["draft_id"] for p in original["plan"][:start]],
+            next_case_id=original["plan"][start]["draft_id"],
+            unmatched_count=0,
+            extra_dispatch_count=0,
+            audited_at=datetime.now(UTC).isoformat(),
+        )
+        custody_sha = content_hash(custody)
+        seg = resume.make_segment(original, list(wires), custody, custody_sha)
+        manifest, same = f.prepare_manifest(
+            profile,
+            *data[1:4],
+            source_revision="a" * 40,
+            run_nonce="e" * 64,
+            queue_sha256="a" * 64,
+            sealed_key_sha256="b" * 64,
+            adapter_audit=data[4],
+            publisher_segment=seg,
+        )
+        assert same == wires
+        baseline = guard.cold_baseline_record(
+            cold(),
+            datetime.now(UTC) - timedelta(seconds=60),
+            resource_policy=resume.POLICY,
+            manifest_sha256=content_hash(manifest),
+        )
+        resume.validate_continuation(manifest, list(wires), original, custody, custody_sha)
+        with pytest.raises(InvalidInputError):
+            resume.validate_continuation(
+                manifest,
+                list(wires),
+                original,
+                dict(custody, extra_dispatch_count=1),
+                content_hash(dict(custody, extra_dispatch_count=1)),
+            )
     trust, attestation, owner = release_packets(manifest)
     # Test-only signature-call double, never actual independent authority.
     trust["evidence_kind"] = "operator_observed_structured_runtime"
@@ -431,12 +486,17 @@ def test_v5_collector_full_synthetic_native_receipt_dataflow(tmp_path, monkeypat
         signer=lambda statement: {"statement": statement, "proof": {}},
         windows_acl_reviewed=False,
         resident_guard=(lambda: guard_calls.append(True)) if publisher_run else None,
+        continuation_original=original,
+        continuation_custody=custody,
+        continuation_custody_sha256=custody_sha,
     )
-    assert len(guard_calls) == (330 if publisher_run else 0)
-    assert result["settled"] == 110 and not result["offline_quality_verified"]
-    attempts = [json.loads((out / f"attempt-{i:03}.json").read_text()) for i in range(110)]
+    assert len(guard_calls) == (3 * (110 - start) if publisher_run else 0)
+    assert result["settled"] == 110 - start and not result["offline_quality_verified"]
+    attempts = [json.loads((out / f"attempt-{i:03}.json").read_text()) for i in range(start, 110)]
     events = [json.loads(line) for line in (out / "journal.jsonl").read_text().splitlines()]
-    assert len(events) == 220
+    assert len(events) == 2 * (110 - start)
+    if segment:
+        assert not (out / "dispatch-000.json").exists() and events[0]["sequence"] == 8
     final = r.verify_structured_native_run(
         manifest,
         trust,
@@ -451,14 +511,23 @@ def test_v5_collector_full_synthetic_native_receipt_dataflow(tmp_path, monkeypat
         journal_events=events,
         run_end_envelope=json.loads((out / "run-end.json").read_text()),
         runtime_proofs=records,
+        continuation_original=original,
+        continuation_custody=custody,
+        continuation_custody_sha256=custody_sha,
     )
     assert (
         final["suite"] == v.SUITE
-        and final["passed"] == (110 if publisher_run else 109)
+        and final["passed"] == (110 - start if publisher_run else 109)
         and final["invalid_evidence_answers"] == (0 if publisher_run else 1)
     )
     assert not final["offline_quality_verified"]
-    if publisher_run:
+    if segment:
+        assert (
+            final["offline_quality_receipt_draft"] is None
+            and final["start"] == 8
+            and final["end"] == 110
+        )
+    elif publisher_run:
         assert final["offline_quality_receipt_draft"]["publisher_release_attested"] is False
         assert final["offline_quality_receipt_draft"]["independently_regraded"] is False
     else:
@@ -497,14 +566,104 @@ def test_v5_collector_full_synthetic_native_receipt_dataflow(tmp_path, monkeypat
                 str(baseline_path),
             ]
         )
+    if segment:
+        original_path = tmp_path / "original.json"
+        _publish(original_path, original)
+        custody_path = tmp_path / "custody.json"
+        _publish(custody_path, custody)
+        argv.extend(
+            [
+                "--resume-original-manifest",
+                str(original_path),
+                "--resume-custody",
+                str(custody_path),
+                "--resume-custody-sha256",
+                custody_sha,
+            ]
+        )
     cli.run(cli._parser().parse_args(argv))
     cli_grade = json.loads((tmp_path / "grade.json").read_text())
-    if publisher_run:
+    if publisher_run and not segment:
         proposal = cli_grade.pop("publisher_catalogue_proposal")
         assert proposal["publisher_release_attested"] is False
         assert proposal["catalogue_inserted"] is False
         assert proposal["proposed_entry"]["case_count"] == 110
     assert cli_grade == final
+    if segment:
+        from potbot.evaluation.home_publisher_resume import aggregate_verified_grades
+
+        prefix_rows = [
+            {
+                "index": i,
+                "draft_id": original["plan"][i]["draft_id"],
+                "grade": "objective_exact_pass",
+                "signed_receipt_sha256": content_hash({"fixture_prefix": i}),
+            }
+            for i in range(8)
+        ]
+        # This synthetic custody must be re-bound to its synthetic receipt digests;
+        # actual after-stop custody is immutable and independently verified.
+        # Aggregate against a separately constructed matched fixture.
+        fixture_custody = dict(
+            custody,
+            signed_receipts_sha256=content_hash([x["signed_receipt_sha256"] for x in prefix_rows]),
+        )
+        fixture_custody_sha = content_hash(fixture_custody)
+        from potbot.evaluation.home_publisher_resume import make_segment
+
+        fixture_manifest = dict(
+            manifest,
+            publisher_segment=make_segment(
+                original, list(wires), fixture_custody, fixture_custody_sha
+            ),
+        )
+        prefix = {
+            "schema": "potbot.home-v5-native-prefix-grade/1",
+            "original_manifest_sha256": content_hash(original),
+            "profile_sha256": original["profile_sha256"],
+            "journal_sha256": fixture_custody["original_journal_sha256"],
+            "signed_receipts_sha256": fixture_custody["signed_receipts_sha256"],
+            "start": 0,
+            "end": 8,
+            "grade_rows": prefix_rows,
+            "original_audit_sha256": "a" * 64,
+        }
+        remaining = dict(
+            final,
+            manifest_sha256=content_hash(fixture_manifest),
+            custody_sha256=fixture_custody_sha,
+        )
+        aggregate = aggregate_verified_grades(
+            original,
+            fixture_manifest,
+            list(wires),
+            fixture_custody,
+            fixture_custody_sha,
+            prefix,
+            content_hash(prefix),
+            remaining,
+            content_hash(remaining),
+        )
+        assert aggregate["case_count"] == aggregate["passed"] == 110
+        assert aggregate["strict_threshold_met"] and not aggregate["offline_quality_verified"]
+        assert not aggregate["catalogue_inserted"] and not aggregate["live_routing_granted"]
+        wrong = dict(
+            prefix,
+            grade_rows=prefix_rows[:-1]
+            + [dict(prefix_rows[-1], draft_id=prefix_rows[0]["draft_id"])],
+        )
+        with pytest.raises(InvalidInputError):
+            aggregate_verified_grades(
+                original,
+                fixture_manifest,
+                list(wires),
+                fixture_custody,
+                fixture_custody_sha,
+                wrong,
+                content_hash(wrong),
+                remaining,
+                content_hash(remaining),
+            )
 
 
 def test_unsigned_v5_prepare_cli_writes_separate_public_wires(tmp_path, monkeypatch):

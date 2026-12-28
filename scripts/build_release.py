@@ -58,6 +58,23 @@ def main() -> None:
         moved = probe.with_name("renamed")
         probe.replace(moved)
         moved.unlink()
+    from potbot.evaluation.offline_model_qualifications import load_catalogue
+    from potbot.evaluation.publisher_release_catalogue import (
+        EVIDENCE_FILE,
+        SPECIALIZATION,
+        load_bundled_creator_quality,
+    )
+
+    creator = load_bundled_creator_quality()
+    creator_rows = [x for x in load_catalogue() if x["specialization"] == SPECIALIZATION]
+    if bool(creator) != bool(creator_rows):
+        raise SystemExit("Creator qualification catalogue/evidence missing or unmatched")
+    creator_files = {}
+    if creator:
+        for name in (EVIDENCE_FILE, "offline_model_qualifications.json"):
+            rel = "potbot/evaluation/" + name
+            raw = (ROOT / "src" / rel).read_bytes()
+            creator_files[rel] = raw
     run("uv", "build", "--sdist", "--wheel", "--out-dir", str(output))
     wheels, sources = list(output.glob("*.whl")), list(output.glob("*.tar.gz"))
     if len(wheels) != 1 or len(sources) != 1:
@@ -101,6 +118,9 @@ def main() -> None:
         ):
             if wheel.read("potbot/" + source) != (ROOT / "src/potbot" / source).read_bytes():
                 raise SystemExit("Wheel debugger source differs from build input")
+        for name, raw in creator_files.items():
+            if wheel.read(name) != raw:
+                raise SystemExit("Wheel creator qualification evidence differs from release source")
         names = wheel.namelist()
         if len(names) != len(set(names)):
             raise SystemExit("Duplicate wheel entries make package contents ambiguous")
@@ -112,6 +132,17 @@ def main() -> None:
                     raise SystemExit("Installed Agent home skeleton differs from source")
     with tarfile.open(sources[0]) as source_archive:
         source_names = source_archive.getnames()
+        for name, raw in creator_files.items():
+            members = [member for member in source_names if member.endswith("/src/" + name)]
+            if len(members) != 1:
+                raise SystemExit(
+                    "Source distribution creator qualification evidence missing or ambiguous"
+                )
+            stream = source_archive.extractfile(members[0])
+            if stream is None or stream.read() != raw:
+                raise SystemExit(
+                    "Source distribution creator qualification evidence differs from source"
+                )
     for name in [*names, *source_names]:
         parts = Path(name).parts
         if any(part.startswith("potbot-pytest-") for part in parts):
@@ -182,7 +213,14 @@ def main() -> None:
             "assert len(BoundCogRegistry.provenance().installed()) == 23; "
             "assert len(BoundCogRegistry.artifact_ranges().installed()) == 26; "
             "assert len(BoundCogRegistry.artifact_uploads().installed()) == 31; "
-            "print('Clean wheel version and installed SYN Cog catalog verified')",
+            "print('Clean wheel version and installed SYN Cog catalog verified'); "
+            + (
+                "from potbot.evaluation.publisher_release_catalogue import load_bundled_creator_quality; "
+                "assert load_bundled_creator_quality() is not None; "
+                "print('Installed exact creator qualification evidence verified')"
+                if creator
+                else ""
+            ),
             cwd=Path(temporary),
         )
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
@@ -197,6 +235,16 @@ def main() -> None:
                 "tag": args.tag,
                 "source_commit": commit,
                 "assets": assets,
+                **(
+                    {
+                        "creator_qualification_evidence": {
+                            name: hashlib.sha256(raw).hexdigest()
+                            for name, raw in creator_files.items()
+                        }
+                    }
+                    if creator
+                    else {}
+                ),
                 "clean_wheel_smoke": "passed",
                 "source_state": "working_tree_candidate" if dirty else "clean_commit",
                 "registry_acceptance": "not_established_by_build",

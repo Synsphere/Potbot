@@ -14,6 +14,7 @@ import re
 import shutil
 import subprocess
 import sys
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -27,7 +28,9 @@ GIB = 2**30
 COLD_RAM = 18 * GIB
 RESIDENT_RAM = 12 * GIB
 COLD_GPU_MIB = 5100
+BOUNDED_CREATOR_COLD_GPU_MIB = 4500
 RESIDENT_GPU_MIB = 1500
+SEGMENT_RESOURCE_POLICY = "no_conservative_memory_floors"
 C_DISK_MIN = 10 * GIB
 # Strictly greater than .30 GiB, without float rounding of byte threshold.
 Z_DISK_MIN_TIMES_TEN = 3 * GIB
@@ -103,6 +106,8 @@ def require_admission(
     *,
     owner_pid: int | None = None,
     baseline_compute_pids: frozenset[int] | None = None,
+    cold_gpu_floor_mib: int = COLD_GPU_MIB,
+    resource_policy: str | None = None,
 ) -> None:
     """Cold if owner absent, resident only for the specified owned live PID.
 
@@ -112,9 +117,18 @@ def require_admission(
     """
     o = observation
     resident = owner_pid is not None
+    segment = resource_policy == SEGMENT_RESOURCE_POLICY
+    require(resource_policy is None or segment, "Unknown publisher resource policy")
+    require(
+        type(cold_gpu_floor_mib) is int
+        and cold_gpu_floor_mib in (COLD_GPU_MIB, BOUNDED_CREATOR_COLD_GPU_MIB)
+        and (not resident or cold_gpu_floor_mib == COLD_GPU_MIB)
+        and (not segment or cold_gpu_floor_mib == COLD_GPU_MIB),
+        "Invalid bounded creator cold GPU allowance",
+    )
     require(
         type(o.ram_available_bytes) is int
-        and o.ram_available_bytes >= (RESIDENT_RAM if resident else COLD_RAM)
+        and o.ram_available_bytes >= (0 if segment else RESIDENT_RAM if resident else COLD_RAM)
         and type(o.c_available_bytes) is int
         and o.c_available_bytes > C_DISK_MIN
         and type(o.z_available_bytes) is int
@@ -127,7 +141,8 @@ def require_admission(
         and o.gpu_uuid_sha256 == GPU_UUID_SHA256
         and o.driver_version == DRIVER_VERSION
         and type(o.gpu_free_mib) is int
-        and o.gpu_free_mib >= (RESIDENT_GPU_MIB if resident else COLD_GPU_MIB)
+        and o.gpu_free_mib
+        >= (0 if segment else RESIDENT_GPU_MIB if resident else cold_gpu_floor_mib)
         and _finite(o.gpu_util_percent)
         and 0 <= o.gpu_util_percent < MAX_GPU_UTIL_PERCENT
         and _finite(o.gpu_temp_c)
@@ -236,16 +251,40 @@ def observe_host() -> HostObservation:
     )
 
 
-def cold_admission() -> HostObservation:
+def cold_admission(
+    *,
+    cold_gpu_floor_mib: int = COLD_GPU_MIB,
+    resource_policy: str | None = None,
+    observer: Callable[[HostObservation], None] | None = None,
+) -> HostObservation:
     observation = observe_host()
-    require_admission(observation)
+    if observer is not None:
+        observer(observation)
+    require_admission(
+        observation,
+        cold_gpu_floor_mib=cold_gpu_floor_mib,
+        resource_policy=resource_policy,
+    )
     return observation
 
 
-def resident_admission(owner: Owner, baseline_compute_pids: frozenset[int]) -> HostObservation:
+def resident_admission(
+    owner: Owner,
+    baseline_compute_pids: frozenset[int],
+    *,
+    resource_policy: str | None = None,
+    observer: Callable[[HostObservation], None] | None = None,
+) -> HostObservation:
     owner.verify()
     observation = observe_host()
-    require_admission(observation, owner_pid=owner.pid, baseline_compute_pids=baseline_compute_pids)
+    if observer is not None:
+        observer(observation)
+    require_admission(
+        observation,
+        owner_pid=owner.pid,
+        baseline_compute_pids=baseline_compute_pids,
+        resource_policy=resource_policy,
+    )
     owner.verify()
     return observation
 
@@ -332,6 +371,58 @@ def observed_device_record(trace: str, observation: HostObservation) -> dict[str
 
 
 COLD_BASELINE = "potbot.publisher-native-cold-baseline/1"
+BOUNDED_COLD_BASELINE = "potbot.publisher-native-cold-baseline/2"
+SEGMENT_COLD_BASELINE = "potbot.publisher-native-cold-baseline/3"
+
+
+def manifest_cold_gpu_floor(manifest: dict[str, Any]) -> int:
+    """An explicit V5 publisher-only manifest allowance, never a global default."""
+    if "publisher_cold_gpu_floor_mib" not in manifest:
+        return COLD_GPU_MIB
+    floor = manifest["publisher_cold_gpu_floor_mib"]
+    require(
+        manifest.get("schema") == "potbot.home-ordinary-verified-v5-predispatch-manifest/1"
+        and type(floor) is int
+        and floor == BOUNDED_CREATOR_COLD_GPU_MIB,
+        "Invalid manifest cold GPU allowance",
+    )
+    return floor
+
+
+def _segment_policy(
+    resource_policy: str | None, cold_gpu_floor_mib: int, manifest_sha256: str | None
+) -> bool:
+    require(
+        resource_policy is None or resource_policy == SEGMENT_RESOURCE_POLICY,
+        "Unknown publisher resource policy",
+    )
+    segment = resource_policy == SEGMENT_RESOURCE_POLICY
+    if segment:
+        require(
+            type(cold_gpu_floor_mib) is int
+            and cold_gpu_floor_mib == COLD_GPU_MIB
+            and type(manifest_sha256) is str
+            and SHA.fullmatch(manifest_sha256) is not None,
+            "Segment resource policy requires exact manifest commitment",
+        )
+    return segment
+
+
+def _bounded_policy(cold_gpu_floor_mib: int, manifest_sha256: str | None) -> bool:
+    require(
+        type(cold_gpu_floor_mib) is int
+        and cold_gpu_floor_mib in (COLD_GPU_MIB, BOUNDED_CREATOR_COLD_GPU_MIB),
+        "Invalid cold GPU allowance",
+    )
+    bounded = cold_gpu_floor_mib == BOUNDED_CREATOR_COLD_GPU_MIB
+    require(
+        (bounded and type(manifest_sha256) is str and SHA.fullmatch(manifest_sha256) is not None)
+        or (not bounded and manifest_sha256 is None),
+        "Bounded allowance needs exact creator manifest commitment",
+    )
+    return bounded
+
+
 _BASELINE_FIELDS = {
     "schema",
     "source",
@@ -352,21 +443,51 @@ _BASELINE_FIELDS = {
 _FILETIME_EPOCH = datetime(1601, 1, 1, tzinfo=UTC)
 
 
-def cold_baseline_record(observation: HostObservation, observed_at: datetime) -> dict[str, Any]:
+def cold_baseline_record(
+    observation: HostObservation,
+    observed_at: datetime,
+    *,
+    cold_gpu_floor_mib: int = COLD_GPU_MIB,
+    manifest_sha256: str | None = None,
+    resource_policy: str | None = None,
+) -> dict[str, Any]:
     """A checked actual cold observation to retain before creating the owner.
 
     The caller must use actual cold_admission() output, record the actual UTC,
     and durably publish before process creation. This is a record format,
     not proof that a caller-supplied object was genuinely observed.
     """
-    require_admission(observation)
+    segment = _segment_policy(resource_policy, cold_gpu_floor_mib, manifest_sha256)
+    bounded = False if segment else _bounded_policy(cold_gpu_floor_mib, manifest_sha256)
+    require_admission(
+        observation,
+        cold_gpu_floor_mib=cold_gpu_floor_mib,
+        resource_policy=resource_policy,
+    )
     require(
         type(observed_at) is datetime and observed_at.tzinfo is UTC,
         "Expected actual UTC cold baseline timestamp",
     )
     o = observation
     return {
-        "schema": COLD_BASELINE,
+        "schema": SEGMENT_COLD_BASELINE
+        if segment
+        else BOUNDED_COLD_BASELINE
+        if bounded
+        else COLD_BASELINE,
+        **(
+            {"resource_policy": resource_policy, "manifest_sha256": manifest_sha256}
+            if segment
+            else {}
+        ),
+        **(
+            {
+                "cold_gpu_floor_mib": cold_gpu_floor_mib,
+                "manifest_sha256": manifest_sha256,
+            }
+            if bounded
+            else {}
+        ),
         "source": "independent_owner_bound_runtime",
         "observed_at": observed_at.isoformat(),
         "ram_available_bytes": o.ram_available_bytes,
@@ -385,12 +506,54 @@ def cold_baseline_record(observation: HostObservation, observed_at: datetime) ->
 
 
 def validate_cold_baseline(
-    raw: object, expected_sha256: str, owner_creation_ticks: int, now: datetime
+    raw: object,
+    expected_sha256: str,
+    owner_creation_ticks: int,
+    now: datetime,
+    *,
+    cold_gpu_floor_mib: int = COLD_GPU_MIB,
+    manifest_sha256: str | None = None,
+    resource_policy: str | None = None,
 ) -> frozenset[int]:
     """Reconcile strict prelaunch baseline/hash/time with actual exact owner ticks."""
-    row = fields(raw, _BASELINE_FIELDS, "publisher cold baseline")
+    segment = _segment_policy(resource_policy, cold_gpu_floor_mib, manifest_sha256)
+    bounded = False if segment else _bounded_policy(cold_gpu_floor_mib, manifest_sha256)
+    row = fields(
+        raw,
+        _BASELINE_FIELDS
+        | (
+            {"resource_policy", "manifest_sha256"}
+            if segment
+            else {"cold_gpu_floor_mib", "manifest_sha256"}
+            if bounded
+            else set()
+        ),
+        "publisher cold baseline",
+    )
     require(
-        row["schema"] == COLD_BASELINE
+        row["schema"]
+        == (
+            SEGMENT_COLD_BASELINE
+            if segment
+            else BOUNDED_COLD_BASELINE
+            if bounded
+            else COLD_BASELINE
+        )
+        and (
+            not segment
+            or (
+                row["resource_policy"] == resource_policy
+                and row["manifest_sha256"] == manifest_sha256
+            )
+        )
+        and (
+            not bounded
+            or (
+                type(row["cold_gpu_floor_mib"]) is int
+                and row["cold_gpu_floor_mib"] == cold_gpu_floor_mib
+                and row["manifest_sha256"] == manifest_sha256
+            )
+        )
         and row["source"] == "independent_owner_bound_runtime"
         and type(expected_sha256) is str
         and SHA.fullmatch(expected_sha256) is not None
@@ -435,5 +598,5 @@ def validate_cold_baseline(
         model_process_pids=frozenset(),
         listeners=(),
     )
-    require_admission(obs)
+    require_admission(obs, cold_gpu_floor_mib=cold_gpu_floor_mib, resource_policy=resource_policy)
     return obs.gpu_compute_pids

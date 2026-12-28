@@ -205,8 +205,15 @@ def prepare_manifest(
     sealed_key_sha256: str,
     adapter_audit: object,
     source_hashes: dict[str, str],
+    publisher_cold_gpu_floor_mib: int | None = None,
+    publisher_segment: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], tuple[dict[str, Any], ...]]:
     p = checked_profile(profile)
+    require(
+        publisher_cold_gpu_floor_mib is None
+        or (type(publisher_cold_gpu_floor_mib) is int and publisher_cold_gpu_floor_mib == 4500),
+        "Only explicit bounded creator cold GPU allowance is supported",
+    )
     require(
         type(source_revision) is str and re.fullmatch("[a-f0-9]{40}", source_revision) is not None,
         "Invalid source revision",
@@ -469,6 +476,11 @@ def prepare_manifest(
         "horizon": HORIZON,
         "source_revision": source_revision,
         "run_nonce": run_nonce,
+        **(
+            {"publisher_cold_gpu_floor_mib": publisher_cold_gpu_floor_mib}
+            if publisher_cold_gpu_floor_mib is not None
+            else {}
+        ),
         "profile": p,
         "profile_sha256": content_hash(p),
         "source_sha256": source_hashes,
@@ -483,6 +495,14 @@ def prepare_manifest(
         "retained_source_cases": len(retained_positions),
         "plan": plan,
     }
+    if publisher_segment is not None:
+        from potbot.evaluation.home_publisher_resume import segment_range
+
+        require(
+            publisher_cold_gpu_floor_mib is None, "Continuation cannot reuse bounded launch policy"
+        )
+        manifest["publisher_segment"] = publisher_segment
+        segment_range(manifest)
     return manifest, tuple(wires)
 
 

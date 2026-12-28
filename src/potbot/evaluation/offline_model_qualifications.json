@@ -8298,6 +8298,214 @@
         "benchmarks/evidence/2026-12-27-cloud-distilbert-continued-direct-intent-qualified/domain-audit.json": "91a971ac0a5e12730b4fbc4aad9eac0ecf210068c1f0a4f502c4dd4cd5fd90e6"
       },
       "recorded": "2026-12-27"
+    },
+    {
+      "model": "qwen3.5:9b-q4_K_M",
+      "artifact": {
+        "kind": "declared_runtime",
+        "sha256": "366948f1fdd79733a25136ba229b83f733b1997451da5285b8808c313922972e",
+        "revision": "a4b3132ca30ee521d0f7480ee7503630ff94cc36"
+      },
+      "role": "synthesis",
+      "specialization": "home-ordinary-verified-only-synthesis-v5",
+      "difficulty": "standard",
+      "scope": "Verified supplied-data central answer slot V5; exact native profile; no free-text, tools or external action",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018374,
+      "target": 0.95,
+      "suite_sha256": "a4ce55e0ad35ff8eaa22bb50adb36bfb5ab2de754fdac7a38500d2039abcdb52",
+      "evidence_sha256": "1511deeb259498e73e5b66a70d6d1d8c54df98390e0906e1ef37d8c657ec30b1",
+      "runtime": {
+        "target": {
+          "revision": "a4b3132ca30ee521d0f7480ee7503630ff94cc36",
+          "profile": {
+            "base_native_profile": {
+              "adapter": {
+                "kind": "plain-output-addendum-v1",
+                "system_addendum_sha256": "29da74d37d846934b866cb572954528a8a06bd8319c22356a4e8438d2e64ebc5"
+              },
+              "generation": {
+                "context_tokens": 4096,
+                "frequency_penalty_bps": 0,
+                "gpu_layers": 16,
+                "max_output_tokens": 256,
+                "min_p_bps": 500,
+                "presence_penalty_bps": 0,
+                "repeat_last_n": 64,
+                "repeat_penalty_bps": 10000,
+                "sampler_order": [
+                  "penalties",
+                  "dry",
+                  "top_n_sigma",
+                  "top_k",
+                  "typ_p",
+                  "top_p",
+                  "min_p",
+                  "xtc",
+                  "temperature"
+                ],
+                "seed": 839,
+                "stop": [],
+                "temperature_bps": 0,
+                "template_kwargs": {
+                  "enable_thinking": false
+                },
+                "threads": 2,
+                "top_k": 40,
+                "top_p_bps": 9500,
+                "total_token_budget": 8192
+              },
+              "model": {
+                "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+                "gguf_bytes": 5629109120,
+                "gguf_sha256": "02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+                "id": "qwen3.5:9b-q4_K_M",
+                "quantization": "Q4_K_M",
+                "tokenizer_sha256": "198a86819576b3dcfc43aeeb0f34104a2e47dde36340b9aed9ee707635242af2"
+              },
+              "native_sampling": {
+                "effective_chain": [
+                  "logits",
+                  "?penalties",
+                  "?dry",
+                  "?top-n-sigma",
+                  "top-k",
+                  "?typical",
+                  "top-p",
+                  "min-p",
+                  "?xtc",
+                  "temp-ext",
+                  "greedy"
+                ],
+                "parameters": {
+                  "adaptive_decay": 0.9,
+                  "adaptive_target": -1.0,
+                  "backend_sampling": false,
+                  "dry_allowed_length": 2,
+                  "dry_base": 1.75,
+                  "dry_multiplier": 0.0,
+                  "dry_penalty_last_n": 64,
+                  "dry_sequence_breakers": [
+                    "\n",
+                    ":",
+                    "\"",
+                    "*"
+                  ],
+                  "dynatemp_exponent": 1.0,
+                  "dynatemp_range": 0.0,
+                  "grammar": "",
+                  "grammar_lazy": false,
+                  "ignore_eos": false,
+                  "logit_bias": {},
+                  "min_keep": 0,
+                  "mirostat": 0,
+                  "mirostat_eta": 0.1,
+                  "mirostat_tau": 5.0,
+                  "n_discard": 0,
+                  "n_keep": 0,
+                  "n_probs": 0,
+                  "top_n_sigma": -1.0,
+                  "typical_p": 1.0,
+                  "xtc_probability": 0.0,
+                  "xtc_threshold": 0.1
+                },
+                "schema": "potbot.home-direct-b12977-sampling/1"
+              },
+              "native_token_integrity": {
+                "launch_descriptor": {
+                  "argv": [
+                    "-m",
+                    "@VERIFIED_GGUF_PATH@",
+                    "--alias",
+                    "qwen3.5:9b-q4_K_M",
+                    "--host",
+                    "127.0.0.1",
+                    "--port",
+                    "11457",
+                    "--device",
+                    "CUDA0",
+                    "-ngl",
+                    "16",
+                    "--fit",
+                    "off",
+                    "-lv",
+                    "4",
+                    "--offline",
+                    "--no-webui",
+                    "-t",
+                    "2",
+                    "-tb",
+                    "2",
+                    "-c",
+                    "4096",
+                    "-np",
+                    "1",
+                    "--jinja",
+                    "--reasoning",
+                    "off",
+                    "--reasoning-format",
+                    "none",
+                    "--skip-chat-parsing"
+                  ],
+                  "binary_sha256": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+                  "gguf_sha256": "02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d"
+                },
+                "schema": "potbot.home-direct-qwen35-pure-token-profile/1"
+              },
+              "runtime": {
+                "binary_sha256": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+                "build_version": "b12977",
+                "dependency_manifest_sha256": "9625413f17c560812ab5297c8540096bddee3306fbe83b2901f47ddbc40aa78f",
+                "device": "gpu",
+                "device_configuration_sha256": "fe65ca921778ba4c04d0b040d55b69a2b476cedf539ba4a640c2793070590984",
+                "environment_sha256": "cf448b17e931616f083d866ff313813b72731bbd56c281d66fc2ebd480955705",
+                "launch_sha256": "1d9b349a3afbfef658cdbeaef33eb287d28c84c9043f21c43458069c25ee8f6a",
+                "rendering_sha256": "4fcd762efae82c1666d6599c2399cac9cdea9b8d502277f19347ec5a80d69e9d",
+                "source_revision": "1579b02545274244eb159d204218d8dfab37baf0",
+                "transport": "direct_loopback_http"
+              },
+              "runtime_kind": "direct_llama_cpp_gguf_chat_v3",
+              "schema": "potbot.home-direct-gguf-profile/3"
+            },
+            "input_profile_identity": "ordinary-verified-source-v5",
+            "model_scope": "ordinary-verified-only-synthesis-v5",
+            "schema": "potbot.home-ordinary-verified-v5-native-profile/1",
+            "system_suffix_sha256": "1b4085bf0aebf48538a3a5d1e50ed80c22fb8ce463bde274b2bcccba55b13ae2"
+          }
+        },
+        "model_scope": "ordinary-verified-only-synthesis-v5"
+      },
+      "limitations": [
+        "Creator-reviewed exact scope only; official package provenance establishes publisher authenticity",
+        "Only exact verified weights, runtime, device, generation, compiler and controller; different configuration requires separate evidence",
+        "Availability, resource placement, dispatch authority, free-text and external actions are not qualified by this evidence",
+        "Case-level fixed horizon meets 95%; 55 paired mechanism strata sensitivity is lower and not a broader independence claim"
+      ],
+      "source_sha256": {
+        "potbot.controller.bounded_logic_projection": "54958a9efd410ca46618a4b022a39703d872b35f8c6460338e888f9a63f806f7",
+        "potbot.controller.home_ordinary_answer": "2a2cc785f5a272a7d767c50d160aff30330d6d1f878aba9ac0501d5e43856c1b",
+        "potbot.controller.ordinary_v3_slot_renderer": "58e1a851d03de60b20cd43925e12f726abf18162db902f77d081ec31b8e6e12f",
+        "potbot.controller.ordinary_verified_projection_v5": "2cb23251a1cab290f3c3b77e629a306310a298a65ab705ecf546dcfb1f4feb1d",
+        "potbot.evaluation.home_direct_qualification": "845be7034984526020478691d6536ff5441fb48af1fba95de0216b1d8eacc0f3",
+        "potbot.evaluation.home_direct_signing": "6739db84f35e627e8f12686a994a878b9d3df955d1d1e3f110417060c4b7711b",
+        "potbot.evaluation.home_ordinary_v5_cli": "b821c730703d76fb1c551a58365d2f3c42f13eaa31514a87fd0851351e4758a7",
+        "potbot.evaluation.home_ordinary_v5_formal": "496efb17f0a3109235de6301e76c4df2ddc6188b42e515766d52aea33633c900",
+        "potbot.evaluation.home_ordinary_v5_publisher": "5df9a057a03d9301d713a97cf44e42402d3717da1027f7936e74ee6e2fd8d5f6",
+        "potbot.evaluation.home_publisher_resume": "c31d69a183e8ec41ebf6ed58f16c9def0515d07c568d8753a9c48d80dff37307",
+        "potbot.evaluation.home_structured_formal_plan": "5247ab2c89a9bbca20bf4da5cb93cd837765b8299a39575a251e6c2fb4db6203",
+        "potbot.evaluation.home_structured_native_receipts": "0b34eec47e98fd33c318c0a9088c4adb077c1696471b75f4936dd4a1ea15534e",
+        "potbot.evaluation.home_structured_observer_collect": "caef37e204a19d62602101aa1aa43a6dd01464a31fd04b02f4083de5b32b3dba",
+        "potbot.evaluation.home_structured_openmp": "8abbf96642d7a6dedbeafe342e9f4e6b1bf9ef752a65de91a7901c70b10a407e",
+        "potbot.evaluation.home_structured_signing": "028144eb04c6f69d1460270d51c81fbf1a6a5b4a65476716ff47dcb36b1e304a",
+        "potbot.evaluation.home_structured_state_review": "cbbbe3cee911ef3e0894ce0256d44585a52b6306c830b466741abb01ba42a68e",
+        "potbot.evaluation.publisher_resident_guard": "707624d6bdeebe8c1c4ef6387bc4f40a24e437725b402606593a29b4e7e9c674",
+        "potbot.evaluation.routing_probes": "6c808bc3a77e403bef5930800583bf61a828aee0795d13058ac6d83e1c14b708",
+        "potbot.models.owner_bound_transport": "b166cf74e53ce0a2a28902962fe2fe3c46f35971efad382ef821739a36f7e4a4",
+        "potbot.models.prompt_compiler": "ef6722bff7e89d783b5e6fb01471611650dd93cf04feca36fd5505385227e893"
+      },
+      "recorded": "2026-12-28"
     }
   ]
 }
