@@ -9,38 +9,88 @@ from __future__ import annotations
 import json
 import shutil
 import socket
+import struct
+import subprocess
 from pathlib import Path
 from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
-
 from potbot.core_runtime import UI_BROWSER_ORIGINS
-from potbot.tools.x11_workspace_server import WorkspaceXServer, XpraBridgeError, create_app
+from potbot.tools.x11_workspace_server import (
+    WorkspaceXServer,
+    XpraBridgeError,
+    create_app,
+)
 
 
 @pytest.fixture
 def fake_xpra(tmp_path: Path) -> Path:
     executable = tmp_path / "fake-xpra"
     executable.write_text(
-        """#!/usr/bin/env python3
-import asyncio,os,pathlib,re,signal,socket,sys
+        r"""#!/usr/bin/env python3
+import asyncio, hmac, os, pathlib, re, signal, socket, struct, subprocess, sys
 import websockets
 args=sys.argv[1:]
 sockdir=pathlib.Path(next(arg.split('=',1)[1] for arg in args if arg.startswith('--socket-dir=')))
-display=next(a[1:] for a in args if re.fullmatch(r':\\d+',a))
+display=next(a[1:] for a in args if re.fullmatch(r':\d+',a))
 pathlib.Path('/tmp/.X11-unix').mkdir(exist_ok=True)
 x=socket.socket(socket.AF_UNIX)
 xpath='/tmp/.X11-unix/X'+display
-x.bind(xpath); x.listen(3)
+# Independently capture the local cookie once, as a server would on startup.
+# Never echo authority data or reload credentials on requests.
+authority = os.environ['XAUTHORITY']
+records = subprocess.check_output(
+    ['xauth', '-f', authority, 'nlist', ':' + display],
+    stderr=subprocess.DEVNULL, timeout=5,
+).splitlines()
+local = [line.split()[-1] for line in records if line.startswith(b'0100 ')]
+if len(local) != 1:
+    raise RuntimeError('fake X11 local authority unavailable')
+cookie = bytes.fromhex(local[0].decode('ascii'))
+if len(cookie) != 16:
+    raise RuntimeError('fake X11 invalid cookie length')
+x.bind(xpath)
+x.listen(8)
+
+async def setup(reader, writer):
+    # Only implement the X11 setup exchange used by the readiness probe;
+    # this fake is not an X server or a general X11 protocol decoder.
+    try:
+        prefix = await asyncio.wait_for(reader.readexactly(12), 2)
+        endian = {b'l': '<', b'B': '>'}.get(prefix[:1])
+        if endian is None:
+            return
+        major, minor, name_len, data_len, _ = struct.unpack(endian + 'HHHHH', prefix[2:])
+        if name_len > 64 or data_len > 64:
+            return
+        name = await asyncio.wait_for(reader.readexactly((name_len + 3) & ~3), 2)
+        data = await asyncio.wait_for(reader.readexactly((data_len + 3) & ~3), 2)
+        ok = (major == 11 and minor == 0
+              and name[:name_len] == b'MIT-MAGIC-COOKIE-1'
+              and hmac.compare_digest(data[:data_len], cookie))
+        # Minimal setup header: success only for the exact server cookie.
+        # The application reads this header only, never decodes setup data.
+        writer.write(struct.pack(endian + 'BBHHH', int(ok), 0, 11, 0, 0))
+        await writer.drain()
+    except (asyncio.TimeoutError, asyncio.IncompleteReadError, OSError):
+        pass
+    finally:
+        writer.close()
+        try:
+            await writer.wait_closed()
+        except OSError:
+            pass
+
 async def echo(conn):
  async for msg in conn:
   await conn.send(msg)
 async def run():
- async with websockets.unix_serve(echo,str(sockdir/'xpra.sock'),subprotocols=['binary']):
-  stop=asyncio.Event()
-  asyncio.get_running_loop().add_signal_handler(signal.SIGTERM,stop.set)
-  await stop.wait()
+ async with await asyncio.start_unix_server(setup, sock=x):
+  async with websockets.unix_serve(echo,str(sockdir/'xpra.sock'),subprotocols=['binary']):
+   stop=asyncio.Event()
+   asyncio.get_running_loop().add_signal_handler(signal.SIGTERM,stop.set)
+   await stop.wait()
 asyncio.run(run())
 x.close(); pathlib.Path(xpath).unlink(missing_ok=True)
 """,
@@ -101,6 +151,43 @@ def test_xpra_owned_display_and_binary_ws_relay(tmp_path: Path, fake_xpra: Path)
     finally:
         server.stop()
     assert not server.session_file.exists()
+    assert not server.auth_file.exists()
+
+
+def test_fake_display_rejects_absent_or_wrong_authority(tmp_path: Path, fake_xpra: Path) -> None:
+    require_xauth()
+    root = tmp_path / "authenticated"
+    root.mkdir()
+    server = WorkspaceXServer(uuid4(), root, xpra_executable=str(fake_xpra))
+    server.start()
+    try:
+        records = subprocess.check_output(
+            ["xauth", "-f", str(server.auth_file), "nlist", server.display],
+            stderr=subprocess.DEVNULL,
+            timeout=5,
+        ).splitlines()
+        cookie = bytes.fromhex(
+            next(line.split()[-1].decode("ascii") for line in records if line.startswith(b"0100 "))
+        )
+        wrong_cookie = bytes([cookie[0] ^ 1]) + cookie[1:]
+        name = b"MIT-MAGIC-COOKIE-1"
+        for auth_name, auth_data, expected in (
+            (b"", b"", 0),
+            (name, wrong_cookie, 0),
+            (name, cookie, 1),
+        ):
+            request = b"l\0" + struct.pack("<HHHHH", 11, 0, len(auth_name), len(auth_data), 0)
+            request += auth_name + b"\0" * (-len(auth_name) % 4)
+            request += auth_data + b"\0" * (-len(auth_data) % 4)
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as connection:
+                connection.settimeout(3)
+                connection.connect(str(server.socket_path))
+                connection.sendall(request)
+                with connection.makefile("rb") as reply:
+                    setup = reply.read(8)
+            assert len(setup) == 8 and setup[0] == expected
+    finally:
+        server.stop()
     assert not server.auth_file.exists()
 
 
