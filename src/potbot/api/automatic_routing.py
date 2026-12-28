@@ -246,8 +246,14 @@ class AutomaticRouting:
         with self.lock:
             version = self.version
             refresh = not self.scanned or time.monotonic() - self.scanned >= 30
-        if refresh:
+        from potbot.models.placement_runtime import strict_required
+
+        placement_held = strict_required()
+        if refresh or (placement_held and any(model.local for model in self.candidates)):
             candidates, held = self.discovery.scan()
+            if placement_held:
+                candidates = [candidate for candidate in candidates if not candidate.local]
+                held["managed_placement"] = "backend_custody_unproven"
             with self.lock:
                 if self.version != version:
                     return False
@@ -422,6 +428,9 @@ class AutomaticRouting:
                         for s in self.scores
                     ],
                 }
+            from potbot.models.placement_runtime import readiness
+
+            listing["managed_placement"] = readiness()
         return listing
 
     def select(
@@ -447,6 +456,9 @@ class AutomaticRouting:
             ]
         if not scores or not self._current():
             return []
+        from potbot.models.placement_runtime import strict_required
+
+        placement_held = strict_required()
         result = []
         preference = (
             self.preferences.get(role)
@@ -454,6 +466,8 @@ class AutomaticRouting:
             else None
         )
         for s, _ in _choices(scores, preference):
+            if placement_held and s.model.local:
+                continue
             if not _eligible(s):
                 continue
             if s.uses_portable:
@@ -498,6 +512,9 @@ class AutomaticRouting:
             candidates = list(self.candidates)
         if not self._current():
             return []
+        from potbot.models.placement_runtime import strict_required
+
+        placement_held = strict_required()
         policy = self.directory.policy
         chosen = []
         level = difficulty(query)
@@ -547,6 +564,8 @@ class AutomaticRouting:
                 ):
                     break
                 if candidate.local:
+                    if placement_held:
+                        break
                     capacity = capacity or benchmark_capacity(
                         max(1024, self.settings.minimum_available_ram_mib), policy
                     )

@@ -93,6 +93,10 @@ class HostedProviderClient(RemoteProviderClient):
         if self._managed_participant is not None:
             self._managed_participant.check_access(self._placement_spec(request), request)
             return
+        from potbot.models.placement_runtime import strict_required
+
+        if strict_required():
+            raise ProviderAPIError("managed_placement_broker_required", dispatched=False)
         check_ollama_model(
             self._client, request, runner=self._local_runner(request.selection.model)
         )

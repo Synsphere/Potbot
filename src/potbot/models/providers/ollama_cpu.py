@@ -201,6 +201,10 @@ def _prepare_model(
     runner: LocalOllamaRunner = DEFAULT_OLLAMA_RUNNER,
     profile: LocalGenerationProfile | None = None,
 ) -> bool:
+    from potbot.models.placement_runtime import strict_required
+
+    if strict_required():
+        raise ProviderAPIError("managed_placement_broker_required", dispatched=False)
     _selection(
         client, request, "/api/tags", time.monotonic() + REGISTRY_SECONDS, cancelled, runner=runner
     )

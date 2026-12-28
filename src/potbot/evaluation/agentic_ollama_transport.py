@@ -171,6 +171,10 @@ def generate_ollama(
 ) -> Generation:
     import httpx
 
+    from potbot.models.placement_runtime import require_raw_local_allowed
+
+    require_raw_local_allowed()
+
     from potbot.evaluation.agentic_model_bench import (
         Generation,
         IntegerRepairPrompt,

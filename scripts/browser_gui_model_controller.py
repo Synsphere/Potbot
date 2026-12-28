@@ -394,6 +394,9 @@ def run(root):
                 },
             )
             started = time.monotonic()
+            from potbot.models.placement_runtime import require_raw_local_allowed
+
+            require_raw_local_allowed()
             response = client.post(base + "/api/chat", json=body)
             response.raise_for_status()
             data = response.json()

@@ -94,7 +94,10 @@ class BenchmarkTransport:
 
     def request(self, target: ModelTarget, prompt: CompiledPrompt) -> Generation:
         from potbot.evaluation.agentic_model_bench import Generation
+        from potbot.models.placement_runtime import require_raw_local_allowed
 
+        if target.backend in ("loopback_ollama_v1", "loopback_openai"):
+            require_raw_local_allowed()
         if isinstance(prompt, CheckedPrompt) and target.backend != "loopback_openai":
             raise InvalidInputError("Checked benchmark requests require the local schema transport")
         if (

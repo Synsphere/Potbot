@@ -856,6 +856,22 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
 
     for name in ENV_NAMES:
         env.pop(name, None)
+    from potbot.models.placement_runtime import REQUIRED_ENV
+    from potbot.models.placement_runtime import status as placement_runtime_status
+
+    placement_runtime = placement_runtime_status(project_root())
+    if placement_runtime.required:
+        env[REQUIRED_ENV] = "1"
+        # No raw manager-owned listener is started under strict broker mode
+        # while exclusive backend custody is unavailable. Never stop or adopt
+        # an already running third-party process to make this true.
+        for component in tuple(commands):
+            if component == "ollama-cpu" or component.startswith("ollama-managed-"):
+                commands.pop(component)
+        managed_ports = ()
+        events.emit("service.placement_runtime_held", reason=placement_runtime.reason)
+    else:
+        env.pop(REQUIRED_ENV, None)
     env.pop("POTBOT_XPRA_APPROVAL_KEY", None)
     home_browser_grant = env.pop("POTBOT_HOME_BROWSER_GRANT_PATH", None)
     home_browser_artifacts = env.pop("POTBOT_HOME_BROWSER_ARTIFACT_ROOT", None)

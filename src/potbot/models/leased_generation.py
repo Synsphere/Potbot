@@ -130,6 +130,7 @@ class ManagedGenerationParticipant:
             payload = json.dumps(
                 body, ensure_ascii=False, allow_nan=False, separators=(",", ":")
             ).encode("utf-8")
+            wire_binding = hmac.digest(bytes.fromhex(lease.token), payload, "sha256").hex()
 
             def guard() -> None:
                 nonlocal marked
@@ -137,7 +138,7 @@ class ManagedGenerationParticipant:
                     raise ProviderAPIError("cancelled", dispatched=False)
                 self.authorize(request)
                 assert lease is not None
-                self.coordinator.begin_dispatch(spec, lease, binding)
+                self.coordinator.begin_dispatch(spec, lease, binding, wire_binding=wire_binding)
                 marked = True
                 if before_dispatch is not None:
                     before_dispatch()
@@ -146,17 +147,35 @@ class ManagedGenerationParticipant:
                 nonlocal attempted
                 attempted = True
 
-            result = self.transport._exchange(
-                pin,
-                "POST",
-                "/api/chat",
-                payload,
-                time.monotonic() + request.timeout_seconds,
-                request.max_response_bytes * 4 + 65536,
-                before_send=guard,
-                on_attempt=sent,
-                cancelled=cancelled,
-            )
+            broker_generation = getattr(self.transport, "generation_exchange", None)
+            deadline = time.monotonic() + request.timeout_seconds
+            maximum = request.max_response_bytes * 4 + 65536
+            if self.coordinator.require_broker and broker_generation is not None:
+                result = broker_generation(
+                    spec,
+                    lease,
+                    binding,
+                    payload,
+                    deadline=deadline,
+                    maximum=maximum,
+                    before_send=guard,
+                    on_attempt=sent,
+                    cancelled=cancelled,
+                )
+            elif self.coordinator.require_broker:
+                raise ProbeDeferred("placement_broker_required")
+            else:
+                result = self.transport._exchange(
+                    pin,
+                    "POST",
+                    "/api/chat",
+                    payload,
+                    deadline,
+                    maximum,
+                    before_send=guard,
+                    on_attempt=sent,
+                    cancelled=cancelled,
+                )
             text, reason, usage = parse_ollama_cpu_completion(request, result, spec.profile)
             sample = None
             if on_deployment is not None:

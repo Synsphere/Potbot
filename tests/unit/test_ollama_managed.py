@@ -213,9 +213,14 @@ def test_bind_race_never_touches_unowned_process(managed, monkeypatch):
 
 
 @pytest.mark.parametrize("platform", ["nt", "posix"])
-def test_service_owns_and_stops_each_provisioned_runner(managed, monkeypatch, platform):
+@pytest.mark.parametrize("strict", [False, True])
+def test_service_owns_and_stops_each_provisioned_runner(managed, monkeypatch, platform, strict):
     config = service.ServiceConfig(str(uuid4()), str(uuid4()), str(managed.policy))
     (managed.root / ".potbot/service").mkdir()
+    if strict:
+        (managed.root / ".potbot/managed-placement.json").write_text(
+            "invalid strict opt-in", encoding="utf-8"
+        )
     stopped = Mock()
     stopped.is_set.side_effect = lambda: stopped.wait.called
     launches = {}
@@ -256,8 +261,16 @@ def test_service_owns_and_stops_each_provisioned_runner(managed, monkeypatch, pl
         "--port",
         "11455",
     )
-    assert (cmd in launches) == (platform == "nt")
-    if platform == "nt":
+    assert (cmd in launches) == (platform == "nt" and not strict)
+    if strict:
+        assert all(
+            "ollama_managed" not in str(command) and "ollama_service" not in str(command)
+            for command in launches
+        )
+        assert all(
+            env.get("POTBOT_MANAGED_PLACEMENT_REQUIRED") == "1" for env in launch_envs.values()
+        )
+    if platform == "nt" and not strict:
         assert next(iter(launches)) == cmd
         launches[cmd].terminate.assert_called_once()
         assert launch_envs[cmd][_SIGNER] != "untrusted"

@@ -8,6 +8,8 @@ resource observers and all participating generation/benchmark paths are wired.
 
 from __future__ import annotations
 
+import hmac
+import json
 import re
 import secrets
 import sqlite3
@@ -160,6 +162,7 @@ class PlacementCoordinator:
         transport: OwnerTransport,
         *,
         progress: ProgressObserver | None = None,
+        require_broker: bool = False,
     ):
         if (
             not ledger.is_absolute()
@@ -172,6 +175,9 @@ class PlacementCoordinator:
         self.authority = authority
         self.transport = transport
         self.progress = progress
+        self.require_broker = require_broker
+        if require_broker and not callable(getattr(transport, "control_request", None)):
+            raise InvalidInputError("Managed placement requires a gated broker transport")
 
     def _notice(self, operation_id: str, spec: PlacementSpec, operation: str, state: str) -> None:
         """Best-effort metadata only; Ollama has no granular placement percentage."""
@@ -196,7 +202,16 @@ class PlacementCoordinator:
                 db.execute("""CREATE TABLE IF NOT EXISTS placement_dispatch (
                     token_sha256 TEXT PRIMARY KEY, binding TEXT NOT NULL, identity TEXT NOT NULL,
                     scope TEXT NOT NULL, owner TEXT NOT NULL, port INTEGER NOT NULL,
-                    role TEXT NOT NULL, level TEXT NOT NULL, state TEXT NOT NULL, observed_at REAL NOT NULL)""")
+                    role TEXT NOT NULL, level TEXT NOT NULL, state TEXT NOT NULL, observed_at REAL NOT NULL, wire_binding TEXT NOT NULL DEFAULT '')""")
+                fields = {row[1] for row in db.execute("PRAGMA table_info(placement_dispatch)")}
+                if "wire_binding" not in fields:
+                    db.execute(
+                        "ALTER TABLE placement_dispatch ADD COLUMN wire_binding TEXT NOT NULL DEFAULT ''"
+                    )
+                db.execute("""CREATE TABLE IF NOT EXISTS placement_control_intent (
+                    token_sha256 TEXT PRIMARY KEY, kind TEXT NOT NULL, identity TEXT NOT NULL,
+                    scope TEXT NOT NULL, owner TEXT NOT NULL, port INTEGER NOT NULL,
+                    wire_binding TEXT NOT NULL, observed_at REAL NOT NULL)""")
                 yield db
 
     def _owner(self, spec: PlacementSpec, expected: str | None = None) -> str:
@@ -218,17 +233,44 @@ class PlacementCoordinator:
         data: dict[str, Any] | None = None,
         *,
         timeout: int = 10,
+        control_token: str | None = None,
+        control_db: sqlite3.Connection | None = None,
     ) -> dict[str, Any]:
         self._owner(spec, owner)
-        result = self.transport.request(
-            spec.runner,
-            owner,
-            method,
-            path,
-            data=data,
-            deadline=time.monotonic() + timeout,
-            maximum=256 * 1024 if method == "GET" else 8192,
-        )
+        broker_control = getattr(self.transport, "control_request", None)
+        if method == "POST" and self.require_broker and broker_control is not None:
+            if not control_token or data is None or control_db is None:
+                raise ProbeDeferred("placement_broker_control_token_required")
+            payload = json.dumps(data, separators=(",", ":")).encode("ascii")
+            kind = "unload" if data.get("keep_alive") == 0 else "load"
+            control_db.execute(
+                "INSERT INTO placement_control_intent VALUES (?,?,?,?,?,?,?,?)",
+                (
+                    sha256(control_token.encode("ascii")).hexdigest(),
+                    kind,
+                    spec.identity,
+                    spec.scope,
+                    owner,
+                    spec.runner.port,
+                    hmac.digest(bytes.fromhex(control_token), payload, "sha256").hex(),
+                    time.time(),
+                ),
+            )
+            result = broker_control(
+                spec, owner, control_token, data, deadline=time.monotonic() + timeout
+            )
+        else:
+            if method == "POST" and self.require_broker:
+                raise ProbeDeferred("placement_broker_required")
+            result = self.transport.request(
+                spec.runner,
+                owner,
+                method,
+                path,
+                data=data,
+                deadline=time.monotonic() + timeout,
+                maximum=256 * 1024 if method == "GET" else 8192,
+            )
         self._owner(spec, owner)
         if not isinstance(result, dict):
             raise ProbeDeferred("placement_response_invalid")
@@ -419,6 +461,8 @@ class PlacementCoordinator:
                             "options": _profile_options(spec.runner, spec.profile),
                         },
                         timeout=spec.profile.qualification_timeout_seconds,
+                        control_token=token,
+                        control_db=db,
                     )
                     if not self._settled(response, spec, "load"):
                         raise ProbeDeferred("placement_load_uncertain")
@@ -464,9 +508,15 @@ class PlacementCoordinator:
     def _dispatch_token(lease: PlacementLease) -> str:
         return sha256(lease.token.encode("ascii")).hexdigest()
 
-    def begin_dispatch(self, spec: PlacementSpec, lease: PlacementLease, binding: str) -> None:
+    def begin_dispatch(
+        self, spec: PlacementSpec, lease: PlacementLease, binding: str, *, wire_binding: str = ""
+    ) -> None:
         """Consume the exact active lease once; commit request binding before bytes."""
-        if not isinstance(binding, str) or not _SHA.fullmatch(binding):
+        if (
+            not isinstance(binding, str)
+            or not _SHA.fullmatch(binding)
+            or (wire_binding and not _SHA.fullmatch(wire_binding))
+        ):
             raise InvalidInputError("Invalid placement dispatch binding")
         with self._locked() as db:
             row = self._row(db, spec.runner.port)
@@ -489,7 +539,7 @@ class PlacementCoordinator:
             db.execute("BEGIN IMMEDIATE")
             try:
                 db.execute(
-                    "INSERT INTO placement_dispatch VALUES (?,?,?,?,?,?,?,?,?,?)",
+                    "INSERT INTO placement_dispatch VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                     (
                         self._dispatch_token(lease),
                         binding,
@@ -501,6 +551,7 @@ class PlacementCoordinator:
                         spec.level,
                         "dispatching",
                         time.time(),
+                        wire_binding,
                     ),
                 )
                 self._write(db, spec, lease.owner, "dispatching", lease.token)
@@ -645,7 +696,8 @@ class PlacementCoordinator:
                     return False
                 self._guard(spec, cold=False)
             if self._resident(spec, owner):
-                self._write(db, spec, owner, "uncertain", "")
+                control_token = secrets.token_hex(32)
+                self._write(db, spec, owner, "uncertain", control_token)
                 operation_id = secrets.token_hex(16)
                 self._notice(operation_id, spec, "unload", "started")
                 try:
@@ -662,6 +714,8 @@ class PlacementCoordinator:
                             "stream": False,
                             "keep_alive": 0,
                         },
+                        control_token=control_token,
+                        control_db=db,
                     )
                     if not self._settled(response, spec, "unload") or self._resident(spec, owner):
                         raise ProbeDeferred("placement_unload_uncertain")
