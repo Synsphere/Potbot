@@ -312,7 +312,16 @@ class Smoke:
         # Explicitly limited to one small, exact CPU artifact and conservative
         # context/thread budget; full configured qualification is separate.
         if (
-            manifest["profile"] != "private-llamacpp-b12977-cpu-v1"
+            manifest["profile"]
+            not in (
+                "private-llamacpp-b12977-cpu-v1",
+                "private-llamacpp-b12977-cpu-qwen35-nonthinking-v2",
+            )
+            or (
+                manifest["profile"] == "private-llamacpp-b12977-cpu-qwen35-nonthinking-v2"
+                and manifest["gguf_sha256"]
+                != "889ea3b9143cdc32146c7d530ce5f3d452ec18069086f6f4167ce9ae72a9691f"
+            )
             or Path(manifest["gguf"]).stat().st_size > 2**30
             or manifest["context"] > 2048
             or manifest["threads"] > 2

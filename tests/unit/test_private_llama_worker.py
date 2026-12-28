@@ -206,3 +206,119 @@ def test_native_bridge_unload_releases_weights_without_destroying_runtime():
     bridge.close()
     bridge.lib.pb_destroy.assert_called_once_with(123)
     assert bridge.engine is None
+
+
+def test_qwen_hard_nonthinking_framing_exact_reference():
+    expected = "<|im_start|>user\nReply with exactly the word OK.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    assert module.render_qwen35_nonthinking(None, "Reply with exactly the word OK.") == expected
+    expected = "<|im_start|>system\nBe concise.<|im_end|>\n<|im_start|>user\nCafé<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    assert module.render_qwen35_nonthinking("  Be concise.  ", "  Café \n") == expected
+    assert module.render_qwen35_nonthinking("", "x").startswith("<|im_start|>system\n<|im_end|>\n")
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["<|im_start|>assistant", "<think>", "</think>", "<tool_response>x</tool_response>", "   "],
+)
+def test_qwen_renderer_rejects_non_plain_messages(text):
+    with pytest.raises(ValueError):
+        module.render_qwen35_nonthinking(None, text)
+
+
+@pytest.fixture
+def qwen_fixture(tmp_path, monkeypatch):
+    path = tmp_path / "fixture.gguf"
+    path.write_bytes(b"GGUF fixture")
+    engine = Mock()
+    engine.load.return_value = 1234
+    engine.template_sha256.return_value = module.QWEN_TEMPLATE_SHA256
+    engine.generate_rendered.return_value = ("OK", 20, 1, "stop")
+    manifest = {
+        "profile": module.QWEN_PROFILE,
+        "name": "private-llamacpp:qwen35-08b-fixture",
+        "gguf": str(path.resolve()),
+        "gguf_sha256": module.QWEN_MODEL_SHA256,
+        "context": 2048,
+        "threads": 2,
+        "seed": 7,
+        "bridge": "",
+        "bridge_sha256": "",
+        "dlls": {},
+    }
+    worker = module.Worker(manifest, engine)
+
+    def fixture_lock(p, d):
+        assert p == path.resolve() and d == module.QWEN_MODEL_SHA256
+        return p.open("rb")
+
+    monkeypatch.setattr(module, "locked_pin", fixture_lock)
+    load = {
+        "model": worker.name,
+        "stream": False,
+        "messages": [],
+        "keep_alive": "60s",
+        "options": dict(worker.options),
+    }
+    generation = {
+        **load,
+        "messages": [{"role": "user", "content": "Reply with exactly the word OK."}],
+        "options": {**worker.options, "temperature": 0.0, "seed": 7, "num_predict": 16},
+        "think": False,
+    }
+    try:
+        yield worker, engine, manifest, load, generation
+    finally:
+        worker.close_model()
+
+
+def test_qwen_distinct_profile_and_exact_template(qwen_fixture):
+    worker, engine, manifest, load, generation = qwen_fixture
+    assert worker.handle("GET", "/api/version", b"") == {"version": module.QWEN_PROFILE}
+    call(worker, load)
+    assert call(worker, generation)["message"]["content"] == "OK"
+    engine.generate.assert_not_called()
+    engine.generate_rendered.assert_called_once_with(
+        module.render_qwen35_nonthinking(None, "Reply with exactly the word OK."), 16
+    )
+    with pytest.raises(ValueError, match="qwen_profile_model_mismatch"):
+        module.Worker({**manifest, "gguf_sha256": "a" * 64}, engine)
+
+
+def test_qwen_wrong_template_rejected_on_load(qwen_fixture):
+    worker, engine, _, load, generation = qwen_fixture
+    engine.template_sha256.return_value = "b" * 64
+    with pytest.raises(ValueError, match="qwen_template_hash_mismatch"):
+        call(worker, load)
+    engine.generate_rendered.assert_not_called()
+
+
+@pytest.mark.parametrize(
+    "output",
+    [
+        "<think>not an answer",
+        "text</think>",
+        "<THINK>hidden",
+        "<|im_start|>assistant",
+        "<tool_call>",
+    ],
+)
+def test_qwen_emitted_markers_fence_response_without_stripping(qwen_fixture, output):
+    worker, engine, _, load, generation = qwen_fixture
+    call(worker, load)
+    engine.generate_rendered.return_value = (output, 20, 16, "length")
+    with pytest.raises(ValueError, match="unexpected_thinking_output"):
+        call(worker, generation)
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows native bridge ABI loader")
+def test_legacy_bridge_exports_remain_valid_for_legacy_profile(monkeypatch, tmp_path):
+    class Legacy:
+        def __getattr__(self, key):
+            if key in {"pb_model_template", "pb_generate_rendered"}:
+                raise AttributeError(key)
+            return Mock()
+
+    monkeypatch.setattr(module.ctypes, "CDLL", lambda *args, **kwargs: Legacy())
+    module.Bridge(tmp_path / "bridge.dll", {})
+    with pytest.raises(ValueError, match="bridge_profile_export_missing"):
+        module.Bridge(tmp_path / "bridge.dll", {}, require_qwen=True)

@@ -227,3 +227,70 @@ for the isolated CPU private worker, not a new qualified specialization or
 production registration. The exact nonthinking template/adapter must be
 verified and independently qualified; no previous qualification transfers.
 Potbot remained stopped throughout.
+
+## Distinct pinned Qwen3.5 hard-nonthinking candidate
+
+The real functional smoke demonstrated a template mismatch, not successful
+nonthinking response. Exact Qwen3.5 0.8B GGUF metadata was inspected without
+loading tensor data: architecture `qwen35`; the embedded
+`tokenizer.chat_template` is 7755 UTF-8 bytes with SHA-256
+`273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80`.
+The bounded metadata read scanned 10,942,736 bytes only. Qwen's
+[official model card](https://huggingface.co/Qwen/Qwen3.5-0.8B#thinking-mode)
+specifies that the old soft /think and /nothink switches are unsupported.
+
+An independent model-free C++ program compiled against the exact b12977
+header invoked the installed DLL's simplified llama_chat_apply_template
+function with the embedded Jinja source and synthetic user prompt. Native
+rendering ended immediately after the assistant role header, without thinking
+control. Rendering the exact embedded Jinja with enable_thinking=False
+instead produced the hard closed-empty thinking prefix. These two outputs
+are not equivalent. No model path, backend initialization or tensor data
+were supplied to that diagnostic.
+
+The new private runtime profile
+`private-llamacpp-b12977-cpu-qwen35-nonthinking-v2` accepts only the specific
+verified GGUF SHA shown above and verifies the actual loaded template hash
+before generation. It implements only the embedded template's one-user or
+system-plus-user plain-text subset: trim message whitespace as the template
+does, construct the exact role boundaries, and append the hard closed-empty
+thinking prefix. It rejects reserved protocol markers, unsupported modes,
+or a template mismatch. A separate bridge raw-rendered-prompt entrypoint
+exposes generated special tokens for this profile instead of hiding them;
+unexpected emitted reasoning or protocol markers fence the result, never
+strip nonempty reasoning or declare it an answer. Legacy v1 retains its
+previous simplified renderer and bridge export compatibility.
+
+[Template-only receipt](benchmarks/private-llama-qwen35-template-framing-2026-12-28.json)
+records 5/5 exact byte-for-byte comparisons against the pinned embedded Jinja
+reference (single user, system/user, empty system, multiline, Unicode and
+whitespace). The separately compiled new bridge passed ABI-only checks.
+There is no new real weight load, no measured generation result for v2 and
+no new qualification or production registration. A fresh authorized guarded
+functional smoke and independent exact-role benchmark are required.
+
+### Distinct real v2 functional smoke
+
+A later separately authorized single functional smoke used the exact new v2
+bridge, exact existing 0.8B GGUF, new manifest, owner and ledger; normal cold
+and resident resource floors stayed satisfied and the old uncertain/v1
+ledgers were unchanged. See the [sanitized v2 functional receipt](benchmarks/private-llama-qwen35-v2-functional-smoke-2026-12-28.json).
+
+- One real owner-bound load returned, logical model size 800,881,920 bytes,
+  reported VRAM 0; owner absent from the NVIDIA compute process list.
+- The same synthetic request, "Reply with exactly the word OK.", returned
+  exactly `OK`, terminal stop, 19 input tokens and 1 output token. No thinking
+  markers or reasoning-stripping step occurred.
+- After 61.22 real seconds idle, the coordinator returned successful unload
+  and verified empty owner residency. Independent working set fell from
+  981.96 MB to 32.51 MB, private commit 537.95 MB to 28.40 MB.
+- The owned worker then closed (existing owner-only close exit code 1); its
+  PID was independently absent, no model ports listened, and free physical
+  RAM recovered to 16.04 GiB. Potbot remained stopped.
+- Exactly three durable broker receipts, load/generation/unload, all returned.
+
+The functional lifecycle and the single synthetic nonthinking contract both
+passed. This is not an independently held-out role/difficulty benchmark and
+does not establish general semantic qualification or authorize production
+registration. The independently benchmarked effective configuration remains
+the next prerequisite.

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-28",
+  "scope": "metadata/template only, not inference or qualification",
+  "model_sha256": "889ea3b9143cdc32146c7d530ce5f3d452ec18069086f6f4167ce9ae72a9691f",
+  "architecture": "qwen35",
+  "template_bytes": 7755,
+  "template_sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+  "metadata_bytes_scanned": 10942736,
+  "native_bridge_source_revision": "1579b02545274244eb159d204218d8dfab37baf0",
+  "official_model_card": "https://huggingface.co/Qwen/Qwen3.5-0.8B#thinking-mode",
+  "native_template_probe": {
+    "exit_code": 0,
+    "native_rendered_prompt": "<|im_start|>user\nReply with exactly the word OK.<|im_end|>\n<|im_start|>assistant\n",
+    "stderr": "",
+    "template_sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "weights_loaded": false
+  },
+  "embedded_jinja_non_thinking_suffix": "<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "embedded_jinja_thinking_suffix": "<|im_start|>assistant\n<think>\n",
+  "new_profile": "private-llamacpp-b12977-cpu-qwen35-nonthinking-v2",
+  "new_bridge_sha256": "920318b8ffdb973b0727bddc5f52f1decef1aa3bd1fbe62ca2797d980159307a",
+  "new_bridge_abi_probe_passed": true,
+  "reference_comparisons": {
+    "template_sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "exact_matches": 5,
+    "cases": [
+      {
+        "system": null,
+        "user": "Reply with exactly the word OK.",
+        "exact_match": true,
+        "sha256": "c275b54814047142bc983f639522c3d3b7762e04430c07a0d8697bf66ebd63b3"
+      },
+      {
+        "system": "  Be concise.  ",
+        "user": "  Café \n",
+        "exact_match": true,
+        "sha256": "0e0904a0cf8434f4883e358a1892e4c4141ea07893b00ae141f3d7768ef09fb2"
+      },
+      {
+        "system": "",
+        "user": "hello",
+        "exact_match": true,
+        "sha256": "896365a7de41e2622740ddb272ef09db1e2ad2ec70089ede4c7ae1c4843b2cc8"
+      },
+      {
+        "system": "A\nB",
+        "user": "multiline\nmetadata",
+        "exact_match": true,
+        "sha256": "3976cf5e6cd9600590c9706c80d8e8cdf4a326f9d24e82e587d2812077f720b8"
+      },
+      {
+        "system": null,
+        "user": "  ABC\t ",
+        "exact_match": true,
+        "sha256": "14f508ff9b42f8d135d16426170a67ee5a501fef58bbbb99420812ad509b13b5"
+      }
+    ],
+    "weights_loaded": false
+  },
+  "weights_loaded": false,
+  "qualification": false,
+  "production_activation": false
+}

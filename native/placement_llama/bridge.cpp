@@ -205,29 +205,26 @@ PB_EXPORT int pb_unload(Engine *e) {
 }
 PB_EXPORT void pb_destroy(Engine *e) { delete e; }
 
-// Greedy plain text only. Do not substitute custom templates or structured modes.
-PB_EXPORT int pb_generate(Engine *e, const char *system, const char *user,
-                           int32_t limit, char *out, int32_t capacity,
-                           int32_t *prompt_count, int32_t *generated_count) {
-    if (!e || !e->ctx || !system || !user || limit < 1 || limit > 8192 ||
-        capacity < 1 || !out || !prompt_count || !generated_count) return -1;
+/* A reviewed manager-side renderer may bind a distinct raw prompt profile.
+ * Both public bridge entrypoints remain private to the single child thread. */
+PB_EXPORT const char * pb_model_template(Engine * e) {
+    return e && e->model ? e->api.llama_model_chat_template_p(e->model, nullptr) : nullptr;
+}
+
+static int generate_prompt(Engine *e, const char *prompt, int32_t needed, bool render_special_tokens,
+                                    int32_t limit, char *out, int32_t capacity,
+                                    int32_t *prompt_count, int32_t *generated_count) {
+    if (!e || !e->ctx || !prompt || needed <= 0 || needed > 1024*1024 ||
+        limit < 1 || limit > 8192 || capacity < 1 || !out || !prompt_count ||
+        !generated_count) return -1;
     try {
-        auto &a = e->api;
-        const auto *vocab = a.llama_model_get_vocab_p(e->model);
-        const char *tmpl = a.llama_model_chat_template_p(e->model, nullptr);
-        if (!vocab || !tmpl) return -1;
-        llama_chat_message messages[2] = {{"system", system}, {"user", user}};
-        auto *start = *system ? messages : messages + 1;
-        size_t count = *system ? 2 : 1;
-        int32_t needed = a.llama_chat_apply_template_p(tmpl, start, count, true, nullptr, 0);
-        if (needed <= 0 || needed > 1024*1024) return -1;
-        std::vector<char> prompt(size_t(needed) + 1);
-        if (a.llama_chat_apply_template_p(tmpl, start, count, true, prompt.data(),
-                                         int32_t(prompt.size())) != needed) return -1;
-        int32_t n = a.llama_tokenize_p(vocab, prompt.data(), needed, nullptr, 0, true, true);
+        auto &a=e->api;
+        const auto *vocab=a.llama_model_get_vocab_p(e->model);
+        if (!vocab) return -1;
+        int32_t n = a.llama_tokenize_p(vocab, prompt, needed, nullptr, 0, true, true);
         if (n >= 0 || n == INT32_MIN || uint64_t(-int64_t(n)) + limit > e->context) return -1;
         std::vector<llama_token> tokens(size_t(-int64_t(n)));
-        int32_t actual = a.llama_tokenize_p(vocab, prompt.data(), needed, tokens.data(),
+        int32_t actual = a.llama_tokenize_p(vocab, prompt, needed, tokens.data(),
                                            int32_t(tokens.size()), true, true);
         if (actual != int32_t(tokens.size())) return -1;
         auto memory = a.llama_get_memory_p(e->ctx);
@@ -252,7 +249,7 @@ PB_EXPORT int pb_generate(Engine *e, const char *system, const char *user,
             auto t=a.llama_sampler_sample_p(sampler.get(), e->ctx, -1);
             if (a.llama_vocab_is_eog_p(vocab, t)) { ended=true; break; }
             char piece[4096];
-            int32_t bytes=a.llama_token_to_piece_p(vocab, t, piece, sizeof(piece), 0, false);
+            int32_t bytes=a.llama_token_to_piece_p(vocab, t, piece, sizeof(piece), 0, render_special_tokens);
             if (bytes<0 || size_t(bytes)+result.size()>=size_t(capacity)) return -1;
             result.append(piece, size_t(bytes));
             ++*generated_count;
@@ -263,5 +260,35 @@ PB_EXPORT int pb_generate(Engine *e, const char *system, const char *user,
         std::memcpy(out, result.data(), result.size());
         out[result.size()]='\0';
         return ended ? 1 : 2;
+    } catch (...) { return -1; }
+}
+
+PB_EXPORT int pb_generate_rendered(Engine *e, const char *prompt, int32_t needed,
+                                    int32_t limit, char *out, int32_t capacity,
+                                    int32_t *prompt_count, int32_t *generated_count) {
+    // The pinned nonthinking profile must see any generated control tokens;
+    // hiding them could falsely turn an invalid response into an answer.
+    return generate_prompt(e,prompt,needed,true,limit,out,capacity,prompt_count,generated_count);
+}
+
+// Generic legacy candidate: simplified llama.cpp template renderer, not
+// guaranteed to implement a particular model's nonthinking controls.
+PB_EXPORT int pb_generate(Engine *e, const char *system, const char *user,
+                           int32_t limit, char *out, int32_t capacity,
+                           int32_t *prompt_count, int32_t *generated_count) {
+    if (!e || !e->ctx || !system || !user) return -1;
+    try {
+        auto &a=e->api;
+        const char *tmpl=a.llama_model_chat_template_p(e->model,nullptr);
+        if (!tmpl) return -1;
+        llama_chat_message messages[2]={{"system",system},{"user",user}};
+        auto *start=*system?messages:messages+1;
+        size_t count=*system?2:1;
+        int32_t needed=a.llama_chat_apply_template_p(tmpl,start,count,true,nullptr,0);
+        if (needed<=0 || needed>1024*1024) return -1;
+        std::vector<char> prompt(size_t(needed)+1);
+        if(a.llama_chat_apply_template_p(tmpl,start,count,true,prompt.data(),int32_t(prompt.size()))!=needed)
+            return -1;
+        return generate_prompt(e,prompt.data(),needed,false,limit,out,capacity,prompt_count,generated_count);
     } catch (...) { return -1; }
 }

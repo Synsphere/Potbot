@@ -19,6 +19,9 @@ from pathlib import Path
 from typing import Any, BinaryIO
 
 PROFILE = "private-llamacpp-b12977-cpu-v1"
+QWEN_PROFILE = "private-llamacpp-b12977-cpu-qwen35-nonthinking-v2"
+QWEN_MODEL_SHA256 = "889ea3b9143cdc32146c7d530ce5f3d452ec18069086f6f4167ce9ae72a9691f"
+QWEN_TEMPLATE_SHA256 = "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80"
 MAX_FRAME = 24 * 1024 * 1024
 MAX_TEXT = 1024 * 1024
 REQUIRED_DLLS = {"llama.dll", "ggml.dll", "ggml-base.dll", "libomp.dll", "ggml-cpu-x64.dll"}
@@ -90,10 +93,42 @@ def locked_pin(path: Path, digest: str) -> BinaryIO:
         raise
 
 
+def render_qwen35_nonthinking(system: str | None, user: str) -> str:
+    """Exact pinned template's plain text system/user subset, thinking disabled."""
+    # Reserved protocol delimiters are not permitted as user/system text.
+    reserved = (
+        "<|im_start|>",
+        "<|im_end|>",
+        "<think>",
+        "</think>",
+        "<tool_response>",
+        "</tool_response>",
+        "<tool_call>",
+        "</tool_call>",
+        "<|vision_start|>",
+        "<|vision_end|>",
+    )
+    for value in (system, user):
+        if value is not None and any(marker in value for marker in reserved):
+            raise ValueError("reserved_template_marker")
+    if not user.strip():
+        raise ValueError("empty_user_message")
+    prefix = "" if system is None else "<|im_start|>system\n" + system.strip() + "<|im_end|>\n"
+    rendered = (
+        prefix
+        + "<|im_start|>user\n"
+        + user.strip()
+        + "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    )
+    if len(rendered.encode("utf-8")) > MAX_TEXT:
+        raise ValueError("template_length_limit")
+    return rendered
+
+
 class Bridge:
     """All by-value upstream structs stay on the C++ side of the ABI."""
 
-    def __init__(self, bridge: Path, dlls: dict[str, Path]):
+    def __init__(self, bridge: Path, dlls: dict[str, Path], *, require_qwen: bool = False):
         if sys.platform != "win32":
             raise ValueError("unsupported_platform")
         self.dlls = dlls
@@ -110,6 +145,20 @@ class Bridge:
             ),
             "pb_unload": ([ctypes.c_void_p], ctypes.c_int),
             "pb_destroy": ([ctypes.c_void_p], None),
+            "pb_model_template": ([ctypes.c_void_p], ctypes.c_char_p),
+            "pb_generate_rendered": (
+                [
+                    ctypes.c_void_p,
+                    ctypes.c_char_p,
+                    ctypes.c_int32,
+                    ctypes.c_int32,
+                    ctypes.c_void_p,
+                    ctypes.c_int32,
+                    ctypes.POINTER(ctypes.c_int32),
+                    ctypes.POINTER(ctypes.c_int32),
+                ],
+                ctypes.c_int,
+            ),
             "pb_generate": (
                 [
                     ctypes.c_void_p,
@@ -125,7 +174,12 @@ class Bridge:
             ),
         }
         for name, (args, result) in specs.items():
-            function = getattr(self.lib, name)
+            try:
+                function = getattr(self.lib, name)
+            except AttributeError:
+                if not require_qwen and name in ("pb_model_template", "pb_generate_rendered"):
+                    continue
+                raise ValueError("bridge_profile_export_missing") from None
             function.argtypes = args
             function.restype = result
         self.engine = None
@@ -167,15 +221,24 @@ class Bridge:
             self.lib.pb_destroy(self.engine)
             self.engine = None
 
-    def generate(self, system: str, user: str, limit: int) -> tuple[str, int, int, str]:
+    def template_sha256(self) -> str:
+        if self.engine is None:
+            raise ValueError("model_not_loaded")
+        template = self.lib.pb_model_template(self.engine)
+        if not template:
+            raise ValueError("missing_model_template")
+        return hashlib.sha256(template).hexdigest()
+
+    def _generate(
+        self, function: Any, arguments: tuple[Any, ...], limit: int
+    ) -> tuple[str, int, int, str]:
         if self.engine is None:
             raise ValueError("model_not_loaded")
         output = ctypes.create_string_buffer(MAX_TEXT)
         prompt, generated = ctypes.c_int32(), ctypes.c_int32()
-        result = self.lib.pb_generate(
+        result = function(
             self.engine,
-            system.encode("utf-8"),
-            user.encode("utf-8"),
+            *arguments,
             limit,
             output,
             len(output),
@@ -184,13 +247,21 @@ class Bridge:
         )
         if result not in (1, 2):
             raise ValueError("generation_failed")
-        # No lossy decoding or hidden model output transformations.
         return (
             output.value.decode("utf-8", errors="strict"),
             prompt.value,
             generated.value,
             "stop" if result == 1 else "length",
         )
+
+    def generate(self, system: str, user: str, limit: int) -> tuple[str, int, int, str]:
+        return self._generate(
+            self.lib.pb_generate, (system.encode("utf-8"), user.encode("utf-8")), limit
+        )
+
+    def generate_rendered(self, text: str, limit: int) -> tuple[str, int, int, str]:
+        data = text.encode("utf-8")
+        return self._generate(self.lib.pb_generate_rendered, (data, len(data)), limit)
 
 
 class Worker:
@@ -210,7 +281,7 @@ class Worker:
                 "bridge_sha256",
                 "dlls",
             }
-            or manifest["profile"] != PROFILE
+            or manifest["profile"] not in (PROFILE, QWEN_PROFILE)
             or type(manifest["name"]) is not str
             or not re.fullmatch(r"private-llamacpp:[a-z0-9_.-]+", manifest["name"])
             or type(manifest["context"]) is not int
@@ -221,6 +292,7 @@ class Worker:
             or not 0 <= manifest["seed"] <= 2**32 - 1
         ):
             raise ValueError("invalid_manifest")
+        self.profile = manifest["profile"]
         self.name = manifest["name"]
         self.path = absolute_path(manifest["gguf"])
         self.digest = manifest["gguf_sha256"]
@@ -233,6 +305,8 @@ class Worker:
             r"-\d{5}-of-\d{5}\.gguf$", self.path.name
         ):
             raise ValueError("single_gguf_required")
+        if self.profile == QWEN_PROFILE and self.digest != QWEN_MODEL_SHA256:
+            raise ValueError("qwen_profile_model_mismatch")
         self.context, self.threads, self.seed = (
             manifest["context"],
             manifest["threads"],
@@ -253,7 +327,7 @@ class Worker:
     def handle(self, method: str, path: str, raw: bytes) -> dict[str, Any]:
         if method == "GET" and not raw:
             if path == "/api/version":
-                return {"version": PROFILE}
+                return {"version": self.profile}
             row = {"name": self.name, "model": self.name, "digest": self.digest}
             if path == "/api/tags":
                 return {"models": [row]}
@@ -294,6 +368,11 @@ class Worker:
             self.size = self.engine.load(self.path, self.context, self.threads)
             if type(self.size) is not int or self.size <= 0:
                 raise ValueError("load_unverified")
+            if (
+                self.profile == QWEN_PROFILE
+                and self.engine.template_sha256() != QWEN_TEMPLATE_SHA256
+            ):
+                raise ValueError("qwen_template_hash_mismatch")
             return {"model": self.name, "done": True, "done_reason": "load"}
         if (
             not self.size
@@ -328,11 +407,33 @@ class Worker:
                 or len(item["content"].encode("utf-8")) > MAX_TEXT
             ):
                 raise ValueError("invalid_messages")
-        text, prompts, generated, reason = self.engine.generate(
-            messages[0]["content"] if len(messages) == 2 else "",
-            messages[-1]["content"],
-            options["num_predict"],
-        )
+        system = messages[0]["content"] if len(messages) == 2 else None
+        user = messages[-1]["content"]
+        if self.profile == QWEN_PROFILE:
+            if self.engine.template_sha256() != QWEN_TEMPLATE_SHA256:
+                raise ValueError("qwen_template_hash_mismatch")
+            rendered = render_qwen35_nonthinking(system, user)
+            text, prompts, generated, reason = self.engine.generate_rendered(
+                rendered, options["num_predict"]
+            )
+            if any(
+                marker in text.casefold()
+                for marker in (
+                    "<think>",
+                    "</think>",
+                    "<|im_start|>",
+                    "<|im_end|>",
+                    "<tool_call>",
+                    "</tool_call>",
+                )
+            ):
+                # This is a model failure, not an adapter success. Never strip
+                # emitted reasoning or pass it off as a compliant response.
+                raise ValueError("unexpected_thinking_output")
+        else:
+            text, prompts, generated, reason = self.engine.generate(
+                system or "", user, options["num_predict"]
+            )
         return {
             "model": self.name,
             "done": True,
@@ -365,12 +466,12 @@ def _run_locked(path: Path, locks: ExitStack, *, probe_only: bool) -> None:
         dlls[name] = dll
     if len({p.parent for p in dlls.values()}) != 1:
         raise ValueError("runtime_directory_mismatch")
-    engine = Bridge(bridge, dlls)
+    engine = Bridge(bridge, dlls, require_qwen=manifest["profile"] == QWEN_PROFILE)
     worker = Worker(manifest, engine)
     if not engine.probe():
         raise ValueError("native_abi_probe_failed")
     if probe_only:
-        print(PROFILE + ": ABI probe passed")
+        print(worker.profile + ": ABI probe passed")
         return
     try:
         while raw := sys.stdin.buffer.readline(MAX_FRAME + 1):

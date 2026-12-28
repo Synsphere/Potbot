@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-28",
+  "scope": "isolated one-request functional smoke; no role qualification or live authority",
+  "runtime_profile": "private-llamacpp-b12977-cpu-qwen35-nonthinking-v2",
+  "runtime_artifact_pins": [
+    {
+      "name": "distinct-v2-manifest.json",
+      "sha256": "511bbdfd527e6cc6b7894b1dee8d9137a7b2779b1802b64c8dd56628bc76337f"
+    },
+    {
+      "name": "worker.py",
+      "sha256": "430fd86471b12a2dd967d12ff953efc8404d5dc342b34b127dc8887a32b67442"
+    },
+    {
+      "name": "bridge.dll",
+      "sha256": "920318b8ffdb973b0727bddc5f52f1decef1aa3bd1fbe62ca2797d980159307a"
+    },
+    {
+      "name": "ggml.dll",
+      "sha256": "8d9e6adfdc1487c62e729402cf6f4647f2a6adf323f7fd96aaf77ff3a2b2112e"
+    },
+    {
+      "name": "ggml-cpu-x64.dll",
+      "sha256": "781d113b75a4c09ae71fbca659fd34122b4eb350ca5df6cc257f007f80c3a9ee"
+    },
+    {
+      "name": "libomp.dll",
+      "sha256": "1e4222f195d84e7355109d778e751dfe3c085e42c947f7fe3d7853181329dd40"
+    },
+    {
+      "name": "llama.dll",
+      "sha256": "cb05b45b711db2a108badc576c64f27252e4ad8d570c5f83487c6728f3a18a8d"
+    },
+    {
+      "name": "ggml-base.dll",
+      "sha256": "1197154fccbceb288ef002e27b5901b034c9c3cb2ce488e125ba26599aae6636"
+    }
+  ],
+  "model_sha256": "889ea3b9143cdc32146c7d530ce5f3d452ec18069086f6f4167ce9ae72a9691f",
+  "template_sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+  "generation_profile": {
+    "context_tokens": 2048,
+    "cpu_threads": 2,
+    "gpu_layers": null,
+    "think": false,
+    "seed": 839,
+    "qualification_output_tokens": 48,
+    "qualification_timeout_seconds": 120,
+    "qualification_adapter": null,
+    "minimum_vram_fraction": null
+  },
+  "bridge_sha256": "920318b8ffdb973b0727bddc5f52f1decef1aa3bd1fbe62ca2797d980159307a",
+  "cold_guard_gib": 14.5,
+  "resident_guard_gib": 12,
+  "initial_ram_gib": 16.000240325927734,
+  "before_load_ram_gib": 15.983295440673828,
+  "minimum_load_ram_gib": 15.119823455810547,
+  "minimum_generation_ram_gib": 15.087272644042969,
+  "model_size_bytes": 800881920,
+  "size_vram_bytes": 0,
+  "owner_gpu_process_absent": true,
+  "load_returned": {
+    "model": "private-llamacpp:qwen35-08b-hard-nonthinking-v2",
+    "done": true,
+    "done_reason": "load"
+  },
+  "synthetic_prompt": "Reply with exactly the word OK.",
+  "generation_returned": {
+    "model": "private-llamacpp:qwen35-08b-hard-nonthinking-v2",
+    "done": true,
+    "done_reason": "stop",
+    "message": {
+      "role": "assistant",
+      "content": "OK"
+    },
+    "prompt_eval_count": 19,
+    "eval_count": 1
+  },
+  "exact_answer_match": true,
+  "idle_elapsed_seconds": 61.21792006492615,
+  "unload_returned": {
+    "model": "private-llamacpp:qwen35-08b-hard-nonthinking-v2",
+    "done": true,
+    "done_reason": "unload"
+  },
+  "unload_inventory": {
+    "models": []
+  },
+  "physical_baseline": {
+    "working_set_bytes": 19222528,
+    "private_commit_bytes": 11993088
+  },
+  "physical_loaded": {
+    "working_set_bytes": 981962752,
+    "private_commit_bytes": 537948160
+  },
+  "physical_released": {
+    "working_set_bytes": 32509952,
+    "private_commit_bytes": 28401664
+  },
+  "owner_closed": true,
+  "owner_pid_absent": true,
+  "post_cleanup_model_listener_count": 0,
+  "post_cleanup_physical_free_gib": 16.03949737548828,
+  "owned_teardown_exit_code": 1,
+  "broker_receipts": [
+    [
+      "load",
+      "returned"
+    ],
+    [
+      "generation",
+      "returned"
+    ],
+    [
+      "unload",
+      "returned"
+    ]
+  ],
+  "receipt_sha256": "8d796438c4d5a773d3925c1ac2e6b3b6f3414309cb846a61b7b076c66fe846e8",
+  "ledger_sha256": "fe7dd0125f1653b68dace068b769d0efd326e05d2292dbd927f86ea89f463875",
+  "prior_uncertain_ledger_sha256": "3cd40d21cf066f445216a3cbe6e3f70aeb33ec6f4fa0843b77ad3a3ecd2a53c7",
+  "prior_v1_functional_ledger_sha256": "1da11be9d147c77b6a5faf607aab96903426673b3e3daff9226bfeb6b0745c75",
+  "prior_ledgers_unchanged": true,
+  "functional_lifecycle_pass": true,
+  "exact_single_prompt_contract_pass": true,
+  "role_qualification": false,
+  "production_activation": false
+}
