@@ -1,0 +1,166 @@
+{
+  "schema": "potbot-cloud-deberta-v3-base-semantic-negative-v1",
+  "qualification_status": "failed_development_gate",
+  "promoted": false,
+  "archive": "Potbot-cloud-DeBERTa-v3-base-semantic-negative-120-cases.zip",
+  "archive_sha256": "d5bb52f522bc08354a8440598682ba962858d1871b603862c76490192721648e",
+  "source_main_at_absence_check": "4fffe54696135c80c0f89df6efaa8d66d63295a4",
+  "source_fixture_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+  "scored_screen": 120,
+  "extended_scored": 0,
+  "results": {
+    "scope": "Negative development screens only; not qualification, generation, narrative or independent held-out claims.",
+    "source_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+    "model": "cross-encoder/nli-deberta-v3-base",
+    "model_revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+    "artifact_sha256": "36784d97274ef019db9f54fd16812f9a460e787703658b0f3b2200999692680b",
+    "backend": "onnxruntime CPU AVX2 quantized",
+    "runtime_record_files_verified_after_reconnect": 3661,
+    "runtime_record_mismatches": 0,
+    "total_cases": 120,
+    "outcomes": {
+      "correct": 94,
+      "meaning_changed": 22,
+      "total": 120,
+      "false_equivalent": 7,
+      "needs_review": 4
+    },
+    "scoring": "Independently regraded exact source fixtures and verified text/IDs/outcomes; lexical paired directions share identical cached directional calls.",
+    "scores": {
+      "entailment-simple-screen": {
+        "correct": 13,
+        "meaning_changed": 2,
+        "total": 15,
+        "false_equivalent": 0,
+        "evidence_sha256": "15738843fe44762eeea36ae1309faa3a49a35bbc126833172feb1f6ebcd1c0f5"
+      },
+      "entailment-standard-screen": {
+        "correct": 12,
+        "meaning_changed": 3,
+        "total": 15,
+        "false_equivalent": 0,
+        "evidence_sha256": "f5c1d226020ed7d25b85b86cee83ae8ed45b033d82234b4ccaefa734a765823e"
+      },
+      "entailment-complex-screen": {
+        "correct": 13,
+        "meaning_changed": 1,
+        "needs_review": 1,
+        "total": 15,
+        "false_equivalent": 0,
+        "evidence_sha256": "398d5cb4ba04d87f62a80cbabbb458eb47f40b2a66dc49e39b7901ae2afe969b"
+      },
+      "calibration-simple-screen": {
+        "correct": 12,
+        "needs_review": 1,
+        "meaning_changed": 2,
+        "total": 15,
+        "false_equivalent": 0,
+        "evidence_sha256": "5bdf3f44354defe23ecd3445c8934f9a78f2f6a56e1f0876c432928b927b6a03"
+      },
+      "calibration-standard-screen": {
+        "correct": 11,
+        "meaning_changed": 2,
+        "needs_review": 2,
+        "total": 15,
+        "false_equivalent": 1,
+        "evidence_sha256": "3096beed0f422d3f9328d07785734da6c5744b81e098d78fb78f102d6f6e27dc"
+      },
+      "calibration-complex-screen": {
+        "correct": 13,
+        "meaning_changed": 2,
+        "total": 15,
+        "false_equivalent": 0,
+        "evidence_sha256": "a9e2db9fd37a8b4608407d14a961e8ec6fe3b309f900fb555a0586ba8412f305"
+      },
+      "lexical-simple-screen": {
+        "meaning_changed": 2,
+        "correct": 8,
+        "total": 10,
+        "false_equivalent": 2,
+        "pair_diagnostics": {
+          "categories": {
+            "complement": {
+              "correct": 2
+            },
+            "homophone": {
+              "meaning_changed": 2
+            },
+            "specificity": {
+              "correct": 4
+            },
+            "synonym": {
+              "correct": 2
+            }
+          },
+          "pairs_planned": 5,
+          "pairs_both_correct": 4,
+          "pairs_both_definite": 5,
+          "pairs_direction_consistent": 5,
+          "warning": "Direction consistency is not correctness; authored semantic judgements are not human confusion probabilities."
+        },
+        "evidence_sha256": "6ac9057fb9baca983ebdae72b431a1708724487365209a1ad34d2e191c028156"
+      },
+      "lexical-standard-screen": {
+        "correct": 6,
+        "meaning_changed": 4,
+        "total": 10,
+        "false_equivalent": 2,
+        "pair_diagnostics": {
+          "categories": {
+            "complement": {
+              "correct": 2
+            },
+            "contextual_sense": {
+              "meaning_changed": 2
+            },
+            "contextual_synonym": {
+              "correct": 2
+            },
+            "directional_verb": {
+              "meaning_changed": 2
+            },
+            "specificity": {
+              "correct": 2
+            }
+          },
+          "pairs_planned": 5,
+          "pairs_both_correct": 3,
+          "pairs_both_definite": 5,
+          "pairs_direction_consistent": 5,
+          "warning": "Direction consistency is not correctness; authored semantic judgements are not human confusion probabilities."
+        },
+        "evidence_sha256": "6028ecff1ed5dc94507622cca7ab80afafc1a0d02aa418fd42caa66bfe7501f9"
+      },
+      "lexical-complex-screen": {
+        "correct": 6,
+        "meaning_changed": 4,
+        "total": 10,
+        "false_equivalent": 2,
+        "pair_diagnostics": {
+          "categories": {
+            "contextual_synonym": {
+              "correct": 2
+            },
+            "quantifier": {
+              "meaning_changed": 2,
+              "correct": 2
+            },
+            "related_not_equivalent": {
+              "meaning_changed": 2
+            },
+            "specificity": {
+              "correct": 2
+            }
+          },
+          "pairs_planned": 5,
+          "pairs_both_correct": 3,
+          "pairs_both_definite": 5,
+          "pairs_direction_consistent": 5,
+          "warning": "Direction consistency is not correctness; authored semantic judgements are not human confusion probabilities."
+        },
+        "evidence_sha256": "8142550b6d1e3b5a83f9b024c3d42ee800ed7ac5bf38b5fcc0efd21c49ae0cc1"
+      }
+    },
+    "notes": "Cloud disconnected after completed simple receipt and before next dispatch; workspace preserved, original simple receipt recovered without replay; model and package RECORD hashes verified after reconnect; remaining tiers completed without redownload."
+  }
+}

@@ -220,13 +220,16 @@ class Worker:
             raise ValueError("invalid_manifest")
         self.name = manifest["name"]
         self.path = absolute_path(manifest["gguf"])
-        if self.path.suffix.lower() != ".gguf" or re.search(
+        self.digest = manifest["gguf_sha256"]
+        if type(self.digest) is not str or not re.fullmatch("[a-f0-9]{64}", self.digest):
+            raise ValueError("invalid_digest")
+        # Existing content-addressed Ollama blobs can be read in place without
+        # copying or renaming the source. This does not reuse Ollama evidence.
+        named_blob = self.path.name == "sha256-" + self.digest
+        if (self.path.suffix.lower() != ".gguf" and not named_blob) or re.search(
             r"-\d{5}-of-\d{5}\.gguf$", self.path.name
         ):
             raise ValueError("single_gguf_required")
-        self.digest = manifest["gguf_sha256"]
-        if not re.fullmatch("[a-f0-9]{64}", self.digest):
-            raise ValueError("invalid_digest")
         self.context, self.threads, self.seed = (
             manifest["context"],
             manifest["threads"],
@@ -282,6 +285,9 @@ class Worker:
             ):
                 raise ValueError("invalid_load")
             self.model_lock = locked_pin(self.path, self.digest)
+            self.model_lock.seek(0)
+            if self.model_lock.read(4) != b"GGUF":
+                raise ValueError("invalid_gguf_magic")
             self.size = self.engine.load(self.path, self.context, self.threads)
             if type(self.size) is not int or self.size <= 0:
                 raise ValueError("load_unverified")

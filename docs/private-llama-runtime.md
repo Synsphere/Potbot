@@ -124,3 +124,46 @@ alternative ingress, and integrate service assembly only after those checks.
 Do not enable strict managed mode expecting this candidate to be automatically
 available. No GPU implementation is included; a separately reviewed measured
 GPU path is needed for GPU placements.
+
+## Guarded single smoke and read-in-place candidate
+
+An exact content-addressed existing GGUF may be read directly under its
+`sha256-<pinned digest>` filename. The worker verifies the full SHA-256 and
+`GGUF` magic after acquiring the deny-write/delete lock. No model copy,
+renaming, or mutation is necessary. Native Ollama wrappers and auxiliary
+projector/draft weights are not inherited by this distinctly qualified
+candidate.
+
+Use the smoke harness only with a manually reserved exclusive benchmark
+lane. Its default mode records observations only:
+
+```text
+python -B native/placement_llama/smoke.py <verified-manifest> <new-receipt-directory>
+```
+
+After confirming the lane is exclusive and sufficient resources are
+available, the explicitly selected `--execute-reserved-lane` mode can
+attempt exactly one small-model smoke (single GGUF at most 1 GiB, context
+at most 2048, threads at most 2). It requires 14.5 GiB physical RAM free at
+both cold admission checks (12 GiB reserve plus conservative 2.5 GiB
+unmeasured cold allocation), C: above 10 GiB and Z: above 0.3 GiB, known
+local model listener inventories empty, and only known desktop GPU
+processes. A listener whose inventory is unknown is blocked. The harness
+stores unique operation receipts before transmission, monitors RAM during
+every send, never retries a response with uncertain completion, and
+tears down only its own child. It independently samples the child's
+working set/private commit, verifies its PID did not appear in the NVIDIA
+compute list at the placement observation, and records logical unload and
+measured memory-release evidence independently. Actual model execution and
+the unload result still do **not** constitute qualification.
+
+Dragon's bounded preflight on 2026-12-28 verified the installed Qwen3.5
+0.8B base GGUF (811843520 bytes,
+SHA-256 `889ea3b9143cdc32146c7d530ce5f3d452ec18069086f6f4167ce9ae72a9691f`),
+but physical free RAM was 13.66 GiB, below the 14.5 GiB guard.
+C: had 31.74 GiB, Z: 1.91 GiB. Known endpoints 11441, 11453 and 11455
+reported empty residency; absent/unknown listener and desktop GPU observations
+were additionally fenced by the preliminary strict preflight and refined
+in the controller. No model was loaded, no request dispatched, no benchmark
+attempt consumed, and the qualification lane was released. The runtime is
+still not qualified.

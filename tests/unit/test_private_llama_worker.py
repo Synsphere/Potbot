@@ -21,7 +21,7 @@ spec.loader.exec_module(module)
 @pytest.fixture
 def fixture(tmp_path):
     path = tmp_path / "fixture.gguf"
-    path.write_bytes(b"synthetic non-model file")
+    path.write_bytes(b"GGUF synthetic non-model file")
     mock = Mock()
     mock.load.return_value = 1234
     mock.generate.return_value = ("fixture answer", 3, 2, "stop")
@@ -142,3 +142,51 @@ def test_active_model_pin_denies_write_until_unload(fixture):
         path.write_bytes(b"denied during fixture load")
     call(worker, unload)
     path.write_bytes(b"permitted after release")
+
+
+def test_read_in_place_exact_content_addressed_blob(tmp_path):
+    payload = b"GGUF synthetic only"
+    digest = hashlib.sha256(payload).hexdigest()
+    original = tmp_path / ("sha256-" + digest)
+    original.write_bytes(payload)
+    manifest = {
+        "profile": module.PROFILE,
+        "name": "private-llamacpp:fixture",
+        "gguf": str(original.resolve()),
+        "gguf_sha256": digest,
+        "context": 2048,
+        "threads": 2,
+        "seed": 7,
+        "bridge": "",
+        "bridge_sha256": "",
+        "dlls": {},
+    }
+    engine = Mock()
+    engine.load.return_value = 123
+    worker = module.Worker(manifest, engine)
+    try:
+        call(
+            worker,
+            {
+                "model": worker.name,
+                "stream": False,
+                "messages": [],
+                "keep_alive": "60s",
+                "options": worker.options,
+            },
+        )
+        engine.load.assert_called_once_with(original.resolve(), 2048, 2)
+    finally:
+        worker.close_model()
+    manifest["gguf_sha256"] = "a" * 64
+    with pytest.raises(ValueError, match="single_gguf_required"):
+        module.Worker(manifest, engine)
+
+
+def test_non_gguf_with_correct_hash_is_rejected(fixture):
+    worker, mock, path, load, _, _ = fixture
+    path.write_bytes(b"invalid magic")
+    worker.digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    with pytest.raises(ValueError, match="invalid_gguf_magic"):
+        call(worker, load)
+    mock.load.assert_not_called()

@@ -1,0 +1,162 @@
+{
+  "schema": "potbot-cloud-minilm2-semantic-negative-v1",
+  "qualification_status": "failed_development_gate",
+  "promoted": false,
+  "archive": "Potbot-cloud-MiniLM2-semantic-negative-120-cases.zip",
+  "archive_sha256": "4283f9f94b167b2ccc46b29038b4c1d4b576bf3ecd91c39019ca33f102a679d5",
+  "source_main_at_absence_check": "4fffe54696135c80c0f89df6efaa8d66d63295a4",
+  "source_fixture_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+  "scored_screen": 120,
+  "extended_scored": 0,
+  "results": {
+    "scope": "Negative development screens only; not qualification, generation, narrative or independent held-out claims.",
+    "source_commit": "504f64e5631d9342b8ee392fa58e6803aa014e5d",
+    "model": "cross-encoder/nli-MiniLM2-L6-H768",
+    "model_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+    "artifact_sha256": "44391a5241a62e0083c1a8899a71e69a092b95aea5ba89e14062925468eceac7",
+    "backend": "onnxruntime CPU AVX2 quantized",
+    "runtime_record_files_verified_after_reconnect": 3661,
+    "runtime_record_mismatches": 0,
+    "total_cases": 120,
+    "scoring": "Independently regraded exact source fixtures and verified text/IDs/outcomes; lexical paired directions share identical cached directional calls.",
+    "scores": {
+      "entailment-simple-screen": {
+        "correct": 11,
+        "meaning_changed": 1,
+        "needs_review": 3,
+        "total": 15,
+        "false_equivalent": 0,
+        "evidence_sha256": "ca99b21d0bdad80fa3d1c2bbe3562ea91ec3278c87d3778e9a9dc70adb6b6434"
+      },
+      "entailment-standard-screen": {
+        "correct": 9,
+        "needs_review": 3,
+        "meaning_changed": 3,
+        "total": 15,
+        "false_equivalent": 0,
+        "evidence_sha256": "e7cc141b16491a752afee5fa100280b58c6025944135a589f2b496125dbd7c74"
+      },
+      "entailment-complex-screen": {
+        "correct": 10,
+        "needs_review": 3,
+        "meaning_changed": 2,
+        "total": 15,
+        "false_equivalent": 0,
+        "evidence_sha256": "57439a1d84ee883589c771181057a5283b8761f193265c405b73957b5c875679"
+      },
+      "calibration-simple-screen": {
+        "correct": 12,
+        "needs_review": 3,
+        "total": 15,
+        "false_equivalent": 0,
+        "evidence_sha256": "8f7743d46eb6d0f251573c80964c50b24706fae81db853e5d385e0915f12181b"
+      },
+      "calibration-standard-screen": {
+        "needs_review": 5,
+        "correct": 9,
+        "meaning_changed": 1,
+        "total": 15,
+        "false_equivalent": 0,
+        "evidence_sha256": "61e969e42c59aaa2bc744d681eccf46b503f25201026aa09bf03b2c2836237dd"
+      },
+      "calibration-complex-screen": {
+        "correct": 12,
+        "needs_review": 2,
+        "meaning_changed": 1,
+        "total": 15,
+        "false_equivalent": 0,
+        "evidence_sha256": "8a1d42fce561547d80d5dd3838171fd44fa45d73f16bc27938d03cf7942d10bf"
+      },
+      "lexical-simple-screen": {
+        "needs_review": 2,
+        "correct": 8,
+        "total": 10,
+        "false_equivalent": 0,
+        "pair_diagnostics": {
+          "categories": {
+            "complement": {
+              "correct": 2
+            },
+            "homophone": {
+              "needs_review": 2
+            },
+            "specificity": {
+              "correct": 4
+            },
+            "synonym": {
+              "correct": 2
+            }
+          },
+          "pairs_planned": 5,
+          "pairs_both_correct": 4,
+          "pairs_both_definite": 4,
+          "pairs_direction_consistent": 4,
+          "warning": "Direction consistency is not correctness; authored semantic judgements are not human confusion probabilities."
+        },
+        "evidence_sha256": "8f26b3228aabcbcb6bc5c10a2937991a51744b923187dd81d3f4021e7f76071f"
+      },
+      "lexical-standard-screen": {
+        "correct": 6,
+        "needs_review": 2,
+        "meaning_changed": 2,
+        "total": 10,
+        "false_equivalent": 0,
+        "pair_diagnostics": {
+          "categories": {
+            "complement": {
+              "correct": 2
+            },
+            "contextual_sense": {
+              "meaning_changed": 2
+            },
+            "contextual_synonym": {
+              "correct": 2
+            },
+            "directional_verb": {
+              "needs_review": 2
+            },
+            "specificity": {
+              "correct": 2
+            }
+          },
+          "pairs_planned": 5,
+          "pairs_both_correct": 3,
+          "pairs_both_definite": 4,
+          "pairs_direction_consistent": 4,
+          "warning": "Direction consistency is not correctness; authored semantic judgements are not human confusion probabilities."
+        },
+        "evidence_sha256": "6bec8cfcf9743e85d8ffbb328c038fbd2bbce0ba7f7afaa5c22fed69e6929929"
+      },
+      "lexical-complex-screen": {
+        "correct": 6,
+        "needs_review": 4,
+        "total": 10,
+        "false_equivalent": 0,
+        "pair_diagnostics": {
+          "categories": {
+            "contextual_synonym": {
+              "correct": 2
+            },
+            "quantifier": {
+              "needs_review": 2,
+              "correct": 2
+            },
+            "related_not_equivalent": {
+              "needs_review": 2
+            },
+            "specificity": {
+              "correct": 2
+            }
+          },
+          "pairs_planned": 5,
+          "pairs_both_correct": 3,
+          "pairs_both_definite": 3,
+          "pairs_direction_consistent": 3,
+          "warning": "Direction consistency is not correctness; authored semantic judgements are not human confusion probabilities."
+        },
+        "evidence_sha256": "5f98fadaaaa35116fe58e97351d3c50eb8bff7cf046d8b3331ff8332a4cf96a4"
+      }
+    },
+    "notes": "Cloud disconnected before the first standard process could be created; cached workspace and completed simple receipt preserved, exact model and package RECORD hashes verified after reconnect, subsequent disjoint batches completed without redownload."
+  }
+}
