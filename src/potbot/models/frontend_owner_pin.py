@@ -10,6 +10,7 @@ from __future__ import annotations
 import os
 import re
 import secrets
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -18,7 +19,7 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 
 from potbot.domain.errors import DomainError, InvalidInputError
-from potbot.domain.serialization import canonical_json
+from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation.publisher_resident_guard import Listener
 from potbot.evaluation.routing_resources import ProbeDeferred
 from potbot.models.owner_bound_transport import _digest, _process
@@ -29,7 +30,8 @@ _LEASE = "POTBOT_FRONTEND_OWNER_LEASE"
 _PARENT = "POTBOT_FRONTEND_OWNER_SUPERVISOR"
 _PUBLIC = "POTBOT_FRONTEND_OWNER_PUBLIC"
 _PRIVATE = "POTBOT_FRONTEND_OWNER_KEY_SECRET"
-ENV_NAMES = (_DIR, _LEASE, _PARENT, _PUBLIC, _PRIVATE)
+_LAUNCHES = "POTBOT_FRONTEND_OWNER_LAUNCH_PINS"
+ENV_NAMES = (_DIR, _LEASE, _PARENT, _PUBLIC, _PRIVATE, _LAUNCHES)
 _PORT = 3100
 _SCHEMA = "potbot.home-frontend-owner/1"
 _MAX_CHAIN = 4
@@ -76,6 +78,115 @@ def _parent(pid: int) -> int:
         return int(psutil.Process(pid).ppid())
     except psutil.Error as error:
         raise InvalidInputError("Frontend process parent is unavailable") from error
+
+
+def _command_tail(pid: int) -> list[str]:
+    import psutil
+
+    try:
+        args = psutil.Process(pid).cmdline()
+        _require(
+            bool(args) and all(type(x) is str for x in args), "Frontend child command unavailable"
+        )
+        return args[1:]
+    except psutil.Error as error:
+        raise InvalidInputError("Frontend child command unavailable") from error
+
+
+def _launch_pins(commands: dict[str, list[str]], supervisor: dict[str, Any]) -> dict[str, Any]:
+    """Trusted supervisor records expected command digest and both exact images."""
+    pins = {}
+    for role, prefix in (
+        ("api", ["-m", "potbot.startup", "serve"]),
+        ("frontend", ["-m", "potbot.frontend_worker"]),
+    ):
+        command = commands[role]
+        _require(
+            command[1 : 1 + len(prefix)] == prefix, "Unexpected supervised frontend/API command"
+        )
+        launcher = Path(command[0]).resolve(strict=True)
+        _require(
+            launcher == Path(sys.executable).resolve(strict=True),
+            "Unexpected supervised Python launcher",
+        )
+        pins[role] = {
+            "launcher_binary": str(launcher),
+            "launcher_sha256": _digest(launcher),
+            "child_binary": supervisor["binary"],
+            "child_sha256": supervisor["binary_sha256"],
+            "args_sha256": content_hash(command[1:]),
+        }
+    return pins
+
+
+def _validate_launch_pins(pins: object) -> dict[str, Any]:
+    _require(
+        type(pins) is dict and set(pins) == {"api", "frontend"}, "Invalid frontend launch pins"
+    )
+    assert isinstance(pins, dict)
+    for record in pins.values():
+        _require(
+            type(record) is dict
+            and set(record)
+            == {
+                "launcher_binary",
+                "launcher_sha256",
+                "child_binary",
+                "child_sha256",
+                "args_sha256",
+            },
+            "Invalid frontend launch pin",
+        )
+        for key in ("launcher_binary", "child_binary"):
+            _require(
+                type(record[key]) is str and Path(record[key]).is_absolute(),
+                "Invalid frontend launch image",
+            )
+        for key in ("launcher_sha256", "child_sha256", "args_sha256"):
+            _hex(record[key])
+    return pins
+
+
+def _service_branch(
+    supervisor: dict[str, Any], child: dict[str, Any], role: str, pins: dict[str, Any] | None
+) -> list[dict[str, Any]]:
+    """One exact Windows venv redirector permitted, never generic ancestry."""
+    supervisor = _validate_identity(supervisor)
+    child = _validate_identity(child)
+    parent_pid = _parent(child["pid"])
+    _require(
+        child["pid"] != supervisor["pid"]
+        and child["creation_ticks"] >= supervisor["creation_ticks"],
+        "Frontend child identity differs",
+    )
+    if pins is None:
+        _require(parent_pid == supervisor["pid"], "Frontend worker parent changed")
+        return [child]
+    pin = _validate_launch_pins(pins)[role]
+    _require(
+        child["binary"] == pin["child_binary"]
+        and child["binary_sha256"] == pin["child_sha256"]
+        and content_hash(_command_tail(child["pid"])) == pin["args_sha256"],
+        "Supervised child image or command differs",
+    )
+    if parent_pid == supervisor["pid"]:
+        return [child]
+    _require(sys.platform == "win32", "Non-Windows indirect frontend child")
+    launcher = _birth(parent_pid)
+    _require(
+        launcher["pid"] not in {supervisor["pid"], child["pid"]}
+        and _parent(launcher["pid"]) == supervisor["pid"]
+        and supervisor["creation_ticks"] <= launcher["creation_ticks"] <= child["creation_ticks"]
+        and launcher["binary"] == pin["launcher_binary"]
+        and launcher["binary_sha256"] == pin["launcher_sha256"]
+        and content_hash(_command_tail(launcher["pid"])) == pin["args_sha256"],
+        "Unverified Windows Python redirector",
+    )
+    _require(
+        _validate_identity(launcher) == launcher and _parent(child["pid"]) == launcher["pid"],
+        "Frontend redirector changed",
+    )
+    return [launcher, child]
 
 
 def _listeners() -> tuple[Listener, ...]:
@@ -134,20 +245,25 @@ class FrontendPublication:
     supervisor: dict[str, Any]
     public: str
     private: str = field(repr=False)
+    launch_pins: dict[str, Any] | None = None
 
     @classmethod
-    def create(cls, root: Path, generation: str) -> FrontendPublication:
+    def create(
+        cls, root: Path, generation: str, commands: dict[str, list[str]] | None = None
+    ) -> FrontendPublication:
         _generation(generation)
         _directory(str(root))
         directory = root / secrets.token_hex(32)
         directory.mkdir(mode=0o700)
         key = Ed25519PrivateKey.generate()
+        supervisor = _birth(os.getpid())
         return cls(
             directory,
             generation,
-            _birth(os.getpid()),
+            supervisor,
             key.public_key().public_bytes_raw().hex(),
             key.private_bytes_raw().hex(),
+            _launch_pins(commands, supervisor) if commands is not None else None,
         )
 
     def readers(self) -> dict[str, str]:
@@ -156,6 +272,11 @@ class FrontendPublication:
             _LEASE: self.generation,
             _PARENT: canonical_json(self.supervisor),
             _PUBLIC: self.public,
+            **(
+                {_LAUNCHES: canonical_json(self.launch_pins)}
+                if self.launch_pins is not None
+                else {}
+            ),
         }
 
     def publisher(self) -> dict[str, str]:
@@ -177,6 +298,9 @@ class FrontendPublisher:
             _document(os.environ[_PARENT]),
             _hex(os.environ[_PUBLIC]),
             _hex(private),
+            _validate_launch_pins(_document(os.environ[_LAUNCHES]))
+            if _LAUNCHES in os.environ
+            else None,
         )
         _require(
             Ed25519PrivateKey.from_private_bytes(bytes.fromhex(private))
@@ -194,7 +318,7 @@ class FrontendPublisher:
         _lease_alive(p.generation)
         supervisor = _validate_identity(p.supervisor)
         worker = _birth(os.getpid())
-        _require(_parent(worker["pid"]) == supervisor["pid"], "Frontend worker parent changed")
+        worker_branch = _service_branch(supervisor, worker, "frontend", p.launch_pins)
         root = _birth(node_pid)
         _require(
             _parent(node_pid) == worker["pid"]
@@ -226,7 +350,7 @@ class FrontendPublisher:
             pid = _parent(pid)
         _require(chain[-1] == root, "Frontend listener is not an owned Node descendant")
         chain.reverse()
-        _validate_chain(supervisor, worker, chain)
+        _validate_chain(supervisor, worker, chain, p.launch_pins, worker_branch)
         _require(_listeners() == listeners, "Frontend listener changed during publication")
         body = {
             "schema": _SCHEMA,
@@ -234,6 +358,7 @@ class FrontendPublisher:
             "supervisor": supervisor,
             "worker": worker,
             "node_chain": chain,
+            **({"worker_branch": worker_branch} if p.launch_pins is not None else {}),
             "host": "127.0.0.1",
             "port": _PORT,
         }
@@ -247,11 +372,20 @@ class FrontendPublisher:
         )
 
 
-def _validate_chain(supervisor: dict[str, Any], worker: dict[str, Any], chain: list[Any]) -> None:
+def _validate_chain(
+    supervisor: dict[str, Any],
+    worker: dict[str, Any],
+    chain: list[Any],
+    pins: dict[str, Any] | None = None,
+    worker_branch: list[Any] | None = None,
+) -> None:
     _require(1 <= len(chain) <= _MAX_CHAIN, "Invalid frontend Node chain")
-    parent = _validate_identity(supervisor)
-    identities = [_validate_identity(worker)] + [_validate_identity(x) for x in chain]
-    pids = {parent["pid"]}
+    observed = _service_branch(supervisor, worker, "frontend", pins)
+    if pins is not None:
+        _require(observed == worker_branch, "Signed frontend worker branch changed")
+    parent = observed[-1]
+    identities = [_validate_identity(x) for x in chain]
+    pids = {supervisor["pid"], *(item["pid"] for item in observed)}
     for item in identities:
         _require(
             item["pid"] not in pids
@@ -276,17 +410,32 @@ class FrontendOwnerResolver:
     generation: str
     supervisor: dict[str, Any]
     public: str
+    launch_pins: dict[str, Any] | None = None
+    api_branch: list[dict[str, Any]] | None = None
 
     @classmethod
     def from_environment(cls) -> FrontendOwnerResolver | None:
         if _PUBLIC not in os.environ:
             return None
         try:
+            supervisor = _document(os.environ[_PARENT])
+            pins = (
+                _validate_launch_pins(_document(os.environ[_LAUNCHES]))
+                if _LAUNCHES in os.environ
+                else None
+            )
+            branch = (
+                _service_branch(supervisor, _birth(os.getpid()), "api", pins)
+                if pins is not None
+                else None
+            )
             return cls(
                 _directory(os.environ[_DIR]),
                 _generation(os.environ[_LEASE]),
-                _document(os.environ[_PARENT]),
+                supervisor,
                 _hex(os.environ[_PUBLIC]),
+                pins,
+                branch,
             )
         except (DomainError, OSError, ValueError, TypeError, KeyError):
             return None
@@ -302,7 +451,16 @@ class FrontendOwnerResolver:
             )
             _lease_alive(self.generation)
             supervisor = _validate_identity(self.supervisor)
-            _require(_parent(os.getpid()) == supervisor["pid"], "API is not sibling of frontend")
+            if self.launch_pins is None:
+                _require(
+                    _parent(os.getpid()) == supervisor["pid"], "API is not sibling of frontend"
+                )
+            else:
+                _require(
+                    _service_branch(supervisor, _birth(os.getpid()), "api", self.launch_pins)
+                    == self.api_branch,
+                    "API supervisor branch changed",
+                )
             path = _directory(str(self.directory)) / "frontend.json"
             _require(
                 path.is_file()
@@ -322,7 +480,10 @@ class FrontendOwnerResolver:
             _require(
                 type(body) is dict
                 and set(body)
-                == {"schema", "generation", "supervisor", "worker", "node_chain", "host", "port"}
+                == (
+                    {"schema", "generation", "supervisor", "worker", "node_chain", "host", "port"}
+                    | ({"worker_branch"} if self.launch_pins is not None else set())
+                )
                 and body["schema"] == _SCHEMA
                 and body["generation"] == self.generation
                 and body["supervisor"] == supervisor
@@ -332,7 +493,9 @@ class FrontendOwnerResolver:
                 "Frontend proof scope differs",
             )
             chain = body["node_chain"]
-            _validate_chain(supervisor, body["worker"], chain)
+            _validate_chain(
+                supervisor, body["worker"], chain, self.launch_pins, body.get("worker_branch")
+            )
             _require(
                 chain[-1]["pid"] == listener.pid and _listeners() == (listener,),
                 "Frontend listener does not match live owner",

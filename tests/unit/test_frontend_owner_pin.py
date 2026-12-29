@@ -139,3 +139,75 @@ def test_native_exclusive_only_defers_selected_supervisor_children(monkeypatch, 
     monkeypatch.setattr(NativeOwnerConfig, "read", lambda path: object())
     assert service.main(["home-creator-native", "--config", str(path), "--exclusive"]) == 0
     assert saved == [selected]
+
+
+def test_verified_venv_launcher_both_signed_worker_and_api_branch(owned, monkeypatch):
+    resolver, writer, publication, parent, identities, current, binary = owned
+    base = identities[100]["binary"]
+    for launcher, child, tick in ((250, 200, 1150), (350, 300, 1250)):
+        identities[launcher] = {
+            "pid": launcher,
+            "creation_ticks": tick,
+            "binary": str(binary.parent / "venv-python.exe"),
+            "binary_sha256": "c" * 64,
+        }
+        parent[launcher] = 100
+        parent[child] = launcher
+    tails = {
+        250: ["-m", "potbot.frontend_worker"],
+        200: ["-m", "potbot.frontend_worker"],
+        350: ["-m", "potbot.startup", "serve"],
+        300: ["-m", "potbot.startup", "serve"],
+    }
+    monkeypatch.setattr(n, "_command_tail", lambda pid: tails[pid])
+    monkeypatch.setattr(n.sys, "platform", "win32")
+    pins = {
+        role: {
+            "launcher_binary": identities[launcher]["binary"],
+            "launcher_sha256": "c" * 64,
+            "child_binary": base,
+            "child_sha256": "b" * 64,
+            "args_sha256": n.content_hash(tails[launcher]),
+        }
+        for role, launcher in (("api", 350), ("frontend", 250))
+    }
+    publication = replace(publication, launch_pins=pins)
+    for k, v in publication.readers().items():
+        monkeypatch.setenv(k, v)
+    writer = n.FrontendPublisher(publication)
+    current["pid"] = 200
+    assert writer.publish(400, binary, "a" * 64)
+    current["pid"] = 300
+    resolver = n.FrontendOwnerResolver.from_environment()
+    assert resolver is not None and resolver(current["listeners"][0])
+    for mutation in (
+        "wrong_api_args",
+        "wrong_worker_args",
+        "launcher_birth",
+        "foreign_image",
+        "extra_ancestor",
+        "child_image",
+    ):
+        saved = {pid: dict(obj) for pid, obj in identities.items()}
+        old_parent = dict(parent)
+        old_tails = {pid: list(tail) for pid, tail in tails.items()}
+        if mutation == "wrong_api_args":
+            tails[300].append("wrong")
+        elif mutation == "wrong_worker_args":
+            tails[250].append("wrong")
+        elif mutation == "launcher_birth":
+            identities[250]["creation_ticks"] += 1
+        elif mutation == "foreign_image":
+            identities[350]["binary_sha256"] = "d" * 64
+        elif mutation == "extra_ancestor":
+            parent[250] = 50
+        else:
+            identities[200]["binary_sha256"] = "d" * 64
+        assert not resolver(current["listeners"][0]), mutation
+        identities.clear()
+        identities.update(saved)
+        parent.clear()
+        parent.update(old_parent)
+        tails.clear()
+        tails.update(old_tails)
+    assert resolver(current["listeners"][0])

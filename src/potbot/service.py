@@ -1068,7 +1068,7 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
         try:
             owner_root = runtime_home() / "frontend-owners"
             owner_root.mkdir(parents=True, exist_ok=True, mode=0o700)
-            publication = FrontendPublication.create(owner_root, lease.generation)
+            publication = FrontendPublication.create(owner_root, lease.generation, commands)
             child_envs["frontend"] = {
                 **child_envs.get("frontend", env),
                 **publication.publisher(),
