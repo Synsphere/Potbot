@@ -42,9 +42,12 @@ class ManagedCreatorNativeRuntime:
         config: NativeOwnerConfig,
         actor: WorkspaceContext,
         frontend_resolver: FrontendOwnerResolver | None = None,
+        *,
+        allow_qwen_dragon_memory_pressure: bool = False,
     ):
         self.config = config
         self.frontend_resolver = frontend_resolver
+        self.allow_qwen_dragon_memory_pressure = allow_qwen_dragon_memory_pressure
         self.actor = actor
         self._lock = threading.RLock()
         self._session: NativeOwnerSession | None = None
@@ -65,9 +68,12 @@ class ManagedCreatorNativeRuntime:
             try:
                 session = (
                     start_owned_native(
-                        self.config, profile, frontend_resolver=self.frontend_resolver
+                        self.config,
+                        profile,
+                        frontend_resolver=self.frontend_resolver,
+                        allow_qwen_dragon_memory_pressure=self.allow_qwen_dragon_memory_pressure,
                     )
-                    if self.frontend_resolver is not None
+                    if self.frontend_resolver is not None or self.allow_qwen_dragon_memory_pressure
                     else start_owned_native(self.config, profile)
                 )
             except NativeOwnerUnavailable:
@@ -199,6 +205,11 @@ class ManagedCreatorNativeRuntime:
                         "wire_sha256": lease.wire_sha256,
                         "scope": lease.scope,
                         "difficulty": lease.difficulty,
+                        "native_resource_policy": getattr(session, "resource_policy", "normal"),
+                        "actual_cold_resources": getattr(session, "cold_resource_snapshot", None),
+                        "actual_resident_resources": getattr(
+                            session, "resident_resource_snapshot", None
+                        ),
                     },
                 )
                 result = settle_owned_completion(

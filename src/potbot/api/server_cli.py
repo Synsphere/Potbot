@@ -124,6 +124,13 @@ def application(args: argparse.Namespace) -> FastAPI:
     # Explicit trusted host configuration only. Construction loads no model.
     creator_runtime: CreatorNativeRuntime | None = None
     config = getattr(args, "home_creator_native_config", None)
+    allow_memory_pressure = getattr(args, "allow_qwen_dragon_memory_pressure", False)
+    if allow_memory_pressure and config is None:
+        from potbot.domain.errors import InvalidInputError
+
+        raise InvalidInputError(
+            "Dragon Qwen memory pressure requires explicit native configuration"
+        )
     if config is not None:
         from potbot.domain.errors import InvalidInputError
         from potbot.models.frontend_owner_pin import FrontendOwnerResolver
@@ -136,6 +143,7 @@ def application(args: argparse.Namespace) -> FastAPI:
             NativeOwnerConfig.read(config),
             context,
             FrontendOwnerResolver.from_environment(),
+            allow_qwen_dragon_memory_pressure=allow_memory_pressure,
         )
 
     compatibility = OpenAICompatibility(
@@ -412,6 +420,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--mcp-oauth-registration",
         type=Path,
         help="operator registration for the hosted MCP OAuth callback",
+    )
+    parser.add_argument(
+        "--allow-qwen-dragon-memory-pressure",
+        action="store_true",
+        help="explicit exact Dragon Qwen desktop-only allocation attempt despite conservative memory floors",
     )
     parser.add_argument("--host", default="127.0.0.1", help="literal bind IP, default loopback")
     parser.add_argument("--port", type=int, default=8765)

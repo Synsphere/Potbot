@@ -577,6 +577,8 @@ class NativeOwnerSession:
         gguf: Path,
         job: _OwnedJob | None = None,
         frontend_resolver: desktop_guard.FrontendResolver | None = None,
+        memory_allowance: desktop_guard.DragonQwenMemoryAllowance | None = None,
+        cold_observation: guard.HostObservation | None = None,
     ):
         self._process = process
         self._owner = owner
@@ -592,6 +594,21 @@ class NativeOwnerSession:
         self._closed = False
         self._job = job
         self._frontend_resolver = frontend_resolver
+        if memory_allowance is not None:
+            _need(
+                memory_allowance.profile_sha256 == content_hash(profile),
+                "Native memory allowance profile changed",
+            )
+        self._memory_allowance = memory_allowance
+        self.resource_policy = (
+            desktop_guard.DRAGON_QWEN_POLICY if memory_allowance is not None else "normal"
+        )
+        self.cold_resource_snapshot = (
+            desktop_guard.resource_snapshot(cold_observation)
+            if cold_observation is not None
+            else None
+        )
+        self.resident_resource_snapshot: dict[str, int | float] | None = None
         self._reservation: ExitStack | None = None
         self._thread_id = threading.get_ident()
 
@@ -605,9 +622,13 @@ class NativeOwnerSession:
             "Native owner session closed",
         )
         _need(_gguf_stamp(self.gguf) == self._gguf_stamp, "Native GGUF artifact changed")
-        desktop_guard.resident_admission(
-            self._owner, self._baseline, frontend_resolver=self._frontend_resolver
+        observed = desktop_guard.resident_admission(
+            self._owner,
+            self._baseline,
+            frontend_resolver=self._frontend_resolver,
+            memory_allowance=self._memory_allowance,
         )
+        self.resident_resource_snapshot = desktop_guard.resource_snapshot(observed)
         records = self.runtime_environment["actual_profile_records"]
         omp.recheck_live(
             records["child_environment"],
@@ -650,6 +671,7 @@ def start_owned_native(
     profile: dict[str, Any],
     *,
     frontend_resolver: desktop_guard.FrontendResolver | None = None,
+    allow_qwen_dragon_memory_pressure: bool = False,
 ) -> NativeOwnerSession:
     """Reserve, launch suspended, prove exact qualified identity, then return owned child."""
     if sys.platform != "win32":
@@ -660,6 +682,14 @@ def start_owned_native(
     profile = v5.checked_profile(profile)
     if exact_profile_quality(profile, model_scope=V5_MODEL_SCOPE, difficulty="standard") is None:
         raise NativeOwnerUnavailable("Exact creator profile is not qualified")
+    try:
+        memory_allowance = desktop_guard.dragon_qwen_allowance(
+            profile,
+            allow_qwen_dragon_memory_pressure,
+            frontend_resolver,
+        )
+    except InvalidInputError as error:
+        raise NativeOwnerUnavailable("Exact Dragon Qwen memory allowance unavailable") from error
     p = profile["base_native_profile"]
     m = p["model"]
     r = p["runtime"]
@@ -667,7 +697,9 @@ def start_owned_native(
         with ExitStack() as reservation:
             reservation.enter_context(reserve_gpu_placement())
             try:
-                desktop_guard.cold_admission(frontend_resolver=frontend_resolver)
+                desktop_guard.cold_admission(
+                    frontend_resolver=frontend_resolver, memory_allowance=memory_allowance
+                )
             except (InvalidInputError, ProbeDeferred) as e:
                 raise NativeOwnerUnavailable(
                     "Normal native cold resource admission unavailable"
@@ -718,7 +750,9 @@ def start_owned_native(
             stage = "final_cold_admission"
             try:
                 try:
-                    baseline = desktop_guard.cold_admission(frontend_resolver=frontend_resolver)
+                    baseline = desktop_guard.cold_admission(
+                        frontend_resolver=frontend_resolver, memory_allowance=memory_allowance
+                    )
                 except (InvalidInputError, ProbeDeferred) as e:
                     raise NativeOwnerUnavailable(
                         "Normal native final cold admission unavailable"
@@ -808,6 +842,7 @@ def start_owned_native(
                     exact,
                     baseline.gpu_compute_pids,
                     frontend_resolver=frontend_resolver,
+                    memory_allowance=memory_allowance,
                 )
                 stage = "startup_trace"
                 _need(native_log.stat().st_size <= 65536, "Native startup trace too large")
@@ -873,6 +908,8 @@ def start_owned_native(
                     config.gguf,
                     job,
                     frontend_resolver,
+                    memory_allowance,
+                    baseline,
                 )
                 _need(
                     result._gguf_stamp == artifact_stamp,

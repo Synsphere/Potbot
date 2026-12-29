@@ -66,6 +66,7 @@ class ServiceConfig:
     native_owner_browser: bool = False
     home_creator_native_config: str | None = None
     home_creator_native_exclusive: bool = False
+    home_creator_native_qwen_dragon_memory_pressure: bool = False
 
     @classmethod
     def load(cls, path: Path) -> ServiceConfig:
@@ -147,6 +148,19 @@ class ServiceConfig:
                 self.home_creator_native_exclusive and self.home_creator_native_config is None
             ):
                 raise ValueError
+            if type(self.home_creator_native_qwen_dragon_memory_pressure) is not bool:
+                raise ValueError
+            if self.home_creator_native_qwen_dragon_memory_pressure:
+                import socket
+
+                if not (
+                    self.home_creator_native_exclusive
+                    and self.frontend_enabled
+                    and self.home_creator_native_config is not None
+                    and sys.platform == "win32"
+                    and socket.gethostname().casefold() == "dragon"
+                ):
+                    raise ValueError
             if self.home_creator_native_config is not None and (
                 sys.platform != "win32"
                 or self.host not in {"localhost", "127.0.0.1", "::1"}
@@ -775,6 +789,11 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
             str(home / "api.jsonl"),
             *(["--log-content"] if config.log_content else []),
             *(
+                ["--allow-qwen-dragon-memory-pressure"]
+                if config.home_creator_native_qwen_dragon_memory_pressure
+                else []
+            ),
+            *(
                 ["--home-creator-native-config", config.home_creator_native_config]
                 if config.home_creator_native_config
                 else []
@@ -1340,6 +1359,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     creator_choice.add_argument("--config", type=Path)
     creator_choice.add_argument("--disable", action="store_true")
     creator_native.add_argument(
+        "--allow-qwen-dragon-memory-pressure",
+        action="store_true",
+        help="exact Dragon creator Qwen only: allow allocation attempt below conservative RAM/VRAM floors",
+    )
+    creator_native.add_argument(
         "--exclusive",
         action="store_true",
         help="defer this supervisor's managed Ollama helpers on next start (no other processes stopped)",
@@ -1377,7 +1401,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     "Service credential profile does not match the running user."
                 )
             target = None
-            if args.disable and args.exclusive:
+            if args.disable and (args.exclusive or args.allow_qwen_dragon_memory_pressure):
                 raise InvalidInputError(
                     "Exclusive layout requires a selected native configuration."
                 )
@@ -1390,6 +1414,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 config,
                 home_creator_native_config=target,
                 home_creator_native_exclusive=args.exclusive,
+                home_creator_native_qwen_dragon_memory_pressure=args.allow_qwen_dragon_memory_pressure,
             )
             replacement.validate()
             changed = replacement != config
@@ -1399,6 +1424,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "home_creator_native_configured": target is not None,
                 "home_creator_native_exclusive": args.exclusive,
                 "managed_ollama_helpers_deferred": args.exclusive,
+                "qwen_dragon_memory_pressure_configured": args.allow_qwen_dragon_memory_pressure,
                 "changed": changed,
                 "applies_on_next_start": True,
             }
