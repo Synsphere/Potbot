@@ -25,13 +25,14 @@ from typing import Any, Self
 from uuid import uuid4
 
 from potbot.controller.home_ordinary_answer import V5_MODEL_SCOPE
-from potbot.domain.errors import InvalidInputError
+from potbot.domain.errors import InvalidInputError, StateMismatchError
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation import home_ordinary_v5_formal as v5
 from potbot.evaluation import home_structured_native_receipts as receipts
 from potbot.evaluation import home_structured_observer_collect as collector
 from potbot.evaluation import home_structured_openmp as omp
 from potbot.evaluation import publisher_resident_guard as guard
+from potbot.evaluation.home_direct_signing import _publish
 from potbot.evaluation.publisher_release_catalogue import exact_profile_quality
 from potbot.evaluation.routing_resources import ProbeDeferred
 from potbot.models.gpu_placement_reservation import reserve_gpu_placement
@@ -45,6 +46,32 @@ _MAX_HEADER = 256 * 1024 * 1024
 
 class NativeOwnerUnavailable(RuntimeError):
     """Normal prelaunch absence or resource denial; no model request dispatched."""
+
+
+class NativeOwnerStartupError(StateMismatchError):
+    """Owned startup failed before a model request, with private diagnostic detail."""
+
+
+def _startup_failure(
+    directory: Path,
+    stage: str,
+    error: BaseException,
+    cleanup_verified: bool,
+) -> None:
+    # Never record exception text, traceback, command line, environment values,
+    # or raw paths/prompt. Fixed stages and numeric native error codes suffice.
+    record: dict[str, Any] = {
+        "schema": "potbot.home-native-startup-failure/1",
+        "stage": stage,
+        "error_kind": type(error).__name__,
+        "cleanup_verified": cleanup_verified,
+        "model_request_dispatched": False,
+    }
+    for name in ("winerror", "errno", "returncode"):
+        value = getattr(error, name, None)
+        if type(value) is int and -(2**31) <= value < 2**32:
+            record[name] = value
+    _publish(directory / "startup-failure.json", record)
 
 
 def _need(condition: bool, reason: str) -> None:
@@ -232,10 +259,20 @@ def _owned_birth(pid: int, binary: Path, binary_sha: str) -> int:
         return birth
 
 
-def _native_argv(owner: Any, binary: Path) -> list[str]:
-    """Agree actual psutil command line with independent Windows CIM parse."""
+def _peb_argv(owner: Any) -> list[str]:
     argv = list(owner.cmdline())
-    _need(all(type(x) is str for x in argv), "Native command line is not textual")
+    _need(bool(argv) and all(type(x) is str for x in argv), "Native command line is not textual")
+    return argv
+
+
+def _native_argv(owner: Any, binary: Path) -> list[str]:
+    """Agree live psutil command line with independent Windows CIM parse.
+
+    Windows CIM may return no executable path while a process is suspended.
+    This checks full live independent identity after resume/readiness; missing
+    or contradictory CIM remains a hard rejection, never a fallback.
+    """
+    argv = _peb_argv(owner)
     win = Path(os.environ["SystemRoot"]).resolve(strict=True)
     powershell = win / "System32/WindowsPowerShell/v1.0/powershell.exe"
     command = f"Get-CimInstance Win32_Process -Filter 'ProcessId = {int(owner.pid)}' | Select-Object ProcessId,ExecutablePath,CommandLine | ConvertTo-Json -Compress"
@@ -247,7 +284,12 @@ def _native_argv(owner: Any, binary: Path) -> list[str]:
     )
     record = json.loads(raw)
     _need(
-        record["ProcessId"] == owner.pid
+        type(record) is dict
+        and record.get("ProcessId") == owner.pid
+        and type(record.get("ExecutablePath")) is str
+        and bool(record["ExecutablePath"])
+        and type(record.get("CommandLine")) is str
+        and bool(record["CommandLine"])
         and Path(record["ExecutablePath"]).resolve(strict=True) == binary,
         "Independent native command owner differs",
     )
@@ -658,29 +700,37 @@ def start_owned_native(config: NativeOwnerConfig, profile: dict[str, Any]) -> Na
             session = config.private_root / ("native-owner-" + uuid4().hex)
             session.mkdir(exist_ok=False)
             native_log = session / "native.log"
-            try:
-                baseline = guard.cold_admission()
-            except (InvalidInputError, ProbeDeferred) as e:
-                raise NativeOwnerUnavailable(
-                    "Normal native final cold admission unavailable"
-                ) from e
-            # The parent private ACL already grants only the same user and inheritance.
-            _need(_gguf_stamp(config.gguf) == artifact_stamp, "Native GGUF changed before launch")
-            with native_log.open("xb") as stream:
-                process = subprocess.Popen(
-                    args,
-                    stdout=stream,
-                    stderr=stream,
-                    cwd=config.binary.parent,
-                    env=env,
-                    creationflags=subprocess.CREATE_NO_WINDOW | 4,
-                )
+            process: subprocess.Popen[Any] | None = None
             job = None
+            stage = "final_cold_admission"
             try:
+                try:
+                    baseline = guard.cold_admission()
+                except (InvalidInputError, ProbeDeferred) as e:
+                    raise NativeOwnerUnavailable(
+                        "Normal native final cold admission unavailable"
+                    ) from e
+                # The parent private ACL already grants only the same user and inheritance.
+                stage = "artifact_before_spawn"
+                _need(
+                    _gguf_stamp(config.gguf) == artifact_stamp, "Native GGUF changed before launch"
+                )
+                stage = "spawn_suspended"
+                with native_log.open("xb") as stream:
+                    process = subprocess.Popen(
+                        args,
+                        stdout=stream,
+                        stderr=stream,
+                        cwd=config.binary.parent,
+                        env=env,
+                        creationflags=subprocess.CREATE_NO_WINDOW | 4,
+                    )
                 import psutil  # type: ignore[import-untyped]
 
+                stage = "process_identity"
                 owner = psutil.Process(process.pid)
                 birth = _owned_birth(process.pid, config.binary, r["binary_sha256"])
+                stage = "initial_environment"
                 initial = owner.environ()
                 actual = {k.upper(): v for k, v in initial.items()}
                 _need(
@@ -690,10 +740,17 @@ def start_owned_native(config: NativeOwnerConfig, profile: dict[str, Any]) -> Na
                     "Exact suspended native environment differs",
                 )
                 del initial, actual
-                argv = _native_argv(owner, config.binary)
+                stage = "suspended_peb_command"
+                # Kernel image/FILETIME check above is independent of the
+                # actual suspended PEB command line; CIM isn't reliable until
+                # the child has resumed. Match the complete expected argv now.
+                argv = _peb_argv(owner)
                 _need(
-                    Path(argv[0]).resolve(strict=True) == config.binary
-                    and Path(argv[2]).resolve(strict=True) == config.gguf,
+                    argv == args
+                    and len(argv) > 2
+                    and Path(argv[0]).resolve(strict=True) == config.binary
+                    and Path(argv[2]).resolve(strict=True) == config.gguf
+                    and _owned_birth(process.pid, config.binary, r["binary_sha256"]) == birth,
                     "Native command path differs",
                 )
                 descriptor_argv = {
@@ -707,11 +764,15 @@ def start_owned_native(config: NativeOwnerConfig, profile: dict[str, Any]) -> Na
                     descriptor_argv == p["native_token_integrity"]["launch_descriptor"],
                     "Native command differs",
                 )
+                stage = "job_assignment"
                 job = _OwnedJob(process.pid, birth, config.binary, r["binary_sha256"])
+                stage = "artifact_before_resume"
                 _need(
                     _gguf_stamp(config.gguf) == artifact_stamp, "Native GGUF changed before resume"
                 )
+                stage = "resume_child"
                 owner.resume()
+                stage = "owner_readiness"
                 exact = guard.Owner(process.pid, birth, config.binary, r["binary_sha256"])
                 deadline = time.monotonic() + _READINESS_SECONDS
                 while time.monotonic() < deadline:
@@ -727,15 +788,19 @@ def start_owned_native(config: NativeOwnerConfig, profile: dict[str, Any]) -> Na
                     time.sleep(0.5)
                 else:
                     raise InvalidInputError("Native startup readiness deadline")
+                stage = "resident_admission"
                 observed = guard.resident_admission(exact, baseline.gpu_compute_pids)
+                stage = "startup_trace"
                 _need(native_log.stat().st_size <= 65536, "Native startup trace too large")
                 startup = native_log.read_text(encoding="utf8")
                 collector._validate_startup(startup)
+                stage = "live_independent_command"
                 _need(
                     _native_argv(owner, config.binary) == argv
                     and _owned_birth(process.pid, config.binary, r["binary_sha256"]) == birth,
                     "Native command or process changed after readiness",
                 )
+                stage = "effective_runtime_profile"
                 environment, witness = _environment(owner, birth, config.binary, normalized)
                 deps = _modules(owner, config.binary)
                 records = {
@@ -751,6 +816,7 @@ def start_owned_native(config: NativeOwnerConfig, profile: dict[str, Any]) -> Na
                     },
                     "device": guard.observed_device_record(startup, observed),
                 }
+                stage = "validate_runtime_profile"
                 collector.validate_profile_records(profile, records)
                 descriptor = {
                     "schema": receipts.PROCESS_OPENMP,
@@ -789,15 +855,29 @@ def start_owned_native(config: NativeOwnerConfig, profile: dict[str, Any]) -> Na
                     job,
                 )
                 _need(result._gguf_stamp == artifact_stamp, "Native GGUF changed during startup")
+                stage = "final_owner_guard"
                 result.guard()
                 result._reservation = reservation.pop_all()
                 return result
-            except BaseException:
+            except BaseException as error:
+                cleanup_verified = process is None
                 try:
-                    _stop(process)
+                    if process is not None:
+                        _stop(process)
+                        cleanup_verified = process.poll() is not None
                 finally:
-                    if job is not None:
-                        job.close()
-                raise
+                    try:
+                        if job is not None:
+                            job.close()
+                    except BaseException:
+                        cleanup_verified = False
+                        raise
+                    finally:
+                        _startup_failure(session, stage, error, cleanup_verified)
+                if isinstance(error, NativeOwnerUnavailable) or not isinstance(error, Exception):
+                    raise
+                raise NativeOwnerStartupError(
+                    "Managed native owner startup did not complete."
+                ) from error
     except ProbeDeferred as e:
         raise NativeOwnerUnavailable("Host GPU placement reservation unavailable") from e

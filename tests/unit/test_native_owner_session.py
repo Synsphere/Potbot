@@ -282,3 +282,146 @@ def test_live_guard_rejects_changed_gguf_before_resource_probe(monkeypatch, tmp_
     )
     with pytest.raises(InvalidInputError, match="GGUF artifact changed"):
         session.guard()
+
+
+def test_suspended_peb_does_not_require_cim_and_live_missing_is_rejected(monkeypatch, tmp_path):
+    c = config(tmp_path)
+    owner = SimpleNamespace(pid=123, cmdline=lambda: [str(c.binary), "--help"])
+
+    def fail(*args, **kwargs):
+        pytest.fail("suspended PEB must not consult CIM")
+
+    monkeypatch.setattr(n.subprocess, "check_output", fail)
+    assert n._peb_argv(owner) == [str(c.binary), "--help"]
+    monkeypatch.setattr(
+        n.subprocess,
+        "check_output",
+        lambda *a, **k: json.dumps({"ProcessId": 123, "ExecutablePath": None, "CommandLine": None}),
+    )
+    with pytest.raises(InvalidInputError, match="Independent native command owner differs"):
+        n._native_argv(owner, c.binary)
+
+
+def test_startup_failure_diagnostic_omits_error_text_and_paths(tmp_path):
+    secret = "private environment and filesystem detail"
+    error = OSError(5, secret)
+    n._startup_failure(tmp_path.resolve(), "job_assignment", error, True)
+    raw = (tmp_path / "startup-failure.json").read_text()
+    value = json.loads(raw)
+    assert value["stage"] == "job_assignment"
+    assert value["error_kind"] in {"OSError", "PermissionError"}
+    assert value["errno"] == 5 and value["cleanup_verified"] is True
+    assert value["model_request_dispatched"] is False
+    assert secret not in raw and str(tmp_path) not in raw
+
+
+@pytest.mark.skipif(n.sys.platform != "win32", reason="actual Windows model-free process proof")
+def test_actual_suspended_then_live_independent_command_in_worker_thread(tmp_path):
+    import sys
+    import time
+
+    import anyio
+    import psutil
+    from starlette.concurrency import run_in_threadpool
+
+    def observe():
+        binary = n.Path(sys.executable).resolve(strict=True)
+        digest = n._digest(binary)
+        ready = tmp_path / "ready"
+        # Harmless model-free child: write a marker after resume, then wait.
+        args = [
+            str(binary),
+            "-I",
+            "-c",
+            "import pathlib,sys,time; pathlib.Path(sys.argv[1]).write_text('ready'); time.sleep(15)",
+            str(ready),
+        ]
+        proc = n.subprocess.Popen(
+            args,
+            stdin=n.subprocess.DEVNULL,
+            stdout=n.subprocess.DEVNULL,
+            stderr=n.subprocess.DEVNULL,
+            creationflags=n.subprocess.CREATE_NO_WINDOW | 4,
+        )
+        job = None
+        try:
+            owner = psutil.Process(proc.pid)
+            birth = n._owned_birth(proc.pid, binary, digest)
+            # Exactly the revised suspended gate: PEB, kernel image and birth.
+            assert n._peb_argv(owner) == args
+            assert n._owned_birth(proc.pid, binary, digest) == birth
+            job = n._OwnedJob(proc.pid, birth, binary, digest)
+            owner.resume()
+            deadline = time.monotonic() + 5.0
+            while not ready.is_file() and time.monotonic() < deadline:
+                time.sleep(0.05)
+            assert ready.read_text() == "ready"
+            assert n._native_argv(owner, binary) == args
+            assert n._owned_birth(proc.pid, binary, digest) == birth
+        finally:
+            try:
+                n._stop(proc)
+            finally:
+                if job is not None:
+                    job.close()
+        assert proc.poll() is not None
+
+    async def run():
+        await run_in_threadpool(observe)
+
+    anyio.run(run)
+
+
+def test_spawn_failure_is_scoped_redacted_and_never_proceeds(monkeypatch, tmp_path):
+    c = config(tmp_path)
+    monkeypatch.setattr(n, "_private_acl", lambda p: None)
+    monkeypatch.setattr(n.v5, "checked_profile", lambda p: p)
+    monkeypatch.setattr(n, "exact_profile_quality", lambda *a, **k: {"fixture": True})
+    monkeypatch.setattr(n, "reserve_gpu_placement", nullcontext)
+    monkeypatch.setattr(n.guard, "cold_admission", lambda: SimpleNamespace())
+    monkeypatch.setattr(n.collector, "_hash_file", lambda p, x: "1" * 64)
+    monkeypatch.setattr(n, "_digest", lambda p: "2" * 64)
+    monkeypatch.setattr(n, "_tokenizer", lambda p: ("3" * 64, "4" * 64))
+    env = {name: "fixture" for name in n.omp.NAMES}
+    monkeypatch.setattr(n, "_initial_environment", lambda c: env)
+    rec = {
+        "schema": n.omp.ENV,
+        "source": n._SOURCE,
+        "explicit_allowlist_names": list(n.omp.NAMES),
+        "observed_entries": [
+            {"name": name, "value_sha256": n._sha(env[name])} for name in n.omp.NAMES
+        ],
+        "runtime_additions": {
+            "kmp_blocktime_value_sha256": n.omp.BLOCKTIME_SHA256,
+            "libomp_sha256": n.omp.LIBOMP_SHA256,
+            "registration_rule": n.omp.RULE,
+        },
+    }
+    profile = {
+        "base_native_profile": {
+            "model": {
+                "gguf_bytes": 7,
+                "gguf_sha256": "1" * 64,
+                "tokenizer_sha256": "3" * 64,
+                "chat_template_sha256": "4" * 64,
+            },
+            "runtime": {"binary_sha256": "2" * 64, "environment_sha256": n.content_hash(rec)},
+            "native_token_integrity": {
+                "launch_descriptor": {"argv": ["--model", "@VERIFIED_GGUF_PATH@"]}
+            },
+        }
+    }
+
+    def fail(*args, **kwargs):
+        raise OSError(5, "private launcher error text")
+
+    monkeypatch.setattr(n.subprocess, "Popen", fail)
+    with pytest.raises(n.NativeOwnerStartupError, match="Managed native owner startup"):
+        n.start_owned_native(c, profile)
+    paths = list(c.private_root.glob("native-owner-*/startup-failure.json"))
+    assert len(paths) == 1
+    raw = paths[0].read_text()
+    assert "private launcher error text" not in raw
+    value = json.loads(raw)
+    assert value["stage"] == "spawn_suspended"
+    assert value["cleanup_verified"] is True and value["model_request_dispatched"] is False
