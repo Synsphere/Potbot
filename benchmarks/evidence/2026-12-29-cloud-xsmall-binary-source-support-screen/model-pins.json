@@ -1,0 +1,35 @@
+{
+  "files": [
+    {
+      "file": "onnx/model_quantized.onnx",
+      "git_blob": null,
+      "seconds": 19.99949140199999,
+      "sha256": "7a2d2f5608a8ee0a8a098d6efe4f9f14a14e210c4994cf7ec45110b423287ef9",
+      "size": 87246195
+    },
+    {
+      "file": "config.json",
+      "git_blob": "bc3089101517683b51e0ca008bccf01daa043abb",
+      "seconds": 18.02735276200002,
+      "sha256": "568aff30490850aebc333551cd40ca9255d2ad755616dbe69f37031a5a4ddfd8",
+      "size": 1086
+    },
+    {
+      "file": "tokenizer.json",
+      "git_blob": "f9bbf3fa0b51e2c1d9c2bf284e3de29c542720c7",
+      "seconds": 17.54026271600003,
+      "sha256": "05402ffae6dd382a8491b1d29bfc139bec5d332662e86a026f433ce54c25c202",
+      "size": 8656646
+    },
+    {
+      "file": "tokenizer_config.json",
+      "git_blob": "5ae03d6894248152505eed9a32d9435019e32b62",
+      "seconds": 19.76977505100001,
+      "sha256": "18c88479c51d17217f9cb33a0429682a1ef21c3b67f20cc9dc799d93d8b2ba5b",
+      "size": 488
+    }
+  ],
+  "license": "mit",
+  "model": "MoritzLaurer/DeBERTa-v3-xsmall-mnli-fever-anli-ling-binary",
+  "revision": "b80e2b3219194b8685948dedfb73d594ed088732"
+}

@@ -232,116 +232,128 @@ class HomeCreatorRoute:
             return controller("controller_only_unqualified_scope")
         if self.runtime is None:
             return controller("native_manager_unavailable")
-        owner = self.runtime.observe(actor)
-        if owner is None:
-            return controller("native_owner_unavailable")
-        _native_require(
-            type(owner) is ObservedNativeOwner
-            and type(owner.available) is bool
-            and _SHA.fullmatch(owner.owner_identity_sha256) is not None,
-            "Native manager observation invalid",
-        )
-        if not owner.available:
-            return controller("native_owner_unavailable")
-        observed = strict_object(owner.profile_json, maximum=65536)
-        _native_require(
-            owner.profile_json == canonical_json(observed),
-            "Native observed profile is not canonical",
-        )
+        # The actual qualified scope is standard only. Do not cold-load a
+        # native owner for any unsupported difficulty.
         import json
 
-        from potbot.evaluation.home_ordinary_v5_formal import _request as native_wire
-        from potbot.evaluation.publisher_release_catalogue import exact_profile_quality
         from potbot.evaluation.routing_probes import difficulty
 
         context = plan.model_context
         assert context is not None
         level = difficulty(task + json.dumps(context))
-        quality = exact_profile_quality(observed, model_scope=plan.model_scope, difficulty=level)
-        if quality is None:
+        if level != "standard":
             return controller("exact_creator_profile_not_qualified")
-        if (
-            options.get("max_output_tokens", 0)
-            < observed["base_native_profile"]["generation"]["max_output_tokens"]
-        ):
-            return controller("native_output_budget_unavailable", True)
-        wire, packet = native_wire(observed, task, context)
-        suffix = plan.model_system_suffix
-        assert suffix is not None
-        _native_require(
-            wire["messages"][0]["content"] == packet.system + suffix,
-            "Qualified compiler suffix changed",
-        )
-        wire_json = canonical_json(wire)
-        wire_sha = hashlib.sha256(wire_json.encode("utf-8")).hexdigest()
-        profile_sha = content_hash(observed)
-        if cancelled and cancelled():
-            raise OperationCancelledError("Home request cancelled")
-        lease = self.runtime.admit(
-            actor,
-            owner,
-            operation_id=operation_id,
-            profile_sha256=profile_sha,
-            source_sha256=request.source_sha256,
-            wire_sha256=wire_sha,
-            scope=V5_MODEL_SCOPE,
-            difficulty=level,
-        )
-        if lease is None:
-            return controller("native_admission_unavailable", True)
-        _native_require(
-            type(lease) is NativeFactLease
-            and lease.actor == actor
-            and lease.operation_id == operation_id
-            and lease.owner_identity_sha256 == owner.owner_identity_sha256
-            and lease.profile_sha256 == profile_sha
-            and lease.source_sha256 == request.source_sha256
-            and lease.wire_sha256 == wire_sha
-            and lease.scope == V5_MODEL_SCOPE
-            and lease.difficulty == "standard"
-            and _SHA.fullmatch(lease.admission_id) is not None,
-            "Managed native admission does not bind exact operation",
-        )
-        if cancelled and cancelled():
+        owner = self.runtime.observe(actor)
+        if owner is None:
+            return controller("native_owner_unavailable")
+        try:
             _native_require(
-                self.runtime.cancel_unstarted(lease) is True,
-                "Managed native unstarted lease could not be safely cancelled",
+                type(owner) is ObservedNativeOwner
+                and type(owner.available) is bool
+                and _SHA.fullmatch(owner.owner_identity_sha256) is not None,
+                "Native manager observation invalid",
             )
-            raise OperationCancelledError("Home request cancelled")
-        # No retry/fallback after generation starts or becomes uncertain.
-        reply = self.runtime.generate(lease, wire_json, cancelled=cancelled)
-        _native_require(
-            type(reply) is SettledNativeFact
-            and reply.lease == lease
-            and _SHA.fullmatch(reply.receipt_sha256) is not None
-            and reply.finish_reason == "stop"
-            and type(reply.input_tokens) is int
-            and 0
-            < reply.input_tokens
-            <= observed["base_native_profile"]["generation"]["context_tokens"]
-            and type(reply.output_tokens) is int
-            and 0
-            < reply.output_tokens
-            <= observed["base_native_profile"]["generation"]["max_output_tokens"],
-            "Managed native completion is unverified, uncertain or outside budget",
-        )
-        result = answer_supplied_fact(
-            actor, request, candidate_raw=reply.raw, finish_reason=reply.finish_reason
-        )
-        _native_require(
-            result.text is not None and result.candidate_status == "matched",
-            "Qualified native candidate failed independent central fact check",
-        )
-        result = replace(result, model_invocations=1, model_quality_verified=True)
-        return HomeFactResult(
-            result,
-            {
-                "prompt_tokens": reply.input_tokens,
-                "completion_tokens": reply.output_tokens,
-                "total_tokens": reply.input_tokens + reply.output_tokens,
-            },
-            "potbot-native-creator-v5",
-            1,
-            "managed_native_verified_slot",
-            True,
-        )
+            if not owner.available:
+                return controller("native_owner_unavailable")
+            observed = strict_object(owner.profile_json, maximum=65536)
+            _native_require(
+                owner.profile_json == canonical_json(observed),
+                "Native observed profile is not canonical",
+            )
+            from potbot.evaluation.home_ordinary_v5_formal import _request as native_wire
+            from potbot.evaluation.publisher_release_catalogue import exact_profile_quality
+
+            quality = exact_profile_quality(
+                observed, model_scope=plan.model_scope, difficulty=level
+            )
+            if quality is None:
+                return controller("exact_creator_profile_not_qualified")
+            if (
+                options.get("max_output_tokens", 0)
+                < observed["base_native_profile"]["generation"]["max_output_tokens"]
+            ):
+                return controller("native_output_budget_unavailable", True)
+            wire, packet = native_wire(observed, task, context)
+            suffix = plan.model_system_suffix
+            assert suffix is not None
+            _native_require(
+                wire["messages"][0]["content"] == packet.system + suffix,
+                "Qualified compiler suffix changed",
+            )
+            wire_json = canonical_json(wire)
+            wire_sha = hashlib.sha256(wire_json.encode("utf-8")).hexdigest()
+            profile_sha = content_hash(observed)
+            if cancelled and cancelled():
+                raise OperationCancelledError("Home request cancelled")
+            lease = self.runtime.admit(
+                actor,
+                owner,
+                operation_id=operation_id,
+                profile_sha256=profile_sha,
+                source_sha256=request.source_sha256,
+                wire_sha256=wire_sha,
+                scope=V5_MODEL_SCOPE,
+                difficulty=level,
+            )
+            if lease is None:
+                return controller("native_admission_unavailable", True)
+            _native_require(
+                type(lease) is NativeFactLease
+                and lease.actor == actor
+                and lease.operation_id == operation_id
+                and lease.owner_identity_sha256 == owner.owner_identity_sha256
+                and lease.profile_sha256 == profile_sha
+                and lease.source_sha256 == request.source_sha256
+                and lease.wire_sha256 == wire_sha
+                and lease.scope == V5_MODEL_SCOPE
+                and lease.difficulty == "standard"
+                and _SHA.fullmatch(lease.admission_id) is not None,
+                "Managed native admission does not bind exact operation",
+            )
+            if cancelled and cancelled():
+                _native_require(
+                    self.runtime.cancel_unstarted(lease) is True,
+                    "Managed native unstarted lease could not be safely cancelled",
+                )
+                raise OperationCancelledError("Home request cancelled")
+            # No retry/fallback after generation starts or becomes uncertain.
+            reply = self.runtime.generate(lease, wire_json, cancelled=cancelled)
+            _native_require(
+                type(reply) is SettledNativeFact
+                and reply.lease == lease
+                and _SHA.fullmatch(reply.receipt_sha256) is not None
+                and reply.finish_reason == "stop"
+                and type(reply.input_tokens) is int
+                and 0
+                < reply.input_tokens
+                <= observed["base_native_profile"]["generation"]["context_tokens"]
+                and type(reply.output_tokens) is int
+                and 0
+                < reply.output_tokens
+                <= observed["base_native_profile"]["generation"]["max_output_tokens"],
+                "Managed native completion is unverified, uncertain or outside budget",
+            )
+            result = answer_supplied_fact(
+                actor, request, candidate_raw=reply.raw, finish_reason=reply.finish_reason
+            )
+            _native_require(
+                result.text is not None and result.candidate_status == "matched",
+                "Qualified native candidate failed independent central fact check",
+            )
+            result = replace(result, model_invocations=1, model_quality_verified=True)
+            return HomeFactResult(
+                result,
+                {
+                    "prompt_tokens": reply.input_tokens,
+                    "completion_tokens": reply.output_tokens,
+                    "total_tokens": reply.input_tokens + reply.output_tokens,
+                },
+                "potbot-native-creator-v5",
+                1,
+                "managed_native_verified_slot",
+                True,
+            )
+        finally:
+            release = getattr(self.runtime, "release_observation", None)
+            if release is not None:
+                release(actor, owner)

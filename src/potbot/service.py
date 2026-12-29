@@ -64,6 +64,7 @@ class ServiceConfig:
     workflow_revalidation: bool = False
     inventory_profile: str | None = None
     native_owner_browser: bool = False
+    home_creator_native_config: str | None = None
 
     @classmethod
     def load(cls, path: Path) -> ServiceConfig:
@@ -139,6 +140,14 @@ class ServiceConfig:
                 not self.scoped_worker_launcher
                 or not isinstance(self.native_cog_config, str)
                 or not Path(self.native_cog_config).is_absolute()
+            ):
+                raise ValueError
+            if self.home_creator_native_config is not None and (
+                sys.platform != "win32"
+                or self.host not in {"localhost", "127.0.0.1", "::1"}
+                or self.operator_manifest is not None
+                or not isinstance(self.home_creator_native_config, str)
+                or not Path(self.home_creator_native_config).is_absolute()
             ):
                 raise ValueError
             if self.remote_api_bridge_config is not None and (
@@ -421,6 +430,9 @@ def install(args: argparse.Namespace) -> dict[str, Any]:
         else None,
         remote_api_bridge_config=str(args.remote_api_bridge_config.absolute())
         if getattr(args, "remote_api_bridge_config", None) is not None
+        else None,
+        home_creator_native_config=str(args.home_creator_native_config.absolute())
+        if getattr(args, "home_creator_native_config", None) is not None
         else None,
         inventory_profile=str(args.inventory_profile.absolute())
         if getattr(args, "inventory_profile", None) is not None
@@ -746,6 +758,11 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
             "--log-file",
             str(home / "api.jsonl"),
             *(["--log-content"] if config.log_content else []),
+            *(
+                ["--home-creator-native-config", config.home_creator_native_config]
+                if config.home_creator_native_config
+                else []
+            ),
             *(
                 ["--inventory-profile", config.inventory_profile]
                 if config.inventory_profile
@@ -1243,6 +1260,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     install_parser.add_argument(
         "--inventory-profile", type=Path, help="workspace-bound bounded local inventory profile"
     )
+    install_parser.add_argument(
+        "--home-creator-native-config",
+        type=Path,
+        help="explicit Windows host native owner configuration, applies on startup",
+    )
     install_parser.add_argument("--schema", default="potbot")
     install_parser.add_argument("--host", default="127.0.0.1")
     install_parser.add_argument("--port", type=int, default=8765)
@@ -1266,6 +1288,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     inventory_choice = inventory.add_mutually_exclusive_group(required=True)
     inventory_choice.add_argument("--profile", type=Path)
     inventory_choice.add_argument("--disable", action="store_true")
+    creator_native = commands.add_parser(
+        "home-creator-native", help="select exact Windows owner profile for the next service start"
+    )
+    creator_choice = creator_native.add_mutually_exclusive_group(required=True)
+    creator_choice.add_argument("--config", type=Path)
+    creator_choice.add_argument("--disable", action="store_true")
     revalidation = commands.add_parser(
         "revalidation", help="configure the scoped revalidation worker"
     )
@@ -1292,6 +1320,28 @@ def main(argv: Sequence[str] | None = None) -> int:
             scope = (config.workspace_id, config.principal_id, f"http://{host}:{config.port}")
             selected = service_inventory.review(*scope, args.profile if not args.disable else None)
             result = service_inventory.apply(*scope, selected)
+        elif args.command == "home-creator-native":
+            config, expected = _configuration_snapshot()
+            if config.credential_profile != credential_profile():
+                raise InvalidInputError(
+                    "Service credential profile does not match the running user."
+                )
+            target = None
+            if not args.disable:
+                from potbot.models.native_owner_session import NativeOwnerConfig
+
+                target = str(args.config.resolve(strict=True))
+                NativeOwnerConfig.read(Path(target))
+            replacement = replace(config, home_creator_native_config=target)
+            replacement.validate()
+            changed = replacement != config
+            if changed:
+                _atomic_configuration(replacement, expected_sha256=expected)
+            result = {
+                "home_creator_native_configured": target is not None,
+                "changed": changed,
+                "applies_on_next_start": True,
+            }
         elif args.command == "native-owner":
             config, expected = _configuration_snapshot()
             if config.credential_profile != credential_profile():

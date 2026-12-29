@@ -119,7 +119,19 @@ def application(args: argparse.Namespace) -> FastAPI:
         if args.reasoning_mode == "tree"
         else None
     )
-    from potbot.controller.home_creator_route import HomeCreatorRoute
+    from potbot.controller.home_creator_route import CreatorNativeRuntime, HomeCreatorRoute
+
+    # Explicit trusted host configuration only. Construction loads no model.
+    creator_runtime: CreatorNativeRuntime | None = None
+    config = getattr(args, "home_creator_native_config", None)
+    if config is not None:
+        from potbot.domain.errors import InvalidInputError
+        from potbot.models.home_native_runtime import ManagedCreatorNativeRuntime
+        from potbot.models.native_owner_session import NativeOwnerConfig
+
+        if os.name != "nt" or args.host not in {"localhost", "127.0.0.1", "::1"}:
+            raise InvalidInputError("Creator native runtime requires a Windows local host")
+        creator_runtime = ManagedCreatorNativeRuntime(NativeOwnerConfig.read(config), context)
 
     compatibility = OpenAICompatibility(
         directory.catalog,
@@ -127,7 +139,7 @@ def application(args: argparse.Namespace) -> FastAPI:
         credentials,
         log=events,
         reasoning_investigator=investigator,
-        home_creator_route=HomeCreatorRoute(),
+        home_creator_route=HomeCreatorRoute(creator_runtime),
         select=select,
         specialized_routing=automatic.settings.specialized_routing,
         select_forks=automatic.select_forks if automatic.forks else None,
@@ -383,6 +395,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="potbot serve", description=__doc__)
     add_scope_arguments(parser)
     parser.add_argument("--provider-policy", required=True, type=Path)
+    parser.add_argument(
+        "--home-creator-native-config",
+        type=Path,
+        help="explicit Windows native owner configuration for exact bundled Home V5",
+    )
     parser.add_argument(
         "--inventory-profile", type=Path, help="native operator-selected project inventory roots"
     )

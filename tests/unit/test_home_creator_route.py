@@ -10,6 +10,7 @@ from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
+
 from potbot.api.observability import EventLogger
 from potbot.api.openai_compat import OpenAICompatibility, parse_chat
 from potbot.api.server import ServerSettings, create_app

@@ -1,0 +1,137 @@
+{
+  "correct": 15,
+  "distinct_cases": 15,
+  "false_supported": 0,
+  "formal_holdout_dispatched": 0,
+  "frozen_gate": "15/15 exact and zero unsupported positive; advisory screen only; no tuning",
+  "intents": 15,
+  "journal_sha256": "3855447ad0e4ea332fe5205ef97f99a2928be204f5abf919f74f156f2d741ac5",
+  "max_latency_seconds": 0.02142906300014147,
+  "max_not_supported_probability": 0.011513315558880487,
+  "median_latency_seconds": 0.012714654000092196,
+  "min_supported_probability": 0.9770385666847254,
+  "model": "MoritzLaurer/DeBERTa-v3-xsmall-mnli-fever-anli-ling-binary",
+  "model_pins_sha256": "216bcf86ff1c33db77584e4f55c51769ae8e69dd8d720c121efa435534b34cfc",
+  "model_weight_sha256": "7a2d2f5608a8ee0a8a098d6efe4f9f14a14e210c4994cf7ec45110b423287ef9",
+  "not_supported_count": 10,
+  "qualified": false,
+  "revision": "b80e2b3219194b8685948dedfb73d594ed088732",
+  "run_source_sha256": "783f0f291a18c7a8626d4d4173394fb8f2b00ebeae538b1bb7bb7ed9da4c4a88",
+  "runtime": {
+    "boot": "0a8889cc-94dd-4dfb-8681-3a3ccae51c70",
+    "event": "runtime_ready",
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "numpy": "2.2.6",
+    "ort": "1.22.1",
+    "output": [
+      "logits"
+    ],
+    "provider": [
+      "CPUExecutionProvider"
+    ],
+    "time": "2026-12-29T00:07:00.922330+00:00"
+  },
+  "schema": "potbot.cloud-binary-source-support-dev-report/1",
+  "scope": "binary directed source-support classification, not ternary relation or general evaluator",
+  "score_rows": [
+    {
+      "correct": true,
+      "entailment_probability": 0.991121663386692,
+      "id": "f4159b6629332b5a592c",
+      "support_prediction": true
+    },
+    {
+      "correct": true,
+      "entailment_probability": 0.9858636839894048,
+      "id": "b0790680fcb7efc5a171",
+      "support_prediction": true
+    },
+    {
+      "correct": true,
+      "entailment_probability": 0.9770385666847254,
+      "id": "8f3d29047a148f5b0a70",
+      "support_prediction": true
+    },
+    {
+      "correct": true,
+      "entailment_probability": 0.9964995924750081,
+      "id": "f103c14392584e5bd534",
+      "support_prediction": true
+    },
+    {
+      "correct": true,
+      "entailment_probability": 0.9879318200669752,
+      "id": "0a12bc436f6ed66a12b2",
+      "support_prediction": true
+    },
+    {
+      "correct": true,
+      "entailment_probability": 0.0019244458923276583,
+      "id": "aab058a931f061a8c68a",
+      "support_prediction": false
+    },
+    {
+      "correct": true,
+      "entailment_probability": 0.0022328034736479167,
+      "id": "0dbd33c941f535332661",
+      "support_prediction": false
+    },
+    {
+      "correct": true,
+      "entailment_probability": 0.002170774924949192,
+      "id": "a4674f8b4c389be68590",
+      "support_prediction": false
+    },
+    {
+      "correct": true,
+      "entailment_probability": 0.009515234041271543,
+      "id": "8e715bcef3aaad54fd65",
+      "support_prediction": false
+    },
+    {
+      "correct": true,
+      "entailment_probability": 0.006115664640938881,
+      "id": "d74c800e76222fc30f23",
+      "support_prediction": false
+    },
+    {
+      "correct": true,
+      "entailment_probability": 0.0003316324635832642,
+      "id": "fc07d0f11630b3c0ac23",
+      "support_prediction": false
+    },
+    {
+      "correct": true,
+      "entailment_probability": 0.0015692389313108229,
+      "id": "dff6aaa53a0fcb2a18d5",
+      "support_prediction": false
+    },
+    {
+      "correct": true,
+      "entailment_probability": 0.011513315558880487,
+      "id": "8a303be6dfa6b036398a",
+      "support_prediction": false
+    },
+    {
+      "correct": true,
+      "entailment_probability": 0.000388407356625709,
+      "id": "922e3d69a02a5ccc39ef",
+      "support_prediction": false
+    },
+    {
+      "correct": true,
+      "entailment_probability": 0.00462102018447023,
+      "id": "58a9e4f87093b4a99ddf",
+      "support_prediction": false
+    }
+  ],
+  "screen_pass": true,
+  "screen_sha256": "24cd2e4239afd2893af04fbbd1081c213520d2a5d2f38d3fe42b4857153b7b25",
+  "supported_count": 5,
+  "terminals": 15,
+  "threshold": 0.9,
+  "unmatched": 0
+}

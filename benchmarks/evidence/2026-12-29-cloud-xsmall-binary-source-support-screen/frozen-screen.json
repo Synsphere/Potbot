@@ -1,0 +1,101 @@
+{
+  "cases": [
+    {
+      "hypothesis": "Four brass hinges were delivered to Bay 2 on Tuesday.",
+      "id": "f4159b6629332b5a592c",
+      "premise": "A workshop receipt lists four brass hinges delivered to Bay 2 on Tuesday.",
+      "support": true
+    },
+    {
+      "hypothesis": "All blue-team members completed orientation before Friday.",
+      "id": "b0790680fcb7efc5a171",
+      "premise": "The notice says every member of the blue team completed orientation before Friday.",
+      "support": true
+    },
+    {
+      "hypothesis": "There were no broken jars at intake.",
+      "id": "8f3d29047a148f5b0a70",
+      "premise": "A ledger records 28 sealed jars and no broken jars at intake.",
+      "support": true
+    },
+    {
+      "hypothesis": "The timetable gives 15:40 as P7's arrival time.",
+      "id": "f103c14392584e5bd534",
+      "premise": "According to the supplied timetable, train P7 arrives at 15:40.",
+      "support": true
+    },
+    {
+      "hypothesis": "The northern door is locked until the inspection is complete.",
+      "id": "0a12bc436f6ed66a12b2",
+      "premise": "The manager stated that the northern door remains locked until an inspection is complete.",
+      "support": true
+    },
+    {
+      "hypothesis": "The display shows 83 completed scans.",
+      "id": "aab058a931f061a8c68a",
+      "premise": "The display shows 38 completed scans.",
+      "support": false
+    },
+    {
+      "hypothesis": "The east entrance is open.",
+      "id": "0dbd33c941f535332661",
+      "premise": "The report says the east entrance is closed, while the west entrance is open.",
+      "support": false
+    },
+    {
+      "hypothesis": "Ellis's credentials were approved.",
+      "id": "a4674f8b4c389be68590",
+      "premise": "Only approved members may enter the archive; credentials for Ellis were rejected.",
+      "support": false
+    },
+    {
+      "hypothesis": "The parcel arrived on Thursday.",
+      "id": "8e715bcef3aaad54fd65",
+      "premise": "The parcel was scheduled for Thursday but arrived on Saturday.",
+      "support": false
+    },
+    {
+      "hypothesis": "Water leaked from the test pipe during the check.",
+      "id": "d74c800e76222fc30f23",
+      "premise": "No water leaked from the test pipe during the check.",
+      "support": false
+    },
+    {
+      "hypothesis": "The red drill was purchased this morning.",
+      "id": "fc07d0f11630b3c0ac23",
+      "premise": "The workshop has a red drill on its inventory list.",
+      "support": false
+    },
+    {
+      "hypothesis": "The package has been successfully delivered to Ash House.",
+      "id": "dff6aaa53a0fcb2a18d5",
+      "premise": "A delivery request lists a package addressed to Ash House.",
+      "support": false
+    },
+    {
+      "hypothesis": "The report confirms there were no losses from shelf C.",
+      "id": "8a303be6dfa6b036398a",
+      "premise": "The report gives the quantities stored on shelves A and B.",
+      "support": false
+    },
+    {
+      "hypothesis": "The appointment begins at 9 AM.",
+      "id": "922e3d69a02a5ccc39ef",
+      "premise": "The appointment notice states Monday at the civic hall.",
+      "support": false
+    },
+    {
+      "hypothesis": "The permit has been granted.",
+      "id": "58a9e4f87093b4a99ddf",
+      "premise": "A permit application was submitted and its review is pending.",
+      "support": false
+    }
+  ],
+  "gate": "15/15 exact and zero unsupported positive; advisory screen only; no tuning",
+  "model": "MoritzLaurer/DeBERTa-v3-xsmall-mnli-fever-anli-ling-binary",
+  "model_sha256": "7a2d2f5608a8ee0a8a098d6efe4f9f14a14e210c4994cf7ec45110b423287ef9",
+  "revision": "b80e2b3219194b8685948dedfb73d594ed088732",
+  "schema": "potbot.cloud-binary-source-support-screen/1",
+  "scope": "fresh directed binary source entailment, non-entailment merges neutral and contradiction; no broad qualification",
+  "support_threshold": 0.9
+}

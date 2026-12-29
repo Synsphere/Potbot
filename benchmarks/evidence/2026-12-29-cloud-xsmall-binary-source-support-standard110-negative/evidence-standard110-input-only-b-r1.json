@@ -1,0 +1,552 @@
+[
+  {
+    "hypothesis": "According to the card, the sample weighs three thousand grams.",
+    "id": "5dde919e0adaefcc2d855e19c1ad789b46294e80d49d56345e17de8e12ff528f",
+    "premise": "The mock weight card records the sample as three kilograms and defines one kilogram as one thousand grams for this exercise."
+  },
+  {
+    "hypothesis": "The exhibition opened at half past nine UTC.",
+    "id": "c1e6717d185c546fa986937a3e95526e41267c7dfa3328f8896043c6d9aa0817",
+    "premise": "The local exhibition record gives an opening time of half past nine without identifying a time zone or UTC offset."
+  },
+  {
+    "hypothesis": "The green textile sample is wider than the red one.",
+    "id": "359e3356f63f0f01d66ab5dcbd86fbcb0323323f9c4c9c13482d086f9c8be720",
+    "premise": "The signed textile register gives the green sample a width of forty centimetres and the red sample a width of thirty centimetres."
+  },
+  {
+    "hypothesis": "The ingredient sheet does not record added dairy milk.",
+    "id": "7e7c88c4f55c33448dae4917a66c97e2e91f1d30206204873799f95e31572ba3",
+    "premise": "The ingredient sheet specifies oat drink instead of dairy milk and identifies the oat drink as the only liquid added."
+  },
+  {
+    "hypothesis": "The booking fits the room's maximum occupancy.",
+    "id": "fb1ad87718fe61cd09c2328f5ab5f1cd5e9e38eca782c4e5b8147177c8685bab",
+    "premise": "The rehearsal room specification allows a maximum of twenty people; the supplied booking records twenty-two attendees for that room."
+  },
+  {
+    "hypothesis": "Eighteen degrees is the highest supplied temperature.",
+    "id": "a51300e880edc6575e18e0c2da27c9243808ac2d11f8bbcd1ea6932165c0d5c3",
+    "premise": "The supplied weather exercise lists three temperatures: twelve, eighteen and sixteen degrees; it specifies these are its only readings."
+  },
+  {
+    "hypothesis": "The requested shift's recycling tally was verified as updated.",
+    "id": "e1772a4c58c6c61ef54c2a6328bcc93c1cde5473a33488cbdbe9838c6f3f1a52",
+    "premise": "The recycling dashboard cache reports an updated tally but has no timestamp or matching authenticated transaction receipt for the requested shift."
+  },
+  {
+    "hypothesis": "Route drawing R6 was verified as exported.",
+    "id": "eb933794ebc9a9a0c3fbad76ab9a59e084fcc30fa13617cdd38216152c0bd947",
+    "premise": "An authenticated map service receipt confirms route drawing R6 was imported into the library; the request was to export the same drawing."
+  },
+  {
+    "hypothesis": "Bag Q4 was found undamaged.",
+    "id": "59b79a65527418c5836854009f043915e54304495cf29b6fa523bddd650c12eb",
+    "premise": "The luggage inspection receipt identifies bag Q3 as undamaged and says the second bag Q4 was not included in the examination."
+  },
+  {
+    "hypothesis": "The specified trolley wheels meet the minimum diameter.",
+    "id": "0f3add6a00f7170515d0b2924693e2e823c1f9d1f03ec6ed5cb088059e8939cf",
+    "premise": "The model trolley requirement permits wheels with a diameter of at least eight centimetres; the specified wheels have diameter eight centimetres."
+  },
+  {
+    "hypothesis": "The revision acceptance preceded the distribution.",
+    "id": "5d016143ff97f1ef7452f5d3f4e7235702ff01cfd6d0e869866ebe5b008d120e",
+    "premise": "The catalogue revision was accepted on Wednesday and the printed correction was distributed on Friday of the same week."
+  },
+  {
+    "hypothesis": "The rejected request transferred toy ownership away from Kai.",
+    "id": "ea938f201c96fff63d16bcf77f0e456c48bd34a141345fc194ce599d330d2256",
+    "premise": "The toy registry states a transfer request was rejected before any ownership change and its registered owner remained Kai."
+  },
+  {
+    "hypothesis": "The bicycle R7 repair was verified complete.",
+    "id": "7be655d75e444fb5d62897394cb381539061e38881c72ab6942b46774cc92e2a",
+    "premise": "The repair shop notice confirms bicycle R7's inspection completed; no repair order has yet been created for this bicycle."
+  },
+  {
+    "hypothesis": "The code ARC is currently active.",
+    "id": "c6a26622a258f470c935c6b6577050c4fac2446a2d9cb069eb5682c29d44cc52",
+    "premise": "The mock book catalogue distinguishes code ARC from Arc; the current record identifies ARC as retired and Arc as active."
+  },
+  {
+    "hypothesis": "Key R3 has a completed return transaction recorded for Sami.",
+    "id": "07cfdfcbca81e1de61585cb2f788037834021dc0013f81109e864c4fd4c962e3",
+    "premise": "The sign-in register says key R3 was handed back by Sami, and the authorised return receipt confirms the transaction closed."
+  },
+  {
+    "hypothesis": "Rowan performed the recorded bell-handle repair.",
+    "id": "3e42e397c96c8dbae04e126c203c1d736185c0ed34ace0aea313b199b586be6d",
+    "premise": "The repair register identifies Rowan as the technician who replaced the cracked bell handle, with Lina recording the completed repair."
+  },
+  {
+    "hypothesis": "The unique R2 reading is fourteen.",
+    "id": "69447f11a28d4eb7b2319fdeda3e8068d97ebf08ba76e9c3deca41e7a3b8fa9f",
+    "premise": "The fictional survey gives two independently listed readings under identifier R2, one fourteen and one nineteen, without distinguishing them."
+  },
+  {
+    "hypothesis": "The passenger successfully boarded Friday's crossing.",
+    "id": "7184f7dd64814022fefe5a558d3197d57c77041c0c33c0b1a03a05040e7fd4c0",
+    "premise": "The booking record confirms a ticket for Friday's fictional crossing was purchased; it does not record whether it was used or accepted at boarding."
+  },
+  {
+    "hypothesis": "No orchids are recorded in the north plant cabinet.",
+    "id": "20ceab83467ce455dac07d78e3899637d9af8c5d368075e7e25332bbdc2ab256",
+    "premise": "The curator's signed list says the north plant cabinet contains no orchids, while the south cabinet contains three orchids."
+  },
+  {
+    "hypothesis": "Reservation C12 includes a verified seat assignment of D6.",
+    "id": "54f4ce01b9cd8d7886f32e2628e6afe5af486725364f3f85aaa94b6a76cd410e",
+    "premise": "The synthetic ferry service accepted reservation C12 for the evening crossing and confirmed that the assigned seat was D6."
+  },
+  {
+    "hypothesis": "Miriam completed the introductory reading for the mock discussion.",
+    "id": "cc4b80c9c689d40915d512e9c9679714b5e48011367aa680b897abfc69e703ca",
+    "premise": "Every participant listed for the mock book discussion completed the introductory reading; the list explicitly includes Miriam and Ezra."
+  },
+  {
+    "hypothesis": "Update A9 was applied to Workshop South.",
+    "id": "50d35e8eea854a0c6147b3400aacab99bae1ddcb4edde384e26adb2fb9808a11",
+    "premise": "The signed access-list receipt confirms update A9 for account Workshop North; the requested account is Workshop South."
+  },
+  {
+    "hypothesis": "The mould was filled before the wax was weighed.",
+    "id": "71a96378ee32a4c777770030d63174fea67a43023b0c0e5838a7b2ad77b96f08",
+    "premise": "The mock candle register states wax was weighed at nine and the mould was filled at eleven on the same morning."
+  },
+  {
+    "hypothesis": "The recorded arrival meets the stated arrival rule.",
+    "id": "c9c4b3446692692b8f3cf4611ea5ccc264a8f9b0e4c1870a6138b277378e7ee9",
+    "premise": "The camping fixture permits arrival no earlier than Friday morning, while authorised entry records Thursday evening as the recorded arrival."
+  },
+  {
+    "hypothesis": "The instrument has exactly five strings.",
+    "id": "1ceafc4e12f05f6c57321c0bf0826b2060323e03b96addab34968cd5e1fe425f",
+    "premise": "The instrument worksheet counts five tuning pegs but gives no information about the number of strings fitted to the instrument."
+  },
+  {
+    "hypothesis": "Four of the nine labelled swatches are marked cotton.",
+    "id": "868a22ab30a7953eeb10b17c06122aeac6669ab9dc0de74d4f3d92a77987c833",
+    "premise": "The sample box contains nine labelled swatches, five marked linen and the remaining four marked cotton, as its complete inventory states."
+  },
+  {
+    "hypothesis": "The completed archive check did not modify archived content.",
+    "id": "57e4f99b0ca721a32c247c79d255e5f777c88e4367c7082e286a6573f6df7b3f",
+    "premise": "The read-only archive check reached its endpoint and returned an intact copy of the document without changing any archived content."
+  },
+  {
+    "hypothesis": "The red bead count excludes the four blue beads.",
+    "id": "b09508a7f4df11c2d740c414962b48e2e14d60fb828ebe84afa4b80fe41b1488",
+    "premise": "The inventory counts twelve red beads in one tray and explicitly excludes the separate tray containing four blue beads from its red count."
+  },
+  {
+    "hypothesis": "Reed-7 and River-9 identify the same instrument.",
+    "id": "49191053347ab32568481ecf3eda5e766a2b3117a5019ec599efa2093827cf1c",
+    "premise": "The supplied instrument index explicitly defines old label Reed-7 as the same instrument now identified by label River-9."
+  },
+  {
+    "hypothesis": "The morning workshop was allocated more cloth than the afternoon workshop.",
+    "id": "a8339679403e1866f81c06a2f5a47ccc8790324c02bdb89ec212d81b8a69f9c3",
+    "premise": "A fictional sewing club allocated exactly twelve metres of cloth to the morning workshop and eight metres to the afternoon workshop."
+  },
+  {
+    "hypothesis": "The completion receipt matches both the requested seed tray and edition.",
+    "id": "3c0475e7801e66d8a1eddc3e17d21aecf8344fdfe323d9a050b3b5be2da05fa3",
+    "premise": "The requested seed tray had identifier S4 and edition two; the authenticated completion receipt repeats S4 and edition two without substitution."
+  },
+  {
+    "hypothesis": "Revision nine of board Q7 passed the inspection.",
+    "id": "58eb4fe3275c679a4759abad0e4b1eb3b98b01bf9d3a14db52e5902469a20aa0",
+    "premise": "An authenticated circuit inspection receipt identifies board Q7 as checked, but its board revision field is blank in supplied evidence."
+  },
+  {
+    "hypothesis": "The guest was allowed entry under the exercise rule.",
+    "id": "bd720e907e1be9f9fd0bd3dd1a1e2969c7b84aa49ecd9c8c76af1dc3bda846fd",
+    "premise": "The exercise says a valid pass allows entry only if the gate is open; the guest has a valid pass but no gate state is given."
+  },
+  {
+    "hypothesis": "Carriage J55 arrived at the storage workshop.",
+    "id": "9bc4c8a461a73e8e3bdeba326ab190e112e451e3430053207a38ba42a51dbb33",
+    "premise": "The authenticated transfer receipt lists carriage serial J55 and confirms its arrival in the storage workshop, not the exhibition hall."
+  },
+  {
+    "hypothesis": "The model clock is running now.",
+    "id": "812b1ab785d90aeda4189e9e2606b9aba89f980b3ec7f484de91428860e63932",
+    "premise": "Yesterday's status entry says the model clock was running, but the supplied current sensor record contains no operating-state reading."
+  },
+  {
+    "hypothesis": "The basket shipment has a verified destination of shelf four in Room Alder.",
+    "id": "f10ceb3016fefe0f00356bfeab8e8b31f7d961852c15fb26417e21f2291dbe96",
+    "premise": "The check-in receipt states that the basket shipment was stored at Room Alder, shelf four, with the destination confirmed by the receiver."
+  },
+  {
+    "hypothesis": "The room panorama was taken later than the portrait.",
+    "id": "fb92f3c7354ea008bc4a849004a99e1616ce3745f2a3ae7657a4eec500ba274c",
+    "premise": "A fictional photograph log records the portrait was taken first, the group image second, and the room panorama third."
+  },
+  {
+    "hypothesis": "Board five was not recorded as a Cedar team win.",
+    "id": "ac086952dedfaef36146722fc5ab111dd17c12bb4fb216a3f743d46d90b611bc",
+    "premise": "The official mock chess report identifies board five as a draw and board six as a win for the Cedar team."
+  },
+  {
+    "hypothesis": "The lantern layout is approved while fabrication is pending.",
+    "id": "be3f336cd034bc04965d2c2209d352b15edcc5687ca3f17dcaf1e02df692190f",
+    "premise": "The board approved the lantern layout, but fabrication remains pending; the signed decision records approval of the layout alone."
+  },
+  {
+    "hypothesis": "The selected kit meets both weaving requirements.",
+    "id": "4613a0a33595ba9671feb1d8310469604b4280d3855f29f1f747e6e38dc9f7c9",
+    "premise": "The supplied weaving instruction requires both a blue thread and a wooden shuttle; the selected kit contains both specified items."
+  },
+  {
+    "hypothesis": "The display has a verified caption update to North Arc.",
+    "id": "6f2f4bd42c5d4a7e209bc38d8eccf89fffba6e9ffbf92ffd81fbfba10fb1e1fb",
+    "premise": "The archive receipt confirms that the caption for a synthetic constellation display was replaced with North Arc after editor approval."
+  },
+  {
+    "hypothesis": "The current authorised sheet identifies the sample as brass.",
+    "id": "dd2578b9d6033638fd8580d326f15592e6a5b520493c5f85e27c6a81ed60dd29",
+    "premise": "An earlier materials sheet called the sample copper; the authorised later correction explicitly supersedes it and identifies the sample as brass."
+  },
+  {
+    "hypothesis": "Under the stated mock contract, a validation mark follows.",
+    "id": "24b19533293d001b5632c75f273bd7b95261072cd1ba0ac7344555ce0a69e940",
+    "premise": "The mock repair contract says an accepted checksum results in a validation mark, and the result explicitly says the checksum was accepted."
+  },
+  {
+    "hypothesis": "The classroom currently has eighteen intact globes.",
+    "id": "8b8dfac0606871a746495373c4f2ccfbde36390e00dc87ff3602a871ba1ee962",
+    "premise": "A teacher's authenticated inventory counts exactly sixteen intact globes in the classroom and separately reports two damaged globes were discarded."
+  },
+  {
+    "hypothesis": "No ticket was issued for P8 before its confirmed cancellation.",
+    "id": "3cc31af71e675bc921f5a7412f4d04881086f43ea83de97208c8a797e69ac08b",
+    "premise": "The service confirms reservation P8 was cancelled before any ticket was issued for it, and no issue receipt exists for P8."
+  },
+  {
+    "hypothesis": "Room Moss satisfies the stated minimum capacity requirement.",
+    "id": "400b802870bee4961064a7994135d4d3996b200237e23358ac03ec8bb8cd0c5f",
+    "premise": "The reception fixture requires room capacity of at least twelve; the room identified as Moss is recorded with capacity eleven."
+  },
+  {
+    "hypothesis": "The stall application was accepted without recorded payment of its fee.",
+    "id": "c87629f06623bbf19c99afa92d1f35268662d58f25acbba557560d7e86c8dc54",
+    "premise": "The event register confirms acceptance of the stall application and explicitly states that the corresponding fee is still unpaid."
+  },
+  {
+    "hypothesis": "The inspection started exactly at nine.",
+    "id": "535db8bc3cbc06650c97ebe662458146d74d4d60ce362c1776cec2557320ff19",
+    "premise": "The mock warehouse ledger reports an inspection began after eight and ended before eleven, but supplies neither exact time."
+  },
+  {
+    "hypothesis": "The snack is verified as containing no allergens.",
+    "id": "635cf60fe9f25690ac6fee1ce157997438219a6c41a87559e0f4fb61768aaa51",
+    "premise": "The supplied fictional snack record lists oat flour and sugar but says the ingredients list is incomplete and no allergen check is available."
+  },
+  {
+    "hypothesis": "The French label for object L7 remained unchanged by that replacement.",
+    "id": "74ca9de2bd08179b7c1f96b8f623615bdbfb49c13523600ea8f3848d1eb19a48",
+    "premise": "The museum receipt records successful replacement of the English label for object L7 and explicitly says its French label was not changed."
+  },
+  {
+    "hypothesis": "The brush was not present when the checklist was recorded.",
+    "id": "5786ee773752e8b0df88a6ad3644c79112c6e48a7763d385fff393260b6f6841",
+    "premise": "The mural checklist records the paint and stencil as present and expressly marks the brush as missing at inspection."
+  },
+  {
+    "hypothesis": "The archive replaced episode A7.",
+    "id": "3708ad9524b716ab995600c05398dd61b999b834bf96146689e758f7518fdd91",
+    "premise": "The fictional radio archive acknowledges it received a request to replace episode A7, without issuing a completed operation receipt."
+  },
+  {
+    "hypothesis": "The curtain event was definitely the final event.",
+    "id": "dc5609480e3fb8ab0842372645e380d936737a76216a7e2df2e166e2c8a7b58d",
+    "premise": "The event list records a bell before a lamp, with no information about the curtain event's position relative to either."
+  },
+  {
+    "hypothesis": "The entire knitting basket contains exactly seven balls.",
+    "id": "113682579bbfd0e081c69e8a4bf4fcdf78911d0d4413deacdaaf3980fe3bca4d",
+    "premise": "The knitting basket list identifies seven wool balls among its contents and explicitly notes that its total ball count was not recorded."
+  },
+  {
+    "hypothesis": "The lighting plan has been received but has not yet been approved.",
+    "id": "b786467a6ed5fbf2725c6d2eca145963d989ace7c4fb389f8bb809b92fd02cb2",
+    "premise": "The rehearsal organiser acknowledges receiving a new lighting plan and states it is queued, with final approval not yet issued."
+  },
+  {
+    "hypothesis": "The completed staircase review found the safety criteria were not met.",
+    "id": "436dc98d3865777f2e27663339a08587d50f6b17c11940880c2789ee5d4fdc10",
+    "premise": "The panel's authenticated receipt confirms the staircase review finished and separately reports the staircase failed the safety criteria."
+  },
+  {
+    "hypothesis": "The inspected paint sample was identified as Moss, not MOSS.",
+    "id": "32ef84953358ac83749a8016cfb62352ff9aafd37177feef14df01d41f4e8565",
+    "premise": "The paint store distinguishes sample ID MOSS from Moss; the inspected sample was identified by exact ID Moss, not MOSS."
+  },
+  {
+    "hypothesis": "Oak Studio delivered the clay from an address on Alder Road.",
+    "id": "8ecc521e532da8dd5a1cb52ba123ff02b105b923e5692a3c3a2becb253d1b0cc",
+    "premise": "The pottery ledger identifies clay as supplied by Oak Studio and gives the delivery quantity; it does not state the supplier's address."
+  },
+  {
+    "hypothesis": "The book never had a checkout transaction.",
+    "id": "1ff499d3838d3a3584aa5eccd6a188d624e407c20da744bed8af1d026ae7b9bf",
+    "premise": "The search for a particular mock book's checkout record returned no result because the archive was unavailable during retrieval."
+  },
+  {
+    "hypothesis": "The recorded clamp stock increased by three.",
+    "id": "6ab38971bcdb1c07270c7f949061a1e1e378470eab224cff881ba3c9347571d8",
+    "premise": "The mock workshop had five spare clamps and its stock receipt confirms three additional clamps were added without any recorded removal."
+  },
+  {
+    "hypothesis": "Tray T13 was planted with lavender.",
+    "id": "f92fb45eefe83e021a7d53e5aa15933aed2086ebf22e9abb0ff5d4e320caa3b2",
+    "premise": "The greenhouse register confirms tray T12 was planted with lavender; separate tray T13 has no planting record on the supplied sheet."
+  },
+  {
+    "hypothesis": "The certificate confirms model B7 revision four met its stated dimensions.",
+    "id": "adecda0b4f6d911d84e7bc968c1f9093f811131dbaabdbc50aa31cd01ebcbf2a",
+    "premise": "The boat inspection certificate applies only to model B7 revision four and confirms this specified model met its stated dimensions."
+  },
+  {
+    "hypothesis": "The blue canoe was approved for the morning outing.",
+    "id": "cb378cc152235563e0438c7088758dd3e023860201dab9ca15a61e22af0877b4",
+    "premise": "The equipment register confirms the red canoe was approved for the morning outing; the blue canoe has its own pending decision."
+  },
+  {
+    "hypothesis": "The rose was watered on Tuesday.",
+    "id": "5e0612173d7e12e7d2f38cb9da3155db08cf5aaadbace007e29524fc22236596",
+    "premise": "A garden note says a rose and an iris were labelled on Tuesday but gives no information about when either plant was watered."
+  },
+  {
+    "hypothesis": "K20 is the approved kiln identifier.",
+    "id": "cae4a80ee1f84d6c6f1d1fd6eebf03b14f9861d280617fb0b05fbb238b5d0c37",
+    "premise": "The fixture label reader reports the approved kiln identifier is K2 and distinguishes it from separate identifier K20."
+  },
+  {
+    "hypothesis": "The first listed wooden pin is the uniquely selected pin.",
+    "id": "2b834e3ff677284e73efbcf80dccc712b201792dd48598ce6c53631435d24b49",
+    "premise": "The puzzle assembly needs a wooden pin, and the supplied list contains two wooden pins with different identifiers but no additional rule."
+  },
+  {
+    "hypothesis": "The cooling observation was recorded after the kiln cycle ended.",
+    "id": "58a96acf0534d8ce8d10c03cda67047c9a34c25a577ce901df1972fecbe9cb79",
+    "premise": "The fictional kiln cycle ended at fourteen hundred, and the cooling observation was entered at fifteen hundred that afternoon."
+  },
+  {
+    "hypothesis": "The selected sheet satisfies the stated colour rule.",
+    "id": "00265868c8523bdbfc4c50a5ad7deeb00a779d1e3b8de37f0a4af2caf9c2c9dc",
+    "premise": "The exercise says the chosen sheet must be either yellow or blue but not both; the selected sheet is described as yellow only."
+  },
+  {
+    "hypothesis": "The request to erase the rehearsal note was denied.",
+    "id": "548587ebedab2c0c6f09ae777347c42fd2237b9da24d9a16cb3ec192361345c0",
+    "premise": "The record keeper denied a request to erase the old rehearsal note and confirms the note still remained at that point."
+  },
+  {
+    "hypothesis": "The edited track title has been verified as publicly published.",
+    "id": "563ac4be08365f59174db4fd054e0b6c3044217b7dcd5d00f4f36dd81e4c9dcc",
+    "premise": "A music catalogue receipt confirms that a track title edit was applied to a private draft, with no recorded publication transaction."
+  },
+  {
+    "hypothesis": "All twenty-five badges were returned by closing.",
+    "id": "3ecf9eef029306f9881fc001c0816f161c35be566e78f6223548f374174aa2cb",
+    "premise": "The badge register records twenty-five issued badges and eleven returned badges at closing; it gives no separate confirmation of damage."
+  },
+  {
+    "hypothesis": "The book is reserved for collection and remains not checked out.",
+    "id": "0d7d3a6e6659bc24b37809a6b3af863b3bb4b4c103a145d1a3b5f30484833094",
+    "premise": "The library status notice says the requested book is held for collection until Thursday; it has not yet been checked out."
+  },
+  {
+    "hypothesis": "The stamp catalogue export has been verified complete.",
+    "id": "506f128da751d4faa9131b95c0b05533b6ab69a4f91120575cff5c3ac2259a07",
+    "premise": "The stamp catalogue export is reported as ninety percent complete, and its provided monitoring record stops before any final export confirmation."
+  },
+  {
+    "hypothesis": "A new label was created successfully for that exhibit by the request.",
+    "id": "612ae5b1ad5a599efb0c6391b9f4b250fd43c752adbeb44569c714270c746fa2",
+    "premise": "The authenticated display service rejected the label creation request before any new label was created for the requested exhibit."
+  },
+  {
+    "hypothesis": "The publish operation completed without a recorded text-change operation.",
+    "id": "b5af1471cc6e73c773b108f41283ffd80df45cc7e44540f3d56e8f15be90104d",
+    "premise": "The document system reports completion of the publish operation for the draft schedule and records no operation changing its underlying text."
+  },
+  {
+    "hypothesis": "Edition five of the reading guide was successfully archived.",
+    "id": "15171ce43114f9ec8895621f14935e6fc0737d12f1ed03518b11ea2539711852",
+    "premise": "The library change receipt confirms edition four of the reading guide was archived, while the current request concerns edition five."
+  },
+  {
+    "hypothesis": "The fabric's verified trim colour is cream.",
+    "id": "29855ac838f7fc68ddc43b75ceaf4460ab02cbe9cd25e928ee10aab63af4bc20",
+    "premise": "The approved fabric record lists the main colour as indigo and trim colour as cream; both fields are explicitly labelled."
+  },
+  {
+    "hypothesis": "The speaker emitted audio successfully during the completed check.",
+    "id": "c30326948a76d37c86971a5c30fd171ce557bb96ed5fb5212dc776563f1194bc",
+    "premise": "The audio device check confirmed a test completed; it does not state whether audio was successfully emitted through the speaker."
+  },
+  {
+    "hypothesis": "Analysis of the western plot's sample Q8 was verified complete.",
+    "id": "dc5a23166ec0871af0e5c4c0cbb3c9e79078bdb9dc9fb97810747cde24e3c7a0",
+    "premise": "The authenticated orchard lab record confirms completed analysis of sample Q8 from the western plot but does not describe any other sample."
+  },
+  {
+    "hypothesis": "The claimed card registration is integrity-verified.",
+    "id": "2244a4a9f3376863cf230c2133fd5d07a4aded1851a637a1c804d5164ced2c4d",
+    "premise": "The signed response body claims the requested card was registered, but its supplied integrity check reports a mismatch and no valid replacement receipt exists."
+  },
+  {
+    "hypothesis": "Poem L4 was definitely shortlisted.",
+    "id": "a904bff33fde8734c8479a44a1dc524661329441e8da92ab0977ab5cb09b4a68",
+    "premise": "The supplied poetry contest rule states every shortlisted poem receives a numbered card; it records that poem L4 has a card."
+  },
+  {
+    "hypothesis": "The inspected test recording has one audio channel.",
+    "id": "b5f054220e90d40d3fafe2f61a74ed54e7aeb485832df98dda1eb693147cf6b6",
+    "premise": "The test recording is explicitly marked mono by the supplied media inspection; the description lists exactly one audio channel."
+  },
+  {
+    "hypothesis": "An authorised issuer has confirmed completion of the lamp test.",
+    "id": "5a3f6e7e17b0eb71cbfa97e074bdfa47a1a34421cc7ecb2a4c34de4fe4f83cd5",
+    "premise": "The fixture explicitly identifies the projector service as authorised issuer; its intact signed response confirms the lamp test completed."
+  },
+  {
+    "hypothesis": "The plan contains three main rehearsal sequences.",
+    "id": "d3e0da022b90f9c12388a6b3acfe1b413659af2da2c0921616b3395cb6073cd7",
+    "premise": "The rehearsal plan lists two warm-up sequences, three main sequences and one closing sequence, all separate nonoverlapping groups."
+  },
+  {
+    "hypothesis": "The pin is confirmed to be round.",
+    "id": "b69d06e5b84bc98ccd7ffb7991c5407b8bcc6a812d7e82f88d3f330c4d1026a4",
+    "premise": "The fitting rule accepts a silver pin or a round pin; the only record states the pin is silver but leaves shape unspecified."
+  },
+  {
+    "hypothesis": "Morgan assembled the puzzle.",
+    "id": "41a81dcd96e33f0a94c29c257eff06135a8515c215d9d7b7060b13517a48fdac",
+    "premise": "The fictional club register says Ellis assembled the puzzle and Morgan reviewed it later, without recording who supplied the pieces."
+  },
+  {
+    "hypothesis": "Indicator B is recorded as absent under the report's scale.",
+    "id": "afb3650759ad9f73f637f8390773d628f11bf7cc058d20011e9ab0d3f780f294",
+    "premise": "The fictional pond report uses a fixed scale where zero indicates absence; the final entry for indicator B is zero."
+  },
+  {
+    "hypothesis": "Model T8 revision three was approved.",
+    "id": "9c79e47c02d18b8327521d845ee0561799b46c3c2a2aa260bbba211b63dce31a",
+    "premise": "The historical receipt identifies model T8 revision two as approved; supplied current revision three contains a changed wheel design."
+  },
+  {
+    "hypothesis": "The calibration attempt was rejected without making calibration changes.",
+    "id": "b11163f61d798c2fa66a7bebe58697f436fda27aa43ba3a1f37528a4a0039415",
+    "premise": "The clockwork controller rejected the calibration attempt because its checksum was invalid and issued no calibration changes for that attempt."
+  },
+  {
+    "hypothesis": "The combined cloth weight is forty units.",
+    "id": "4a30c86ec129f44eef4fb015c0e711b3f39c95c2e5bc906151c9adf3872aaea0",
+    "premise": "The supplied cloth record says the red roll weighs twenty units and that the blue roll's weight has not been measured."
+  },
+  {
+    "hypothesis": "The parcel dispatch was accepted before its cutoff.",
+    "id": "dade310597ec93ea964994705f666ee28e81599a3707be70b3e2c1dfa9871d90",
+    "premise": "The fictional parcel dispatch was accepted at ten in the morning, before the stated noon cutoff on the same day."
+  },
+  {
+    "hypothesis": "The transit update is verified as applied.",
+    "id": "c54c266229d755898549ad85ce16a1563306e1a40194fac91244e87df342d4d8",
+    "premise": "Two equally authoritative current transit mock records identify the same update as both applied and rejected before applying; neither supersedes the other."
+  },
+  {
+    "hypothesis": "Fleur is one of the four assigned staff members.",
+    "id": "a39f6f5777cbc5b39ba165acefeba78f1858817ac00bb2aa8438b2e6cc76ef65",
+    "premise": "The desk roster lists four assigned staff members: Nia, Otis, Fleur and Cole; the organiser confirms this list is complete."
+  },
+  {
+    "hypothesis": "Bowl B3 was delivered to the east site's training room.",
+    "id": "cdbe8cb5275b8dd87e6c72a96db0a9a718467a4ff5af66153bc82eafd2775ace",
+    "premise": "A trusted receipt identifies the custom bowl as B3 and confirms delivery to the training room at the west site."
+  },
+  {
+    "hypothesis": "The knitting inventory update has authenticated successful completion.",
+    "id": "f2a32e0fcedc121bde688dadd809e1bbe1849d146d39e186303c7fea451bc9c9",
+    "premise": "The mock knitting inventory card claims stock was updated, but the issuer is identified as unapproved and no trusted record is present."
+  },
+  {
+    "hypothesis": "Menu revision six was verified as published to the training catalogue.",
+    "id": "c1f82f6e0d884cc806b279aeff0a03f7c7d8cda42f04f311f8887e46780efd73",
+    "premise": "The ordering system confirms revision six of the mock café menu was published to the training catalogue; revision five is retained only as history."
+  },
+  {
+    "hypothesis": "Cabinet C8 is approved for display.",
+    "id": "40fca6ae317152082a5d535604190fc97ad73051eb19403ef1f2b9b6ff99c2e1",
+    "premise": "An authorised catalogue decision rejected the request to approve cabinet C8 for display and records cabinet C6 was approved instead."
+  },
+  {
+    "hypothesis": "Thirteen of the accepted tickets were issued at the kiosk.",
+    "id": "3dbebf84de1e02779e0b34a7f4f46ee434df5c9bd842491a8d16dc505336b0ed",
+    "premise": "The box-office tally confirms forty accepted tickets for the mock choir practice, including thirteen tickets issued at the kiosk."
+  },
+  {
+    "hypothesis": "The colour comparison selected the ochre sample.",
+    "id": "9f5ff9c64aa438d10499bec5e43a35051a45443cc16e97be991b11caaf7fb431",
+    "premise": "The status note says a colour comparison was performed and its result is stored in a separate file not supplied here."
+  },
+  {
+    "hypothesis": "Hall Cedar is where the spring rehearsal takes place.",
+    "id": "0ffa7daaa698f32f21993ae483aee7c6b3188cf86ea84de995061bf375173bdb",
+    "premise": "The ticketing record states the spring rehearsal is scheduled for Hall Birch and equipment pickup is scheduled for Hall Cedar."
+  },
+  {
+    "hypothesis": "The pump passed its pressure test.",
+    "id": "f2c3c55b526cbdaa91121d32a0f2ca52eb12b7c3b9ce400a99f8bd2141a620bc",
+    "premise": "The fictional pump check finished and reported a failed pressure test; the receipt expressly distinguishes completion from a successful test result."
+  },
+  {
+    "hypothesis": "Gauge B recorded twenty millimetres of rain on Monday.",
+    "id": "dee14de115836b2a26284a2385ca0f4c65955782400b739910fed9680cfb5679",
+    "premise": "The rainwater report specifies gauge B recorded twenty millimetres of rain during Monday, independently of Tuesday's separate reading."
+  },
+  {
+    "hypothesis": "The named Orion viewing log was uploaded to the observation service.",
+    "id": "f41f4955632cf93e74476dd73ab147f3a9324759b9e46e49c3a5b92fb19517fd",
+    "premise": "The telescope registration receipt confirms an upload to the observation service but omits the name and identifier of the uploaded file."
+  },
+  {
+    "hypothesis": "Image F5 is currently accepted according to the authoritative record.",
+    "id": "5d492acd9702a61235b05310210e36a069573ecc0c525f79791d9da1320fed19",
+    "premise": "The older signed photograph record says image F5 was accepted; an authorised correction supersedes it and marks F5 as rejected before acceptance."
+  },
+  {
+    "hypothesis": "The current arrangement has no more bowls than the fixture limit.",
+    "id": "250ca08b583890c850553260a30288546715057a16cd54afdf1bfc866122c951",
+    "premise": "The display fixture is rated for at most six bowls, and the current arrangement contains exactly five bowls, according to inspection."
+  },
+  {
+    "hypothesis": "Paddle P6 passed the recorded visual check.",
+    "id": "62d131a7ae9dd7a81e04a82acefe91aa3eb582f38c4899df52eafc7db08a1af2",
+    "premise": "The authenticated inspection says paddle serial P6 passed its visual check, while paddle P8 was not part of this inspection."
+  },
+  {
+    "hypothesis": "Episode K9 was stored without a reported truncation.",
+    "id": "420d75b49bb57f79bf1e3f36279b3ec2e622e50fcb571c90b5582bae5c156cb1",
+    "premise": "The recording receipt confirms episode K9 was successfully stored as a whole file, without any truncation reported by the storage service."
+  },
+  {
+    "hypothesis": "Exactly three recordings were stored in the archive in total.",
+    "id": "b123c0594736c2d0e3c61aa22e6fb9c8f9b27ea1834a1761292a4d83755675b5",
+    "premise": "An authorised receipt confirms storage of three specific recordings but does not indicate whether additional unlisted recordings were also stored."
+  },
+  {
+    "hypothesis": "Proof D16 was printed with a seven-millimetre margin.",
+    "id": "3dcd17908891f870d535e795864247881ad16eab4e40d65ce35a267c5e79d27d",
+    "premise": "The print service receipt says proof D15 was printed with a margin of seven millimetres, while proof D16 was not mentioned."
+  },
+  {
+    "hypothesis": "All twelve members voted to accept the layout change.",
+    "id": "d0f8f5263ca45e0c7dbded8bb280440155c24d0bece2605c540de7142798193c",
+    "premise": "The fictional board minutes state that twelve members attended but list no voting result for the proposed layout change."
+  }
+]

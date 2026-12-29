@@ -1,0 +1,208 @@
+{
+  "awaiting_independent_grade": true,
+  "batch_records": [
+    {
+      "boot": "9ab5f633-967b-4ddf-8fb8-3fbf13ab6702",
+      "file": "holdout-batch-000.jsonl",
+      "first_intent_at": "2026-12-29T00:15:36.812004+00:00",
+      "intents": 22,
+      "last_terminal_at": "2026-12-29T00:15:37.236322+00:00",
+      "sha256": "8ee18b0c37eefd23ce4810ff22f42ac740dc9aa8c9d9f73562b22512decb1945",
+      "terminals": 22
+    },
+    {
+      "boot": "9ab5f633-967b-4ddf-8fb8-3fbf13ab6702",
+      "file": "holdout-batch-022.jsonl",
+      "first_intent_at": "2026-12-29T00:16:01.788361+00:00",
+      "intents": 22,
+      "last_terminal_at": "2026-12-29T00:16:02.176017+00:00",
+      "sha256": "3ff9b2f9f6b3cbc775ad4f02e7da9ca4635ffcf4d6909bb205fe6e7037900c68",
+      "terminals": 22
+    },
+    {
+      "boot": "9ab5f633-967b-4ddf-8fb8-3fbf13ab6702",
+      "file": "holdout-batch-044.jsonl",
+      "first_intent_at": "2026-12-29T00:16:24.827450+00:00",
+      "intents": 22,
+      "last_terminal_at": "2026-12-29T00:16:25.261902+00:00",
+      "sha256": "90f84c2df01d642cba325060393d8e90293c6b523ddde402d10c84d6a5cea521",
+      "terminals": 22
+    },
+    {
+      "boot": "9ab5f633-967b-4ddf-8fb8-3fbf13ab6702",
+      "file": "holdout-batch-066.jsonl",
+      "first_intent_at": "2026-12-29T00:16:45.634998+00:00",
+      "intents": 22,
+      "last_terminal_at": "2026-12-29T00:16:46.042469+00:00",
+      "sha256": "4b8d97c908b0033946cf242d2fbd13de71d6d8a1c8332d8a5a1d212cdefa1d10",
+      "terminals": 22
+    },
+    {
+      "boot": "9ab5f633-967b-4ddf-8fb8-3fbf13ab6702",
+      "file": "holdout-batch-088.jsonl",
+      "first_intent_at": "2026-12-29T00:17:09.453409+00:00",
+      "intents": 22,
+      "last_terminal_at": "2026-12-29T00:17:09.912924+00:00",
+      "sha256": "a5a40beb1607f8f01b466e8e9810e78a86b1c0fdf9b0f947a5f72d19f9353346",
+      "terminals": 22
+    }
+  ],
+  "distinct_intents": 110,
+  "input_canonical_sha256": "765d5467c295eb24efeab48bd063f186796ad376b504f82b9a88e7e959ca2b12",
+  "input_sha256": "21ce878a676c86441f5b5cb89996dbb3197b2b0f1b950abea30e7e03a71afdfd",
+  "labels_accessed": false,
+  "matched_terminals": 110,
+  "max_latency_seconds": 0.022898757000007208,
+  "median_latency_seconds": 0.014599912999983644,
+  "model_profile": {
+    "binary_libraries": [
+      {
+        "bytes": 401152,
+        "path": "google/_upb/_message.abi3.so",
+        "sha256": "3a86d983f62e103daf378ecced847d2c79931f6f93214c53ecda37b858cb8a20"
+      },
+      {
+        "bytes": 178888,
+        "path": "numpy/_core/_multiarray_tests.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "b167d67f2925053a273915bfba272f05ce114699dabb3310bb860f9d4c8619dc"
+      },
+      {
+        "bytes": 10510625,
+        "path": "numpy/_core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "e6241082eaab01d0f68b2b661522ecb9d5d2160915104df8b112cc161dfa18b4"
+      },
+      {
+        "bytes": 16984,
+        "path": "numpy/_core/_operand_flag_tests.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "e13a51c775c895385f62bd84c807c507bcd1c4877c88e2bf1d8a55130b1ab17f"
+      },
+      {
+        "bytes": 59832,
+        "path": "numpy/_core/_rational_tests.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "e3b166cefd55e6e1d5a1c943c64c8e62bd82ded78baf72ba52ede0758de36358"
+      },
+      {
+        "bytes": 3042312,
+        "path": "numpy/_core/_simd.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "9888bb2a927432dd090f426b043652dd687692db6c3a6af3486d3cefd50ee2ef"
+      },
+      {
+        "bytes": 17120,
+        "path": "numpy/_core/_struct_ufunc_tests.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "7221148456141cbd67e40570b92466935c29becc48ef466721efdf7c491a8c76"
+      },
+      {
+        "bytes": 50512,
+        "path": "numpy/_core/_umath_tests.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "748682e30aca23d832e0571235ebbcced53a4a83163cb122314c1b6d746aae65"
+      },
+      {
+        "bytes": 649272,
+        "path": "numpy/fft/_pocketfft_umath.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "18caba329ca56282504877dd05d2d3f695ac92deb044c406db1cc50f75091894"
+      },
+      {
+        "bytes": 227657,
+        "path": "numpy/linalg/_umath_linalg.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "cc26f067e35c99248f354652fb7a941fd6c60823bb100524d245f6a54fbceba6"
+      },
+      {
+        "bytes": 30009,
+        "path": "numpy/linalg/lapack_lite.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "00b0f883636367e47297a79024ac517d4f959004434476abfc2f483a1e7e690c"
+      },
+      {
+        "bytes": 319560,
+        "path": "numpy/random/_bounded_integers.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "26cf7b75e1d56d55575f111da21942a3f24c04e044d0d4be53746312e168f815"
+      },
+      {
+        "bytes": 238304,
+        "path": "numpy/random/_common.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "3ad9b1890b8f2a7f3f8de0c2d52c179ddf333b7a1a6d51972cc407748c900339"
+      },
+      {
+        "bytes": 988680,
+        "path": "numpy/random/_generator.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "16eb02f2ebc5b4d1e26dedfa18b65aede9f2a8a095a07d3cd2c257008a25d24c"
+      },
+      {
+        "bytes": 137616,
+        "path": "numpy/random/_mt19937.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "acefbf04c22e4b674b9c0c2ac792e4be1201ff6ea010eb1b5154b25ba53dd1c6"
+      },
+      {
+        "bytes": 147744,
+        "path": "numpy/random/_pcg64.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "f5d9a4164344d1180404de6dbb7d0951e77b5b2437ea5089aa3af2d1d38206c9"
+      },
+      {
+        "bytes": 120360,
+        "path": "numpy/random/_philox.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "b11e1768ba1d8c96de1213f1ef8db1dccac95e69866ede511fa8dd043d3fc495"
+      },
+      {
+        "bytes": 89456,
+        "path": "numpy/random/_sfc64.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "64f12f308bea1252f284056af2d98e781942b5c5089b05b958966abf687ce163"
+      },
+      {
+        "bytes": 234720,
+        "path": "numpy/random/bit_generator.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "e580315a2cd8803c90f87ed63d999c0d32c7a4f21881f2b5fcca13a959f49e2c"
+      },
+      {
+        "bytes": 781008,
+        "path": "numpy/random/mtrand.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "bb95b388fbfc1f87a332b5c08dd6b0f565c7c9a7c5a4a7e18e9dac2a884a4eb5"
+      },
+      {
+        "bytes": 25021457,
+        "path": "numpy.libs/libscipy_openblas64_-56d6093b.so",
+        "sha256": "0bd815d04b6b54990e3cccc7528fbb696456d09569f533d0390c13f0cdc4dd4a"
+      },
+      {
+        "bytes": 14632,
+        "path": "onnxruntime/capi/libonnxruntime_providers_shared.so",
+        "sha256": "e4706ea02be3999167f000bb1ff7391c86e95d2d96f78eb33225c14b172a8451"
+      },
+      {
+        "bytes": 22005232,
+        "path": "onnxruntime/capi/onnxruntime_pybind11_state.cpython-312-x86_64-linux-gnu.so",
+        "sha256": "d8849a48e9ff656f862a5b65029f20b2ab48d000267f9f392805e30f2f035478"
+      },
+      {
+        "bytes": 10376544,
+        "path": "tokenizers/tokenizers.abi3.so",
+        "sha256": "f93e70f7225aee9912df95d43526a0739ee38f536f9f875acadf796d00da5f5d"
+      }
+    ],
+    "cpu_threads": 2,
+    "inputs": [
+      "input_ids",
+      "attention_mask"
+    ],
+    "model_pins_sha256": "216bcf86ff1c33db77584e4f55c51769ae8e69dd8d720c121efa435534b34cfc",
+    "provider": [
+      "CPUExecutionProvider"
+    ],
+    "python": "3.12.16",
+    "runner_sha256": "1484c1a0e1c5fcdcf1de6724493da032adbe23ea97084dd2ade971c49f6e13c0",
+    "threshold": 0.9,
+    "versions": {
+      "flatbuffers": "25.2.10",
+      "numpy": "2.2.6",
+      "onnxruntime": "1.22.1",
+      "packaging": "25.0",
+      "protobuf": "6.31.1",
+      "tokenizers": "0.22.1"
+    },
+    "weight_sha256": "7a2d2f5608a8ee0a8a098d6efe4f9f14a14e210c4994cf7ec45110b423287ef9"
+  },
+  "ordered_case_ids_sha256": "1eec3383e14d457e7bffcd2de72a3494ca5c1a7803dcd1b8707cc3c0963e896b",
+  "predicted_supported_count": 43,
+  "qualified": false,
+  "schema": "potbot.cloud-binary-source-support-standard110-observation-manifest/1",
+  "scope": "binary directed evidence support only, no ternary or external authority",
+  "unmatched": 0
+}
