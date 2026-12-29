@@ -171,6 +171,36 @@ class QualificationPagesTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
         self.assertTrue(all(not v["qualification"] for v in DEVELOPMENT_EVIDENCE.values()))
 
+    def test_precedence_extraction_is_distinct_from_supplied_constraint_ordering(self):
+        from potbot.evaluation.qualification_scope_catalogue import DEVELOPMENT_EVIDENCE
+
+        advisory = DEVELOPMENT_EVIDENCE["narrative_order", "standard"]
+        self.assertEqual((advisory["correct"], advisory["scored"]), (2, 3))
+        raw = (CATALOGUE.parents[3] / advisory["related_extraction_evidence_path"]).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), advisory["related_extraction_evidence_sha256"])
+        evidence = json.loads(raw)
+        self.assertFalse(evidence["qualification"])
+        self.assertFalse(evidence["result"]["gate_met"])
+        self.assertEqual((evidence["result"]["correct_cases"], evidence["result"]["matched_terminals"]), (10, 12))
+        self.assertEqual(evidence["result"]["native_tokens"], 3937)
+        payload = public_matrix(CATALOGUE, self.revision)
+        row = next(c for c in payload["cells"] if c["role"] == "narrative_order" and c["difficulty"] == "standard")
+        self.assertFalse(row["qualifications"])
+        self.assertIn("precedence extraction DEV10/12 failed", render_html(payload))
+
+    def test_objective_ranking_evidence_does_not_confer_qualification(self):
+        root = CATALOGUE.parents[3]
+        raw = (root / "benchmarks/evidence/2026-12-29-bytefables-glimmer-qwen4b-objective-ranking-dev-negative/index.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), "fe537f5cb668d15a8acc3e878a3dcc83c929f1a11bc005aee468d3b1c8cd3242")
+        evidence = json.loads(raw)
+        self.assertFalse(evidence["qualification"])
+        self.assertTrue(evidence["deterministic_comparator_authoritative"])
+        result = evidence["result"]
+        self.assertEqual((result["correct_cases"], result["matched_terminals"]), (4, 12))
+        self.assertEqual((result["semantic_correct"], result["phonetic_correct"]), (3, 1))
+        self.assertFalse(result["human_recall_or_coherence_qualified"])
+        self.assertFalse(result["qualification_granted"])
+
     def test_home_horizons_track_actual_source_constants_without_runtime_import(self):
         from potbot.evaluation.qualification_scope_catalogue import HOME_HORIZONS, HOME_TARGETS
 

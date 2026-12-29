@@ -1,0 +1,86 @@
+{
+  "earlier_simple_screen": {
+    "all_tiers_correct": 18,
+    "all_tiers_planned": 18,
+    "correct_standard": 6,
+    "model": "Qwen3.5 2B",
+    "planned_standard": 6,
+    "qualification": false
+  },
+  "limitations": "All results development-only; exact canonical four-choice grammar and transport correctness do not establish semantic recognition quality. No production or creator catalogue row.",
+  "qualification": false,
+  "qwen2b_fresh_exact_empty_envelope": {
+    "independent_grade_sha256": "7e3931fc762c9222aa3562ce5ded4099b0e5b35924be20f44bd97108d10563d9",
+    "model": "qwen3.5:2b",
+    "no_prior_regrade_or_replay": true,
+    "result": {
+      "all_exact_transport_proofs_pass": true,
+      "archive_sha256": "e1fdf6173f6c4735dbf8dceeef99255ca7c043dc22856d8080477f864eba8634",
+      "correct_matched": 9,
+      "false_equivalence_matched": 3,
+      "gate_met": false,
+      "input_sha256": "d9c7435989a2e0447121d7f0a40c9ceb4dcb6c58042d8d0c14edd9ca16be9101",
+      "matched_terminals": 12,
+      "material_failure_categories": [
+        "conditional implication with explicit unknown",
+        "contrast and target of evaluation",
+        "transitive comparative ordering"
+      ],
+      "native_tokens": 2716,
+      "owner_cleanup_verified": true,
+      "plan_sha256": "b4c2563376dc2630a3463920cc3bbffdc653aff91d42773f6d272c7be01c5d0d",
+      "profile_sha256": "50e0d0da6baae4b8783c62392b21d4a0a08381065ac37f9ed9f258f995b9a848",
+      "qualification_granted": false,
+      "scheduled_cases": 12,
+      "schema": "potbot.bytefables-paraphrase-recognition-checklist-cpu-exact-empty-envelope-dev-grade/1",
+      "scope": "fresh_disjoint_development_only",
+      "sealed_reference_sha256": "9cb18f6eb0ee66bd792b1e17fe99af95915d12238720dbe21be51ee2dc324e9c"
+    }
+  },
+  "qwen2b_initial_unmatched_transport_hold": {
+    "actual_intents": 1,
+    "archive_sha256": "2dd9f96546c5d01aaf0b6fe06333f35305bbd9f9382d59c47e7907c8f640e0e6",
+    "journal_sha256": "90fa8e11523984ac76e7436d8213c8a2fd05a9402ed64e4587e9a08a6ac11265",
+    "matched_terminals": 0,
+    "model": "qwen3.5:2b",
+    "owner_cleanup_verified": true,
+    "plan_sha256": "bd2f3b87ea94af5ccc0433f6e3322778a94a37b7f5c810bd215058ef5b370c07",
+    "profile_sha256": "95bf291e501a043cee87f73da12eef59f83240bf95cf212b3b45426330bada5f",
+    "qualification_granted": false,
+    "raw_returns": 1,
+    "remaining_undispatched": 11,
+    "scheduled_cases": 12,
+    "source_sha256": "6229ba7d9432f07e3f044b6186ce050aacb88ba9877f19bd4e4a3f8be4424c52",
+    "stop_reason": "Malformed direct response; exact empty API chat scaffold not accepted by direct transport",
+    "unmatched_index": 0,
+    "unmatched_raw_graded": false
+  },
+  "qwen9b": {
+    "independent_grade_sha256": "8cef66664a11c4f3003690c1379e986ec8ef87a2dddc9cdf321c9a9ef00bd6aa",
+    "model": "qwen3.5:9b-q4_K_M",
+    "result": {
+      "actual_intents": 12,
+      "archive_sha256": "cb7c75a3cab6c0039f16757773dd7b72848f5fd3e2469506dc097f692aaf72cc",
+      "correct_matched": 11,
+      "effective_dev_profile_sha256": "e842c536f1b9928802d2dee8ab1cd49a2573f0534f384165f68791bb0abad7f3",
+      "false_equivalence_matched": 0,
+      "gate_met": false,
+      "hold": "ordinary physical RAM or disk guard before final native terminal proof; no replay",
+      "input_sha256": "6229ba7d9432f07e3f044b6186ce050aacb88ba9877f19bd4e4a3f8be4424c52",
+      "matched_native_tokens": 2387,
+      "matched_terminals": 11,
+      "owner_cleanup_verified": true,
+      "plan_sha256": "b099fcd4fa5abffe8c407b3679c8c6a0a8bcf9b5e167909b055371818d500838",
+      "qualification_granted": false,
+      "raw_returns": 12,
+      "scheduled_cases": 12,
+      "schema": "potbot.bytefables-paraphrase-recognition-checklist-native-grammar-dev-partial-grade/1",
+      "scope": "development_only",
+      "sealed_reference_sha256": "5da66fd7a4dd220dac3de44112d31678f20d4ba29f86ec0e70200b6e05e2d4d1",
+      "unmatched_index": 11,
+      "unmatched_raw_graded": false
+    }
+  },
+  "schema": "potbot.bytefables-contextual-recognition-checklist-development-evidence/1",
+  "scope": "strict_contextual_four_choice_recognition_standard_development_only_not_formal"
+}

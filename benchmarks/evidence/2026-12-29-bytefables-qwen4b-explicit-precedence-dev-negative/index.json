@@ -1,0 +1,35 @@
+{
+  "independent_grade_sha256": "37b7fea5d059993773e40c8ef222035a793b76737ce474640d3d2dbb8172f9a0",
+  "model": "qwen3.5:4b-q4_K_M",
+  "qualification": false,
+  "result": {
+    "all_exact_transport_proofs_pass": true,
+    "archive_sha256": "0bbac321d62a6e1503549dc88911b04b9bd55111ce8ea24f0c5f31c37faba676",
+    "correct_cases": 10,
+    "extra_edges": 2,
+    "gate_met": false,
+    "input_sha256": "cd45ca5f7a915a0258f9bd473f9d66a09312df748d5f1005a615e79c24c36f31",
+    "invalid_format_cases": 0,
+    "matched_terminals": 12,
+    "material_failure_categories": [
+      "by permits equality; unsupported strict precedence",
+      "explicit strict earlier; reversed known edge"
+    ],
+    "missing_direct_edges": 1,
+    "native_tokens": 3937,
+    "owner_cleanup_verified": true,
+    "plan_sha256": "a5a461de93b2e12a86441859bb74d8a4d74ac78a34ac682a6e1c2876815593d7",
+    "profile_sha256": "3014ef496573ded9c851269129d6d99a06b89f43188d52eeba91bb0d70d0cef6",
+    "qualification_granted": false,
+    "reversed_edges": 1,
+    "scheduled_cases": 12,
+    "schema": "potbot.bytefables-explicit-precedence-extraction-cpu-native-grammar-dev-grade/1",
+    "scope": "fresh_development_only",
+    "sealed_reference_sha256": "cf8502464b4a8e9496c347fe2d1e59a43d248051d4a123edca34c3d8536c65a6",
+    "transitive_only_extras": 0,
+    "uncertain_strict_edges": 1
+  },
+  "runtime": "Dragon native CPU",
+  "schema": "potbot.bytefables-explicit-precedence-extraction-development-evidence/1",
+  "scope": "fresh_development_only_not_DAG_sorting_not_qualification"
+}

@@ -259,3 +259,82 @@ frames, external actions, and real release state remain separate. The
 official package is the creator authenticity boundary; the benchmark observer
 key is not a release or operator authority. No live routing or actual package
 publication follows from this source record.
+
+### Separate contextual paraphrase recognition development (not qualified)
+
+Four-choice contextual recognition is a separate semantic classification
+contract, not the feasibility-constrained rewrite selector. A stricter
+checklist requires material equivalence in both directions, including actor,
+action, scope, polarity, quantity, modality, time and condition. The native
+grammar permits all four complete choice objects, with no key-based filtering.
+
+- Qwen3.5 9B checklist native DEV12: 12 actual intents and raw returns,
+  **11/12 matched terminal attempts, all 11 correct, zero false-equivalence
+  among matched**. The last native raw response lacked verified terminal
+  evidence after an ordinary resource guard stopped the run; it remains
+  unmatched, ungraded, and not replayed. No qualification. Exact independent
+  aggregate SHA-256 `8cef66664a11c4f3003690c1379e986ec8ef87a2dddc9cdf321c9a9ef00bd6aa`.
+- Qwen3.5 2B CPU direct A0: first intent/raw return only, **zero matched
+  terminals**, 11 undispatched, owner cleanup verified. The API included
+  exactly the empty chat scaffold, which the direct response parser did not
+  accept; do not reinterpret the unmatched response as semantic performance.
+  Archive SHA-256 `2dd9f96546c5d01aaf0b6fe06333f35305bbd9f9382d59c47e7907c8f640e0e6`.
+- Fresh disjoint Qwen3.5 2B CPU exact-empty-envelope profile
+  `50e0d0da6baae4b8783c62392b21d4a0a08381065ac37f9ed9f258f995b9a848`:
+  **all12 exact native terminal/transport proofs passed; 9/12 semantic
+  choices correct, three false-equivalences** (conditional implication
+  with explicit unknown, contrast and target of evaluation, transitive
+  comparative ordering). Earlier easier 18/18 raw recognition screen
+  across tiers is not a substitute for this stricter result. Exact independent
+  grade SHA-256 `7e3931fc762c9222aa3562ce5ded4099b0e5b35924be20f44bd97108d10563d9`.
+  No qualification, generic parser normalization, regrade or retry.
+
+The scoped verification helper accepts only the observed exact empty API
+envelope plus an exact native canonical choice body, separately proven by
+the actual terminal token IDs and both native full/body decode receipts.
+It preserves the original native raw response identity, verifies the scoped
+runtime/receipt evidence structure and never strips arbitrary model prose or
+claims semantic correctness from structure. Host owner/socket verification
+and resource admission remain separate. No existing generic parser or
+recognition catalogue grant is changed.
+
+### Explicit precedence extraction development (not qualified)
+
+Extracting strict direct precedence from natural language is a different
+contract from ordering events with supplied trusted DAG edges. Dragon native
+CPU Qwen3.5 4B, exact profile
+`3014ef496573ded9c851269129d6d99a06b89f43188d52eeba91bb0d70d0cef6`,
+completed all12 fresh DEV cases with exact native receipt/transport proofs,
+**10/12 exact edge sets**, 3937 native tokens, zero invalid formats and
+verified owner cleanup. Two material errors: treating a deadline expressed
+with “by” (which permits equality) as strict precedence, and reversing an
+explicit earlier-than relationship. Overall one missing direct edge, two
+extra edges, one reversed edge and one uncertain strict edge; error counts
+can overlap. The prospective all12 gate failed. Independent grade SHA-256
+`37b7fea5d059993773e40c8ef222035a793b76737ce474640d3d2dbb8172f9a0`;
+actual archive `0bbac321d62a6e1503549dc88911b04b9bd55111ce8ea24f0c5f31c37faba676`.
+No qualification or transfer to generic narrative ordering, entailment, or
+codec recovery. The existing supplied-constraint narrative-order score and
+qualification gap are unchanged; related extraction evidence is shown as a
+separate advisory note.
+
+### GlimmerFable objective ranking development (not qualified)
+
+Pairwise ranking using supplied deterministic semantic/phonetic objective
+features and hard validity constraints tests a separate model decision; it
+is not a test of human memorability, story coherence, or codec recovery.
+Dragon native CPU Qwen3.5 4B, exact profile
+`703db4694e372b4e057ac6e518543873bed5792c1a2773a89075419739f6f01a`,
+completed all12 fresh DEV cases with exact native receipt/transport proof,
+9034 native tokens and verified owner cleanup. **4/12 correct** (semantic
+3/6, phonetic 1/6). The eight errors were two invalid candidate preferences
+(hard validity), two valid candidates rejected, three missed ties and one
+wrong objective proxy ranking. The prospective gate failed. The
+deterministic comparator remains authoritative; no judgement or
+qualification is transferred to the generic semantic evaluator, ranking,
+free-text paraphrase, human recall or codec recovery. Independent grade
+SHA-256 `bdcefc672258f9fac2fe06a9fe5caa9f5d5e35397d960dab2d43f088e9d7b760`;
+actual archive `881278b8c682d1e1c6608f39ab01a21846c44f89c3d5c45ec31dfc4e33e7fd2a`.
+Separate compact evidence index: `benchmarks/evidence/2026-12-29-bytefables-glimmer-qwen4b-objective-ranking-dev-negative/index.json`
+(SHA-256 `fe537f5cb668d15a8acc3e878a3dcc83c929f1a11bc005aee468d3b1c8cd3242`). No existing matrix scope or denominator is
+changed by this separate development contract.
