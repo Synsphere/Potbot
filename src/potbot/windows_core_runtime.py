@@ -16,6 +16,7 @@ import io
 import json
 import os
 import re
+import shutil
 import stat
 import subprocess
 import sys
@@ -153,6 +154,8 @@ uv_url="$3"
 uv_sha="$4"
 cosign_url="$5"
 cosign_sha="$6"
+host_free_bytes="$7"
+case "$host_free_bytes" in ''|*[!0-9]*) exit 32;; esac
 test -f "$bundle"
 test "${#source_sha}" -eq 64
 
@@ -235,6 +238,11 @@ progress "runtime-directories"
 install -d -m 0755 -o root -g root /usr/local/libexec
 install -d -m 0755 -o root -g root /var/lib/potbot
 install -d -m 0755 -o root -g root /var/lib/potbot/core-source
+# Serialize source staging/sync against explicitly reviewed venv maintenance.
+retention_lock=/var/lib/potbot/core-source/.retention.lock
+test ! -L "$retention_lock"
+exec 9>"$retention_lock"
+flock -n 9 || exit 32
 
 progress "uv"
 uv_dir=/usr/local/libexec/potbot-uv-0.12.23
@@ -309,12 +317,17 @@ if [ -e "$UV_PROJECT_ENVIRONMENT" ]; then
     [ ! -f "$UV_PROJECT_ENVIRONMENT/pyvenv.cfg" ] ||
     [ "$(stat -c %g "$UV_PROJECT_ENVIRONMENT")" -ne "$service_gid" ]
   ); then
-    rm -rf "$UV_PROJECT_ENVIRONMENT"
+    echo "Existing generated core venv requires explicit reconciliation; not removed" >&2
+    exit 32
   fi
 fi
 find "$source_root" -path "$UV_PROJECT_ENVIRONMENT" -prune -o -exec chgrp "$service_gid" {} +
 find "$source_root" -path "$UV_PROJECT_ENVIRONMENT" -prune -o -exec chmod u+rwX,g+rX,g-w,o-rwx {} +
 find "$source_root" -path "$UV_PROJECT_ENVIRONMENT" -prune -o -type d -exec chmod g+s {} +
+
+progress "core-storage-preflight"
+/usr/bin/python3.12 -I -B "$source_root/src/potbot/syn_release/core_source_retention.py" \
+  --current "$source_sha" --service-gid "$service_gid" --host-free-bytes "$host_free_bytes" >&2
 
 progress "locked-python"
 if [ ! -d "$UV_PROJECT_ENVIRONMENT" ]; then
@@ -1277,6 +1290,22 @@ def stop_owned_windows_runtime() -> bool:
     return _stop_owned_distribution(WslOperatorHost())
 
 
+def _host_core_storage_headroom(location: Path) -> int:
+    """Read actual VHDX storage volume headroom before starting WSL."""
+    path = location
+    while not path.exists() and path != path.parent:
+        path = path.parent
+    try:
+        free = shutil.disk_usage(path).free
+    except OSError as error:
+        raise CapabilityUnavailableError("Managed WSL disk headroom is unavailable") from error
+    if free < 2**30:
+        raise CapabilityUnavailableError(
+            "Managed WSL storage has less than 1 GiB host headroom; bootstrap held before WSL startup."
+        )
+    return free
+
+
 def prepare_windows_core_runtime(config: ServiceConfig, token: str) -> WindowsCoreRuntime:
     if os.name != "nt":
         raise CapabilityUnavailableError("Windows core runtime handoff requires Windows")
@@ -1290,6 +1319,7 @@ def prepare_windows_core_runtime(config: ServiceConfig, token: str) -> WindowsCo
         raise AssertionError("source digest is not canonical")
     image_source = _sandbox_image_source(root)
     manager = WslOperatorHost()
+    _host_core_storage_headroom(manager.location)
     if os.environ.get("POTBOT_WSL_MEMORY_DEFAULT") == "1":
         from potbot.syn_release.wsl_memory import prepare_windows_wsl_memory
 
@@ -1326,6 +1356,7 @@ def prepare_windows_core_runtime(config: ServiceConfig, token: str) -> WindowsCo
         limit=_MAX_SOURCE_BYTES,
     )
 
+    host_free_bytes = _host_core_storage_headroom(manager.location)
     root_command = [
         manager.wsl,
         "--distribution",
@@ -1345,6 +1376,7 @@ def prepare_windows_core_runtime(config: ServiceConfig, token: str) -> WindowsCo
         UV_SHA256,
         COSIGN_URL,
         COSIGN_SHA256,
+        str(host_free_bytes),
     ]
     print("[Potbot startup] WSL bootstrap: preparing the managed Linux runtime", flush=True)
     result = _stream_process(
