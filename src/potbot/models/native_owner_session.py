@@ -35,6 +35,7 @@ from potbot.evaluation import publisher_resident_guard as guard
 from potbot.evaluation.home_direct_signing import _publish
 from potbot.evaluation.publisher_release_catalogue import exact_profile_quality
 from potbot.evaluation.routing_resources import ProbeDeferred
+from potbot.models import native_desktop_guard as desktop_guard
 from potbot.models.gpu_placement_reservation import reserve_gpu_placement
 from potbot.models.native_results import strict_object
 from potbot.models.owner_bound_transport import _digest, _process, _tcp_table
@@ -261,7 +262,10 @@ def _owned_birth(pid: int, binary: Path, binary_sha: str) -> int:
 
 def _peb_argv(owner: Any) -> list[str]:
     argv = list(owner.cmdline())
-    _need(bool(argv) and all(type(x) is str for x in argv), "Native command line is not textual")
+    _need(
+        bool(argv) and all(type(x) is str for x in argv),
+        "Native command line is not textual",
+    )
     return argv
 
 
@@ -572,6 +576,7 @@ class NativeOwnerSession:
         binary: Path,
         gguf: Path,
         job: _OwnedJob | None = None,
+        frontend_resolver: desktop_guard.FrontendResolver | None = None,
     ):
         self._process = process
         self._owner = owner
@@ -586,6 +591,7 @@ class NativeOwnerSession:
         self._gguf_stamp = _gguf_stamp(gguf)
         self._closed = False
         self._job = job
+        self._frontend_resolver = frontend_resolver
         self._reservation: ExitStack | None = None
         self._thread_id = threading.get_ident()
 
@@ -599,7 +605,9 @@ class NativeOwnerSession:
             "Native owner session closed",
         )
         _need(_gguf_stamp(self.gguf) == self._gguf_stamp, "Native GGUF artifact changed")
-        guard.resident_admission(self._owner, self._baseline)
+        desktop_guard.resident_admission(
+            self._owner, self._baseline, frontend_resolver=self._frontend_resolver
+        )
         records = self.runtime_environment["actual_profile_records"]
         omp.recheck_live(
             records["child_environment"],
@@ -637,7 +645,12 @@ class NativeOwnerSession:
         self.close()
 
 
-def start_owned_native(config: NativeOwnerConfig, profile: dict[str, Any]) -> NativeOwnerSession:
+def start_owned_native(
+    config: NativeOwnerConfig,
+    profile: dict[str, Any],
+    *,
+    frontend_resolver: desktop_guard.FrontendResolver | None = None,
+) -> NativeOwnerSession:
     """Reserve, launch suspended, prove exact qualified identity, then return owned child."""
     if sys.platform != "win32":
         raise NativeOwnerUnavailable("Windows host native runtime required")
@@ -654,7 +667,7 @@ def start_owned_native(config: NativeOwnerConfig, profile: dict[str, Any]) -> Na
         with ExitStack() as reservation:
             reservation.enter_context(reserve_gpu_placement())
             try:
-                guard.cold_admission()
+                desktop_guard.cold_admission(frontend_resolver=frontend_resolver)
             except (InvalidInputError, ProbeDeferred) as e:
                 raise NativeOwnerUnavailable(
                     "Normal native cold resource admission unavailable"
@@ -705,7 +718,7 @@ def start_owned_native(config: NativeOwnerConfig, profile: dict[str, Any]) -> Na
             stage = "final_cold_admission"
             try:
                 try:
-                    baseline = guard.cold_admission()
+                    baseline = desktop_guard.cold_admission(frontend_resolver=frontend_resolver)
                 except (InvalidInputError, ProbeDeferred) as e:
                     raise NativeOwnerUnavailable(
                         "Normal native final cold admission unavailable"
@@ -713,7 +726,8 @@ def start_owned_native(config: NativeOwnerConfig, profile: dict[str, Any]) -> Na
                 # The parent private ACL already grants only the same user and inheritance.
                 stage = "artifact_before_spawn"
                 _need(
-                    _gguf_stamp(config.gguf) == artifact_stamp, "Native GGUF changed before launch"
+                    _gguf_stamp(config.gguf) == artifact_stamp,
+                    "Native GGUF changed before launch",
                 )
                 stage = "spawn_suspended"
                 with native_log.open("xb") as stream:
@@ -768,7 +782,8 @@ def start_owned_native(config: NativeOwnerConfig, profile: dict[str, Any]) -> Na
                 job = _OwnedJob(process.pid, birth, config.binary, r["binary_sha256"])
                 stage = "artifact_before_resume"
                 _need(
-                    _gguf_stamp(config.gguf) == artifact_stamp, "Native GGUF changed before resume"
+                    _gguf_stamp(config.gguf) == artifact_stamp,
+                    "Native GGUF changed before resume",
                 )
                 stage = "resume_child"
                 owner.resume()
@@ -789,7 +804,11 @@ def start_owned_native(config: NativeOwnerConfig, profile: dict[str, Any]) -> Na
                 else:
                     raise InvalidInputError("Native startup readiness deadline")
                 stage = "resident_admission"
-                observed = guard.resident_admission(exact, baseline.gpu_compute_pids)
+                observed = desktop_guard.resident_admission(
+                    exact,
+                    baseline.gpu_compute_pids,
+                    frontend_resolver=frontend_resolver,
+                )
                 stage = "startup_trace"
                 _need(native_log.stat().st_size <= 65536, "Native startup trace too large")
                 startup = native_log.read_text(encoding="utf8")
@@ -853,8 +872,12 @@ def start_owned_native(config: NativeOwnerConfig, profile: dict[str, Any]) -> Na
                     config.binary,
                     config.gguf,
                     job,
+                    frontend_resolver,
                 )
-                _need(result._gguf_stamp == artifact_stamp, "Native GGUF changed during startup")
+                _need(
+                    result._gguf_stamp == artifact_stamp,
+                    "Native GGUF changed during startup",
+                )
                 stage = "final_owner_guard"
                 result.guard()
                 result._reservation = reservation.pop_all()

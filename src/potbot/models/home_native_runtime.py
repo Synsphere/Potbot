@@ -24,6 +24,7 @@ from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation import home_structured_native_receipts as receipts
 from potbot.evaluation.home_direct_signing import _publish
 from potbot.evaluation.publisher_release_catalogue import SCOPE, load_bundled_creator_quality
+from potbot.models.frontend_owner_pin import FrontendOwnerResolver
 from potbot.models.home_native_completion import settle_owned_completion
 from potbot.models.native_owner_session import (
     NativeOwnerConfig,
@@ -36,8 +37,14 @@ from potbot.models.native_owner_session import (
 class ManagedCreatorNativeRuntime:
     """Single owned owner, single lease, exact actor and operation binding."""
 
-    def __init__(self, config: NativeOwnerConfig, actor: WorkspaceContext):
+    def __init__(
+        self,
+        config: NativeOwnerConfig,
+        actor: WorkspaceContext,
+        frontend_resolver: FrontendOwnerResolver | None = None,
+    ):
         self.config = config
+        self.frontend_resolver = frontend_resolver
         self.actor = actor
         self._lock = threading.RLock()
         self._session: NativeOwnerSession | None = None
@@ -56,7 +63,13 @@ class ManagedCreatorNativeRuntime:
                 return None
             profile = quality[0]["profile"]
             try:
-                session = start_owned_native(self.config, profile)
+                session = (
+                    start_owned_native(
+                        self.config, profile, frontend_resolver=self.frontend_resolver
+                    )
+                    if self.frontend_resolver is not None
+                    else start_owned_native(self.config, profile)
+                )
             except NativeOwnerUnavailable:
                 return None
             try:

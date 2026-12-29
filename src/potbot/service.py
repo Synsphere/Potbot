@@ -65,6 +65,7 @@ class ServiceConfig:
     inventory_profile: str | None = None
     native_owner_browser: bool = False
     home_creator_native_config: str | None = None
+    home_creator_native_exclusive: bool = False
 
     @classmethod
     def load(cls, path: Path) -> ServiceConfig:
@@ -140,6 +141,10 @@ class ServiceConfig:
                 not self.scoped_worker_launcher
                 or not isinstance(self.native_cog_config, str)
                 or not Path(self.native_cog_config).is_absolute()
+            ):
+                raise ValueError
+            if type(self.home_creator_native_exclusive) is not bool or (
+                self.home_creator_native_exclusive and self.home_creator_native_config is None
             ):
                 raise ValueError
             if self.home_creator_native_config is not None and (
@@ -431,6 +436,7 @@ def install(args: argparse.Namespace) -> dict[str, Any]:
         remote_api_bridge_config=str(args.remote_api_bridge_config.absolute())
         if getattr(args, "remote_api_bridge_config", None) is not None
         else None,
+        home_creator_native_exclusive=getattr(args, "home_creator_native_exclusive", False),
         home_creator_native_config=str(args.home_creator_native_config.absolute())
         if getattr(args, "home_creator_native_config", None) is not None
         else None,
@@ -696,6 +702,16 @@ def _api_allowed_origins(config: ServiceConfig) -> tuple[str, ...]:
     return tuple(dict.fromkeys((*existing, *UI_BROWSER_ORIGINS)))
 
 
+def _defer_creator_competing_helpers(commands: dict[str, list[str]]) -> list[str]:
+    """Opt-in launch layout only; never stop or adopt an already-running owner."""
+    removed = [
+        name for name in commands if name == "ollama-cpu" or name.startswith("ollama-managed-")
+    ]
+    for name in removed:
+        commands.pop(name)
+    return sorted(removed)
+
+
 def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
     if config.credential_profile != credential_profile():
         raise InvalidInputError("Service credential profile does not match the running user.")
@@ -822,6 +838,10 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
             },
             **commands,
         }
+    if config.home_creator_native_exclusive:
+        deferred = _defer_creator_competing_helpers(commands)
+        managed_ports = ()
+        events.emit("service.home_creator_native_exclusive", deferred_components=deferred)
     if config.workflow_revalidation:
         commands["workflow-revalidation"] = _service_command()[:2] + [
             "potbot.startup",
@@ -869,9 +889,10 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
         commands["frontend"] = _service_command()[:2] + ["potbot.frontend_worker"]
     children: dict[str, subprocess.Popen[str]] = {}
     env = dict(os.environ)
+    from potbot.models.frontend_owner_pin import ENV_NAMES as FRONTEND_OWNER_ENV
     from potbot.models.owner_pin_registry import ENV_NAMES
 
-    for name in ENV_NAMES:
+    for name in (*ENV_NAMES, *FRONTEND_OWNER_ENV):
         env.pop(name, None)
     from potbot.models.placement_runtime import REQUIRED_ENV
     from potbot.models.placement_runtime import status as placement_runtime_status
@@ -1018,8 +1039,27 @@ def _supervise_owned(config: ServiceConfig, lease: Any) -> int:
     # Only the manager gets a signer; API/workers get the public roster. Never
     # place the private key in the common environment inherited by tool workers.
     for child_env in child_envs.values():
-        for name in ENV_NAMES:
+        for name in (*ENV_NAMES, *FRONTEND_OWNER_ENV):
             child_env.pop(name, None)
+    if config.home_creator_native_config is not None and "frontend" in commands:
+        from potbot.evaluation.routing_resources import ProbeDeferred
+        from potbot.instance import runtime_home
+        from potbot.models.frontend_owner_pin import FrontendPublication
+
+        try:
+            owner_root = runtime_home() / "frontend-owners"
+            owner_root.mkdir(parents=True, exist_ok=True, mode=0o700)
+            publication = FrontendPublication.create(owner_root, lease.generation)
+            child_envs["frontend"] = {
+                **child_envs.get("frontend", env),
+                **publication.publisher(),
+            }
+            child_envs["api"] = {
+                **child_envs.get("api", env),
+                **publication.readers(),
+            }
+        except (DomainError, ProbeDeferred, ImportError, OSError, ValueError, TypeError):
+            events.emit("service.home_native_frontend_proof_held")
     if managed_ports:
         from potbot.instance import runtime_home
         from potbot.models.owner_pin_registry import create_publication_epoch
@@ -1265,6 +1305,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         type=Path,
         help="explicit Windows host native owner configuration, applies on startup",
     )
+    install_parser.add_argument(
+        "--home-creator-native-exclusive",
+        action="store_true",
+        help="defer this supervisor's competing Ollama helpers in the selected native profile layout",
+    )
     install_parser.add_argument("--schema", default="potbot")
     install_parser.add_argument("--host", default="127.0.0.1")
     install_parser.add_argument("--port", type=int, default=8765)
@@ -1294,6 +1339,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     creator_choice = creator_native.add_mutually_exclusive_group(required=True)
     creator_choice.add_argument("--config", type=Path)
     creator_choice.add_argument("--disable", action="store_true")
+    creator_native.add_argument(
+        "--exclusive",
+        action="store_true",
+        help="defer this supervisor's managed Ollama helpers on next start (no other processes stopped)",
+    )
     revalidation = commands.add_parser(
         "revalidation", help="configure the scoped revalidation worker"
     )
@@ -1327,18 +1377,28 @@ def main(argv: Sequence[str] | None = None) -> int:
                     "Service credential profile does not match the running user."
                 )
             target = None
+            if args.disable and args.exclusive:
+                raise InvalidInputError(
+                    "Exclusive layout requires a selected native configuration."
+                )
             if not args.disable:
                 from potbot.models.native_owner_session import NativeOwnerConfig
 
                 target = str(args.config.resolve(strict=True))
                 NativeOwnerConfig.read(Path(target))
-            replacement = replace(config, home_creator_native_config=target)
+            replacement = replace(
+                config,
+                home_creator_native_config=target,
+                home_creator_native_exclusive=args.exclusive,
+            )
             replacement.validate()
             changed = replacement != config
             if changed:
                 _atomic_configuration(replacement, expected_sha256=expected)
             result = {
                 "home_creator_native_configured": target is not None,
+                "home_creator_native_exclusive": args.exclusive,
+                "managed_ollama_helpers_deferred": args.exclusive,
                 "changed": changed,
                 "applies_on_next_start": True,
             }

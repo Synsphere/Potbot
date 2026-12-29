@@ -126,12 +126,17 @@ def application(args: argparse.Namespace) -> FastAPI:
     config = getattr(args, "home_creator_native_config", None)
     if config is not None:
         from potbot.domain.errors import InvalidInputError
+        from potbot.models.frontend_owner_pin import FrontendOwnerResolver
         from potbot.models.home_native_runtime import ManagedCreatorNativeRuntime
         from potbot.models.native_owner_session import NativeOwnerConfig
 
         if os.name != "nt" or args.host not in {"localhost", "127.0.0.1", "::1"}:
             raise InvalidInputError("Creator native runtime requires a Windows local host")
-        creator_runtime = ManagedCreatorNativeRuntime(NativeOwnerConfig.read(config), context)
+        creator_runtime = ManagedCreatorNativeRuntime(
+            NativeOwnerConfig.read(config),
+            context,
+            FrontendOwnerResolver.from_environment(),
+        )
 
     compatibility = OpenAICompatibility(
         directory.catalog,

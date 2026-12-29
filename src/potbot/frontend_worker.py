@@ -50,7 +50,7 @@ def _safe_environment() -> dict[str, str]:
                 "AWS_SECRET_ACCESS_KEY",
                 "AZURE_CLIENT_SECRET",
             }
-            or name.startswith("POTBOT_UI_")
+            or name.startswith(("POTBOT_UI_", "POTBOT_FRONTEND_OWNER_"))
             or name.endswith(("_API_KEY", "_TOKEN", "_SECRET", "_PASSWORD"))
         ):
             env.pop(name, None)
@@ -342,6 +342,22 @@ def frontend_environment(
 
 
 def run_frontend(config: ServiceConfig) -> int:
+    from potbot.evaluation.routing_resources import ProbeDeferred
+    from potbot.models.frontend_owner_pin import FrontendPublisher
+
+    # Consume the private signer before Node/npm environment construction.
+    try:
+        publisher = FrontendPublisher.from_environment()
+    except (
+        InvalidInputError,
+        CapabilityUnavailableError,
+        ProbeDeferred,
+        OSError,
+        ValueError,
+        KeyError,
+    ):
+        # Missing proof holds native placement, never the ordinary frontend.
+        publisher = None
     root = project_root()
     from potbot.core_runtime import ensure_xpra_html5
 
@@ -352,6 +368,13 @@ def run_frontend(config: ServiceConfig) -> int:
     entry = frontend / "node_modules" / "next" / "dist" / "bin" / "next"
     if not entry.is_file():
         raise CapabilityUnavailableError("Next.js executable is missing after the GUI build")
+    node_binary = node.resolve(strict=True) if publisher is not None else node
+    if publisher is not None:
+        from potbot.models.owner_bound_transport import _digest
+
+        node_digest = _digest(node_binary)
+    else:
+        node_digest = ""
     process = subprocess.Popen(
         [str(node), str(entry), "start", "--hostname", "127.0.0.1", "--port", "3100"],
         cwd=frontend,
@@ -366,8 +389,38 @@ def run_frontend(config: ServiceConfig) -> int:
         if hasattr(signal, key):
             signal.signal(getattr(signal, key), stop)
     try:
-        return process.wait()
+        if publisher is None:
+            return process.wait()
+        while process.poll() is None:
+            published = False
+            try:
+                published = publisher.publish(process.pid, node_binary, node_digest)
+            except (
+                InvalidInputError,
+                CapabilityUnavailableError,
+                ProbeDeferred,
+                OSError,
+                ValueError,
+            ):
+                # GUI remains usable. No exemption for an unverified listener.
+                pass
+            try:
+                return process.wait(timeout=10 if published else 1)
+            except subprocess.TimeoutExpired:
+                continue
+        return int(process.returncode)
     finally:
+        if publisher is not None:
+            try:
+                publisher.revoke()
+            except (
+                InvalidInputError,
+                CapabilityUnavailableError,
+                ProbeDeferred,
+                OSError,
+                ValueError,
+            ):
+                pass
         if process.poll() is None:
             process.terminate()
             try:
