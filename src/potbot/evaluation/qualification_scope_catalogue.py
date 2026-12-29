@@ -7,6 +7,7 @@ denominators. No model runtime, network, holdout signer, or registry is invoked.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Any
 
 from potbot.evaluation.advanced_semantic_probes import (
@@ -27,6 +28,10 @@ from potbot.evaluation.semantic_probes import DIVERSITY, ENTAILMENT, entailment_
 HOME_SUITE = "home-free-text-bounded-synthesis-v1"
 HOME_HORIZONS = {"standard": 110, "complex": 53}
 HOME_TARGETS = {"standard": 0.95, "complex": 0.90}
+SELECTOR_ROLE = "bytefables_controlled_rewrite_selection"
+SELECTOR_SUITE = "bytefables-controlled-semantic-rewrite-selection/1"
+STATEFUL_SELECTOR_ROLE = "bytefables_stateful_controlled_rewrite_selection"
+STATEFUL_SELECTOR_SUITE = "bytefables-stateful-controlled-rewrite-selection/1"
 
 # Scope IDs are display/audit identifiers, not MODEL_ROLES.
 # Each row is distinct by suite/mode/unit (not a rename of a typed role).
@@ -95,6 +100,26 @@ SCOPES = (
         "Order all events subject to explicit partial-order constraints.",
     ),
     (
+        SELECTOR_ROLE,
+        "ByteFables controlled rewrite selection",
+        SELECTOR_SUITE,
+        "selection",
+        "typed_source_group",
+        ("standard",),
+        "Exact model-selected lexical/voice/order plans through a deterministic renderer;"
+        " only independently reviewed safe typed frames, not unrestricted paraphrase, human memorability or codec recovery.",
+    ),
+    (
+        STATEFUL_SELECTOR_ROLE,
+        "ByteFables stateful controlled rewrite selection",
+        STATEFUL_SELECTOR_SUITE,
+        "stateful_selection",
+        "typed_source_group",
+        ("standard",),
+        "Exact reviewed source and immutable receipt-derived state; excludes only source copies and prior renders."
+        " New prospective style/edit diversity gate; not a qualification of static selection or unrestricted paraphrase.",
+    ),
+    (
         "bytefables_clause_diversity",
         "ByteFables clause diversity",
         DIVERSITY,
@@ -154,6 +179,17 @@ SCOPES = (
 # explicit measured denominator and provenance. Never count these as strict
 # qualifications. The index/report digests bind the copied public summaries.
 DEVELOPMENT_EVIDENCE: dict[tuple[str, str], dict[str, Any]] = {
+    (SELECTOR_ROLE, "standard"): {
+        "correct": 92,
+        "method": "Independent complete formal negative; 330 meaning-safe attempts, 164+166 exact continuation, diversity gate failed",
+        "model": "Qwen3.5 9B",
+        "planned": 110,
+        "qualification": False,
+        "scored": 110,
+        "source_path": "benchmarks/evidence/2026-12-29-qwen9b-controlled-selector-a1-negative/index.json",
+        "source_sha256": "02ce1c30c4936740d318aa311ab1fb0e43c4a8135d7710f5d4d93b42260ef575",
+    },
+
     ("home_native_free_text_synthesis", "standard"): {
         "correct": 5,
         "invalid_evidence_answers": 3,
@@ -451,6 +487,13 @@ DEVELOPMENT_EVIDENCE: dict[tuple[str, str], dict[str, Any]] = {
 
 
 def _counts(suite: str, mode: str, tier: str) -> dict[str, Any]:
+    if suite == STATEFUL_SELECTOR_SUITE:
+        return {"development_source_groups": 12, "development_attempts": 36, "attempts_per_source": 3,
+                "independent_attempts": False, "new_exact_profile_formal_receipt_required": True}
+    if suite == SELECTOR_SUITE:
+        return {"development_source_groups": 12, "development_attempts": 36,
+                "formal_holdout_minimum_groups": 110, "formal_attempts": 330,
+                "attempts_per_source": 3, "independent_attempts": False}
     if suite == HOME_SUITE:
         return {
             "development": 12,
@@ -499,7 +542,16 @@ def _counts(suite: str, mode: str, tier: str) -> dict[str, Any]:
     raise ValueError("Unknown benchmark scope")
 
 
-def new_scope_cells(policy: dict[str, tuple[int, float]]) -> list[dict[str, Any]]:
+def new_scope_cells(
+    policy: dict[str, tuple[int, float]], rows: Sequence[dict[str, Any]] = ()
+) -> list[dict[str, Any]]:
+    from potbot.evaluation.selector_creator_catalogue import load_bundled_selector_quality
+
+    # Only the explicitly implemented resource-backed selector can leave the
+    # new-scope advisory matrix. Never auto-promote any arbitrary catalogue row.
+    selector = load_bundled_selector_quality(rows) if any(
+        r["role"] == SELECTOR_ROLE or r["specialization"] == SELECTOR_SUITE for r in rows
+    ) else None
     result = []
     for role, label, suite, mode, unit, applicable, description in SCOPES:
         for tier, (horizon, target) in policy.items():
@@ -528,6 +580,10 @@ def new_scope_cells(policy: dict[str, tuple[int, float]]) -> list[dict[str, Any]
                     formal = "exact_runtime_holdout_pending"
                     horizon = HOME_HORIZONS[tier]
                     target = HOME_TARGETS[tier]
+                elif suite == SELECTOR_SUITE:
+                    formal = "exact_profile_formal_negative" if measured else "independently_reviewed_exact_profile_pending"
+                elif suite == STATEFUL_SELECTOR_SUITE:
+                    formal = "development_only_no_formal_receipt"
                 elif suite == "step-workload-classifier-v2":
                     formal = "diagnostic_only_no_formal_receipt"
                 else:
@@ -535,6 +591,17 @@ def new_scope_cells(policy: dict[str, tuple[int, float]]) -> list[dict[str, Any]
                     # Formal gate works on an independent group horizon; the
                     # authored screen/extended sample counts above are not it.
                     counts["formal_holdout_minimum_groups"] = horizon
+            qualifications = []
+            if selector is not None and role == SELECTOR_ROLE and tier == "standard":
+                _, row = selector
+                qualifications.append({
+                    "model": row["model"], "artifact": row["artifact"],
+                    "specialization": row["specialization"], "scope": row["scope"],
+                    "passed": row["passed"], "case_count": row["case_count"],
+                    "lower_95": row["wilson_lower_95"], "evidence_sha256": row["evidence_sha256"],
+                })
+                status = "scoped_offline_qualification"
+                formal = "creator_reviewed_exact_profile"
             result.append(
                 {
                     "role": role,
@@ -552,7 +619,7 @@ def new_scope_cells(policy: dict[str, tuple[int, float]]) -> list[dict[str, Any]
                     "formal_status": formal,
                     "planned_cases": counts,
                     "development_evidence": measured,
-                    "qualifications": [],
+                    "qualifications": qualifications,
                     "production_qualified": False,
                     "deployment_availability": "not_checked",
                     "live_admission": "separate_required",

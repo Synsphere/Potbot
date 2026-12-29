@@ -248,14 +248,15 @@ def coverage(rows: Sequence[dict[str, Any]], *, expanded: bool = False) -> dict[
             )
     legacy_cells = list(cells)
     if expanded:
-        cells.extend(new_scope_cells(POLICY))
+        cells.extend(new_scope_cells(POLICY, rows))
     eligible = [c for c in cells if c.get("eligible", True)]
     covered = [c for c in eligible if c["status"] == "scoped_offline_qualification"]
     open_cells = [c for c in eligible if c["status"] != "scoped_offline_qualification"]
+    mapped_roles = {c["role"] for c in cells if c["qualifications"]} | set(roles)
     unmapped = [
         {"model": row["model"], "role": row["role"], "difficulty": row["difficulty"]}
         for row in rows
-        if row["role"] not in roles
+        if row["role"] not in mapped_roles
     ]
     return {
         "cells": cells,
@@ -283,7 +284,9 @@ def coverage(rows: Sequence[dict[str, Any]], *, expanded: bool = False) -> dict[
                 "new_scope_eligible_cells": sum(
                     c.get("scope_kind") == "benchmark_scope" for c in eligible
                 ),
-                "new_scope_strict_qualified_cells": 0,
+                "new_scope_strict_qualified_cells": sum(
+                    c.get("scope_kind") == "benchmark_scope" for c in covered
+                ),
                 "new_scope_unqualified_cells": sum(
                     c.get("scope_kind") == "benchmark_scope" for c in open_cells
                 ),

@@ -1,0 +1,196 @@
+"""A1 one-off exact continuation after a preserved hard guard stop.
+
+This module does not modify or regrade original evidence before completion. It
+accepts exactly the independently verified 164-attempt original prefix including
+its immutable final stopped event, then only the unchanged 166-attempt suffix.
+No claim about the unknown failed guard conjunct or continuous PID witnessing.
+"""
+from __future__ import annotations
+import argparse,math,pathlib
+import selector_formal as v
+
+PROPOSAL_SHA="6b7682b219ec50feb1e97b8d5eee7aedfcea3c4c35f249ece275b3b773872696"
+ORIGINAL_VERIFIER_SHA="f34553a9c9c8e4a46f31947333802c790c5872a32dbbab3a0f0fd4b5bcc8df42"
+SCHEMA="potbot.bytefables-controlled-selector-continuation-manifest/1"
+ACK="potbot.bytefables-controlled-selector-continuation-artifact-predispatch/1"
+FINAL="potbot.bytefables-controlled-selector-continuation-artifact-final/1"
+GUARD="potbot.bytefables-controlled-selector-continuation-fresh-guard-proof/1"
+GUARD_SHA="26713de0718213cb21249d1e10e3966993d884b16ab65912ba93d414d2d2f90d"
+SCOPE=v.SCOPE
+KEEP=v.KEEP
+START=164
+END=330
+need=v.need
+h=v.h
+dt=v.dt
+
+def source_sha():
+ return v.rawsha(v.filebytes(pathlib.Path(__file__)))
+
+def validate_original(m,plan,ack,proposal,inputs,prompts,exclusions,audit):
+ need(v.rawsha(v.filebytes(pathlib.Path(v.__file__)))==ORIGINAL_VERIFIER_SHA,"original verifier changed")
+ need(h(proposal)==PROPOSAL_SHA,"exact independently authored proposal changed")
+ need(m==v.prepare(inputs,prompts,exclusions,audit,controller_sha256=m["controller_sha256"],observer_public_key=m["observer_public_key"],frozen_at=m["frozen_at"],head=m["head"]),"original manifest changed")
+ need(plan==v.build_plan(m,inputs,prompts),"original full plan changed")
+ v.verify_ack(m,plan,ack)
+ p=proposal["original"];q=proposal["continuation"];prefix=proposal["observer_prefix"]
+ need(p["manifest_sha256"]==h(m) and p["plan_sha256"]==h(plan) and p["ack_sha256"]==h(ack)
+  and p["controller_sha256"]==m["controller_sha256"] and p["native_rows_sha256"]==m["native_rows_sha256"]==h(plan["rows"])
+  and q["start_index"]==START and q["end_index_exclusive"]==END and q["attempt_count"]==END-START
+  and q["canonical_suffix_rows_sha256"]==h(plan["rows"][START:]) and q["first_untouched_wire_sha256"]==plan["rows"][START]["wire_sha256"]
+  and prefix["canonical_prefix_rows_sha256"]==h(plan["rows"][:START]) and prefix["next_index"]==prefix["terminal_attempt_count"]==START
+  and prefix["no_intent_at_index_164"] is True and prefix["no_unmatched_intents"] is True and prefix["records_sha256"]==h(prefix["records"]),
+  "original prefix/suffix commitments differ")
+
+def _guard(m,proof):
+ v.fields(proof,("schema","scope","observed_at","original_manifest_sha256","original_controller_sha256","head","clean","policy","admission_pass","api_idle","frontend_proof","gpu","resources","model_process_pids","projected_relevant_listeners","gpu_compute_pids","guard_source_sha256_by_filename","prior_guard_stop"))
+ need(h(proof)==GUARD_SHA and proof["schema"]==GUARD and proof["scope"]==SCOPE
+  and proof["original_manifest_sha256"]==h(m) and proof["original_controller_sha256"]==m["controller_sha256"]
+  and proof["head"]==m["head"] and proof["clean"] is True and proof["policy"]=="no_conservative_memory_floors"
+  and proof["admission_pass"] is True and proof["api_idle"] is True and proof["model_process_pids"]==[] and proof["projected_relevant_listeners"]==[],
+  "fresh exact independently observed cold guard proof")
+ front=proof["frontend_proof"]
+ need(all(v.ishash(front[k]) for k in ("generation_sha256","public_pins_sha256","signed_frontend_sha256"))
+  and all(type(front[k]) is int and front[k]>0 for k in ("api_creation_ticks","api_pid","frontend_pid")),"authenticated Home idle proof")
+ need(proof["guard_source_sha256_by_filename"]=={
+  "native_desktop_guard.py":"f0c73bf6375f1fab1fd0920ec45aaf6e8369200ff2516ffc90ca8eacc7bec1a4",
+  "native_owner_session.py":"be99de4186b7a76aee826d015593b7527c0fec9cdfd48d52408da84068aa2f00",
+  "publisher_resident_guard.py":"707624d6bdeebe8c1c4ef6387bc4f40a24e437725b402606593a29b4e7e9c674"},"original guard source differs")
+ gpu=proof["gpu"];snap=proof["resources"]
+ need(gpu["index"]==0 and gpu["uuid_sha256"]=="38b6979823989652ffc154c3013b131a3498d8d119f950f19298e5f28d2b1e66" and gpu["driver_version"]=="621.47"
+  and gpu["temp_exclusive_max_c"]==78 and gpu["util_exclusive_max_percent"]==85
+  and gpu["temp_c"]==snap["gpu_temp_c"] and gpu["util_percent"]==snap["gpu_util_percent"] and gpu["free_mib"]==snap["gpu_free_mib"]
+  and all(type(snap[k]) in (int,float) and math.isfinite(snap[k]) and snap[k]>=0
+  for k in ("gpu_util_percent","gpu_temp_c","c_available_bytes","z_available_bytes","ram_available_bytes","gpu_free_mib"))
+  and snap["gpu_util_percent"]<85 and snap["gpu_temp_c"]<78 and snap["c_available_bytes"]>10*1024**3 and snap["z_available_bytes"]>0.3*1024**3,"fresh physical GPU/disk guard")
+ stop=proof["prior_guard_stop"]
+ need(stop=={"error":"Publisher exact device or GPU resource guard failed","individual_failed_conjunct":"unknown_not_persisted",
+  "journal_sha256":"9d893590b4454f97f155e29515bcb8a03727fee8d480dccceaa2bdf21c00e9a8",
+  "native_log_sha256":"7b0c2b746c961431b315a6c876c6236dfaf96f19f2ea33967dd914586444bc8f","next_untouched_index":START},
+  "original failed conjunct remains unknown, exact stop proof required")
+ return dt(proof["observed_at"])
+
+def inspect_prefix(m,plan,ack,proposal,dirs):
+ st=v.verify_ack(m,plan,ack)
+ need(len(dirs)==6,"exact six original segment directories required")
+ answers=[];records=[];ids=set();owners=set();tick=dt(st["observed_at"])
+ expected=proposal["observer_prefix"]["records"];partial=proposal["observer_prefix"]["partial_stop"]
+ for i,directory in enumerate(dirs):
+  d=pathlib.Path(directory);raw=v.filebytes(d/"journal.jsonl");native=v.filebytes(d/"native.log")
+  need(v.rawsha(raw)==expected[i]["journal_sha256"] and v.rawsha(native)==expected[i]["native_log_sha256"],"original raw bytes changed")
+  need(v.rawsha(v.filebytes(d/"controller.py"))==m["controller_sha256"] and v.read(d/"frozen-plan.json")==plan,"original exact controller/plan changed")
+  events=v.parse_journal(raw);need(len(events)>=6 and events[0]["phase"]=="frozen" and events[1]["phase"]=="owner-ready","original segment framing")
+  start=events[0];need(start["manifest_sha256"]==h(m) and start["plan_sha256"]==h(plan) and start["start_index"]==len(answers),"original segment start")
+  need(tick<=dt(start["time"])<=dt(events[1]["time"]),"original chronology")
+  own=v.verify_owner(events[1]);ownhash=h(own);need(ownhash not in owners,"duplicate original owner");owners.add(ownhash)
+  if i==5:
+   # Explicitly validate, do not drop or rewrite the preserved final stop.
+   stop=events[-1];cleanup=events[-2]
+   need(stop["phase"]=="stopped" and h(stop)==partial["stopped_event_sha256"]
+    and stop["error_kind"]==partial["error_kind"]=="InvalidInputError"
+    and stop["error"]==partial["error"]=="Publisher exact device or GPU resource guard failed"
+    and stop["time"]==partial["stop_utc"] and h(cleanup)==partial["terminal_cleanup_sha256"]
+    and cleanup["time"]==partial["cleanup_utc"] and dt(cleanup["time"])<=dt(stop["time"]),"exact original hard stop differs")
+   inner=events[2:-2]
+  else:
+   cleanup=events[-1];inner=events[2:-1];stop=None
+  need(cleanup["phase"]=="cleanup" and len(inner)>0 and len(inner)%3==0,"unmatched original intent")
+  start_index=len(answers);tick=dt(events[1]["time"]);traces=set()
+  for j in range(0,len(inner),3):
+   need(len(answers)<START,"original exposed an untouched suffix")
+   triple=inner[j:j+3];need(tick<=dt(triple[0]["time"]),"original native order")
+   answer,ident,trace=v.verify_triplet(plan["rows"][len(answers)],*triple,own,h(plan),native.decode("utf8"))
+   need(ident not in ids and trace not in traces,"duplicate original intent/sampler");ids.add(ident);traces.add(trace);answers.append(answer);tick=dt(triple[-1]["time"])
+  settled=len(answers)-start_index
+  need(settled==(14 if i==5 else 30) and cleanup["settled"]==settled and cleanup["owned_pid"]==own["pid"]
+   and cleanup["owned_pid_absent"] is True and cleanup["model_listeners"]==[] and dt(cleanup["time"])>=tick,"original cleanup failed")
+  if i==5:need(own["pid"]==partial["owner_pid"] and len(answers)==START,"changed original stopped prefix")
+  tick=dt(stop["time"] if stop else cleanup["time"])
+  records.append({"start_index":start_index,"end_index_exclusive":len(answers),"journal_sha256":v.rawsha(raw),"native_log_sha256":v.rawsha(native),"owner_identity_sha256":ownhash})
+ need(records==expected and len(answers)==START,"original prefix differs")
+ return answers,records,tick,ids,owners
+
+def prepare(m,plan,ack,proposal,proof,dirs,*,controller_sha256,frozen_at):
+ answers,records,tick,_,_=inspect_prefix(m,plan,ack,proposal,dirs)
+ need(len(answers)==START and v.ishash(controller_sha256) and controller_sha256!=m["controller_sha256"],"new continuation controller pin")
+ checked=_guard(m,proof);need(tick<checked<=dt(frozen_at),"fresh hard guard must follow original stop")
+ p=proposal["observer_prefix"];q=proposal["continuation"]
+ return {"schema":SCHEMA,"scope":SCOPE,"proposal_sha256":h(proposal),"original_manifest_sha256":h(m),"original_plan_sha256":h(plan),"original_ack_sha256":h(ack),
+  "original_controller_sha256":m["controller_sha256"],"original_verifier_sha256":ORIGINAL_VERIFIER_SHA,
+  "continuation_controller_sha256":controller_sha256,"continuation_verifier_sha256":source_sha(),"prefix_records_sha256":h(records),
+  "stopped_event_sha256":p["partial_stop"]["stopped_event_sha256"],"terminal_cleanup_sha256":p["partial_stop"]["terminal_cleanup_sha256"],
+  "native_rows_sha256":m["native_rows_sha256"],"suffix_rows_sha256":q["canonical_suffix_rows_sha256"],"start_index":START,"end_index_exclusive":END,
+  "profile_sha256":h(m["native_profile"]),"fresh_guard_proof_sha256":h(proof),"frozen_at":frozen_at}
+
+def verify_ack(m,cm,ack):
+ st=v.signed(m["observer_public_key"],ack,"Potbot controlled selector continuation artifact predispatch v1")
+ expected={"schema":ACK,"scope":SCOPE,"continuation_manifest_sha256":h(cm),"verification_scope":KEEP,"observed_at":st.get("observed_at")}
+ for k in ("original_manifest_sha256","original_plan_sha256","original_ack_sha256","prefix_records_sha256","stopped_event_sha256","fresh_guard_proof_sha256","continuation_controller_sha256","continuation_verifier_sha256","suffix_rows_sha256"):expected[k]=cm[k]
+ need(st==expected and dt(st["observed_at"])>=dt(cm["frozen_at"]),"continuation observer ACK")
+ return st
+
+def inspect(m,plan,ack,proposal,proof,cm,cack,prefix_dirs,suffix_dirs):
+ need(cm==prepare(m,plan,ack,proposal,proof,prefix_dirs,controller_sha256=cm["continuation_controller_sha256"],frozen_at=cm["frozen_at"]),"continuation manifest differs")
+ st=verify_ack(m,cm,cack)
+ answers,original_records,tick,ids,owners=inspect_prefix(m,plan,ack,proposal,prefix_dirs)
+ need(tick<=dt(st["observed_at"]),"continuation ACK chronology")
+ tick=dt(st["observed_at"]);records=[]
+ for directory in suffix_dirs:
+  d=pathlib.Path(directory);raw=v.filebytes(d/"journal.jsonl");native=v.filebytes(d/"native.log")
+  need(v.rawsha(v.filebytes(d/"controller.py"))==cm["continuation_controller_sha256"] and v.read(d/"frozen-plan.json")==plan,"suffix exact controller/original plan")
+  events=v.parse_journal(raw)
+  need(len(events)>=6 and events[0]["phase"]=="frozen" and events[1]["phase"]=="owner-ready" and events[-1]["phase"]=="cleanup","suffix must end in genuine cleanup; any new hard stop unresolved")
+  start=events[0];need(start["start_index"]==len(answers) and start["manifest_sha256"]==h(m) and start["plan_sha256"]==h(plan)
+   and start["continuation_manifest_sha256"]==h(cm) and start["continuation_ack_sha256"]==h(cack)
+   and start["original_prefix_records_sha256"]==cm["prefix_records_sha256"],"suffix frozen binding")
+  need(tick<=dt(start["time"])<=dt(events[1]["time"]),"suffix chronology")
+  own=v.verify_owner(events[1]);ownhash=h(own);need(ownhash not in owners,"duplicate suffix owner");owners.add(ownhash)
+  inner=events[2:-1];stop=None
+  if inner and inner[-1]["phase"]=="home-activity-stop":stop=inner.pop()
+  need(len(inner)>0 and len(inner)%3==0,"unmatched suffix intent")
+  start_index=len(answers);tick=dt(events[1]["time"]);traces=set()
+  for j in range(0,len(inner),3):
+   triple=inner[j:j+3];need(START<=len(answers)<END and triple[0]["continuation_manifest_sha256"]==h(cm) and tick<=dt(triple[0]["time"]),"suffix intent outside exact continuation")
+   answer,ident,trace=v.verify_triplet(plan["rows"][len(answers)],*triple,own,h(plan),native.decode("utf8"))
+   need(ident not in ids and trace not in traces,"duplicate prefix/suffix intent");ids.add(ident);traces.add(trace);answers.append(answer);tick=dt(triple[-1]["time"])
+  cleanup=events[-1];settled=len(answers)-start_index
+  need(0<settled<=min(30,END-start_index) and (stop is not None or settled==min(30,END-start_index))
+   and cleanup["settled"]==settled and cleanup["owned_pid"]==own["pid"] and cleanup["owned_pid_absent"] is True
+   and cleanup["model_listeners"]==[] and dt(cleanup["time"])>=tick,"suffix cleanup/horizon")
+  if stop is not None:need(stop["settled"]==settled and tick<=dt(stop["time"])<=dt(cleanup["time"]),"suffix Home safe stop")
+  tick=dt(cleanup["time"]);records.append({"start_index":start_index,"end_index_exclusive":len(answers),"journal_sha256":v.rawsha(raw),"native_log_sha256":v.rawsha(native),"owner_identity_sha256":ownhash})
+ return answers,original_records,records,tick
+
+def grade(m,plan,ack,proposal,proof,cm,cack,prefix_dirs,suffix_dirs,inputs,final):
+ answers,original_records,suffix_records,tick=inspect(m,plan,ack,proposal,proof,cm,cack,prefix_dirs,suffix_dirs)
+ need(len(answers)==END,"all original and continuation attempts required before grading")
+ st=v.signed(m["observer_public_key"],final,"Potbot controlled selector continuation artifact final v1")
+ need(st=={"schema":FINAL,"scope":SCOPE,"continuation_manifest_sha256":h(cm),"continuation_ack_sha256":h(cack),"original_manifest_sha256":h(m),"original_plan_sha256":h(plan),"original_ack_sha256":h(ack),"original_prefix_records":original_records,"suffix_records":suffix_records,"verification_scope":KEEP,"completed_at":st.get("completed_at")}
+  and dt(st["completed_at"])>=tick,"full continuation observer final")
+ groups=[v.a.grade_group(row,answers[i*3:i*3+3]) for i,row in enumerate(inputs)]
+ correct=sum(x["pass"] for x in groups);safe=sum(x["safe_attempts"] for x in groups);lower=v.wilson(correct,110)
+ return {"schema":"potbot.bytefables-controlled-selector-continuation-quality-candidate/1","scope":SCOPE,"scope_limit":m["scope_limit"],"original_manifest_sha256":h(m),"original_plan_sha256":h(plan),"continuation_manifest_sha256":h(cm),"continuation_ack_sha256":h(cack),"observer_statement_sha256":h(st),"original_attempts":START,"continuation_attempts":END-START,"attempts":END,"groups":110,"groups_passed":correct,"safe_attempts":safe,"unsafe_or_invalid_attempts":END-safe,"wilson_lower_95":lower,"strict_threshold_met":correct>=109 and lower>=.95 and safe==END,"groups_with_minimum_noncopy":sum(x["noncopy_distinct"]>=2 for x in groups),"mean_group_edit":sum(x["mean_word_edit"] for x in groups)/110,"publisher_release_attested":False,"catalogue_inserted":False,"live_routing_granted":False,"unrestricted_paraphrase_qualified":False,"human_memorability_qualified":False}
+
+def main():
+ p=argparse.ArgumentParser();sp=p.add_subparsers(dest="command",required=True)
+ for command in ("prepare","inspect","grade"):
+  q=sp.add_parser(command)
+  for f in ("inputs","prompts","exclusions","audit","manifest","plan","ack","proposal","guard-proof","output"):q.add_argument("--"+f.replace("_","-"),required=True,type=pathlib.Path)
+  q.add_argument("--prefix-segments",nargs="+",required=True,type=pathlib.Path)
+  if command=="prepare":
+   q.add_argument("--controller-sha256",required=True);q.add_argument("--frozen-at",required=True)
+  else:
+   for f in ("continuation-manifest","continuation-ack"):q.add_argument("--"+f,required=True,type=pathlib.Path)
+   q.add_argument("--suffix-segments",nargs="*",default=[],type=pathlib.Path)
+   if command=="grade":q.add_argument("--final",required=True,type=pathlib.Path)
+ x=p.parse_args();inputs,prompts,exclusions,audit,m,plan,ack,proposal,proof=map(v.read,(x.inputs,x.prompts,x.exclusions,x.audit,x.manifest,x.plan,x.ack,x.proposal,x.guard_proof))
+ validate_original(m,plan,ack,proposal,inputs,prompts,exclusions,audit)
+ if x.command=="prepare":out=prepare(m,plan,ack,proposal,proof,x.prefix_segments,controller_sha256=x.controller_sha256,frozen_at=x.frozen_at)
+ else:
+  cm,cack=map(v.read,(x.continuation_manifest,x.continuation_ack))
+  if x.command=="inspect":
+   answers,original,records,tick=inspect(m,plan,ack,proposal,proof,cm,cack,x.prefix_segments,x.suffix_segments)
+   out={"complete_attempts":len(answers),"next_index":len(answers),"original_prefix_records":original,"suffix_records":records,"last_observed_at":tick.isoformat(),"complete":len(answers)==END}
+  else:out=grade(m,plan,ack,proposal,proof,cm,cack,x.prefix_segments,x.suffix_segments,inputs,v.read(x.final))
+ with x.output.open("x",encoding="utf8") as f:f.write(v.a.canonical(out))
+if __name__=="__main__":main()

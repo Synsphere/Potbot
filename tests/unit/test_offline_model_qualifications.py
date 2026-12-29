@@ -611,23 +611,25 @@ class OfflineQualificationsTests(unittest.TestCase):
 
     def test_expanded_coverage_is_audit_only_and_counts_vision_cells_once(self):
         matrix = coverage(self.records, expanded=True)
-        self.assertEqual(matrix["cell_count"], 129)
-        self.assertEqual(matrix["eligible_cell_count"], 117)
-        self.assertEqual(matrix["excluded_cell_count"], 12)
+        selector = matrix["new_scope_strict_qualified_cells"]
+        self.assertIn(selector, (0, 1))
+        self.assertEqual(matrix["cell_count"], 135)
+        self.assertEqual(matrix["eligible_cell_count"], 119)
+        self.assertEqual(matrix["excluded_cell_count"], 16)
         self.assertEqual(matrix["legacy_expanded_coverage"], {"covered": 90, "total": 90})
-        self.assertEqual(matrix["cells_with_scoped_qualification"], 90)
+        self.assertEqual(matrix["cells_with_scoped_qualification"], 90 + selector)
         missing = {
             (c["role"], c["difficulty"])
             for c in matrix["cells"]
             if c.get("eligible", True) and c["status"] != "scoped_offline_qualification"
         }
-        self.assertEqual(matrix["gaps"], 27)
+        self.assertEqual(matrix["gaps"], 29 - selector)
         self.assertEqual(matrix["gaps"], len(missing))
-        self.assertEqual(matrix["cells_with_scoped_qualification"] + matrix["gaps"], 117)
+        self.assertEqual(matrix["cells_with_scoped_qualification"] + matrix["gaps"], 119)
         # Every actual row must appear once in the expanded audit-only matrix.
         self.assertEqual(sum(len(c["qualifications"]) for c in matrix["cells"]), len(self.records))
         self.assertTrue(all(c["live_admission"] == "separate_required" for c in matrix["cells"]))
-        self.assertEqual(coverage([], expanded=True)["gaps"], 117)
+        self.assertEqual(coverage([], expanded=True)["gaps"], 119)
         vision = [c for c in matrix["cells"] if c["role"] in {"ocr_text", "ocr_spatial"}]
         self.assertEqual(len(vision), 6)
         self.assertTrue(

@@ -65,6 +65,15 @@ def main() -> None:
         load_bundled_creator_quality,
     )
 
+    from potbot.evaluation.selector_creator_catalogue import (
+        load_bundled_selector_quality,
+        release_resource_names,
+        release_smoke_code,
+        verify_source_resources,
+    )
+
+    verify_source_resources()
+    selector = load_bundled_selector_quality()
     creator = load_bundled_creator_quality()
     creator_rows = [x for x in load_catalogue() if x["specialization"] == SPECIALIZATION]
     if bool(creator) != bool(creator_rows):
@@ -75,6 +84,9 @@ def main() -> None:
             rel = "potbot/evaluation/" + name
             raw = (ROOT / "src" / rel).read_bytes()
             creator_files[rel] = raw
+    for name in release_resource_names(qualified=bool(selector)):
+        rel = "potbot/evaluation/" + name
+        creator_files[rel] = (ROOT / "src" / rel).read_bytes()
     run("uv", "build", "--sdist", "--wheel", "--out-dir", str(output))
     wheels, sources = list(output.glob("*.whl")), list(output.glob("*.tar.gz"))
     if len(wheels) != 1 or len(sources) != 1:
@@ -220,7 +232,9 @@ def main() -> None:
                 "print('Installed exact creator qualification evidence verified')"
                 if creator
                 else ""
-            ),
+            )
+            + ("; " if creator else "")
+            + release_smoke_code(qualified=bool(selector)),
             cwd=Path(temporary),
         )
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
@@ -242,7 +256,7 @@ def main() -> None:
                             for name, raw in creator_files.items()
                         }
                     }
-                    if creator
+                    if creator_files
                     else {}
                 ),
                 "clean_wheel_smoke": "passed",

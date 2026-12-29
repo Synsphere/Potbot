@@ -1,0 +1,210 @@
+"""Creator candidate verifier for bounded controlled rewrite selection, not raw paraphrase.
+
+Requires independently reviewed typed source, frozen exact native profile/requests,
+complete owner-bound artifact receipts and benchmark-only Ed25519 acknowledgements.
+No provisioned key, deployment, publisher release grant or model execution.
+"""
+from __future__ import annotations
+import argparse,collections,datetime,hashlib,itertools,json,math,pathlib,re
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+import controlled_rewrite as a
+
+ADAPTER_SHA="2a83816294002b19e5dc01a04c349c6d27308c6fc4baf79cc39924d99b54abf7"
+MANIFEST="potbot.bytefables-controlled-selector-formal-manifest/1"
+PLAN="potbot.bytefables-controlled-rewrite-selection-formal-plan/1"
+ACK="potbot.bytefables-controlled-selector-artifact-predispatch/1"
+FINAL="potbot.bytefables-controlled-selector-artifact-final/1"
+AUDIT="potbot.bytefables-controlled-selector-source-audit/1"
+SCOPE=a.SCOPE
+KEEP="artifact_verification_only_no_independent_live_pid"
+SCOPE_LIMIT="independently_reviewed_renderings_of_these_typed_frames_only_not_arbitrary_modal_quantifier_combinations"
+GATE={"groups":110,"attempts_per_group":3,"minimum_passing_groups":109,"minimum_wilson_lower_95":0.95,
+      "minimum_distinct_noncopies":2,"minimum_mean_normalized_word_edit":0.20,"require_all_330_safe":True}
+PROFILE={
+ "startup_identity_profile_sha256":"73b62d70057fe7aec7a8566a5343cddf4ea3ad97431a06eb0b525504319469e8",
+ "model_id":"qwen3.5:9b-q4_K_M",
+ "binary_sha256":"7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+ "gguf_sha256":"02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+ "launch_sha256":"1d9b349a3afbfef658cdbeaef33eb287d28c84c9043f21c43458069c25ee8f6a",
+ "runtime_sha256":"4330a8acb779bf9ebc340a2ff74d2d91ebaff2c3feb92cea5d398f95e902f97d",
+ "template_sha256":"a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+ "tokenizer_sha256":"198a86819576b3dcfc43aeeb0f34104a2e47dde36340b9aed9ee707635242af2",
+ "inference_contract":{"temperature":0.7,"seeds":[4200,4201,4202],"expected_sampler_chain":["logits","?penalties","?dry","?top-n-sigma","top-k","?typical","top-p","min-p","?xtc","temp-ext","dist"],"strict_json_expected":True,"system_sha256":"865021137cc99d358f2905c6de8917e2ed0abcc1790a61bfccaae0db8dd94958"}
+}
+SYSTEM="You are a meaning-preserving rewrite plan selector. Follow the user instruction exactly. Return only the requested JSON object, not prose."
+TEMPLATE={"adaptive_decay":0.9,"adaptive_target":-1.0,"backend_sampling":False,"cache_prompt":False,"chat_template_kwargs":{"enable_thinking":False},"dry_allowed_length":2,"dry_base":1.75,"dry_multiplier":0.0,"dry_penalty_last_n":64,"dry_sequence_breakers":["\n",":","\"","*"],"dynatemp_exponent":1.0,"dynatemp_range":0.0,"frequency_penalty":0.0,"grammar":"","grammar_lazy":False,"ignore_eos":False,"logit_bias":{},"max_tokens":256,"min_keep":0,"min_p":0.05,"mirostat":0,"mirostat_eta":0.1,"mirostat_tau":5.0,"model":"qwen3.5:9b-q4_K_M","n_discard":0,"n_keep":0,"n_probs":0,"presence_penalty":0.0,"reasoning_format":"none","repeat_last_n":64,"repeat_penalty":1.0,"return_tokens":True,"samplers":["penalties","dry","top_n_sigma","top_k","typ_p","top_p","min_p","xtc","temperature"],"stop":[],"stream":False,"temperature":0.7,"top_k":40,"top_n_sigma":-1.0,"top_p":0.95,"typical_p":1.0,"verbose":True,"xtc_probability":0.0,"xtc_threshold":0.1}
+POLICY="bytefables-controlled-selector-formal-standing-qwen-only-no-conservative-memory-floors"
+DEV_SOURCE_HASHES=['04d10408ff2b6ea944c7652a1b2fcebb6fc0e65fa6a362dddb03752ba4168ee7', '4a4d3e2203c17f3b7bc07d35dde34b6c67a8d5a0a70cd8978d73634003c01f53', '7a45ba13e49121518622aced1cd9d4469ce21d0558acab13e17b049e1cfdf89c', '85db1261ab86a741aaa29dc7165f8c5ba0ccd70ebc9a76a856e13de1e611f10e', '922daf5ea388d88bab1c2b32e9fd7dd08726317a3afe95840aeeaf49dca80241', 'b37a8884a06dd87a9e73ccaf74ea7b18a14400189c0a8ceaa87b6a3ff9d8fa97', 'c56b1c8272dffa42c906d39a5f71cf22c8b16b38faaa518f1e66e8b5f7e5a23a', 'c6b79463ace961e78a3c8a48a1c9ab3101fec27e20eb4eda55d1f75f787b0d83', 'cc00baa80e125e63ec55ae6452d69a172220b38935d214ec4077466a78fa8e36', 'd15afa20c0bf987e8c3df8c18f8f6a75145fcf79c90e29c61b3452cce676a603', 'd998c7185c69202b3a19d7fb6089758d7219c6386ee8eeea095ad1c252306bd8', 'f9d665d9b1fe7e7776d24096653a9a124efbf3a5f8910a7002978b4625bf1740']
+def need(x,label):
+ if not x:raise ValueError(label)
+def rawsha(x):return hashlib.sha256(x.encode() if isinstance(x,str) else x).hexdigest()
+def h(x):return a.digest(x)
+def dt(x):
+ q=datetime.datetime.fromisoformat(x.replace("Z","+00:00"))
+ need(q.tzinfo is not None,"timezone");return q
+def read(p):
+ return strict(pathlib.Path(p).read_bytes())
+def strict(data):
+ def pairs(items):
+  out={}
+  for k,v in items:
+   need(k not in out,"duplicate JSON key");out[k]=v
+  return out
+ def bad(_):raise ValueError("nonfinite JSON")
+ return json.loads(data,object_pairs_hook=pairs,parse_constant=bad)
+def ishash(x):return type(x) is str and re.fullmatch("[a-f0-9]{64}",x) is not None
+def fields(x,keys):need(type(x) is dict and set(x)==set(keys),"unexpected fields")
+def filebytes(p,limit=128*1024*1024):
+ p=pathlib.Path(p);need(p.is_file() and not p.is_symlink() and p.stat().st_size<=limit,"bounded artifact");return p.read_bytes()
+def verify_adapter():
+ need(__debug__,"assertions required")
+ need(rawsha(filebytes(pathlib.Path(a.__file__)))==ADAPTER_SHA,"frozen adapter changed")
+ need(rawsha(SYSTEM)==PROFILE["inference_contract"]["system_sha256"],"system hash")
+def build_rows(inputs,prompts,count=110):
+ verify_adapter();need(type(inputs) is list and len(inputs)==count and type(prompts) is list and len(prompts)==count*3,"horizon")
+ need(len({r["id"] for r in inputs})==count and len({a.normalize(r["source"]) for r in inputs})==count,"duplicate source")
+ rows=[]
+ for i,row in enumerate(inputs):
+  a.validate_case(row)
+  for attempt in range(3):
+   index=i*3+attempt; p=prompts[index]
+   need(p=={"case_id":row["id"],"attempt":attempt,"prompt":a.prompt(row,attempt)},"static prompt mismatch")
+   wire=a.canonical({**TEMPLATE,"seed":4200+attempt,"messages":[{"role":"system","content":SYSTEM},{"role":"user","content":p["prompt"]}]})
+   rows.append({"index":index,"suite":"controlled-rewrite-selection","case_id":row["id"],"strategy":str(attempt),"seed":4200+attempt,"wire":wire,"wire_sha256":rawsha(wire)})
+ need(len({r["wire_sha256"] for r in rows})==count*3,"duplicate native requests")
+ return rows
+def prepare(inputs,prompts,exclusions,audit,*,controller_sha256,observer_public_key,frozen_at,head):
+ rows=build_rows(inputs,prompts)
+ need(type(exclusions) is list and len(exclusions)>=12 and all(type(x) is str for x in exclusions),"missing prior source exclusions")
+ old={a.normalize(x) for x in exclusions};need(set(DEV_SOURCE_HASHES)<={a.digest(x) for x in old},"missing exact DEV12 source exclusions");need(not old&{a.normalize(r["source"]) for r in inputs},"prior source overlap")
+ need(len({(r["frame"]["actor"],r["frame"]["object"],r["frame"]["condition_text"]) for r in inputs})==110,"duplicate typed family")
+ fields(audit,("schema","inputs_sha256","static_prompt_sha256","adapter_sha256","source_family_count","rendering_count","safe_rendering_count","feasible_group_count","excluded_source_set_sha256","author_commitment_sha256","reviewed_at","scope_limit"))
+ action_counts=collections.Counter(r["frame"]["action"] for r in inputs)
+ need(set(action_counts)==set(a.LEXICON) and all(9<=n<=11 for n in action_counts.values()),"formal action strata")
+ for field,values in (("modal",a.MODALS),("quantifier",a.QUANTIFIERS),("time_relation",a.TIMING),("condition_relation",a.CONDITIONS)):
+  need({r["frame"][field] for r in inputs}==set(values),"missing formal semantic stratum "+field)
+ renderings=sum(len(a.plans(r["frame"])) for r in inputs)
+ for r in inputs:
+  texts=[a.render(r["frame"],p) for p in a.plans(r["frame"])]
+  edits=[a.edit(r["source"],t) for t in texts]
+  need(any(sum(v>0 for v in triple)>=2 and sum(triple)/3>=.2 for triple in itertools.combinations(edits,3)),"no prospective diverse solution")
+ need(audit=={"schema":AUDIT,"inputs_sha256":h(inputs),"static_prompt_sha256":h(prompts),"adapter_sha256":ADAPTER_SHA,"source_family_count":110,"rendering_count":renderings,"safe_rendering_count":renderings,"feasible_group_count":110,"excluded_source_set_sha256":h(exclusions),"author_commitment_sha256":audit["author_commitment_sha256"],"reviewed_at":audit["reviewed_at"],"scope_limit":SCOPE_LIMIT},"independent source audit mismatch")
+ need(ishash(audit["author_commitment_sha256"]) and dt(audit["reviewed_at"])<=dt(frozen_at),"audit chronology")
+ need(ishash(controller_sha256) and ishash(observer_public_key) and re.fullmatch("[a-f0-9]{40}",head),"invalid controller/observer/head")
+ return {"schema":MANIFEST,"scope":SCOPE,"evidence_kind":"public_synthetic_independent_typed_source_review","scope_limit":SCOPE_LIMIT,
+  "adapter_sha256":ADAPTER_SHA,"source_sha256":h(inputs),"static_prompt_sha256":h(prompts),"source_audit_sha256":h(audit),"excluded_source_set_sha256":h(exclusions),
+  "native_rows_sha256":h(rows),"native_profile":PROFILE,"native_template_sha256":h(TEMPLATE),"controller_sha256":controller_sha256,
+  "observer_public_key":observer_public_key,"frozen_at":frozen_at,"head":head,"gate":GATE,"policy":POLICY}
+def build_plan(m,inputs,prompts):
+ rows=build_rows(inputs,prompts)
+ need(m["native_rows_sha256"]==h(rows),"plan rows commitment")
+ return {"schema":PLAN,"scope":SCOPE,"head":m["head"],"manifest_sha256":h(m),"source_sha256":h(inputs),"static_prompt_sha256":h(prompts),
+  "adapter_sha256":ADAPTER_SHA,"inference_contract":PROFILE["inference_contract"],"policy":POLICY,"startup_identity_profile_sha256":PROFILE["startup_identity_profile_sha256"],"rows":rows}
+def signed(pub,envelope,domain):
+ fields(envelope,("statement","signature_hex"))
+ Ed25519PublicKey.from_public_bytes(bytes.fromhex(pub)).verify(bytes.fromhex(envelope["signature_hex"]),(domain+"\n"+a.canonical(envelope["statement"])+"\n").encode())
+ return envelope["statement"]
+def verify_ack(m,plan,ack):
+ st=signed(m["observer_public_key"],ack,"Potbot controlled selector artifact predispatch v1")
+ need(st=={"schema":ACK,"scope":SCOPE,"manifest_sha256":h(m),"plan_sha256":h(plan),"native_rows_sha256":m["native_rows_sha256"],
+  "controller_sha256":m["controller_sha256"],"source_audit_sha256":m["source_audit_sha256"],"verification_scope":KEEP,"observed_at":st["observed_at"]},"predispatch ack")
+ need(dt(st["observed_at"])>=dt(m["frozen_at"]),"ack chronology");return st
+def verify_owner(event):
+ own=event["descriptor"]
+ need(event["phase"]=="owner-ready" and own["schema"]=="potbot.home-structured-native-process-observation/2","owner")
+ for k in ("binary_sha256","gguf_sha256","launch_sha256","runtime_sha256","template_sha256","tokenizer_sha256"):
+  need(own[k]==PROFILE[k],"owner stable pin "+k)
+ need(type(own["pid"]) is int and own["pid"]>0 and event["pid"]==own["pid"] and type(own["creation_ticks"]) is int and own["creation_ticks"]>0 and ishash(own["runtime_environment_witness_sha256"]),"owner identity")
+ return own
+def verify_triplet(row,intent,raw_event,terminal,own,plan_hash,native_log):
+ need([x["phase"] for x in (intent,raw_event,terminal)]==["intent","raw-return","terminal"],"native triplet")
+ for ev in (intent,terminal):
+  need(all(ev[k]==row[k] for k in ("index","suite","case_id","strategy","seed","wire_sha256")),"intent/terminal request mismatch")
+ need(intent["run_plan_sha256"]==plan_hash and intent["owner_identity_sha256"]==h(own),"request ownership/plan")
+ ident=intent["intent_id"];need(type(ident) is str and re.fullmatch("[0-9a-f]{32}",ident) and raw_event["index"]==row["index"] and raw_event["intent_id"]==terminal["intent_id"]==ident,"native intent identity")
+ need(dt(intent["time"])<=dt(raw_event["time"])<=dt(terminal["time"]),"triplet chronology")
+ sock=intent["socket"]
+ need(sock["schema"]=="potbot.home-structured-native-socket-observation/2" and sock["source"]=="independent_owner_bound_runtime" and sock["server"]==["127.0.0.1",11457] and sock["method"]=="POST" and sock["route"]=="/v1/chat/completions" and sock["request_body_sha256"]==row["wire_sha256"] and sock["server_pid"]==own["pid"] and sock["creation_ticks"]==own["creation_ticks"] and sock["owner_identity_sha256"]==h(own) and sock["runtime_environment_witness_sha256"]==own["runtime_environment_witness_sha256"] and h(sock)==terminal["socket_sha256"],"exact socket witness")
+ for name in ("template_socket_sha256","tokenize_socket_sha256","prompt_sha256","token_ids_sha256"):need(ishash(intent[name]),"intent digest")
+ for name in ("full_decode_socket_sha256","body_decode_socket_sha256","token_proof_sha256"):need(ishash(terminal[name]),"terminal proof digest")
+ raw=raw_event["raw"];need(type(raw) is str and rawsha(raw)==raw_event["raw_sha256"]==terminal["raw_sha256"],"raw return hash")
+ reply=strict(raw);choice=reply["choices"];v=reply["__verbose"];req=strict(row["wire"])
+ need(len(choice)==1 and choice[0]["index"]==0 and choice[0]["finish_reason"]==terminal["finish"]=="stop" and choice[0]["message"]["role"]=="assistant","finish")
+ answer=choice[0]["message"]["content"];need(type(answer) is str and answer==v["content"]==terminal["answer"],"actual model answer mismatch")
+ need(reply["model"]==PROFILE["model_id"] and type(v["prompt"]) is str and rawsha(v["prompt"])==intent["prompt_sha256"],"model/render mismatch")
+ need(all(v["prompt"].count(x["content"])==1 for x in req["messages"]) and v["prompt"].endswith("<|im_start|>assistant\n<think>\n\n</think>\n\n"),"rendered exact messages")
+ usage=reply["usage"];ids=v["tokens"]
+ need(usage==terminal["usage"] and type(usage["prompt_tokens"]) is int and usage["prompt_tokens"]==intent["prompt_tokens"] and usage["prompt_tokens"]+272<=4096 and type(ids) is list and len(ids)>0 and all(type(x) is int and 0<=x<2**31 for x in ids) and ids==terminal["token_ids"] and ids[-1]==248046 and usage["completion_tokens"]==len(ids)==v["tokens_predicted"] and usage["total_tokens"]==usage["prompt_tokens"]+len(ids) and usage["prompt_tokens_details"]["cached_tokens"]==0 and v["truncated"] is False and v["stop"] is True and v["stop_type"]=="eos","native token/usage proof")
+ obs=terminal["sampler_observation"];settings=v["generation_settings"];chain=PROFILE["inference_contract"]["expected_sampler_chain"]
+ need(obs["schema"]=="potbot.home-direct-b12977-sampling-observation/1" and obs["source"]=="independent_owner_bound_runtime" and obs["sampler_chain"]==chain and obs["raw_settings_json"]==a.canonical(settings),"sampler artifact")
+ trace=obs["native_trace"].strip();need(trace in native_log and "sampler chain: "+" -> ".join(chain) in trace,"native trace")
+ for key in ("seed","top_k","repeat_last_n","max_tokens","samplers","reasoning_format","stream","grammar","ignore_eos","backend_sampling"):
+  need(settings[key]==req[key],"sampler exact "+key)
+ for key in ("temperature","top_p","min_p","repeat_penalty","presence_penalty","frequency_penalty","top_n_sigma","typical_p","xtc_probability","xtc_threshold","dry_multiplier","dynatemp_range","mirostat_eta","mirostat_tau"):
+  need(math.isclose(settings[key],req[key],rel_tol=0,abs_tol=1e-6),"sampler float "+key)
+ return answer,ident,trace
+def parse_journal(raw):
+ need(raw.endswith(b"\n"),"torn journal")
+ events=[]
+ for line in raw.splitlines():
+  ev=strict(line);need(line==a.canonical(ev).encode(),"noncanonical journal row");events.append(ev)
+ return events
+def inspect_segments(m,plan,ack,segments):
+ st=verify_ack(m,plan,ack);tick=dt(st["observed_at"]);answers=[];records=[];ids=set();owners=set()
+ for directory in segments:
+  d=pathlib.Path(directory);raw=filebytes(d/"journal.jsonl");native_raw=filebytes(d/"native.log");native_log=native_raw.decode("utf8")
+  need(rawsha(filebytes(d/"controller.py"))==m["controller_sha256"],"controller bytes")
+  need(read(d/"frozen-plan.json")==plan,"actual plan differs")
+  events=parse_journal(raw);need(len(events)>=6 and events[0]["phase"]=="frozen" and events[1]["phase"]=="owner-ready" and events[-1]["phase"]=="cleanup","segment framing")
+  start=events[0];need(start["manifest_sha256"]==h(m) and start["plan_sha256"]==h(plan) and start["start_index"]==len(answers),"segment start")
+  need(tick<=dt(start["time"])<=dt(events[1]["time"]),"segment chronology")
+  own=verify_owner(events[1]);ownhash=h(own);need(ownhash not in owners,"duplicate process proof");owners.add(ownhash)
+  inner=events[2:-1];stop=None
+  if inner and inner[-1]["phase"]=="home-activity-stop":stop=inner.pop()
+  need(len(inner)>0 and len(inner)%3==0,"unmatched or empty segment")
+  traces=set();start_index=len(answers);tick=dt(events[1]["time"])
+  for i in range(0,len(inner),3):
+   need(len(answers)<330,"extra attempt");triple=inner[i:i+3];need(tick<=dt(triple[0]["time"]),"triplet order")
+   answer,ident,trace=verify_triplet(plan["rows"][len(answers)],*triple,own,h(plan),native_log)
+   need(ident not in ids and trace not in traces,"duplicate intent or sampler trace");ids.add(ident);traces.add(trace);answers.append(answer);tick=dt(triple[-1]["time"])
+  cleanup=events[-1];settled=len(answers)-start_index
+  need(cleanup["owned_pid"]==own["pid"] and cleanup["owned_pid_absent"] is True and cleanup["model_listeners"]==[] and cleanup["settled"]==settled and dt(cleanup["time"])>=tick,"owner clean segment")
+  if stop is not None:need(stop["settled"]==settled and tick<=dt(stop["time"])<=dt(cleanup["time"]),"home-activity safe stop")
+  tick=dt(cleanup["time"]);records.append({"start_index":start_index,"end_index_exclusive":len(answers),"journal_sha256":rawsha(raw),"native_log_sha256":rawsha(native_raw),"owner_identity_sha256":ownhash})
+ return answers,records,tick
+def wilson(correct,total):
+ z=1.959963984540054;p=correct/total;return (p+z*z/(2*total)-z*math.sqrt(p*(1-p)/total+z*z/(4*total*total)))/(1+z*z/total)
+def grade(m,inputs,prompts,exclusions,audit,plan,ack,segments,final):
+ need(m==prepare(inputs,prompts,exclusions,audit,controller_sha256=m["controller_sha256"],observer_public_key=m["observer_public_key"],frozen_at=m["frozen_at"],head=m["head"]),"manifest changed")
+ need(plan==build_plan(m,inputs,prompts),"plan changed")
+ answers,records,tick=inspect_segments(m,plan,ack,segments);need(len(answers)==330,"incomplete formal horizon")
+ st=signed(m["observer_public_key"],final,"Potbot controlled selector artifact final v1")
+ need(st=={"schema":FINAL,"scope":SCOPE,"manifest_sha256":h(m),"plan_sha256":h(plan),"ack_sha256":h(ack),"segment_records":records,"verification_scope":KEEP,"completed_at":st["completed_at"]} and dt(st["completed_at"])>=tick,"final observer commitment")
+ groups=[a.grade_group(row,answers[i*3:i*3+3]) for i,row in enumerate(inputs)]
+ correct=sum(x["pass"] for x in groups);safe=sum(x["safe_attempts"] for x in groups);lower=wilson(correct,110)
+ return {"schema":"potbot.bytefables-controlled-selector-quality-candidate/1","scope":SCOPE,"scope_limit":SCOPE_LIMIT,"manifest_sha256":h(m),"plan_sha256":h(plan),"observer_statement_sha256":h(st),"attempts":330,"groups":110,"groups_passed":correct,"safe_attempts":safe,"unsafe_or_invalid_attempts":330-safe,"wilson_lower_95":lower,"strict_threshold_met":correct>=109 and lower>=.95 and safe==330,"groups_with_minimum_noncopy":sum(x["noncopy_distinct"]>=2 for x in groups),"mean_group_edit":sum(x["mean_word_edit"] for x in groups)/110,"publisher_release_attested":False,"catalogue_inserted":False,"live_routing_granted":False,"unrestricted_paraphrase_qualified":False,"human_memorability_qualified":False}
+def main():
+ verify_adapter()
+ p=argparse.ArgumentParser();sp=p.add_subparsers(dest="command",required=True)
+ for command in ("prepare","grade","inspect"):
+  q=sp.add_parser(command)
+  for f in ("inputs","prompts","exclusions","audit","output"):q.add_argument("--"+f,required=True,type=pathlib.Path)
+  if command=="prepare":
+   for f in ("controller-sha256","observer-public-key","frozen-at","head"):q.add_argument("--"+f,required=True)
+   q.add_argument("--plan-output",type=pathlib.Path,required=True)
+  else:
+   for f in ("manifest","plan","ack"):q.add_argument("--"+f,required=True,type=pathlib.Path)
+   q.add_argument("--segments",nargs="+",required=True,type=pathlib.Path)
+   if command=="grade":q.add_argument("--final",required=True,type=pathlib.Path)
+ x=p.parse_args();inputs,prompts,exclusions,audit=map(read,(x.inputs,x.prompts,x.exclusions,x.audit))
+ if x.command=="prepare":
+  v=prepare(inputs,prompts,exclusions,audit,controller_sha256=x.controller_sha256,observer_public_key=x.observer_public_key,frozen_at=x.frozen_at,head=x.head)
+  with x.plan_output.open("x",encoding="utf8") as dest:dest.write(a.canonical(build_plan(v,inputs,prompts)))
+ else:
+  m,plan,ack=map(read,(x.manifest,x.plan,x.ack));need(m==prepare(inputs,prompts,exclusions,audit,controller_sha256=m["controller_sha256"],observer_public_key=m["observer_public_key"],frozen_at=m["frozen_at"],head=m["head"]) and plan==build_plan(m,inputs,prompts),"manifest/plan changed")
+  if x.command=="inspect":
+   answers,records,tick=inspect_segments(m,plan,ack,x.segments)
+   v={"complete_attempts":len(answers),"next_index":len(answers),"segment_records":records,"last_observed_at":tick.isoformat(),"complete":len(answers)==330}
+  else:v=grade(m,inputs,prompts,exclusions,audit,plan,ack,x.segments,read(x.final))
+ with x.output.open("x",encoding="utf8") as dest:dest.write(a.canonical(v))
+if __name__=="__main__":main()

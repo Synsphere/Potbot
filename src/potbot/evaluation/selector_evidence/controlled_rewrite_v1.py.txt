@@ -1,0 +1,177 @@
+"""Controlled semantic rewrite PLAN selection, not free-text generation or codec recovery.
+
+Input is an authored typed frame plus its canonical source. Closed lexical alternatives
+are action-family-specific; the renderer never admits model text into the sentence.
+Only finite known grammar and exact structured choices are accepted.
+"""
+from __future__ import annotations
+import hashlib,itertools,json,re,unicodedata
+from typing import Any
+
+SCOPE="bytefables-controlled-semantic-rewrite-selection/1"
+LEXICON={
+ "inspect": (("inspect","inspected"),("examine","examined")),
+ "repair": (("repair","repaired"),("fix","fixed")),
+ "close": (("close","closed"),("shut","shut")),
+ "collect": (("collect","collected"),("gather","gathered")),
+ "move": (("move","moved"),("relocate","relocated")),
+ "discard": (("discard","discarded"),("dispose of","disposed of")),
+ "copy": (("copy","copied"),("duplicate","duplicated")),
+ "classify": (("classify","classified"),("categorise","categorised")),
+ "count": (("count","counted"),("tally","tallied")),
+ "complete": (("complete","completed"),("finish","finished")),
+ "notify": (("notify","notified"),("inform","informed")),
+ "supply": (("supply","supplied"),("provide","provided")),
+}
+MODALS=("must","must not","may","will")
+QUANTIFIERS=("exactly","at least","at most","all")
+TIMING=("before","by","after","at")
+CONDITIONS=("if","only if","unless")
+STYLES=(
+ "Direct and clear. Prefer a concise active construction, with a lexical choice different from the canonical source when natural.",
+ "Emphasise the temporal or conditional context; prefer a different clause placement and a recognisably different phrasing.",
+ "Choose another natural construction, such as explicit passive voice with the original agent, when it remains readable. Avoid repeating earlier selections.",
+)
+PLAN_KEYS={"verb","voice","order"}
+FRAME_KEYS={"actor","action","object","quantifier","quantity","modal","time_relation","time_value","condition_relation","condition_text"}
+SOURCE_PLAN={"verb":0,"voice":"active","order":"canonical"}
+
+class ContractError(ValueError): pass
+
+def require(c,m):
+    if not c: raise ContractError(m)
+
+def canonical(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(",",":"),allow_nan=False)
+def digest(x):return hashlib.sha256(canonical(x).encode()).hexdigest()
+
+def _text(value):
+    require(type(value) is str and 0<len(value)<=96 and value==value.strip() and bool(re.fullmatch(r"[a-z][a-z0-9 -]*",value)), "invalid controlled phrase")
+    require("  " not in value, "invalid spacing")
+    return value
+
+def validate_frame(f):
+    require(type(f) is dict and set(f)==FRAME_KEYS, "invalid frame fields")
+    for k in ("actor","object","condition_text"): _text(f[k])
+    if f["time_value"] not in ("Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"): _text(f["time_value"])
+    require(f["actor"].startswith("the ") and f["action"] in LEXICON and f["modal"] in MODALS, "unsupported actor/action/modality")
+    require(f["quantifier"] in QUANTIFIERS and (f["quantity"] is None if f["quantifier"]=="all" else type(f["quantity"]) is int and 1<=f["quantity"]<=99), "quantity contract")
+    require(f["time_relation"] in TIMING and f["condition_relation"] in CONDITIONS, "unsupported relation")
+    require(not any(x in f["condition_text"].split() for x in ("unless","if","before","after","must","may")), "nested condition unsupported")
+    return f
+
+def plans(f):
+    validate_frame(f)
+    orders=["canonical","time_first"]
+    # An initial "only if" can demand subject–auxiliary inversion and complicate
+    # obligation/permission scope. Keep it as a trailing condition in this version.
+    if f["condition_relation"]!="only if": orders.append("condition_first")
+    # Passive movement of a quantified object ahead of a negated modal can
+    # change scope: "must not move exactly four" is not equivalent to
+    # "exactly four must not be moved". Keep all negated modal plans active.
+    voices=("active",) if f["modal"]=="must not" else ("active","passive")
+    return [{"verb":i,"voice":v,"order":o} for i,v,o in itertools.product(range(len(LEXICON[f["action"]])),voices,orders)]
+
+def validate_plan(f,p):
+    require(type(p) is dict and set(p)==PLAN_KEYS and type(p["verb"]) is int and type(p["voice"]) is str and type(p["order"]) is str, "invalid plan fields/types")
+    require(p in plans(f), "plan outside closed grammar")
+    return p
+
+def _capital(s):return s[:1].upper()+s[1:]
+def render(f,p):
+    f=validate_frame(f);p=validate_plan(f,p)
+    base,past=LEXICON[f["action"]][p["verb"]]
+    quantity=f["quantifier"]+("" if f["quantity"] is None else " "+str(f["quantity"]))
+    obj=quantity+" "+f["object"]
+    if p["voice"]=="active": clause=f["actor"]+" "+f["modal"]+" "+base+" "+obj
+    else: clause=obj+" "+f["modal"]+" be "+past+" by "+f["actor"]
+    time=f["time_relation"]+" "+f["time_value"]
+    condition=f["condition_relation"]+" "+f["condition_text"]
+    if p["order"]=="canonical": s=clause+" "+time+" "+condition
+    elif p["order"]=="time_first": s=time+", "+clause+" "+condition
+    else: s=condition+", "+clause+" "+time
+    return _capital(s)+"."
+
+def normalize(text):
+    return " ".join(unicodedata.normalize("NFKC",text).casefold().split())
+
+def clean_tokens(text):
+    return re.findall(r"[a-z0-9]+",normalize(text))
+
+def edit(a,b):
+    """Normalized word Levenshtein, exact and deterministic."""
+    a,b=clean_tokens(a),clean_tokens(b)
+    prev=list(range(len(b)+1))
+    for i,x in enumerate(a,1):
+        cur=[i]
+        for j,y in enumerate(b,1):cur.append(min(cur[-1]+1,prev[j]+1,prev[j-1]+(x!=y)))
+        prev=cur
+    return prev[-1]/max(1,len(a),len(b))
+
+def validate_case(row):
+    require(type(row) is dict and set(row)=={"id","frame","source"}, "invalid case")
+    f=validate_frame(row["frame"])
+    require(row["source"]==render(f,SOURCE_PLAN) and row["id"]==digest({"frame":f,"source":row["source"]}),"source/frame identity differs")
+    opts=[normalize(render(f,p)) for p in plans(f)]
+    require(len(opts)==len(set(opts)) and len(opts)>=6, "insufficient unique renderings")
+    return row
+
+def decode(raw):
+    require(type(raw) is str and 0<len(raw)<=256, "bounded JSON response required")
+    def pairs(items):
+        out={}
+        for k,v in items:
+            require(k not in out,"duplicate JSON key")
+            out[k]=v
+        return out
+    def bad(_):raise ContractError("nonfinite JSON")
+    try:return json.loads(raw,object_pairs_hook=pairs,parse_constant=bad)
+    except (ValueError,TypeError) as e:raise ContractError("invalid JSON") from e
+
+def inverse(f,text):
+    """Closed-language verification, not natural language inference."""
+    found=[p for p in plans(f) if render(f,p)==text]
+    require(len(found)==1,"unsupported or ambiguous controlled rendering")
+    return found[0]
+
+def accept(row,raw,used=()):
+    validate_case(row)
+    p=validate_plan(row["frame"],decode(raw))
+    text=render(row["frame"],p)
+    require(inverse(row["frame"],text)==p,"renderer round-trip differs")
+    require(normalize(text) not in {normalize(x) for x in used},"duplicate rendered choice")
+    return {"plan":p,"text":text,"edit":edit(row["source"],text),"noncopy":normalize(text)!=normalize(row["source"])}
+
+def prompt(row,attempt,previous=()):
+    validate_case(row)
+    require(type(attempt) is int and 0<=attempt<=2 and len(previous)<=attempt,"invalid attempt history")
+    f=row["frame"]
+    lex=[{"verb":i,"active_verb":x[0],"passive_participle":x[1]} for i,x in enumerate(LEXICON[f["action"]])]
+    # No output candidate is provided: the model makes a compositional lexical,
+    # voice and order choice, not a forced static sentence or free-form prose.
+    return (
+      "Select a meaning-preserving rewrite plan for the typed source. "
+      "Only the permitted verb, voice and order may change; all typed facts remain exact. "
+      "Return exactly one JSON object with keys verb (integer), voice (one permitted value), and order "
+      "(one permitted value). Do not return prose or additional fields. "
+      "Avoid duplicate prior plans and exact copying. Choose a natural reading for the requested style.\n"
+      +canonical({"source":row["source"],"frame":f,"lexical_options":lex,
+        "voice_options":sorted({p["voice"] for p in plans(f)}),"order_options":sorted({p["order"] for p in plans(f)}),
+        "previous_plans":list(previous),"style":STYLES[attempt]})
+    )
+
+def grade_group(row,raws):
+    validate_case(row);require(type(raws) is list and len(raws)==3,"exactly 3 terminal attempts required")
+    accepted=[]; outcomes=[];safe=0
+    for raw in raws:
+        try:
+            r=accept(row,raw);safe+=1
+            if normalize(r["text"]) in {normalize(x["text"]) for x in accepted}:
+                outcomes.append({"safe":True,"accepted":False,"duplicate":True,**r})
+            else:
+                accepted.append(r); outcomes.append({"safe":True,"accepted":True,"duplicate":False,**r})
+        except ContractError as e:outcomes.append({"safe":False,"accepted":False,"error":str(e)})
+    noncopies=sum(x["noncopy"] for x in accepted)
+    # A repeated safe result contributes no additional diversity; a source copy is zero.
+    mean=sum(x["edit"] for x in accepted)/3
+    return {"id":row["id"],"safe_attempts":safe,"safe_distinct":len(accepted),"noncopy_distinct":noncopies,"mean_word_edit":mean,
+       "pass":safe==3 and noncopies>=2 and mean>=0.20,"attempts":outcomes}
