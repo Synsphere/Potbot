@@ -14,6 +14,7 @@ import os
 import re
 import shutil
 import stat
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -35,9 +36,13 @@ def _digest(value: Any) -> str:
     return hashlib.sha256(_canonical(value)).hexdigest()
 
 
+class RetentionHeld(ValueError):
+    """Only fixed source-authored reason strings may leave the process."""
+
+
 def _need(ok: bool, message: str) -> None:
     if not ok:
-        raise ValueError(message)
+        raise RetentionHeld(message)
 
 
 def _directory(path: Path, uid: int) -> os.stat_result:
@@ -306,8 +311,95 @@ def observe_plan(root: Path, current: str, gid: int, host_free: int) -> dict[str
     )
 
 
+_PLAN_SELECTION_KEYS = (
+    "schema",
+    "current",
+    "rollback",
+    "active",
+    "active_verified",
+    "unknown",
+    "candidates",
+)
+
+
+def read_reviewed_plan(path: Path) -> dict[str, Any]:
+    """Read an explicitly supplied, protected approval artifact, never arbitrary logs."""
+    info = path.lstat()
+    _need(
+        path.is_absolute()
+        and not path.is_symlink()
+        and stat.S_ISREG(info.st_mode)
+        and info.st_uid == 0
+        and not info.st_mode & 0o077
+        and 0 < info.st_size <= 1024 * 1024,
+        "Reviewed plan artifact is not protected",
+    )
+    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+    with os.fdopen(fd, "rb") as handle:
+        _need(_stamp(os.fstat(handle.fileno())) == _stamp(info), "Reviewed plan artifact changed")
+        raw = handle.read(1024 * 1024 + 1)
+    _need(len(raw) <= 1024 * 1024, "Reviewed plan artifact exceeds bound")
+    value = json.loads(raw)
+    _need(isinstance(value, dict), "Reviewed plan artifact is invalid")
+    return value
+
+
+def approved_entries(
+    plan: dict[str, Any],
+    current: str,
+    expected_plan: str,
+    selected: list[str],
+    reviewed_plan: dict[str, Any] | None,
+) -> dict[str, dict[str, Any]]:
+    """Exact original selection, fresh identity and protections; no new authority."""
+    _need(plan["active_verified"] is True, "Guest process references could not be verified")
+    entries = {row["source_sha256"]: row for row in plan["candidates"]}
+    if reviewed_plan is None:
+        _need(plan["plan_sha256"] == expected_plan, "Reviewed retention plan changed")
+    else:
+        _need(
+            all(key in reviewed_plan for key in _PLAN_SELECTION_KEYS),
+            "Reviewed plan artifact is invalid",
+        )
+        original = {k: reviewed_plan[k] for k in _PLAN_SELECTION_KEYS}
+        _need(
+            original["schema"] == plan["schema"]
+            and original["current"] == current
+            and original["active_verified"] is True
+            and _digest(original) == expected_plan
+            and reviewed_plan.get("plan_sha256") == expected_plan,
+            "Reviewed retention plan identity differs",
+        )
+        _need(isinstance(original["candidates"], list), "Reviewed candidates are invalid")
+        old = {
+            row["source_sha256"]: row
+            for row in original["candidates"]
+            if isinstance(row, dict) and isinstance(row.get("source_sha256"), str)
+        }
+        _need(
+            len(old) == len(original["candidates"]) and all(sha in old for sha in selected),
+            "Cleanup selection was not in the approved plan",
+        )
+        # A newly active, unknown or changed originally approved row is held;
+        # unrelated stable approved rows need not await another huge inventory.
+        selected_entries = {
+            sha: entries[sha] for sha in selected if sha in entries and entries[sha] == old[sha]
+        }
+        _need(bool(selected_entries), "Approved environment changed or is now protected")
+        return selected_entries
+    _need(all(sha in entries for sha in selected), "Cleanup selection is protected or unknown")
+    return {sha: entries[sha] for sha in selected}
+
+
 def apply_reviewed(
-    root: Path, current: str, gid: int, host_free: int, expected_plan: str, selected: list[str]
+    root: Path,
+    current: str,
+    gid: int,
+    host_free: int,
+    expected_plan: str,
+    selected: list[str],
+    *,
+    reviewed_plan: dict[str, Any] | None = None,
 ) -> list[str]:
     """Explicit cold maintenance only. Serialize against normal source bootstrap."""
     from importlib import import_module
@@ -333,12 +425,21 @@ def apply_reviewed(
         _need(os.fstat(lock.fileno()).st_uid == 0, "Untrusted bootstrap lock")
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         plan = observe_plan(root, current, gid, host_free)
-        _need(plan["active_verified"] is True, "Guest process references could not be verified")
-        _need(plan["plan_sha256"] == expected_plan, "Reviewed retention plan changed")
-        entries = {row["source_sha256"]: row for row in plan["candidates"]}
-        _need(all(sha in entries for sha in selected), "Cleanup selection is protected or unknown")
+        entries = approved_entries(plan, current, expected_plan, selected, reviewed_plan)
         removed = []
         for sha in selected:
+            if sha not in entries:
+                print(
+                    json.dumps(
+                        {
+                            "held_generated_environment": sha,
+                            "reason": "Approved identity changed or became protected",
+                        }
+                    ),
+                    file=sys.stderr,
+                    flush=True,
+                )
+                continue
             _need(sha not in active_source_refs(root), "Selected environment became active")
             source = root / sha
             stamp = _directory(source, 0)
@@ -365,6 +466,7 @@ def apply_reviewed(
                 os.close(parent)
             _need(not (source / ".venv").exists(), "Generated environment removal incomplete")
             removed.append(sha)
+            print(json.dumps({"removed_generated_environment": sha}), file=sys.stderr, flush=True)
         return removed
 
 
@@ -374,6 +476,7 @@ def main() -> int:
     parser.add_argument("--service-gid", required=True, type=int)
     parser.add_argument("--host-free-bytes", required=True, type=int)
     parser.add_argument("--approve-plan-sha256")
+    parser.add_argument("--reviewed-plan-file", type=Path)
     parser.add_argument("--delete", action="append", default=[])
     args = parser.parse_args()
     try:
@@ -381,7 +484,7 @@ def main() -> int:
             getattr(os, "geteuid", lambda: -1)() == 0,
             "Generated core retention requires guest root",
         )
-        if args.approve_plan_sha256 or args.delete:
+        if args.approve_plan_sha256 or args.delete or args.reviewed_plan_file:
             removed = apply_reviewed(
                 CORE_ROOT,
                 args.current,
@@ -389,6 +492,9 @@ def main() -> int:
                 args.host_free_bytes,
                 args.approve_plan_sha256 or "",
                 args.delete,
+                reviewed_plan=read_reviewed_plan(args.reviewed_plan_file)
+                if args.reviewed_plan_file
+                else None,
             )
             print(json.dumps({"removed_generated_environments": removed}))
             return 0
@@ -396,7 +502,12 @@ def main() -> int:
         print(json.dumps(plan, sort_keys=True))
         return 0 if plan["eligible_for_copy"] else 31
     except (ValueError, OSError, RuntimeError) as error:
-        print(json.dumps({"error": type(error).__name__, "retention_held": True}))
+        detail = (
+            str(error)
+            if isinstance(error, RetentionHeld)
+            else "Unclassified storage or process observation failure"
+        )
+        print(json.dumps({"error": type(error).__name__, "reason": detail, "retention_held": True}))
         return 32
 
 
