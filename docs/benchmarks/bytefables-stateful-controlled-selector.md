@@ -19,9 +19,10 @@ upstream-reviewed complete-rendering binding, derives each request from the
 immutable prior native terminal receipt chain, excludes source copies and
 previously accepted renderings only, and rejects illegal model selections. A
 model chooses a whole lexical/voice/order triple from all remaining legal
-choices; the deterministic renderer alone owns facts. No edit or style
-eligibility pruning, retries, or fallback are permitted. The grammar-empty
-prompt-only profile still needs actual native owner/socket/token verification.
+choices; the deterministic renderer alone owns facts. The original grammar-empty
+and native plan-only profiles permit no edit or style eligibility pruning, retries,
+or fallback. The separate prospective constrained composite described below
+intentionally has its own eligibility policy. The grammar-empty prompt-only profile still needs actual native owner/socket/token verification.
 
 The new group gate requires all three strict meaning-safe distinct noncopies,
 mean normalized word edit at least 0.20, and at least two of three objective
@@ -128,3 +129,133 @@ The independent grade SHA-256 is
 `b1dc2c885d32244581dc2c325e8b051d2e3a24f5fb6a13e6ea956474e5658b33`.
 This is a negative development result for that separate exact profile,
 not transferable to another model, runner, or inference contract.
+
+### Render-aware and explicit style-priority profiles (not qualified)
+
+The render-aware profile displays every eligible complete plan beside its
+exact rendered sentence, plus the previously accepted rendered choices.
+A second presentation adds explicit plan-field guidance for the existing
+style preferences. Neither changes legal noncopy/nonrepeat eligibility,
+the deterministic typed renderer, or the evaluation gate. Both have
+separate effective profile identities and immutable receipt chains.
+
+- Dragon Qwen3.5 9B render-aware DEV (profile
+  `f4c5902c6d4b36382f54c015ff2e80be220abd9ab30003984bfcfc5fe28a31ab`):
+  **10/12** complete groups, all 36 safe distinct noncopies, style 25/36
+  (3/12, 11/12, 11/12 by attempt). Mean group edit was 0.4415814075;
+  both failures were style-only. Exact independent grade SHA-256
+  `cbf3182a07c7eefd3254dcd9f420d0d68351700c954addb506b7694200ee5e19`.
+- Dragon Qwen3.5 9B style-priority DEV (profile
+  `b3291679782ea59d3e627513a07a365b79f081f056d528343910189aad1d019b`):
+  **12/12** complete groups, all 36 safe distinct noncopies, style 35/36,
+  mean group edit 0.3206298556 and minimum 0.2488888889. Exact independent
+  grade SHA-256 `3b84f9806f48d55dc60dd29dc9baf7dc921e95f445f6896b0aa5eb62c81bbc16`.
+- Fresh style-priority formal110: all 330 actual attempts in 11 clean
+  native segments, all 330 strictly safe, distinct noncopies; **104/110**
+  groups passed, Wilson lower 0.8860821392, style 306/330, mean group
+  edit 0.3259482980 and minimum 0.1282051282. This independently failed the
+  unchanged formal gate. No positive catalogue row. Manifest SHA-256
+  `acc0073d902c7df21f52123dae33c34dfeb2cd3950844d93d89099ec5a0b94d7`;
+  independent artifact-only final envelope SHA-256
+  `46975ceb449a48ba386e85b321d578e0f629e9427b6e51d675654fc419716205`;
+  independent grade SHA-256
+  `0a64bcc5022569ea97e8b5782184039228cfa2a87ad62e095f79a9f5ce7e4f9e`.
+  The entire 8,140 possible predecessor-state native prompt/token proof
+  vector was frozen before dispatch; every actual attempt matched it.
+
+Cloud Qwen3-4B exact b9354 native whole-plan grammar plus explicitly scoped
+empty-thought envelope B1 DEV (profile
+`1365e02131ab450150473a03b029a931af1469bb4c0fd318ec6da0d4486aaf9a`)
+passed **12/12** development groups, all 36 safe distinct noncopies,
+32/36 styles and mean edit 0.4115089842. Exact independent grade SHA-256
+`2bc6c95827e7fee53efe2ba295d32760df6465916def589de44321e0e2d2a227`.
+This is a separate model/runtime/envelope profile and remains development
+evidence; no positive creator qualification follows from this result.
+
+### Prospective feasibility-preserving constrained composite
+
+The separate `feasibility-preserving` presentation is an actual deterministic
+algorithm improvement, not a regrade. For a reviewed typed source, enumerate
+all ordered triples of distinct noncopy legal plans; retain a candidate iff
+some complete triple extends the actual accepted receipt-derived prefix and
+the candidate while meeting the existing three-output group gate (at least
+two objective styles and mean normalized word edit at least 0.20). All such
+viable candidates remain available in their original order, without scores,
+rank, preferred answer, repairs, retries or fallback. The native model
+selects a plan from the exact complete-literal grammar. An infeasible source
+or prefix fails explicitly. Reconstruct the complete prior immutable native
+receipt chain on every request. The profile identity differs from the older
+native grammar contracts and cannot inherit evidence.
+
+A source-only exhaustive implementation regression over 110 previously
+reviewed public synthetic families checked 23,640 feasible ordered triples
+among 54,780 legal triples, every viable prefix, and all eligible alternatives.
+There were 224 singleton final-turn prefixes and 4,932 multi-choice final-turn
+prefixes. This is not a grade of prior actual model outputs. The new composite
+requires a fresh prospective development and formal cohort. Report native
+completion/validity, actual singleton vs multi-choice counts, selections and
+diversity/ranking against separately evaluated baselines; deterministic
+satisfaction of the typed/style/edit gate is by construction and must never
+be reported as standalone model style/edit capability. The API exposes
+receipt-derived `observed_grammar_choice_counts` for this purpose. A singleton
+is a constrained operation, not a model preference measurement. No production
+grant, catalogue promotion, release or unrestricted model skill is implied.
+
+The independently graded fresh feasibility-preserving A1 DEV (profile
+`bfcceb8f278b101003c242d3e86d520280bc9ca3f1e5da337072cbed05f9e92a`)
+completed and accepted all 36 actual native attempts, **12/12** operational
+groups, all distinct strict meaning-safe noncopies. All 36 actual decisions
+had multiple viable choices (3–11 alternatives); none was a singleton.
+The deterministic by-construction gate yielded 33/36 style preferences,
+mean group edit 0.3285653211 and minimum 0.24. The prior A0 startup hold
+had no native inference and is preserved, not retried or regraded. A1 plan
+SHA-256 `027bc90706a81fed1ceef8e88e655fc31614b5c09552c293cab1b9156ca55d2f`;
+exact independent grade SHA-256
+`4aa301aee84f2afb96c514093e724e906046a94fb4cb8e700cb27a544434f168`.
+This is candidate evidence for a new independently reviewed formal
+operational composite only. No standalone style/edit quality, unrestricted
+paraphrase, creator catalogue qualification or live routing is granted.
+
+
+### Actual formal operational composite result (qualified exact scope only)
+
+The independently frozen 110 fresh typed source groups completed **110/110**
+operational group passes; all **330/330** actual native receipts matched,
+strictly safe distinct noncopies. The 95% Wilson lower confidence bound is
+0.9662560647, above the standard-tier 0.95 threshold. There were 329 actual
+multi-choice selections and one singleton operation. The by-construction
+style gate achieved 312/330 style goals, mean normalized group edit
+0.3284285799 and minimum 0.2068965517. These are not standalone model
+style/edit or general paraphrase results. The exact native prompt-token proof
+covered all 6,164 prospective viable states. Every actual prompt matched
+the frozen vector. Actual native usage was 286,216 tokens.
+
+The original formal A0 startup hold dispatched no model requests. A1
+completed the immutable first 180 actual attempts, then the independently
+verified resident-admission hold at index180 dispatched no model request.
+A2 completed only the untouched 150 attempts, preserving all six original
+clean segments; combined 11 clean segments and distinct global identities
+were independently verified. No original native request was replayed or
+new inference guard bypassed. The exact source/model/profile/gate and
+frozen native tokenizer vector were unchanged.
+
+- Exact final signed manifest SHA-256:
+  `84836595b90fe3b14305f9d11cd0ea794410135366983cb664c2ea87f2f0d2e6`
+- Exact artifact-only independent final observer envelope:
+  `83c98f43ec7db4cee4b7832c032ff3d412a2aa438b750198386ae453e4fef70c`
+- Exact independently verified aggregate:
+  `fa7aa3419ec0989f08ecc20f4f4aa0cf75514b1db6b2ad814a7266c6030b2e03`
+- Exact bundled creator record:
+  `334ef55646d48ddeb2b95bcb61e9e048cb42517fc5bbbab5e399091287eec78f`
+
+The creator-owned resource-backed standard-tier qualification matrix row is
+**ByteFables feasibility-preserving native rewrite composite**, not the
+unconstrained stateful selector, general paraphrase or generation.
+`exact_feasibility_quality` checks the complete observed model/runtime and
+adapter target and exact scope/difficulty; it does not require per-operator
+requalification of the same quality claim. Installer/runtime availability,
+actual native host ownership and admission, safe independently reviewed typed
+frames, external actions, and real release state remain separate. The
+official package is the creator authenticity boundary; the benchmark observer
+key is not a release or operator authority. No live routing or actual package
+publication follows from this source record.

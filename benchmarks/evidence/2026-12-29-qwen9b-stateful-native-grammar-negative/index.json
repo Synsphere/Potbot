@@ -1,0 +1,24 @@
+{
+  "no_transfer_to_feasibility_composite": true,
+  "profile_results": [
+    {
+      "all_330_safe_unique_noncopies": true,
+      "groups": 110,
+      "independent_grade_sha256": "a600b1fd9fe9b1790b79deb9b60a5c2dcf32df6fd6c9b7902d2133fc53f11ca8",
+      "passed": 104,
+      "profile_sha256": "aea253752fe56e50edaa1b09051e44284b1b853fa9faf201e43c01b591f719ef",
+      "wilson_lower_95": 0.8860821392400117
+    },
+    {
+      "all_330_safe_unique_noncopies": true,
+      "groups": 110,
+      "independent_grade_sha256": "0a64bcc5022569ea97e8b5782184039228cfa2a87ad62e095f79a9f5ce7e4f9e",
+      "passed": 104,
+      "profile_sha256": "b3291679782ea59d3e627513a07a365b79f081f056d528343910189aad1d019b",
+      "wilson_lower_95": 0.8860821392400117
+    }
+  ],
+  "qualification": false,
+  "schema": "potbot.bytefables-stateful-native-grammar-negative-evidence/1",
+  "scope": "bytefables-stateful-controlled-rewrite-selection/1"
+}

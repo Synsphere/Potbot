@@ -3,17 +3,18 @@ from dataclasses import replace
 import json
 import hashlib
 import unittest
+from itertools import permutations
 
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.models.controlled_selector import (
     ReviewedRewriteSource, RewritePlan, SelectionError, SelectorProfile, SelectorState,
     TypedRewriteFrame, VerifiedSelectorReceipt, accept_selection, build_request,
-    legal_plans, render, source_commitments,
+    legal_plans, render, source_commitments, _word_edit,
 )
 from potbot.models.selector_native_grammar import (
     GrammarNativeObservation, GrammarSelectorProfile, GrammarSelectorReceipt,
     GrammarSelectorState, accept_grammar_selection, build_grammar_request,
-    evaluate_grammar_group, whole_plan_grammar,
+    evaluate_grammar_group, whole_plan_grammar, observed_grammar_choice_counts,
 )
 
 
@@ -123,3 +124,62 @@ class NativeGrammarTests(unittest.TestCase):
             req=build_grammar_request(s,p,st); self.assertIn(q,req.allowed_plans)
             st,_=accept_grammar_selection(s,p,st,req,receipt(req,q,p))
         self.assertFalse(evaluate_grammar_group(s,p,st).passed)
+
+
+class PresentationTests(unittest.TestCase):
+    def test_render_modes_preserve_complete_choices_and_distinct_identity(self):
+        source,base,state=setup()
+        original=build_grammar_request(source,base,state)
+        modes=("render-aware","style-priority-render-aware","feasibility-preserving")
+        identities={base.profile_sha256}
+        for mode in modes:
+            p=replace(base,presentation=mode)
+            self.assertNotIn(p.profile_sha256,identities);identities.add(p.profile_sha256)
+            with self.assertRaises(SelectionError):build_grammar_request(source,p,state)
+            st=GrammarSelectorState(source.source_sha256,p.profile_sha256)
+            request=build_grammar_request(source,p,st)
+            payload=json.loads(request.wire_json)
+            self.assertEqual(payload["grammar"],whole_plan_grammar(request.allowed_plans))
+            for plan in request.allowed_plans:
+                self.assertIn(canonical_json({"plan":{"verb":plan.verb,"voice":plan.voice,"order":plan.order},"rendered":render(source.frame,plan)}),payload["messages"][1]["content"])
+            if mode!="feasibility-preserving":
+                self.assertEqual(request.allowed_plans,original.allowed_plans)
+                self.assertIn("No further filtering is applied.",payload["messages"][1]["content"])
+            else:self.assertIn("at least one completion",payload["messages"][1]["content"])
+
+    def test_feasibility_retains_every_viable_prefix_and_rejects_nonviable(self):
+        source,base,_=setup()
+        frames=(source.frame,replace(source.frame,modal="must not"),replace(source.frame,modal="will",condition_relation="only if"))
+        p=replace(base,presentation="feasibility-preserving")
+        singleton=0;multi=0;excluded=0
+        for frame in frames:
+            src=ReviewedRewriteSource(frame,*source_commitments(frame))
+            allowed=[x for x in legal_plans(frame) if render(frame,x)!=src.text]
+            edits={x:_word_edit(src.text,render(frame,x)) for x in allowed}
+            good=[]
+            for x,y,z in permutations(allowed,3):
+                styles=(x.voice=="active" and x.order=="canonical" and x.verb!=0,
+                        y.order in ("time_first","condition_first"),
+                        z.voice=="passive" if frame.modal!="must not" else z.order in ("time_first","condition_first") and z.order!=y.order)
+                if sum(styles)>=2 and sum(edits[q] for q in (x,y,z))/3>=.20:good.append((x,y,z))
+            def walk(st,prefix):
+                nonlocal singleton,multi,excluded
+                i=len(prefix)
+                req=build_grammar_request(src,p,st)
+                expect=tuple(x for x in allowed if any(t[:i]==prefix and t[i]==x for t in good))
+                self.assertEqual(req.allowed_plans,expect)
+                if len(expect)==1:singleton+=1
+                else:multi+=1
+                for x in allowed:
+                    if x not in expect and x not in prefix:
+                        with self.assertRaises(SelectionError):accept_grammar_selection(src,p,st,req,receipt(req,x,p))
+                        excluded+=1;break
+                for x in expect if i<2 else expect[:1]:
+                    nxt,_=accept_grammar_selection(src,p,st,req,receipt(req,x,p))
+                    if i<2:walk(nxt,prefix+(x,))
+                    else:
+                        self.assertTrue(evaluate_grammar_group(src,p,nxt).passed)
+                        counts=observed_grammar_choice_counts(src,p,nxt)
+                        self.assertEqual(counts[-1],len(expect));self.assertEqual(len(counts),3)
+            walk(GrammarSelectorState(src.source_sha256,p.profile_sha256),())
+        self.assertGreater(singleton,0);self.assertGreater(multi,0);self.assertGreater(excluded,0)

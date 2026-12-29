@@ -32,6 +32,8 @@ SELECTOR_ROLE = "bytefables_controlled_rewrite_selection"
 SELECTOR_SUITE = "bytefables-controlled-semantic-rewrite-selection/1"
 STATEFUL_SELECTOR_ROLE = "bytefables_stateful_controlled_rewrite_selection"
 STATEFUL_SELECTOR_SUITE = "bytefables-stateful-controlled-rewrite-selection/1"
+FEASIBILITY_ROLE = "bytefables_feasibility_preserving_rewrite_selection"
+FEASIBILITY_SUITE = "bytefables-stateful-feasibility-preserving-controlled-rewrite-selection/1"
 
 # Scope IDs are display/audit identifiers, not MODEL_ROLES.
 # Each row is distinct by suite/mode/unit (not a rename of a typed role).
@@ -120,6 +122,16 @@ SCOPES = (
         " New prospective style/edit diversity gate; not a qualification of static selection or unrestricted paraphrase.",
     ),
     (
+        FEASIBILITY_ROLE,
+        "ByteFables feasibility-preserving native rewrite composite",
+        FEASIBILITY_SUITE,
+        "constrained_operational_selection",
+        "typed_source_group",
+        ("standard",),
+        "Exact reviewed typed renderer and deterministic feasible continuation grammar, with real native model completion."
+        " Style/edit gate is by construction, not model-only capability or unrestricted paraphrase; separate host admission.",
+    ),
+    (
         "bytefables_clause_diversity",
         "ByteFables clause diversity",
         DIVERSITY,
@@ -188,6 +200,17 @@ DEVELOPMENT_EVIDENCE: dict[tuple[str, str], dict[str, Any]] = {
         "scored": 110,
         "source_path": "benchmarks/evidence/2026-12-29-qwen9b-controlled-selector-a1-negative/index.json",
         "source_sha256": "02ce1c30c4936740d318aa311ab1fb0e43c4a8135d7710f5d4d93b42260ef575",
+    },
+
+    (STATEFUL_SELECTOR_ROLE, "standard"): {
+        "correct": 104,
+        "method": "Two independent exact native formal profiles each failed 104/110; all330 safe distinct noncopies in each, not transferred to feasibility composite",
+        "model": "Qwen3.5 9B",
+        "planned": 110,
+        "qualification": False,
+        "scored": 110,
+        "source_path": "benchmarks/evidence/2026-12-29-qwen9b-stateful-native-grammar-negative/index.json",
+        "source_sha256": "74bd57e8580005fb2c5ebb389307a13843041cb6340eab12eaf3d85d248b249f",
     },
 
     ("home_native_free_text_synthesis", "standard"): {
@@ -487,8 +510,9 @@ DEVELOPMENT_EVIDENCE: dict[tuple[str, str], dict[str, Any]] = {
 
 
 def _counts(suite: str, mode: str, tier: str) -> dict[str, Any]:
-    if suite == STATEFUL_SELECTOR_SUITE:
+    if suite in (STATEFUL_SELECTOR_SUITE, FEASIBILITY_SUITE):
         return {"development_source_groups": 12, "development_attempts": 36, "attempts_per_source": 3,
+                "formal_holdout_minimum_groups":110,"formal_attempts":330,
                 "independent_attempts": False, "new_exact_profile_formal_receipt_required": True}
     if suite == SELECTOR_SUITE:
         return {"development_source_groups": 12, "development_attempts": 36,
@@ -546,11 +570,15 @@ def new_scope_cells(
     policy: dict[str, tuple[int, float]], rows: Sequence[dict[str, Any]] = ()
 ) -> list[dict[str, Any]]:
     from potbot.evaluation.selector_creator_catalogue import load_bundled_selector_quality
+    from potbot.evaluation.feasibility_creator_catalogue import load_bundled_feasibility_quality
 
     # Only the explicitly implemented resource-backed selector can leave the
     # new-scope advisory matrix. Never auto-promote any arbitrary catalogue row.
     selector = load_bundled_selector_quality(rows) if any(
         r["role"] == SELECTOR_ROLE or r["specialization"] == SELECTOR_SUITE for r in rows
+    ) else None
+    feasibility = load_bundled_feasibility_quality(rows) if any(
+        r["role"] == FEASIBILITY_ROLE or r["specialization"] == FEASIBILITY_SUITE for r in rows
     ) else None
     result = []
     for role, label, suite, mode, unit, applicable, description in SCOPES:
@@ -583,7 +611,9 @@ def new_scope_cells(
                 elif suite == SELECTOR_SUITE:
                     formal = "exact_profile_formal_negative" if measured else "independently_reviewed_exact_profile_pending"
                 elif suite == STATEFUL_SELECTOR_SUITE:
-                    formal = "development_only_no_formal_receipt"
+                    formal = "exact_profile_formal_negative"
+                elif suite == FEASIBILITY_SUITE:
+                    formal = "independently_reviewed_exact_composite_pending"
                 elif suite == "step-workload-classifier-v2":
                     formal = "diagnostic_only_no_formal_receipt"
                 else:
@@ -592,8 +622,9 @@ def new_scope_cells(
                     # authored screen/extended sample counts above are not it.
                     counts["formal_holdout_minimum_groups"] = horizon
             qualifications = []
-            if selector is not None and role == SELECTOR_ROLE and tier == "standard":
-                _, row = selector
+            exact = selector if role == SELECTOR_ROLE else feasibility if role == FEASIBILITY_ROLE else None
+            if exact is not None and tier == "standard":
+                _, row = exact
                 qualifications.append({
                     "model": row["model"], "artifact": row["artifact"],
                     "specialization": row["specialization"], "scope": row["scope"],
@@ -601,7 +632,8 @@ def new_scope_cells(
                     "lower_95": row["wilson_lower_95"], "evidence_sha256": row["evidence_sha256"],
                 })
                 status = "scoped_offline_qualification"
-                formal = "creator_reviewed_exact_profile"
+                formal = ("creator_reviewed_exact_composite_operational" if role == FEASIBILITY_ROLE
+                          else "creator_reviewed_exact_profile")
             result.append(
                 {
                     "role": role,

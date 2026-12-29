@@ -1,0 +1,346 @@
+"""Scoped creator verifier: exact stateful whole-plan native grammar; no execution.
+
+Independent source audit + benchmark-only artifact signatures. Fresh formal
+110 typed families, 330 attempts. Evidence must preserve all actual native
+receipts. No grade from partial/undispatched/invalid history. A stopped prefix
+can be structurally inspected separately but never silently resumed or graded.
+"""
+from __future__ import annotations
+import argparse, collections, itertools, math, pathlib, re, zipfile
+import controlled_rewrite as a
+import feasibility_selector as s
+import selector_formal as v
+
+SCOPE=s.SCOPE
+LIMIT='independently_reviewed_typed_frames_only_exact_stateful_feasibility_preserving_native_grammar_composite_not_standalone_model_quality_or_arbitrary_paraphrase'
+PLAN='potbot.bytefables-stateful-feasibility-preserving-selector-native-grammar-formal-plan/1'
+MANIFEST='potbot.bytefables-stateful-feasibility-preserving-selector-native-grammar-formal-manifest/1'
+AUDIT='potbot.bytefables-stateful-feasibility-preserving-selector-native-grammar-formal-source-audit/1'
+ACK='potbot.bytefables-stateful-feasibility-preserving-selector-native-grammar-formal-artifact-predispatch/1'
+FINAL='potbot.bytefables-stateful-feasibility-preserving-selector-native-grammar-formal-artifact-final/1'
+GUARD='potbot.bytefables-stateful-feasibility-preserving-selector-native-grammar-formal-fresh-guard-proof/1'
+DEV_GRADE_SHA='4aa301aee84f2afb96c514093e724e906046a94fb4cb8e700cb27a544434f168'
+EXCLUSION_COUNT=5670
+EXCLUSION_SHA='11630eba372f046c7c040778b5fe450a0c93afd7dd95823105c3d8c42ee7d9d8'
+ZERO_DISPATCH_LINEAGE={'prior_plan_sha256': '20b15ee0a004ee0eccb5c4457599567da0ff9c37d99e357f81b182ae863f6b61', 'prior_manifest_sha256': '8a49b6539e960e203418b32cd00fe7896a04308a55e35ef5b8c6c2a5a320dbe5', 'prior_ack_sha256': '89d73c89ab9a4d1ec4009ff743b026cd70217dbe950b44cfd92b117715a08c63', 'prior_segment_archive_sha256': 'f9171e7a10e96615745041553b1a1fc44510f277e127ea28af84893cf0f1de97', 'prior_segment_journal_sha256': '4aa7212cb44c95a8587bbd39a3bab867c17c2bb2abec2fc83a7c4cc79ad2aa74', 'prior_supervisor_journal_sha256': '848b40da6e00495508c3a6d6eea6435f903d4e39d6f280af0174b7b3516813fb', 'prior_startup_hold_evidence_sha256': '770eaf169a24fa7e744638077b1e6cc4b20f9dd8d503f26d90efad02c5352038', 'prior_actual_intents': 0, 'prior_actual_raw_returns': 0, 'prior_actual_terminals': 0, 'prior_cleanup_verified': True, 'prior_stage': 'owner_readiness', 'prior_stop_reason': 'Native startup readiness deadline', 'native_readiness_seconds': 360, 'no_guard_override': True}
+KEEP=v.KEEP
+ACK_DOMAIN='Potbot stateful feasibility preserving grammar formal artifact predispatch v1'
+FINAL_DOMAIN='Potbot stateful feasibility preserving grammar formal artifact final v1'
+POLICY='bytefables-stateful-feasibility-preserving-selector-formal330-whole-plan-grammar-standing-qwen-only-no-conservative-memory-floors'
+FAILURE='hold_on_any_invalid_or_unmatched_or_home_activity_or_hard_guard_no_retry_no_fallback'
+ADAPTER_SHA=s.ADAPTER_SHA
+HELPER_SHA='303676610797afb816998e0e89018520cc3cc3e9d45d15e2592d4c76e459d4ad'
+VERIFIER_PARENT_SHA='f34553a9c9c8e4a46f31947333802c790c5872a32dbbab3a0f0fd4b5bcc8df42'
+TEMPLATE_SHA='88661306e1da558d3b1281f938b411da96838a2305d7b8071e689970fa883d65'
+PROFILE_SHA='bfcceb8f278b101003c242d3e86d520280bc9ca3f1e5da337072cbed05f9e92a'
+STARTUP=v.PROFILE['startup_identity_profile_sha256']
+SYSTEM_SHA=v.PROFILE['inference_contract']['system_sha256']
+CHAIN=v.PROFILE['inference_contract']['expected_sampler_chain']
+GATE={'groups':110,'attempts_per_group':3,'minimum_passing_groups':109,'minimum_wilson_lower_95':0.95,'minimum_mean_normalized_word_edit':0.20,'minimum_style_adherence':2,'require_all_330_safe_unique_noncopies':True,'quality_gate_by_deterministic_feasibility_construction':True,'require_all_330_actual_native_model_choices':True,'report_actual_singleton_and_multi_choice_counts':True,'standalone_model_style_or_edit_qualification':False}
+INFERENCE={'backend_sampling': False, 'context_budget': 2048, 'exact_frozen_per_wire_native_prompt_token_hash': True, 'expected_sampler_chain': ['logits', '?penalties', '?dry', '?top-n-sigma', 'top-k', '?typical', 'top-p', 'min-p', '?xtc', 'temp-ext', 'dist'], 'grammar': 'dynamic_whole_plan_GBNF_verbatim_observed', 'grammar_lazy': False, 'seeds': [4200, 4201, 4202], 'system_sha256': '865021137cc99d358f2905c6de8917e2ed0abcc1790a61bfccaae0db8dd94958', 'temperature': 0.7}
+PROFILE={'adapter_sha256': '2a83816294002b19e5dc01a04c349c6d27308c6fc4baf79cc39924d99b54abf7', 'context_budget': {'all_672_viable_history_wire_token_hashes_verified': True, 'maximum_tokens_including_output_and_reserve': 2048, 'token_budget_sha256': 'a63fbdae8634d2d7634a5c37434e93d4b6de6aab0618fef6f362e0e03189fbd2'}, 'expected_sampler_chain': ['logits', '?penalties', '?dry', '?top-n-sigma', 'top-k', '?typical', 'top-p', 'min-p', '?xtc', 'temp-ext', 'dist'], 'gate': {'all_three_safe_unique_noncopies': True, 'minimum_mean_normalized_word_edit': 0.2, 'minimum_style_adherence': 2}, 'grammar_policy': {'actual_verbatim_native_grammar_required': True, 'algorithm': 'stateful_selector.whole_plan_grammar', 'backend_sampling': False, 'exact_per_request': True, 'feasibility_constraint_applied': True, 'grammar_lazy': False, 'infeasible_state_abstains_before_inference': True, 'native_source_commit': '1579b0254', 'no_retry_or_fallback': True, 'no_score_ranking_or_arbitrary_plan_choice': True, 'only_excluded': 'normalized source copy, prior accepted rendered choices, and plans with no complete continuation satisfying the frozen group gate', 'report_native_singletons_separately': True}, 'helper_sha256': '303676610797afb816998e0e89018520cc3cc3e9d45d15e2592d4c76e459d4ad', 'native_template_sha256': '88661306e1da558d3b1281f938b411da96838a2305d7b8071e689970fa883d65', 'qualification_scope': 'deterministic_constrained_composite_operational_model_completion_only_no_standalone_style_or_free_paraphrase_claim', 'render_aware': {'actual_candidate_rendering_per_complete_plan': True, 'candidate_filter': 'all_and_only_feasible_complete_continuations_in_original_order', 'explicit_style_plan_field_guidance': True, 'no_score_labels_or_ranking_in_prompt': True, 'prior_accepted_renderings': True, 'style_prompt_sha256': '341ac214418e41f7680f5d122512ee43358e1403ad3f76398b6d107e670ba699'}, 'schema': 'potbot.bytefables-stateful-feasibility-preserving-selector-native-grammar-dev-profile/1', 'scope': 'bytefables-stateful-feasibility-preserving-controlled-rewrite-selection/1', 'seeds': [4200, 4201, 4202], 'startup_identity_profile_sha256': '73b62d70057fe7aec7a8566a5343cddf4ea3ad97431a06eb0b525504319469e8', 'system_sha256': '865021137cc99d358f2905c6de8917e2ed0abcc1790a61bfccaae0db8dd94958', 'temperature': 0.7, 'transport': 'whole-plan-grammar'}
+need=v.need
+h=v.h
+dt=v.dt
+read=v.read
+fields=v.fields
+rawsha=v.rawsha
+
+def verify_code():
+    need(__debug__,'assertions enabled')
+    for mod,sha in ((a,ADAPTER_SHA),(s,HELPER_SHA),(v,VERIFIER_PARENT_SHA)):
+        need(rawsha(v.filebytes(pathlib.Path(mod.__file__)))==sha,'frozen dependency changed')
+    need(h(v.TEMPLATE)==TEMPLATE_SHA and h(PROFILE)==PROFILE_SHA and rawsha(s.SYSTEM)==SYSTEM_SHA,'fixed native policy')
+
+def verify_a0_lineage(segment_archive,startup_archive,prior_manifest,prior_plan,prior_ack):
+    """Independently validate the immutable prior no-dispatch hold evidence.
+    No startup retry or actual native receipt may be silently replayed.
+    """
+    z=ZERO_DISPATCH_LINEAGE
+    need(h(prior_plan)==z['prior_plan_sha256'] and h(prior_manifest)==z['prior_manifest_sha256'] and h(prior_ack)==z['prior_ack_sha256'],'prior commitments')
+    st=v.signed(prior_manifest['observer_public_key'],prior_ack,ACK_DOMAIN)
+    need(st['manifest_sha256']==h(prior_manifest) and st['plan_sha256']==h(prior_plan),'prior signed ACK')
+    need(rawsha(v.filebytes(segment_archive))==z['prior_segment_archive_sha256'] and rawsha(v.filebytes(startup_archive))==z['prior_startup_hold_evidence_sha256'],'prior exact archives')
+    with zipfile.ZipFile(segment_archive) as archive:
+        need(archive.namelist()==['controller.py','frozen-plan.json','journal.jsonl','controller-000.stdout.log','controller-000.stderr.log'],'prior archive exact members')
+        need(v.strict(archive.read('frozen-plan.json'))==prior_plan and rawsha(archive.read('controller.py'))==prior_manifest['controller_sha256'],'prior code/plan')
+        raw=archive.read('journal.jsonl');need(rawsha(raw)==z['prior_segment_journal_sha256'],'prior journal pin')
+        events=v.parse_journal(raw);need([e['phase'] for e in events]==['frozen','cleanup','stopped'],'prior not zero dispatch')
+        frozen,cleanup,stop=events
+        need(frozen['manifest_sha256']==h(prior_manifest) and frozen['plan_sha256']==h(prior_plan) and frozen['ack_sha256']==h(prior_ack) and frozen['start_index']==frozen['segment_ordinal']==0,'prior segment identity')
+        need(cleanup['settled']==cleanup['start_index']==cleanup['end_index_exclusive']==0 and cleanup['owned_pid'] is None and cleanup['owned_pid_absent'] is True and cleanup['model_listeners']==[],'prior owner cleanup')
+        need(dt(st['observed_at'])<=dt(frozen['time'])<=dt(cleanup['time'])<=dt(stop['time']) and stop['error_kind']=='NativeOwnerStartupError' and z['prior_stop_reason'].encode() in archive.read('controller-000.stderr.log'),'prior startup timeout')
+    with zipfile.ZipFile(startup_archive) as archive:
+        need(archive.namelist()==['supervisor.jsonl','native-startup/native.log','native-startup/startup-failure.json'],'prior supplemental members')
+        raw=archive.read('supervisor.jsonl');need(rawsha(raw)==z['prior_supervisor_journal_sha256'],'prior supervisor pin')
+        rows=v.parse_journal(raw);need([r['phase'] for r in rows]==['start','launch','controller-running','packaged','controller-hold'],'prior supervisor exact stopped lineage')
+        need(rows[0]['plan_sha256']==h(prior_plan) and rows[0]['manifest_sha256']==h(prior_manifest) and rows[0]['ack_sha256']==h(prior_ack) and rows[3]['archive_sha256']==z['prior_segment_archive_sha256'] and rows[3]['journal_sha256']==z['prior_segment_journal_sha256'] and rows[4]['start_index']==0 and rows[4]['status']==1,'prior supervisor bindings')
+        need(dt(rows[0]['time'])<=dt(rows[1]['time'])<=dt(rows[2]['time'])<=dt(frozen['time'])<=dt(cleanup['time'])<=dt(stop['time'])<=dt(rows[3]['time'])<=dt(rows[4]['time']),'prior supervisor chronology')
+        failure=v.strict(archive.read('native-startup/startup-failure.json'))
+        need(failure=={'schema':'potbot.home-native-startup-failure/1','stage':'owner_readiness','error_kind':'InvalidInputError','cleanup_verified':True,'model_request_dispatched':False},'prior startup failure not clean zero dispatch')
+    return z
+
+def source_sha(): return rawsha(v.filebytes(pathlib.Path(__file__)))
+
+def audit_source(inputs,static,exclusions,author,audit):
+    verify_code()
+    need(type(inputs) is list and len(inputs)==110 and len({r['id'] for r in inputs})==110,'110 unique typed families')
+    need(type(static) is list and len(static)==330,'330 fixed strategy templates')
+    need(type(exclusions) is list and len(exclusions)==EXCLUSION_COUNT and all(v.ishash(x) for x in exclusions) and exclusions==sorted(set(exclusions)) and h(exclusions)==EXCLUSION_SHA, 'exact normalized prior exclusion set')
+    need(type(author) is dict and bool(author),'author commitment')
+    old=set(exclusions); render_hashes=set(); groups=0
+    counts=collections.Counter(row['frame']['action'] for row in inputs)
+    need(set(counts)==set(a.LEXICON) and all(9<=n<=10 for n in counts.values()),'balanced action strata')
+    for field,values in (('modal',a.MODALS),('quantifier',a.QUANTIFIERS),('time_relation',a.TIMING),('condition_relation',a.CONDITIONS)):
+        need({row['frame'][field] for row in inputs}==set(values),'missing semantic stratum '+field)
+    for i,row in enumerate(inputs):
+        a.validate_case(row);f=row['frame']
+        # Only established conservative scope. No filter applied to choices.
+        need((f['modal']=='must not' and f['quantifier'] in ('all','at least')) or (f['modal']=='must' and f['quantifier']=='all') or (f['modal']=='may' and f['quantifier']=='at most') or f['modal']=='will','unreviewed modal/quantifier stratum')
+        for j in range(3):
+            need(static[3*i+j]=={'case_id':row['id'],'attempt':j,'prompt':a.prompt(row,j,())},'static strategy template')
+        plans=a.plans(f)
+        for plan in plans:
+            rendered=a.render(f,plan);d=h(a.normalize(rendered))
+            need(d not in old and d not in render_hashes and a.inverse(f,rendered)==plan,'render exclusion/roundtrip')
+            render_hashes.add(d)
+        choices=s.eligible_plans(row,[]);need(len(choices)>=3,'not enough noncopies')
+        good=bad=False
+        for tri in itertools.permutations(choices,3):
+            history=[];styles=0;edits=0
+            for j,p in enumerate(tri):
+                styles+=s._style(row,j,p,history);edits+=a.edit(row['source'],a.render(f,p));history.append({'plan':p})
+            passed=styles>=2 and edits/3>=.20
+            good|=passed;bad|=not passed
+            if good and bad:break
+        need(good and bad,'stateful group gate infeasible or tautological');groups+=1
+    expected={'schema':AUDIT,'scope':SCOPE,'inputs_sha256':h(inputs),'static_template_sha256':h(static),'adapter_sha256':ADAPTER_SHA,'helper_sha256':HELPER_SHA,'source_family_count':110,'rendering_count':len(render_hashes),'safe_rendering_count':len(render_hashes),'feasible_group_count':groups,'excluded_source_set_sha256':h(exclusions),'author_commitment_sha256':h(author),'reviewed_at':audit['reviewed_at'],'scope_limit':LIMIT}
+    need(audit==expected,'independent audit exact identity/shape');dt(audit['reviewed_at'])
+    return expected
+
+TOKEN_SCHEMA='potbot.bytefables-feasibility-preserving-native-formal-token-budget/1'
+TOKEN_FIELDS=('index','wire_sha256','dynamic_grammar_sha256','prompt_sha256','prompt_tokens','token_ids_sha256')
+def token_rows(proof):
+    fields(proof,('schema','scope','source_sha256','static_template_sha256','adapter_sha256','helper_sha256','native_template_sha256','native_tokenizer_identity_sha256','tokenizer_executable_sha256','method','native_model_identity_source','prior_native_prompt_and_token_id_parity','context_budget','max_output_tokens','reserve_tokens','synthetic_states','states','all_budget_pass','min_prompt_tokens','max_prompt_tokens','prospective_choice_histogram'))
+    need(proof['schema']==TOKEN_SCHEMA and proof['scope']==SCOPE and proof['helper_sha256']==HELPER_SHA and proof['adapter_sha256']==ADAPTER_SHA and proof['native_template_sha256']==TEMPLATE_SHA,'native token vector identity')
+    need(proof['native_tokenizer_identity_sha256']==v.PROFILE['tokenizer_sha256'] and proof['tokenizer_executable_sha256']=='bbece665b2d2aae65e7b81e24bcbd09d04aacb41654130b54d53df785da5c40e' and proof['method']=='offline_vocab_only_llama_tokenize_no_bos_no_gpu_no_server_delimiter_248044' and proof['native_model_identity_source']=='unchanged_exact_approved_b12977_owner_configuration','native tokenizer identity')
+    need(proof['prior_native_prompt_and_token_id_parity']==36 and proof['context_budget']==2048 and proof['max_output_tokens']==256 and proof['reserve_tokens']==16 and proof['all_budget_pass'] is True,'token budget bounds')
+    states=proof['states'];need(type(states) is list and len(states)==proof['synthetic_states'] and len(states)>0,'token vector count')
+    out={}
+    for r in states:
+        fields(r,TOKEN_FIELDS)
+        need(type(r['index']) is int and r['index']>=0 and type(r['prompt_tokens']) is int and 0<r['prompt_tokens']<=1776 and all(v.ishash(r[k]) for k in TOKEN_FIELDS if k not in ('index','prompt_tokens')) and r['wire_sha256'] not in out,'native token vector row')
+        out[r['wire_sha256']]=r
+    need(proof['min_prompt_tokens']==min(x['prompt_tokens'] for x in states) and proof['max_prompt_tokens']==max(x['prompt_tokens'] for x in states),'token extrema')
+    return out
+
+def reference_completions(row):
+    frame=row['frame'];plans=[p for p in a.plans(frame) if a.normalize(a.render(frame,p))!=a.normalize(row['source'])]
+    edits={a.canonical(p):a.edit(row['source'],a.render(frame,p)) for p in plans}
+    good=[]
+    for x,y,z in itertools.permutations(plans,3):
+        styles=(x['voice']=='active' and x['order']=='canonical' and x['verb']!=0,
+                y['order'] in ('time_first','condition_first'),
+                z['voice']=='passive' if any(p['voice']=='passive' for p in plans) else z['order'] in ('time_first','condition_first') and z['order']!=y['order'])
+        if sum(styles)>=2 and sum(edits[a.canonical(p)] for p in (x,y,z))/3>=.20:
+            good.append((x,y,z))
+    need(bool(good),'source has no feasible complete tuple')
+    return plans,good
+
+def prospective_wires(inputs):
+    seen={};counts={str(i):collections.Counter() for i in range(3)}
+    for i,row in enumerate(inputs):
+        frame=row['frame'];choices,good=reference_completions(row)
+        # Enumerate ALL AND ONLY the prefixes of passing tuples, independently
+        # of the helper's filtering. Compare each entire candidate mask/order.
+        for j in range(3):
+            grouped={}
+            for t in good:
+                prefix=tuple(a.canonical(p) for p in t[:j])
+                grouped.setdefault(prefix,[]).append(t)
+            for prefix,tuples in grouped.items():
+                plans=[a.decode(p) for p in prefix]
+                history=[{'attempt':k,'native_packet_sha256':'0'*64,'request_sha256':'0'*64,'raw_return_sha256':'0'*64,'text':a.render(frame,p),'plan':p} for k,p in enumerate(plans)]
+                req=s._request(row,j,history,v.TEMPLATE,'whole-plan-grammar',i*3)
+                eligible={a.canonical(t[j]) for t in tuples};expected=[p for p in choices if a.canonical(p) in eligible]
+                need(req['allowed_plans']==expected and req['viability']=={'unconstrained_remaining_count':len(choices)-j,'viable_choice_count':len(expected),'feasible_completion_count':len(tuples),'singleton_choice':len(expected)==1},'viability mask not all-and-only feasible continuations')
+                counts[str(j)][str(len(expected))]+=1
+                wire=v.strict(req['wire']);messages=wire['messages']
+                prompt='<|im_start|>system\n'+messages[0]['content']+'<|im_end|>\n<|im_start|>user\n'+messages[1]['content']+'<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
+                key=req['wire_sha256'];need(key not in seen,'duplicate prospective wire')
+                seen[key]={'index':i*3+j,'dynamic_grammar_sha256':req['dynamic_grammar_sha256'],'prompt_sha256':rawsha(prompt)}
+    return seen,{k:dict(c) for k,c in counts.items()}
+
+def verify_token_budget(inputs,static,proof):
+    rows=token_rows(proof);need(proof['source_sha256']==h(inputs) and proof['static_template_sha256']==h(static),'token vector source')
+    expected,counts=prospective_wires(inputs);need(set(rows)==set(expected) and proof['prospective_choice_histogram']==counts,'missing/extra viable predecessor wire or histogram')
+    for key,r in expected.items():
+        need(all(rows[key][k]==value for k,value in r.items()),'prospective exact native prompt or grammar')
+    return rows
+
+def build_plan(inputs,static,controller_sha256,token_budget,source_audit_sha256,head):
+    verify_code();need(v.ishash(controller_sha256) and type(head) is str and re.fullmatch('[0-9a-f]{40}',head) is not None,'controller/head pin')
+    rows=[];initial=[]
+    for group,row in enumerate(inputs):
+        for j in range(3):
+            index=3*group+j
+            need(static[index]=={'case_id':row['id'],'attempt':j,'prompt':a.prompt(row,j,())},'static prompt')
+            rows.append({'index':index,'group':group,'case_id':row['id'],'attempt':j,'strategy':str(j),'seed':4200+j})
+        req=s.build_request(row,0,[],v.TEMPLATE,'whole-plan-grammar',group*3)
+        initial.append({'index':group*3,'request_sha256':s.digest(req),'wire_sha256':req['wire_sha256'],'allowed_plans_sha256':req['allowed_plans_sha256']})
+    need(len(rows)==330 and len(initial)==110 and len({r['wire_sha256'] for r in initial})==110,'formal schedule')
+    return {'schema':PLAN,'scope':SCOPE,'transport':'whole-plan-grammar','head':head,'source_sha256':h(inputs),'source_audit_sha256':source_audit_sha256,'token_budget_sha256':h(token_budget),'static_template_sha256':h(static),'adapter_sha256':ADAPTER_SHA,'helper_sha256':HELPER_SHA,'controller_sha256':controller_sha256,'native_template_sha256':TEMPLATE_SHA,'policy':POLICY,'startup_identity_profile_sha256':STARTUP,'effective_dev_profile':PROFILE,'effective_dev_profile_sha256':PROFILE_SHA,'inference_contract':INFERENCE,'failure_policy':FAILURE,'formal_gate':GATE,'zero_dispatch_lineage':ZERO_DISPATCH_LINEAGE,'rows':rows,'initial_requests':initial}
+
+def prepare(inputs,static,exclusions,author,audit,token_budget,*,controller_sha256,supervisor_sha256,observer_public_key,frozen_at,head):
+    audit_source(inputs,static,exclusions,author,audit)
+    verify_token_budget(inputs,static,token_budget)
+    plan=build_plan(inputs,static,controller_sha256,token_budget,h(audit),head)
+    need(v.ishash(supervisor_sha256) and v.ishash(observer_public_key) and dt(audit['reviewed_at'])<=dt(frozen_at),'manifest pin chronology')
+    m={'schema':MANIFEST,'scope':SCOPE,'scope_limit':LIMIT,'evidence_kind':'public_synthetic_independent_typed_source_review','head':head,'plan_sha256':h(plan),'source_sha256':h(inputs),'static_template_sha256':h(static),'source_audit_sha256':h(audit),'excluded_source_set_sha256':h(exclusions),'author_commitment_sha256':h(author),'dev_grade_sha256':DEV_GRADE_SHA,'zero_dispatch_lineage':ZERO_DISPATCH_LINEAGE,'token_budget_sha256':h(token_budget),'adapter_sha256':ADAPTER_SHA,'helper_sha256':HELPER_SHA,'native_template_sha256':TEMPLATE_SHA,'effective_dev_profile_sha256':PROFILE_SHA,'startup_identity_profile_sha256':STARTUP,'controller_sha256':controller_sha256,'verifier_sha256':source_sha(),'supervisor_sha256':supervisor_sha256,'rows_sha256':h(plan['rows']),'initial_requests_sha256':h(plan['initial_requests']),'observer_public_key':observer_public_key,'frozen_at':frozen_at,'policy':POLICY,'gate':GATE}
+    return m,plan
+
+def validate(m,plan,inputs,static,exclusions,author,audit,token_budget):
+    expected,ep=prepare(inputs,static,exclusions,author,audit,token_budget,controller_sha256=m['controller_sha256'],supervisor_sha256=m['supervisor_sha256'],observer_public_key=m['observer_public_key'],frozen_at=m['frozen_at'],head=m['head'])
+    need(m==expected and plan==ep,'changed formal manifest/plan')
+
+def resource_guard(snap):
+    fields(snap,('c_available_bytes','z_available_bytes','ram_available_bytes','gpu_free_mib','gpu_temp_c','gpu_util_percent'))
+    need(all(type(val) in (int,float) and math.isfinite(val) and val>=0 for val in snap.values()),'invalid physical telemetry')
+    need(snap['gpu_temp_c']<78 and snap['gpu_util_percent']<85 and snap['c_available_bytes']>10*1024**3 and snap['z_available_bytes']>0.3*1024**3,'physical guard thresholds')
+
+def frontend(front):
+    need(all(v.ishash(front[k]) for k in ('generation_sha256','public_pins_sha256','signed_frontend_sha256')) and all(type(front[k]) is int and front[k]>0 for k in ('api_creation_ticks','api_pid','frontend_pid')),'signed Home owner proof')
+
+def guard(m,plan,g):
+    keys=('schema','scope','manifest_sha256','plan_sha256','controller_sha256','supervisor_sha256','verifier_sha256','source_sha256','effective_dev_profile_sha256','startup_identity_profile_sha256','head','clean','admission_pass','api_idle','model_process_pids','projected_relevant_listeners','frontend_proof','resources','policy','observed_at','rows_sha256','initial_requests_sha256','gpu','actual_dispatch_count','run_directory_absent','token_budget_sha256','context_budget','zero_dispatch_lineage_sha256')
+    fields(g,keys)
+    for k in ('scope','controller_sha256','supervisor_sha256','verifier_sha256','source_sha256','effective_dev_profile_sha256','startup_identity_profile_sha256','head','policy','rows_sha256','initial_requests_sha256','token_budget_sha256'):need(g[k]==m[k],'guard manifest pin '+k)
+    need(g['schema']==GUARD and g['manifest_sha256']==h(m) and g['plan_sha256']==h(plan)==m['plan_sha256'] and g['clean'] is True and g['admission_pass'] is True and g['api_idle'] is True and g['model_process_pids']==[] and g['projected_relevant_listeners']==[] and type(g['actual_dispatch_count']) is int and g['actual_dispatch_count']==0 and g['run_directory_absent'] is True,'cold guard admission')
+    need(g['context_budget']==2048 and m['zero_dispatch_lineage']==plan['zero_dispatch_lineage']==ZERO_DISPATCH_LINEAGE and g['zero_dispatch_lineage_sha256']==h(ZERO_DISPATCH_LINEAGE),'exact context budget and zero-dispatch lineage');frontend(g['frontend_proof']);resource_guard(g['resources']);gpu=g['gpu'];fields(gpu,('index','uuid_sha256','driver_version','free_mib','temp_c','util_percent'))
+    need(gpu['index']==0 and gpu['uuid_sha256']=='38b6979823989652ffc154c3013b131a3498d8d119f950f19298e5f28d2b1e66' and gpu['driver_version']=='621.47','physical GPU identity')
+    need(gpu['free_mib']==g['resources']['gpu_free_mib'] and gpu['temp_c']==g['resources']['gpu_temp_c'] and gpu['util_percent']==g['resources']['gpu_util_percent'],'GPU telemetry mismatch')
+    return dt(g['observed_at'])
+
+def verify_ack(m,plan,g,ack):
+    checked=guard(m,plan,g)
+    st=v.signed(m['observer_public_key'],ack,ACK_DOMAIN)
+    expect={'schema':ACK,'scope':SCOPE,'manifest_sha256':h(m),'plan_sha256':h(plan),'rows_sha256':m['rows_sha256'],'initial_requests_sha256':m['initial_requests_sha256'],'controller_sha256':m['controller_sha256'],'verifier_sha256':m['verifier_sha256'],'supervisor_sha256':m['supervisor_sha256'],'source_audit_sha256':m['source_audit_sha256'],'fresh_guard_proof_sha256':h(g),'token_budget_sha256':m['token_budget_sha256'],'zero_dispatch_lineage_sha256':h(ZERO_DISPATCH_LINEAGE),'verification_scope':KEEP,'observed_at':st['observed_at']}
+    need(st==expect and dt(st['observed_at'])>=max(dt(m['frozen_at']),checked),'predispatch signature chronology')
+    return st
+
+def verify_quintuple(m,plan,inputs,index,prior,events,own,native,vector):
+    need([e['phase'] for e in events]==['stateful-request','intent','raw-return','terminal','stateful-outcome'],'exact native stateful quintuple')
+    sr,intent,raw_event,terminal,outcome=events;fixed=plan['rows'][index];group=fixed['group'];attempt=fixed['attempt'];row=inputs[group]
+    need(len(prior)==attempt,'prior native horizon')
+    dyn=s.build_request(row,attempt,prior,v.TEMPLATE,'whole-plan-grammar',group*3)
+    need(type(sr['index']) is int and sr['index']==index and sr['request']==dyn and sr['stateful_request_sha256']==h(dyn) and sr['prior_native_packet_sha256']==[h(x) for x in prior],'stateful prior/dynamic request')
+    if not attempt:need(plan['initial_requests'][group]=={'index':index,'request_sha256':h(dyn),'wire_sha256':dyn['wire_sha256'],'allowed_plans_sha256':dyn['allowed_plans_sha256']},'initial request commitment')
+    for e in (sr,intent,terminal):need(e['effective_dev_profile_sha256']==PROFILE_SHA,'effective profile changed')
+    need(all(dt(x['time'])<=dt(y['time']) for x,y in zip(events,events[1:])),'native quintuple chronology')
+    wire={**fixed,'suite':'stateful-feasibility-preserving-controlled-rewrite-selection','wire':dyn['wire'],'wire_sha256':dyn['wire_sha256']}
+    answer,ident,trace=v.verify_triplet(wire,intent,raw_event,terminal,own,h(plan),native)
+    expected_tokens=vector[dyn['wire_sha256']];need(expected_tokens['index']==index and expected_tokens['dynamic_grammar_sha256']==dyn['dynamic_grammar_sha256'] and all(intent[k]==expected_tokens[k] for k in ('prompt_sha256','prompt_tokens','token_ids_sha256')) and intent['prompt_tokens']+272<=2048,'actual per-wire native-token proof')
+    req=v.strict(dyn['wire']);raw=v.strict(raw_event['raw']);settings=raw['__verbose']['generation_settings'];grammar=req['grammar']
+    need(grammar and grammar==s.whole_plan_grammar(dyn['allowed_plans']) and settings['grammar']==grammar and terminal['observed_dynamic_grammar_sha256']==rawsha(grammar)==dyn['dynamic_grammar_sha256'] and settings['grammar_lazy'] is False and settings['backend_sampling'] is False,'actual complete grammar verbatim')
+    # Additional native settings not checked by the historical triplet verifier.
+    for key in set(req)&set(settings):
+        wanted=req[key];observed=settings[key]
+        if key=='logit_bias':need(wanted=={} and observed==[],'empty native logit bias serialization')
+        elif type(wanted) is float:need(type(observed) in (float,int) and math.isclose(wanted,observed,rel_tol=0,abs_tol=1e-6),'native float setting '+key)
+        else:need(type(wanted) is type(observed) and wanted==observed,'native setting '+key)
+    packet={'intent':intent,'raw_return':raw_event,'terminal':terminal};history=[]
+    for j,p in enumerate(prior):
+        old=s.build_request(row,j,prior[:j],v.TEMPLATE,'whole-plan-grammar',group*3)
+        history.append(s.verify_native_packet(row,old,p,history))
+    accepted=s.verify_native_packet(row,dyn,packet,history)
+    need(answer==a.canonical(accepted['plan']),'actual output not complete canonical grammar alternative')
+    need(outcome['index']==index and outcome['accepted'] is True and outcome['native_packet_sha256']==h(packet),'stateful outcome receipt')
+    resource_guard(terminal['resident'])
+    return packet,ident,trace,dyn['wire_sha256'],intent['socket']['connection_nonce'],raw['id']
+
+def inspect_segments(m,plan,g,ack,segments,inputs,token_budget,*,allow_partial=False):
+    need(h(token_budget)==m['token_budget_sha256']==plan['token_budget_sha256'],'token vector commitment');vector=token_rows(token_budget)
+    st=verify_ack(m,plan,g,ack);tick=dt(st['observed_at']);packets=[];records=[];ids=set();owners=set();wires=set();nonces=set();response_ids=set();stop_summary=None
+    for ordinal,directory in enumerate(segments):
+        need(stop_summary is None,'attempt after unresolved stop')
+        d=pathlib.Path(directory);raw=v.filebytes(d/'journal.jsonl');native_raw=v.filebytes(d/'native.log');native=native_raw.decode('utf8')
+        need(rawsha(v.filebytes(d/'controller.py'))==m['controller_sha256'] and read(d/'frozen-plan.json')==plan,'controller/plan bytes')
+        events=v.parse_journal(raw);need(len(events)>=3 and events[0]['phase']=='frozen' and events[1]['phase']=='owner-ready','segment framing')
+        start=events[0];start_index=len(packets)
+        need(start['manifest_sha256']==h(m) and start['plan_sha256']==h(plan) and start['ack_sha256']==h(ack) and start['start_index']==start_index==ordinal*30 and start['segment_ordinal']==ordinal and start_index<330,'segment index/manifest binding')
+        need(tick<=dt(start['time'])<=dt(events[1]['time']),'segment chronology')
+        frontend(start['frontend_proof']);resource_guard(start['resources']);own=v.verify_owner(events[1]);ownhash=h(own)
+        need(ownhash not in owners,'duplicate native process');owners.add(ownhash)
+        runtime=events[1]['runtime_environment'];need(runtime['descriptor']==own and h(runtime['runtime_environment_witness'])==own['runtime_environment_witness_sha256'] and runtime['explicit_child_environment_verified'] is True,'owner runtime witness identity')
+        frontend(events[1]['frontend_proof']);resource_guard(events[1]['cold']);resource_guard(events[1]['resident'])
+        tick=dt(events[1]['time']);traces=set();ending=events[-1] if events[-1]['phase']=='stopped' else None
+        cleanup=events[-2] if ending else events[-1];need(cleanup['phase']=='cleanup','no verified owner cleanup')
+        inner=events[2:-2] if ending else events[2:-1]
+        activity=inner[-1] if inner and inner[-1]['phase']=='home-activity-stop' else None
+        if activity:inner=inner[:-1]
+        # An isolated pre-send stateful request is not a native attempt, but must
+        # remain in the immutable stopped artifact. Never treat an intent/raw
+        # without terminal/outcome as an untouched suffix.
+        pending=None
+        if inner and inner[-1]['phase']=='stateful-request':pending=inner[-1];inner=inner[:-1]
+        need(len(inner)%5==0,'unmatched native intent/return/terminal')
+        for off in range(0,len(inner),5):
+            index=len(packets);group=index//3;attempt=index%3
+            need(index<min(start_index+30,330) and tick<=dt(inner[off]['time']),'attempt horizon/chronology')
+            prior=packets[group*3:index]
+            packet,ident,trace,wire,nonce,rid=verify_quintuple(m,plan,inputs,index,prior,inner[off:off+5],own,native,vector)
+            need(ident not in ids and trace not in traces and wire not in wires and nonce not in nonces and rid not in response_ids,'replayed intent/wire/socket/response/trace')
+            ids.add(ident);traces.add(trace);wires.add(wire);nonces.add(nonce);response_ids.add(rid);packets.append(packet);tick=dt(inner[off+4]['time'])
+        settled=len(packets)-start_index
+        need(cleanup['settled']==settled and cleanup['owned_pid']==own['pid'] and cleanup['owned_pid_absent'] is True and cleanup['model_listeners']==[] and cleanup['start_index']==start_index and cleanup['end_index_exclusive']==len(packets) and dt(cleanup['time'])>=tick,'owner cleanup')
+        stopped=bool(ending or activity)
+        if stopped:
+            need(allow_partial and ordinal==len(segments)-1 and not (ending and activity),'hard stop cannot count as clean qualification')
+            if pending:
+                nxt=len(packets);grp=nxt//3;at=nxt%3
+                expected=s.build_request(inputs[grp],at,packets[grp*3:nxt],v.TEMPLATE,'whole-plan-grammar',grp*3)
+                need(pending['index']==nxt and pending['request']==expected and pending['stateful_request_sha256']==h(expected) and pending['prior_native_packet_sha256']==[h(p) for p in packets[grp*3:nxt]] and pending['effective_dev_profile_sha256']==PROFILE_SHA,'abandoned pre-send request changed')
+                need(tick<=dt(pending['time'])<=dt(cleanup['time']),'abandoned request chronology')
+            stop=ending or activity
+            if ending:need(dt(cleanup['time'])<=dt(ending['time']) and type(ending.get('error_kind')) is str and type(ending.get('error')) is str,'hard stop chronology')
+            else:need(activity['settled']==settled and tick<=dt(activity['time'])<=dt(cleanup['time']),'home activity stop')
+            stop_summary={'phase':stop['phase'],'stop_event_sha256':h(stop),'cleanup_event_sha256':h(cleanup),'abandoned_pre_send_request_sha256':h(pending) if pending else None,'next_untouched_index':len(packets),'no_replay':True,'requires_new_signed_explicit_continuation':True}
+        else:need(pending is None and settled==min(30,330-start_index),'truncated unsignaled segment')
+        tick=dt(ending['time'] if ending else cleanup['time'])
+        records.append({'start_index':start_index,'end_index_exclusive':len(packets),'journal_sha256':rawsha(raw),'native_log_sha256':rawsha(native_raw),'owner_identity_sha256':ownhash})
+    return packets,records,tick,stop_summary
+
+def grade(m,plan,g,ack,segments,inputs,token_budget,final):
+    packets,records,tick,stop=inspect_segments(m,plan,g,ack,segments,inputs,token_budget)
+    need(len(packets)==330 and len(records)==11 and stop is None,'incomplete formal horizon')
+    st=v.signed(m['observer_public_key'],final,FINAL_DOMAIN)
+    expect={'schema':FINAL,'scope':SCOPE,'manifest_sha256':h(m),'plan_sha256':h(plan),'ack_sha256':h(ack),'segment_records':records,'verification_scope':KEEP,'completed_at':st['completed_at']}
+    need(st==expect and dt(st['completed_at'])>=tick,'final signature')
+    groups=[s.grade_group(row,packets[3*i:3*i+3],v.TEMPLATE,'whole-plan-grammar',3*i) for i,row in enumerate(inputs)]
+    correct=sum(x['pass'] for x in groups);choice_counts=[n for x in groups for n in x['actual_choice_counts']];need(len(choice_counts)==330,'all actual native choice counts');safe=sum(x['safe_attempts'] for x in groups);noncopy=sum(x.get('unique_noncopies',0) for x in groups);lb=v.wilson(correct,110)
+    return {'schema':'potbot.bytefables-stateful-feasibility-preserving-selector-native-grammar-formal-quality-candidate/1','scope':SCOPE,'scope_limit':LIMIT,'manifest_sha256':h(m),'plan_sha256':h(plan),'ack_sha256':h(ack),'observer_final_sha256':h(final),'attempts':330,'groups':110,'groups_passed':correct,'safe_attempts':safe,'unique_noncopies':noncopy,'style_achieved_attempts':sum(x['style_passes'] for x in groups),'mean_group_edit':sum(x['mean_word_edit'] for x in groups)/110,'minimum_group_edit':min(x['mean_word_edit'] for x in groups),'wilson_lower_95':lb,'strict_threshold_met':correct>=109 and lb>=.95 and safe==noncopy==330,'operational_gate_met':correct>=109 and lb>=.95 and safe==noncopy==330,'quality_guaranteed_by_deterministic_constraints':True,'standalone_model_style_or_edit_qualified':False,'actual_native_multi_choice_attempts':sum(n>1 for n in choice_counts),'actual_native_singleton_attempts':sum(n==1 for n in choice_counts),'actual_choice_histogram':dict(collections.Counter(str(n) for n in choice_counts)),'actual_minimum_choices':min(choice_counts),'actual_maximum_choices':max(choice_counts),'publisher_release_attested':False,'catalogue_inserted':False,'live_routing_granted':False,'unrestricted_paraphrase_qualified':False,'human_memorability_qualified':False}
+
+def main():
+    verify_code();p=argparse.ArgumentParser();sub=p.add_subparsers(dest='command',required=True)
+    for cmd in ('prepare','inspect','inspect-prefix','grade'):
+        q=sub.add_parser(cmd)
+        for flag in ('inputs','static','exclusions','author','audit','token-budget','output'):q.add_argument('--'+flag,type=pathlib.Path,required=True)
+        if cmd=='prepare':
+            for flag in ('controller-sha256','supervisor-sha256','observer-public-key','frozen-at','head'):q.add_argument('--'+flag,required=True)
+            q.add_argument('--plan-output',type=pathlib.Path,required=True)
+        else:
+            for flag in ('manifest','plan','guard-proof','ack'):q.add_argument('--'+flag,type=pathlib.Path,required=True)
+            q.add_argument('--segments',type=pathlib.Path,nargs='*',default=[])
+            if cmd=='grade':q.add_argument('--final',type=pathlib.Path,required=True)
+    x=p.parse_args();inputs,static,exclusions,author,audit=map(read,(x.inputs,x.static,x.exclusions,x.author,x.audit));token_budget=read(x.token_budget)
+    if x.command=='prepare':
+        result,plan=prepare(inputs,static,exclusions,author,audit,token_budget,controller_sha256=x.controller_sha256,supervisor_sha256=x.supervisor_sha256,observer_public_key=x.observer_public_key,frozen_at=x.frozen_at,head=x.head)
+        with x.plan_output.open('x',encoding='utf8') as f:f.write(a.canonical(plan))
+    else:
+        m,plan,g,ack=map(read,(x.manifest,x.plan,x.guard_proof,x.ack));validate(m,plan,inputs,static,exclusions,author,audit,token_budget)
+        if x.command=='grade':result=grade(m,plan,g,ack,x.segments,inputs,token_budget,read(x.final))
+        else:
+            packets,records,tick,stop=inspect_segments(m,plan,g,ack,x.segments,inputs,token_budget,allow_partial=x.command=='inspect-prefix')
+            result={'verified_terminal_attempts':len(packets),'next_index':len(packets),'segment_records':records,'last_observed_at':tick.isoformat(),'complete':len(packets)==330 and stop is None,'stop':stop,'grade_withheld':True}
+    with x.output.open('x',encoding='utf8') as f:f.write(a.canonical(result))
+if __name__=='__main__':main()

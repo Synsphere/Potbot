@@ -1,0 +1,226 @@
+"""Prospective feasibility-preserving stateful controlled selection.
+
+The typed adapter retains every candidate with a feasible completion of three
+safe, distinct noncopies meeting the fixed group style/edit minima. This is
+a constrained composite, not standalone model style/quality or free paraphrase.
+Native receipts still need independently verified owner/socket/token proof.
+No repair, retries, fallback, or arbitrary selection; infeasible input rejects.
+"""
+from __future__ import annotations
+import hashlib,json,re,itertools
+from functools import lru_cache
+from pathlib import Path
+import controlled_rewrite as a
+
+SCOPE="bytefables-stateful-feasibility-preserving-controlled-rewrite-selection/1"
+ADAPTER_SHA="2a83816294002b19e5dc01a04c349c6d27308c6fc4baf79cc39924d99b54abf7"
+SYSTEM="You are a meaning-preserving rewrite plan selector. Follow the user instruction exactly. Return only the requested JSON object, not prose."
+TRANSPORTS=("whole-plan-grammar",)
+STYLES=(
+ "For this first rewrite, use a direct, concise active sentence with the actor first and the alternative lexical verb. Select an allowed plan with voice='active', order='canonical' and verb other than 0 whenever available. This puts the original actor first and avoids repeating the original lexical verb.",
+ "For this second rewrite, emphasise context by starting with the time or condition. Select an allowed plan with order='time_first' or order='condition_first' whenever available, not canonical order.",
+ "For this third rewrite, use explicit passive voice, retaining the actor, if the frame permits it: select voice='passive' whenever available. If the frame permits only active voice, begin with the time or condition, using order='time_first' or order='condition_first' that differs from the previous plan's order whenever available.",
+)
+class ContractError(ValueError):pass
+class PlanRejected(ContractError):pass
+
+def need(ok,message):
+    if not ok:raise ContractError(message)
+
+def rawsha(x):return hashlib.sha256(x.encode() if type(x) is str else x).hexdigest()
+def digest(x):return a.digest(x)
+def ishash(x):return type(x) is str and re.fullmatch("[0-9a-f]{64}",x) is not None
+
+def verify_adapter():
+    need(rawsha(Path(a.__file__).read_bytes())==ADAPTER_SHA,"frozen renderer differs")
+
+def strict(data):
+    def pairs(items):
+        out={}
+        for k,v in items:
+            need(k not in out,"duplicate JSON field");out[k]=v
+        return out
+    def bad(_):raise ContractError("nonfinite JSON")
+    try:return json.loads(data,object_pairs_hook=pairs,parse_constant=bad)
+    except (TypeError,ValueError) as e:raise ContractError("invalid JSON") from e
+
+def plan_key(plan):
+    return (plan["verb"],plan["voice"],plan["order"])
+
+def key_plan(key):
+    return {"verb":key[0],"voice":key[1],"order":key[2]}
+
+@lru_cache(maxsize=128)
+def _feasible(row_json):
+    # Cache immutable prospective typed data only, never receipt state.
+    row=strict(row_json);verify_adapter();a.validate_case(row);frame=row["frame"]
+    plans=[];texts={}
+    for p in a.plans(frame):
+        text=a.render(frame,p);normal=a.normalize(text)
+        if normal!=a.normalize(row["source"]):
+            need(a.inverse(frame,text)==p and normal not in texts.values(),"ambiguous or unsafe rendering")
+            k=plan_key(p);plans.append(k);texts[k]=normal
+    edits={k:a.edit(row["source"],a.render(frame,key_plan(k))) for k in plans}
+    # Exactly the original group metric, evaluated in order, with the same
+    # binary style predicate and normalized word-edit floating arithmetic.
+    feasible=[]
+    for triple in itertools.permutations(plans,3):
+        history=[];style=0
+        for i,k in enumerate(triple):
+            p=key_plan(k);style+=_style(row,i,p,history);history.append({"plan":p})
+        if style>=2 and sum(edits[k] for k in triple)/3>=.20:
+            feasible.append(triple)
+    return tuple(plans),tuple(feasible)
+
+def viability(row,previous_texts):
+    verify_adapter();a.validate_case(row)
+    need(type(previous_texts) in (list,tuple) and len(previous_texts)<3,"invalid predecessor horizon")
+    # Caller _request has rebuilt and verified immutable native packets. This
+    # pure view independently verifies exact render roundtrip and uniqueness.
+    frame=row["frame"];prefix=[];excluded={a.normalize(row["source"])}
+    for text in previous_texts:
+        need(type(text) is str and a.normalize(text) not in excluded,"source copy or duplicate prior rendering")
+        p=a.inverse(frame,text)
+        need(a.render(frame,p)==text,"prior rendering not exact")
+        prefix.append(plan_key(p));excluded.add(a.normalize(text))
+    plans,triples=_feasible(a.canonical(row));prefix=tuple(prefix);i=len(prefix)
+    need(all(k in plans for k in prefix),"prior rendering is outside reviewed source")
+    possible=[t for t in triples if t[:i]==prefix]
+    need(bool(possible),"no feasible completion of frozen group requirements")
+    enabled={t[i] for t in possible}
+    choices=[key_plan(k) for k in plans if k in enabled]
+    need(bool(choices),"no feasible complete-plan alternative")
+    return choices,{"unconstrained_remaining_count":len(plans)-i,"viable_choice_count":len(choices),"feasible_completion_count":len(possible),"singleton_choice":len(choices)==1}
+
+def eligible_plans(row,previous_texts):
+    return viability(row,previous_texts)[0]
+
+def whole_plan_grammar(plans):
+    """GBNF choice between complete canonical JSON plan literals, never per-slot."""
+    need(type(plans) is list and len(plans)>0,"empty whole-plan grammar")
+    rendered=[a.canonical(p) for p in plans]
+    need(len(rendered)==len(set(rendered)),"duplicate whole-plan grammar alternatives")
+    return 'root ::= ' + ' | '.join(json.dumps(t,ensure_ascii=False) for t in rendered) + '\n'
+
+def _state(row,history):
+    return digest({"schema":"potbot.bytefables-stateful-feasibility-preserving-selector-state/1","scope":SCOPE,
+        "case_id":row["id"],"source_commitment_sha256":digest(row),"prior":[
+            {"attempt":r["attempt"],"native_packet_sha256":r["native_packet_sha256"],
+              "request_sha256":r["request_sha256"],"raw_return_sha256":r["raw_return_sha256"],
+              "rendered_sha256":digest(r["text"]),"plan":r["plan"]} for r in history]})
+
+def _request(row,attempt,history,template,transport,first_index):
+    verify_adapter();a.validate_case(row)
+    need(type(attempt) is int and 0<=attempt<3 and len(history)==attempt,"attempt history horizon")
+    need(transport in TRANSPORTS and type(first_index) is int and first_index>=0 and first_index%3==0,"transport/index")
+    need(type(template) is dict and not {"messages","seed"}&set(template) and template.get("grammar")=="","template must freeze prior grammar-empty profile and all fields except dynamic messages/seed")
+    need(template.get("stream") is False and template.get("cache_prompt") is False,"native nonstream exact request")
+    prior=[r["plan"] for r in history];outputs=[r["text"] for r in history]
+    choices,viability_summary=viability(row,outputs)
+    candidates=[{"plan":p,"rendered":a.render(row["frame"],p)} for p in choices]
+    prompt=(a.prompt(row,attempt,tuple(prior))+"\n"+STYLES[attempt]+"\n"
+        +"Previously accepted rendered sentences (already excluded): "+a.canonical(outputs)+"\n"
+        +"Allowed complete plan objects and their exact rendered sentences for this turn. "
+        +"Choose one allowed plan that best follows the requested style, retaining natural wording and making it distinct from prior rewrites. Return only that plan object: "
+        +a.canonical(candidates)+"\nThe source copy and previous accepted rendered choices are excluded. Every listed plan preserves at least one completion of the fixed three-rewrite quality constraints. Choose freely among all listed plans; no ranking or preferred completion is encoded.")
+    grammar=whole_plan_grammar(choices) if transport=="whole-plan-grammar" else ""
+    body={**template,"messages":[{"role":"system","content":SYSTEM},{"role":"user","content":prompt}],
+         "seed":4200+attempt,"grammar":grammar}
+    wire=a.canonical(body)
+    return {"schema":"potbot.bytefables-stateful-feasibility-preserving-selector-request/1","scope":SCOPE,"case_id":row["id"],
+        "attempt":attempt,"index":first_index+attempt,"seed":4200+attempt,"transport":transport,
+        "source_commitment_sha256":digest(row),"adapter_sha256":ADAPTER_SHA,
+        "prior_state_sha256":_state(row,history),"native_template_sha256":digest(template),
+        "allowed_plans":choices,"allowed_plans_sha256":digest(choices),"viability":viability_summary,
+        "prompt_sha256":rawsha(prompt),"dynamic_grammar_sha256":rawsha(grammar),
+        "wire":wire,"wire_sha256":rawsha(wire)}
+
+
+def _style(row,attempt,plan,history):
+    if attempt==0:
+        return plan["voice"]=="active" and plan["order"]=="canonical" and plan["verb"]!=0
+    if attempt==1:
+        return plan["order"] in ("time_first","condition_first")
+    all_plans=a.plans(row["frame"])
+    if any(p["voice"]=="passive" for p in all_plans):
+        return plan["voice"]=="passive"
+    previous_order=history[-1]["plan"]["order"]
+    return plan["order"] in ("time_first","condition_first") and plan["order"]!=previous_order
+
+
+def verify_native_packet(row,req,packet,history):
+    """Structural state verification; caller verifies actual native/runtime proofs.
+
+    Native journal intent, raw-return and terminal are immutable actual events.
+    This checks exact wire/identity/body/hash/answer and previous-state binding.
+    It deliberately does not infer owner authenticity from caller-supplied JSON.
+    """
+    need(type(packet) is dict and set(packet)=={"intent","raw_return","terminal"},"native packet fields")
+    intent,raw_event,terminal=(packet[k] for k in ("intent","raw_return","terminal"))
+    need(all(type(x) is dict for x in (intent,raw_event,terminal)),"native packet shape")
+    need([x.get("phase") for x in (intent,raw_event,terminal)]==["intent","raw-return","terminal"],"native intent/raw/terminal order")
+    ident=intent.get("intent_id")
+    need(type(ident) is str and re.fullmatch("[0-9a-f]{32}",ident) is not None
+         and raw_event.get("intent_id")==terminal.get("intent_id")==ident,"native intent identity")
+    need(all(x.get("index")==req["index"] for x in (intent,raw_event,terminal)),"native global attempt order")
+    for x in (intent,terminal):
+        need(x.get("case_id")==req["case_id"] and x.get("strategy")==str(req["attempt"])
+             and x.get("seed")==req["seed"] and x.get("wire_sha256")==req["wire_sha256"],"native exact dynamic wire")
+    need(intent.get("stateful_request_sha256")==digest(req)
+         and intent.get("prior_state_sha256")==req["prior_state_sha256"]
+         and intent.get("allowed_plans_sha256")==req["allowed_plans_sha256"]
+         and intent.get("dynamic_grammar_sha256")==req["dynamic_grammar_sha256"],"prior state/dynamic constraint differs")
+    need(ident not in {r["intent_id"] for r in history},"duplicate native intent")
+    raw=raw_event.get("raw")
+    need(type(raw) is str and rawsha(raw)==raw_event.get("raw_sha256")==terminal.get("raw_sha256"),"raw native receipt hash")
+    reply=strict(raw)
+    try:
+        choice=reply["choices"]
+        need(type(choice) is list and len(choice)==1 and choice[0]["index"]==0
+             and choice[0]["message"]["role"]=="assistant" and choice[0]["finish_reason"]==terminal.get("finish")=="stop","native finish")
+        actual=choice[0]["message"]["content"]
+        need(type(actual) is str and actual==terminal.get("answer"),"actual terminal answer differs")
+        need(ishash(terminal.get("token_proof_sha256")) and ishash(intent.get("owner_identity_sha256")),"missing native proof commitments")
+    except (KeyError,TypeError,IndexError) as e:raise ContractError("invalid native reply") from e
+    try:
+        plan=a.validate_plan(row["frame"],a.decode(actual))
+        if plan not in req["allowed_plans"]:raise PlanRejected("selected plan not among all viable alternatives")
+        text=a.render(row["frame"],plan)
+        if a.inverse(row["frame"],text)!=plan:raise PlanRejected("typed renderer round-trip differs")
+        if a.normalize(text) in {a.normalize(row["source"]),*(a.normalize(r["text"]) for r in history)}:
+            raise PlanRejected("source copy or duplicate rendered choice")
+    except a.ContractError as e:raise PlanRejected("invalid or unsupported selected whole plan") from e
+    return {"attempt":req["attempt"],"index":req["index"],"intent_id":ident,
+        "request_sha256":digest(req),"native_packet_sha256":digest(packet),
+        "raw_return_sha256":raw_event["raw_sha256"],"plan":plan,"text":text,
+        "edit":a.edit(row["source"],text),"style_achieved":_style(row,req["attempt"],plan,history)}
+
+
+def build_request(row,attempt,previous_packets,template,transport,first_index):
+    """Rebuild all prior state from matched immutable packets; never trust plans alone."""
+    need(type(previous_packets) is list and len(previous_packets)==attempt,"missing/extra native state history")
+    history=[]
+    for i,packet in enumerate(previous_packets):
+        req=_request(row,i,history,template,transport,first_index)
+        history.append(verify_native_packet(row,req,packet,history))
+    return _request(row,attempt,history,template,transport,first_index)
+
+
+def grade_group(row,packets,template,transport,first_index):
+    """Only actual native complete three-attempt groups receive a DEV quality result."""
+    need(type(packets) is list and len(packets)==3,"complete three native attempts required")
+    history=[];choice_counts=[]
+    for i,packet in enumerate(packets):
+        req=_request(row,i,history,template,transport,first_index);choice_counts.append(len(req["allowed_plans"]))
+        try:history.append(verify_native_packet(row,req,packet,history))
+        except PlanRejected as e:
+            # An invalid earlier selection cannot authorize further attempts from
+            # fabricated state. A final invalid selection is a measured failure.
+            need(i==2,"later attempt after invalid prior choice is not authorized")
+            return {"case_id":row["id"],"safe_attempts":len(history),"style_passes":sum(r["style_achieved"] for r in history),
+                "mean_word_edit":sum(r["edit"] for r in history)/3,"pass":False,"error":str(e)}
+    mean=sum(r["edit"] for r in history)/3;styles=sum(r["style_achieved"] for r in history)
+    need(styles>=2 and mean>=.20,"feasibility invariant failed")
+    return {"case_id":row["id"],"safe_attempts":3,"unique_noncopies":3,"style_passes":styles,
+        "mean_word_edit":mean,"pass":styles>=2 and mean>=.20,"quality_guaranteed_by_constraints":True,
+        "actual_choice_counts":choice_counts,"native_multi_choice_attempts":sum(x>1 for x in choice_counts),"native_singleton_attempts":sum(x==1 for x in choice_counts),"selected_plans":[r["plan"] for r in history],"native_packet_hashes":[r["native_packet_sha256"] for r in history]}

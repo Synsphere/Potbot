@@ -9,17 +9,27 @@ from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass, replace
+from functools import lru_cache
+from itertools import permutations
 from typing import Literal
 
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.models.controlled_selector import (
     ReviewedRewriteSource, RewritePlan, Selection, SelectorGroup, SelectorProfile,
     SelectionError, SelectorRequest, SelectorState, VerifiedSelectorReceipt, _accept, _digest,
-    _need, _raw_sha, _request, _strict_json,
+    _need, _raw_sha, _request, _strict_json, _normal, _style, _word_edit,
+    legal_plans, render, STYLES,
 )
 
 GRAMMAR_SCOPE = "bytefables-stateful-controlled-rewrite-selection/whole-plan-grammar/1"
 _QWEN3_EMPTY = "<think>\n\n</think>\n\n"
+Presentation = Literal["plan-only", "render-aware", "style-priority-render-aware", "feasibility-preserving"]
+_STYLE_PRIORITY = (
+    "For this first rewrite, use a direct, concise active sentence with the actor first and the alternative lexical verb. Select an allowed plan with voice='active', order='canonical' and verb other than 0 whenever available. This puts the original actor first and avoids repeating the original lexical verb.",
+    "For this second rewrite, emphasise context by starting with the time or condition. Select an allowed plan with order='time_first' or order='condition_first' whenever available, not canonical order.",
+    "For this third rewrite, use explicit passive voice, retaining the actor, if the frame permits it: select voice='passive' whenever available. If the frame permits only active voice, begin with the time or condition, using order='time_first' or order='condition_first' that differs from the previous plan's order whenever available.",
+)
+
 
 
 def whole_plan_grammar(plans: tuple[RewritePlan, ...]) -> str:
@@ -40,11 +50,13 @@ class GrammarSelectorProfile:
     base: SelectorProfile
     native_effective_profile_sha256: str
     framing: Literal["direct", "qwen3-b9354-empty-envelope"] = "direct"
+    presentation: Presentation = "plan-only"
 
     def __post_init__(self) -> None:
         _need(type(self.base) is SelectorProfile and _digest(self.native_effective_profile_sha256)
               and self.native_effective_profile_sha256 != self.base.template_sha256
-              and self.framing in ("direct", "qwen3-b9354-empty-envelope"),
+              and self.framing in ("direct", "qwen3-b9354-empty-envelope")
+              and self.presentation in ("plan-only", "render-aware", "style-priority-render-aware", "feasibility-preserving"),
               "Separate exact native grammar profile required")
         template = json.loads(self.base.template_json)
         _need(template.get("grammar_lazy") is False and template.get("backend_sampling") is False,
@@ -52,9 +64,13 @@ class GrammarSelectorProfile:
 
     @property
     def profile_sha256(self) -> str:
-        return content_hash({"scope": GRAMMAR_SCOPE, "base": self.base.template_sha256,
-                             "native_effective_profile_sha256": self.native_effective_profile_sha256,
-                             "framing": self.framing})
+        identity = {"scope": GRAMMAR_SCOPE, "base": self.base.template_sha256,
+                    "native_effective_profile_sha256": self.native_effective_profile_sha256,
+                    "framing": self.framing}
+        # Preserve the original native plan-only profile identity exactly.
+        if self.presentation != "plan-only":
+            identity["presentation"] = self.presentation
+        return content_hash(identity)
 
 
 @dataclass(frozen=True, slots=True)
@@ -120,15 +136,68 @@ def _native_state(state: GrammarSelectorState) -> SelectorState:
     return SelectorState(state.source_sha256, tuple(r.native for r in state.receipts))
 
 
+@lru_cache(maxsize=128)
+def _viable_triples(source: ReviewedRewriteSource) -> tuple[tuple[RewritePlan, ...], ...]:
+    """Prospective typed-only finite search; never cache actual native state."""
+    plans = tuple(p for p in legal_plans(source.frame) if _normal(render(source.frame, p)) != _normal(source.text))
+    edits = {p: _word_edit(source.text, render(source.frame, p)) for p in plans}
+    feasible = []
+    for triple in permutations(plans, 3):
+        tentative: tuple[Selection, ...] = ()
+        for i, p in enumerate(triple):
+            # Synthetic future selections belong only to pure feasibility search,
+            # never to the actual receipt chain or a native quality result.
+            tentative += (Selection(p, render(source.frame, p), edits[p], _style(source.frame, i, p, tentative), ""),)
+        if sum(x.style_achieved for x in tentative) >= 2 and sum(x.word_edit for x in tentative) / 3 >= .20:
+            feasible.append(triple)
+    return tuple(feasible)
+
+
+def _viable_choices(source: ReviewedRewriteSource, history: tuple[Selection, ...],
+                    choices: tuple[RewritePlan, ...]) -> tuple[RewritePlan, ...]:
+    prefix = tuple(x.plan for x in history)
+    enabled = {t[len(prefix)] for t in _viable_triples(source) if t[:len(prefix)] == prefix}
+    viable = tuple(p for p in choices if p in enabled)
+    _need(bool(viable), "No feasible completion of frozen group requirements")
+    return viable
+
+
+def _present(base_prompt: str, source: ReviewedRewriteSource, history: tuple[Selection, ...],
+             choices: tuple[RewritePlan, ...], presentation: Presentation) -> str:
+    if presentation == "plan-only":
+        return base_prompt
+    i = len(history)
+    suffix = "\n" + STYLES[i] + "\nAllowed complete plan objects for this turn (choose freely among them, exactly once): "
+    prefix, sep, _ = base_prompt.partition(suffix)
+    _need(bool(sep), "Base prompt no longer matches exact presentation contract")
+    rendered = canonical_json([{"plan": asdict(p), "rendered": render(source.frame, p)} for p in choices])
+    guidance = STYLES[i] if presentation == "render-aware" else _STYLE_PRIORITY[i]
+    choose = ("Choose freely among them, exactly once, and return only the plan object: "
+              if presentation == "render-aware" else
+              "Choose one allowed plan that best follows the requested style, retaining natural wording and making it distinct from prior rewrites. Return only that plan object: ")
+    ending = "The source copy and previous accepted rendered choices are excluded. No further filtering is applied."
+    if presentation == "feasibility-preserving":
+        ending = ("The source copy and previous accepted rendered choices are excluded. Every listed plan preserves at least one completion of the fixed three-rewrite quality constraints. "
+                  "Choose freely among all listed plans; no ranking or preferred completion is encoded.")
+    return (prefix + "\n" + guidance + "\nPreviously accepted rendered sentences (already excluded): "
+            + canonical_json([x.text for x in history])
+            + "\nAllowed complete plan objects and their exact rendered sentences for this turn. "
+            + choose + rendered + "\n" + ending)
+
+
 def _derive(source: ReviewedRewriteSource, profile: GrammarSelectorProfile, state: GrammarSelectorState,
             history: tuple[Selection, ...]) -> GrammarSelectorRequest:
     _need(type(profile) is GrammarSelectorProfile and type(state) is GrammarSelectorState
           and state.profile_sha256 == profile.profile_sha256, "Wrong scoped grammar profile")
     base = _request(source, profile.base, _native_state(state), history)
     body = json.loads(base.wire_json)
-    body["grammar"] = whole_plan_grammar(base.allowed_plans)
+    choices = base.allowed_plans
+    if profile.presentation == "feasibility-preserving":
+        choices = _viable_choices(source, history, choices)
+    body["messages"][1]["content"] = _present(body["messages"][1]["content"], source, history, choices, profile.presentation)
+    body["grammar"] = whole_plan_grammar(choices)
     return GrammarSelectorRequest(base.source_sha256, base.attempt, state.state_sha256,
-                                  base.allowed_plans, profile.profile_sha256, canonical_json(body))
+                                  choices, profile.profile_sha256, canonical_json(body))
 
 
 def _settle(source: ReviewedRewriteSource, profile: GrammarSelectorProfile, state: GrammarSelectorState,
@@ -200,7 +269,7 @@ def _replay(source: ReviewedRewriteSource, profile: GrammarSelectorProfile,
 
 def build_grammar_request(source: ReviewedRewriteSource, profile: GrammarSelectorProfile,
                           state: GrammarSelectorState) -> GrammarSelectorRequest:
-    """Derive every legal noncopy/nonrepeat plan; no style/edit preference pruning."""
+    """Derive the exact chosen profile; feasibility mode retains every viable completion prefix."""
     return _derive(source, profile, state, _replay(source, profile, state))
 
 
@@ -219,4 +288,19 @@ def evaluate_grammar_group(source: ReviewedRewriteSource, profile: GrammarSelect
     _need(len(history) == 3, "Complete three unique meaning-safe grammar selections required")
     mean = sum(x.word_edit for x in history) / 3
     styles = sum(x.style_achieved for x in history)
+    if profile.presentation == "feasibility-preserving":
+        _need(styles >= 2 and mean >= .20, "Feasibility invariant failed")
     return SelectorGroup(history, mean, styles, styles >= 2 and mean >= .20)
+
+
+def observed_grammar_choice_counts(source: ReviewedRewriteSource, profile: GrammarSelectorProfile,
+                                   state: GrammarSelectorState) -> tuple[int, ...]:
+    """Actual receipt-derived mask sizes, distinguishing singleton and real choice.
+
+    A constrained composite completing its deterministic group gate does not
+    establish model-only style, edit, preference ranking or general paraphrase.
+    """
+    history = _replay(source, profile, state)
+    _need(len(history) == 3, "Complete three observed native choices required")
+    return tuple(len(_derive(source, profile, replace(state, receipts=state.receipts[:i]), history[:i]).allowed_plans)
+                 for i in range(3))

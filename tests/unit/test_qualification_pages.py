@@ -47,13 +47,13 @@ class QualificationPagesTests(unittest.TestCase):
             self.assertEqual(html.count('class="qualification"'), len(load_catalogue(CATALOGUE)))
             self.assertEqual(html.count("No qualifying configuration recorded"), payload["gaps"])
             selector = payload["new_scope_strict_qualified_cells"]
-            self.assertIn(selector, (0, 1))
-            self.assertEqual(payload["gaps"], 29 - selector)
+            self.assertIn(selector, (1, 2))
+            self.assertEqual(payload["gaps"], 30 - selector)
             self.assertEqual(payload["legacy_expanded_coverage"], {"covered": 90, "total": 90})
-            self.assertEqual(payload["eligible_cell_count"], 119)
-            self.assertEqual(payload["excluded_cell_count"], 16)
-            self.assertEqual(payload["advisory_cells"], 27 - selector)
-            self.assertIn(f"{90 + selector}/119", html)
+            self.assertEqual(payload["eligible_cell_count"], 120)
+            self.assertEqual(payload["excluded_cell_count"], 18)
+            self.assertEqual(payload["advisory_cells"], 29 - selector)
+            self.assertIn(f"{90 + selector}/120", html)
             self.assertIn("90/90", html)
             self.assertIn("draft_not_tiered".replace("_", " "), html)
             self.assertIn("Offline evidence, not live permission", html)
@@ -77,25 +77,29 @@ class QualificationPagesTests(unittest.TestCase):
             path = Path(tmp) / "catalogue.json"
             path.write_text(json.dumps(value), encoding="utf-8")
             payload = public_matrix(path, self.revision)
-            self.assertEqual(payload["gaps"], 30 - payload["new_scope_strict_qualified_cells"])
+            self.assertEqual(payload["gaps"], 31 - payload["new_scope_strict_qualified_cells"])
             self.assertEqual(render_html(payload).count("No qualifying configuration recorded"), payload["gaps"])
 
     def test_new_scopes_are_distinct_never_implicitly_qualified(self):
         payload = public_matrix(CATALOGUE, self.revision)
         rows = {(c["role"], c["difficulty"]): c for c in payload["cells"]}
         new = [c for c in rows.values() if c["role_kind"] == "benchmark_scope"]
-        self.assertEqual(len(new), 45)
+        self.assertEqual(len(new), 48)
         selector = rows["bytefables_controlled_rewrite_selection", "standard"]
-        qualified = int(bool(selector["qualifications"]))
+        feasibility = rows["bytefables_feasibility_preserving_rewrite_selection", "standard"]
+        self.assertEqual(feasibility["formal_status"], "creator_reviewed_exact_composite_operational")
+        self.assertEqual(feasibility["qualifications"][0]["passed"],110)
+        self.assertEqual(feasibility["planned_cases"]["formal_attempts"],330)
+        qualified = int(bool(selector["qualifications"])) + 1
         self.assertTrue(all(not c["production_qualified"] for c in new))
-        self.assertTrue(all(not c["qualifications"] for c in new if c is not selector))
+        self.assertTrue(all(not c["qualifications"] for c in new if c is not selector and c is not feasibility))
         self.assertEqual(payload["new_scope_strict_qualified_cells"], qualified)
-        self.assertEqual(payload["new_scope_unqualified_cells"], 29-qualified)
-        self.assertEqual(payload["new_scope_without_advisory_cells"], 2)
+        self.assertEqual(payload["new_scope_unqualified_cells"], 30-qualified)
+        self.assertEqual(payload["new_scope_without_advisory_cells"], 1)
         self.assertEqual(selector["planned_cases"]["formal_attempts"], 330)
         stateful = rows["bytefables_stateful_controlled_rewrite_selection", "standard"]
         self.assertFalse(stateful["qualifications"])
-        self.assertEqual(stateful["formal_status"], "development_only_no_formal_receipt")
+        self.assertEqual(stateful["formal_status"], "exact_profile_formal_negative")
         self.assertEqual(stateful["planned_cases"]["development_attempts"], 36)
         self.assertFalse(selector["development_evidence"]["qualification"])
         self.assertEqual(selector["development_evidence"]["correct"], 92)

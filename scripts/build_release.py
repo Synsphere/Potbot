@@ -72,6 +72,15 @@ def main() -> None:
         verify_source_resources,
     )
 
+    from potbot.evaluation.feasibility_creator_catalogue import (
+        load_bundled_feasibility_quality,
+        release_resource_names as feasibility_resource_names,
+        release_smoke_code as feasibility_smoke_code,
+        verify_feasibility_sources,
+    )
+
+    verify_feasibility_sources()
+    feasibility = load_bundled_feasibility_quality()
     verify_source_resources()
     selector = load_bundled_selector_quality()
     creator = load_bundled_creator_quality()
@@ -85,6 +94,9 @@ def main() -> None:
             raw = (ROOT / "src" / rel).read_bytes()
             creator_files[rel] = raw
     for name in release_resource_names(qualified=bool(selector)):
+        rel = "potbot/evaluation/" + name
+        creator_files[rel] = (ROOT / "src" / rel).read_bytes()
+    for name in feasibility_resource_names(qualified=bool(feasibility)):
         rel = "potbot/evaluation/" + name
         creator_files[rel] = (ROOT / "src" / rel).read_bytes()
     run("uv", "build", "--sdist", "--wheel", "--out-dir", str(output))
@@ -234,7 +246,8 @@ def main() -> None:
                 else ""
             )
             + ("; " if creator else "")
-            + release_smoke_code(qualified=bool(selector)),
+            + release_smoke_code(qualified=bool(selector))
+            + "; " + feasibility_smoke_code(qualified=bool(feasibility)),
             cwd=Path(temporary),
         )
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()

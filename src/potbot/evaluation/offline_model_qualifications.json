@@ -8506,6 +8506,144 @@
         "potbot.models.prompt_compiler": "ef6722bff7e89d783b5e6fb01471611650dd93cf04feca36fd5505385227e893"
       },
       "recorded": "2026-12-28"
+    },
+    {
+      "model": "qwen3.5:9b-q4_K_M",
+      "artifact": {
+        "kind": "declared_runtime",
+        "sha256": "097a5b2d5f9d1d808f93e0519cfd91038391c823c35dacf497cc8e426f8970a2",
+        "revision": "bd0446ec8c04be2e485bcb415bd10a42adfbeaca"
+      },
+      "role": "bytefables_feasibility_preserving_rewrite_selection",
+      "specialization": "bytefables-stateful-feasibility-preserving-controlled-rewrite-selection/1",
+      "difficulty": "standard",
+      "scope": "Exact feasibility-preserving typed renderer + stateful native whole-plan grammar composite; operational model completion only",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018357,
+      "target": 0.95,
+      "suite_sha256": "6d7623fa406e06d7bff0402537308012e237af1051cb9f555207431e8f8d7f6e",
+      "evidence_sha256": "334ef55646d48ddeb2b95bcb61e9e048cb42517fc5bbbab5e399091287eec78f",
+      "runtime": {
+        "target": {
+          "revision": "bd0446ec8c04be2e485bcb415bd10a42adfbeaca",
+          "native_profile": {
+            "startup_identity_profile_sha256": "73b62d70057fe7aec7a8566a5343cddf4ea3ad97431a06eb0b525504319469e8",
+            "model_id": "qwen3.5:9b-q4_K_M",
+            "binary_sha256": "7398415776427543d9c123a8473f20890f310d72cf6cc7500cf54266c6558ff6",
+            "gguf_sha256": "02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+            "launch_sha256": "1d9b349a3afbfef658cdbeaef33eb287d28c84c9043f21c43458069c25ee8f6a",
+            "runtime_sha256": "4330a8acb779bf9ebc340a2ff74d2d91ebaff2c3feb92cea5d398f95e902f97d",
+            "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+            "tokenizer_sha256": "198a86819576b3dcfc43aeeb0f34104a2e47dde36340b9aed9ee707635242af2",
+            "inference_contract": {
+              "temperature": 0.7,
+              "seeds": [
+                4200,
+                4201,
+                4202
+              ],
+              "expected_sampler_chain": [
+                "logits",
+                "?penalties",
+                "?dry",
+                "?top-n-sigma",
+                "top-k",
+                "?typical",
+                "top-p",
+                "min-p",
+                "?xtc",
+                "temp-ext",
+                "dist"
+              ],
+              "strict_json_expected": true,
+              "system_sha256": "865021137cc99d358f2905c6de8917e2ed0abcc1790a61bfccaae0db8dd94958"
+            }
+          },
+          "effective_profile": {
+            "adapter_sha256": "2a83816294002b19e5dc01a04c349c6d27308c6fc4baf79cc39924d99b54abf7",
+            "context_budget": {
+              "all_672_viable_history_wire_token_hashes_verified": true,
+              "maximum_tokens_including_output_and_reserve": 2048,
+              "token_budget_sha256": "a63fbdae8634d2d7634a5c37434e93d4b6de6aab0618fef6f362e0e03189fbd2"
+            },
+            "expected_sampler_chain": [
+              "logits",
+              "?penalties",
+              "?dry",
+              "?top-n-sigma",
+              "top-k",
+              "?typical",
+              "top-p",
+              "min-p",
+              "?xtc",
+              "temp-ext",
+              "dist"
+            ],
+            "gate": {
+              "all_three_safe_unique_noncopies": true,
+              "minimum_mean_normalized_word_edit": 0.2,
+              "minimum_style_adherence": 2
+            },
+            "grammar_policy": {
+              "actual_verbatim_native_grammar_required": true,
+              "algorithm": "stateful_selector.whole_plan_grammar",
+              "backend_sampling": false,
+              "exact_per_request": true,
+              "feasibility_constraint_applied": true,
+              "grammar_lazy": false,
+              "infeasible_state_abstains_before_inference": true,
+              "native_source_commit": "1579b0254",
+              "no_retry_or_fallback": true,
+              "no_score_ranking_or_arbitrary_plan_choice": true,
+              "only_excluded": "normalized source copy, prior accepted rendered choices, and plans with no complete continuation satisfying the frozen group gate",
+              "report_native_singletons_separately": true
+            },
+            "helper_sha256": "303676610797afb816998e0e89018520cc3cc3e9d45d15e2592d4c76e459d4ad",
+            "native_template_sha256": "88661306e1da558d3b1281f938b411da96838a2305d7b8071e689970fa883d65",
+            "qualification_scope": "deterministic_constrained_composite_operational_model_completion_only_no_standalone_style_or_free_paraphrase_claim",
+            "render_aware": {
+              "actual_candidate_rendering_per_complete_plan": true,
+              "candidate_filter": "all_and_only_feasible_complete_continuations_in_original_order",
+              "explicit_style_plan_field_guidance": true,
+              "no_score_labels_or_ranking_in_prompt": true,
+              "prior_accepted_renderings": true,
+              "style_prompt_sha256": "341ac214418e41f7680f5d122512ee43358e1403ad3f76398b6d107e670ba699"
+            },
+            "schema": "potbot.bytefables-stateful-feasibility-preserving-selector-native-grammar-dev-profile/1",
+            "scope": "bytefables-stateful-feasibility-preserving-controlled-rewrite-selection/1",
+            "seeds": [
+              4200,
+              4201,
+              4202
+            ],
+            "startup_identity_profile_sha256": "73b62d70057fe7aec7a8566a5343cddf4ea3ad97431a06eb0b525504319469e8",
+            "system_sha256": "865021137cc99d358f2905c6de8917e2ed0abcc1790a61bfccaae0db8dd94958",
+            "temperature": 0.7,
+            "transport": "whole-plan-grammar"
+          },
+          "scope": "bytefables-stateful-feasibility-preserving-controlled-rewrite-selection/1",
+          "scope_limit": "independently_reviewed_typed_frames_only_exact_stateful_feasibility_preserving_native_grammar_composite_not_standalone_model_quality_or_arbitrary_paraphrase",
+          "presentation": "feasibility-preserving"
+        },
+        "model_scope": "bytefables-stateful-feasibility-preserving-controlled-rewrite-selection/1"
+      },
+      "limitations": [
+        "Creator-reviewed exact Qwen3.5 9B model/runtime and deterministic constrained adapter; independently reviewed typed frames only",
+        "110 independent source groups and all 330 strict native attempts; 329 actual multi-choice, one singleton",
+        "Style/edit gate is satisfied by deterministic feasibility construction, not standalone LLM quality",
+        "No arbitrary paraphrase, free-text generation, semantic judging, memorability or codec recovery",
+        "Observer verifies immutable artifacts, not continuous independent live PID; current host ownership, availability and admission remain separate"
+      ],
+      "source_sha256": {
+        "selector_evidence/controlled_rewrite_v1.py.txt": "2a83816294002b19e5dc01a04c349c6d27308c6fc4baf79cc39924d99b54abf7",
+        "selector_evidence/selector_formal_v1.py.txt": "f34553a9c9c8e4a46f31947333802c790c5872a32dbbab3a0f0fd4b5bcc8df42",
+        "feasibility_evidence/feasibility_selector.py.txt": "303676610797afb816998e0e89018520cc3cc3e9d45d15e2592d4c76e459d4ad",
+        "feasibility_evidence/stateful_feasibility_formal_a1.py.txt": "f7577dc4bd9e156a970031f7d1f8f286a5c1548f12a3219447f73f2538b9304f",
+        "feasibility_evidence/stateful_feasibility_formal_a2.py.txt": "06fb426f2231e9e867846398ca1f6d2e69d82213cfbd3e99a274fa4d12a6ed10"
+      },
+      "recorded": "2026-12-29"
     }
   ]
 }
