@@ -16,10 +16,16 @@ from typing import TYPE_CHECKING, Any
 from uuid import UUID, uuid4
 
 from potbot.api.observability import EventLogger
+from potbot.controller.home_creator_route import HomeCreatorRoute, supplied_fact_from_home
 from potbot.controller.reasoning_fork_registry import LiveFork
 from potbot.controller.reasoning_investigation import ReasoningInvestigator
 from potbot.domain.auth import WorkspaceContext
-from potbot.domain.errors import InvalidInputError, OperationCancelledError, ScopeDeniedError
+from potbot.domain.errors import (
+    InvalidInputError,
+    OperationCancelledError,
+    ScopeDeniedError,
+    StateMismatchError,
+)
 from potbot.domain.model_specialization import (
     MODEL_ROLES,
     NODE_SPECIALIZATION,
@@ -120,6 +126,7 @@ def parse_chat(value: object) -> dict[str, Any]:
         "user",
         "stream_options",
         "potbot_task_id",
+        "potbot_supplied_fact",
     }
     if set(value) - allowed:
         raise CompatibilityError("Unsupported chat-completion parameters.")
@@ -137,6 +144,28 @@ def parse_chat(value: object) -> dict[str, Any]:
         except (ValueError, AttributeError):
             raise CompatibilityError("potbot_task_id must be a canonical task UUID.") from None
     system, prompt = _messages(value.get("messages"))
+    supplied = value.get("potbot_supplied_fact")
+    if "potbot_supplied_fact" in value:
+        from potbot.domain.serialization import canonical_json
+
+        if (
+            model != "potbot"
+            or type(supplied) is not dict
+            or task_id is not None
+            or system
+            or prompt != "USER: State the requested supplied fact."
+            or len(value["messages"]) != 1
+            or value.get("temperature") is not None
+            or value.get("top_p") is not None
+        ):
+            raise CompatibilityError(
+                "Explicit supplied facts require a single independent Home turn."
+            )
+        try:
+            if len(canonical_json(supplied).encode()) > 16384:
+                raise CompatibilityError("Supplied facts exceed the supported bound.")
+        except InvalidInputError:
+            raise CompatibilityError("Supplied facts require finite JSON data.") from None
     stream = value.get("stream", False)
     if type(stream) is not bool:
         raise CompatibilityError("stream must be a boolean.")
@@ -169,6 +198,7 @@ def parse_chat(value: object) -> dict[str, Any]:
         "top_p": value.get("top_p"),
         "include_usage": option.get("include_usage", False),
         "potbot_task_id": task_id,
+        **({"potbot_supplied_fact": supplied} if supplied is not None else {}),
     }
 
 
@@ -183,6 +213,7 @@ def parse_responses(value: object) -> dict[str, Any]:
         "top_p",
         "user",
         "potbot_task_id",
+        "potbot_supplied_fact",
     }:
         raise CompatibilityError("Unsupported Responses API parameters.")
     instructions = value.get("instructions", "")
@@ -214,6 +245,11 @@ def parse_responses(value: object) -> dict[str, Any]:
             "top_p": value.get("top_p"),
             "user": value.get("user"),
             "potbot_task_id": value.get("potbot_task_id"),
+            **(
+                {"potbot_supplied_fact": value["potbot_supplied_fact"]}
+                if "potbot_supplied_fact" in value
+                else {}
+            ),
         }
     )
 
@@ -252,6 +288,7 @@ class OpenAICompatibility:
         specialized_routing: bool = False,
         embedding_encoder: Callable[[tuple[str, ...]], Any] | None = None,
         reasoning_investigator: ReasoningInvestigator | None = None,
+        home_creator_route: HomeCreatorRoute | None = None,
         select_forks: Callable[[WorkspaceContext, str, str, dict[str, Any], int], list[LiveFork]]
         | None = None,
         managed_participant: ManagedGenerationParticipant | None = None,
@@ -269,6 +306,7 @@ class OpenAICompatibility:
         self.max_potbot_calls = max_potbot_calls
         self.embedding_encoder = embedding_encoder
         self.reasoning_investigator = reasoning_investigator
+        self.home_creator_route = home_creator_route
         self.select_forks = select_forks
         if (managed_participant is None) != (placement_spec_for is None) or (
             managed_candidates is not None and managed_participant is None
@@ -808,6 +846,24 @@ class OpenAICompatibility:
             notify_event("inference.completed")
         return result_text, usage, finish
 
+    def preflight(self, context: WorkspaceContext, options: dict[str, Any]) -> None:
+        """Validate recognized bounded Home facts before streaming; no native call."""
+        if options["model"] == "potbot" and self.home_creator_route is not None:
+            try:
+                recognized = supplied_fact_from_home(context, options)
+                if recognized is not None:
+                    from potbot.controller.home_ordinary_answer import plan_supplied_fact
+
+                    plan_supplied_fact(context, recognized[1])
+                    return
+            except InvalidInputError as error:
+                raise CompatibilityError("Invalid bounded supplied-fact request.") from error
+        if options.get("potbot_supplied_fact") is not None:
+            raise CompatibilityError(
+                "Host supplied-fact route is unavailable.", status=503, code="model_unavailable"
+            )
+        self._route(context, options["model"])
+
     def stream(
         self,
         context: WorkspaceContext,
@@ -817,6 +873,80 @@ class OpenAICompatibility:
         cancelled: Callable[[], bool] | None = None,
     ) -> FinalAnswer:
         workflow = options["model"] == "potbot"
+        if workflow and self.home_creator_route is not None:
+            try:
+                recognized = supplied_fact_from_home(context, options)
+            except InvalidInputError as error:
+                raise CompatibilityError("Invalid bounded supplied-fact request.") from error
+            if recognized is not None:
+                t0 = time.monotonic()
+                self.log.emit(
+                    "api.query",
+                    run_id=operation_id,
+                    model=options["model"],
+                    bytes=len(options["prompt"].encode()),
+                    content=options["prompt"],
+                )
+                notify_event("reasoning.started")
+                try:
+                    fact = self.home_creator_route.run(context, options, operation_id, cancelled)
+                    if fact is None or fact.answer.text is None:
+                        raise StateMismatchError("Recognized supplied-fact route lost its result")
+                    if cancelled and cancelled():
+                        raise OperationCancelledError("Home request cancelled")
+                    self.log.emit(
+                        "reasoning.verified_fact.completed",
+                        run_id=operation_id,
+                        route_status=fact.route_status,
+                        provider=fact.provider,
+                        candidate_status=fact.answer.candidate_status,
+                        answer_origin=fact.answer.answer_origin,
+                        quality_eligible=fact.quality_eligible,
+                        invocations=fact.invocations,
+                    )
+                    on_text(fact.answer.text)
+                    self.log.emit(
+                        "api.response",
+                        run_id=operation_id,
+                        model=options["model"],
+                        duration_ms=int((time.monotonic() - t0) * 1000),
+                        bytes=len(fact.answer.text.encode()),
+                        usage=fact.usage,
+                        invocations=fact.invocations,
+                        content=fact.answer.text,
+                    )
+                    notify_event("reasoning.completed", invocations=fact.invocations)
+                    return FinalAnswer(
+                        fact.answer.text, fact.usage, "stop", fact.provider, fact.invocations
+                    )
+                except Exception as error:
+                    notify_event(
+                        "reasoning.interrupted"
+                        if isinstance(error, OperationCancelledError)
+                        else "reasoning.failed"
+                    )
+                    self.log.emit(
+                        "api.failure",
+                        run_id=operation_id,
+                        model=options["model"],
+                        duration_ms=int((time.monotonic() - t0) * 1000),
+                        failure_kind=type(error).__name__,
+                    )
+                    if isinstance(error, StateMismatchError):
+                        raise CompatibilityError(
+                            "Managed verified-fact synthesis did not produce a validated result.",
+                            status=502,
+                            code="provider_error",
+                        ) from error
+                    if isinstance(error, InvalidInputError):
+                        raise CompatibilityError(
+                            "Invalid bounded supplied-fact request."
+                        ) from error
+                    raise
+        if options.get("potbot_supplied_fact") is not None:
+            raise CompatibilityError(
+                "Host supplied-fact route is unavailable.", status=503, code="model_unavailable"
+            )
         select_forks = self.select_forks
         fork_enabled = bool(
             workflow

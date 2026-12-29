@@ -119,12 +119,15 @@ def application(args: argparse.Namespace) -> FastAPI:
         if args.reasoning_mode == "tree"
         else None
     )
+    from potbot.controller.home_creator_route import HomeCreatorRoute
+
     compatibility = OpenAICompatibility(
         directory.catalog,
         policy,
         credentials,
         log=events,
         reasoning_investigator=investigator,
+        home_creator_route=HomeCreatorRoute(),
         select=select,
         specialized_routing=automatic.settings.specialized_routing,
         select_forks=automatic.select_forks if automatic.forks else None,

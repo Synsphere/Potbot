@@ -23,10 +23,6 @@ from uuid import UUID, uuid4
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingResponse
-from starlette.concurrency import run_in_threadpool
-from starlette.exceptions import HTTPException
-from starlette.types import ASGIApp, Message, Receive, Scope, Send
-
 from potbot import __version__
 from potbot.api.dashboard import DASHBOARD_CSS, DASHBOARD_HTML, DASHBOARD_JS
 from potbot.api.openai_compat import (
@@ -57,6 +53,9 @@ from potbot.domain.errors import (
     ScopeDeniedError,
 )
 from potbot.models.profiles import default_model_profiles
+from starlette.concurrency import run_in_threadpool
+from starlette.exceptions import HTTPException
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 if TYPE_CHECKING:
     from potbot.api.hosted_mcp_oauth import HostedMcpOAuth
@@ -898,7 +897,7 @@ def create_app(
             options = (parse_responses if responses else parse_chat)(await openai_body(request))
             # Check admission before beginning the stream so a bad model is a
             # normal OpenAI JSON error, never a half-open SSE response.
-            await _call(openai_compat._route, actor, options["model"])
+            await _call(openai_compat.preflight, actor, options)
             identifier = ("resp_" if responses else "chatcmpl-") + uuid4().hex
             created = int(time())
             run_id = uuid4().hex
