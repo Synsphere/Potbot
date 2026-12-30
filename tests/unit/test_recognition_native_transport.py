@@ -1,5 +1,4 @@
 """Synthetic structural proof tests for the exact benchmark-only envelope."""
-import copy
 import hashlib
 import json
 import unittest
@@ -29,7 +28,9 @@ def fixture():
     intent={"phase":"intent",**common,"case_id":row["case_id"],"wire_sha256":row["wire_sha256"],
             "plan_sha256":"b"*64,"owner":owner,"prompt_sha256":sha(prompt),
             "prompt_token_ids":[11,12],"time":"2026-12-29T00:00:01+00:00"}
-    body=t.CHOICES[0];ids=[1,2,t.EOS_ID];usage={"prompt_tokens":2,"completion_tokens":3,"total_tokens":5}
+    body=t.CHOICES[0]
+    ids=[1,2,t.EOS_ID]
+    usage={"prompt_tokens":2,"completion_tokens":3,"total_tokens":5}
     reply={"model":t.MODEL,"choices":[{"index":0,"finish_reason":"stop","message":{"role":"assistant","content":t.WRAPPER+body}}],
            "__verbose":{"content":body,"generation_settings":{"grammar":t.GRAMMAR,"grammar_lazy":False,"backend_sampling":False,
                     "seed":839,"temperature":0.0,"generation_prompt":t.GENERATION_PROMPT},
@@ -47,19 +48,25 @@ def fixture():
 
 class RecognitionTransportTests(unittest.TestCase):
     def test_actual_contract_structural_only(self):
-        f=fixture();original=f["raw_return"]["raw"]
+        f=fixture()
+        original=f["raw_return"]["raw"]
         self.assertEqual(t.verify_exact_recognition_receipts(**f),t.CHOICES[0])
         self.assertEqual(f["raw_return"]["raw"], original)
 
     def mutate_reply(self, mutation):
-        f=fixture();reply=json.loads(f["raw_return"]["raw"]);mutation(reply)
-        raw=canonical_json(reply);f["raw_return"].update(raw=raw,raw_sha256=sha(raw));f["terminal"]["raw_sha256"]=sha(raw)
-        with self.assertRaises(ValueError):t.verify_exact_recognition_receipts(**f)
+        f=fixture()
+        reply=json.loads(f["raw_return"]["raw"])
+        mutation(reply)
+        raw=canonical_json(reply)
+        f["raw_return"].update(raw=raw,raw_sha256=sha(raw))
+        f["terminal"]["raw_sha256"]=sha(raw)
+        with self.assertRaises(ValueError):
+            t.verify_exact_recognition_receipts(**f)
 
     def test_never_strip_arbitrary_wrappers(self):
         for prefix in ("", " ", "<think>real reasoning</think>\n", t.WRAPPER+t.WRAPPER):
             with self.subTest(prefix=prefix):
-                self.mutate_reply(lambda r:r["choices"][0]["message"].update(content=prefix+t.CHOICES[0]))
+                self.mutate_reply(lambda r, prefix=prefix:r["choices"][0]["message"].update(content=prefix+t.CHOICES[0]))
         self.mutate_reply(lambda r:r["choices"][0]["message"].update(extra="hidden"))
         self.mutate_reply(lambda r:r["__verbose"].update(content='{"choice":"A","extra":true}'))
 
@@ -79,8 +86,10 @@ class RecognitionTransportTests(unittest.TestCase):
             lambda f:f["intent"].update(plan_sha256="0"*64),
             lambda f:f["owner_ready"].update(startup_tokenizer_trace="fabricated"),
         ):
-            f=fixture();mutate(f)
-            with self.assertRaises(ValueError):t.verify_exact_recognition_receipts(**f)
+            f=fixture()
+            mutate(f)
+            with self.assertRaises(ValueError):
+                t.verify_exact_recognition_receipts(**f)
 
     def test_latest_stricter_advisory_never_promotes_recognition(self):
         from potbot.evaluation.offline_model_qualifications import coverage, load_catalogue
@@ -95,9 +104,13 @@ class RecognitionTransportTests(unittest.TestCase):
         self.assertEqual(cells["semantic_paraphrase_recognition", "simple"]["development_evidence"]["correct"],6)
 
     def test_duplicate_raw_key(self):
-        f=fixture();raw=f["raw_return"]["raw"].replace('"model":','"model":"qwen3.5:2b","model":',1)
-        f["raw_return"].update(raw=raw,raw_sha256=sha(raw));f["terminal"]["raw_sha256"]=sha(raw)
-        with self.assertRaises(ValueError):t.verify_exact_recognition_receipts(**f)
+        f=fixture()
+        raw=f["raw_return"]["raw"].replace('"model":','"model":"qwen3.5:2b","model":',1)
+        f["raw_return"].update(raw=raw,raw_sha256=sha(raw))
+        f["terminal"]["raw_sha256"]=sha(raw)
+        with self.assertRaises(ValueError):
+            t.verify_exact_recognition_receipts(**f)
 
 
-if __name__=="__main__":unittest.main()
+if __name__=="__main__":
+    unittest.main()

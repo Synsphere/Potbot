@@ -24,7 +24,8 @@ class CloudStatefulCreatorTests(unittest.TestCase):
             self.assertIsNone(c.exact_cloud_stateful_quality(target, scope=scope, difficulty=tier))
         for k, v in (("device", "gpu"), ("threads", 8), ("runtime_release", "different"),
                      ("native_completion_timeout_s", 90), ("model_sha256", "0"*64)):
-            bad = copy.deepcopy(target); bad["profile"][k] = v
+            bad = copy.deepcopy(target)
+            bad["profile"][k] = v
             self.assertIsNone(c.exact_cloud_stateful_quality(bad, scope=c.SCOPE, difficulty="standard"))
 
     def test_fail_closed_evidence_and_catalogue(self):
@@ -36,7 +37,8 @@ class CloudStatefulCreatorTests(unittest.TestCase):
             lambda x: x["final"]["statement"]["group_records"].pop(),
             lambda x: x["manifest"].update(observer_public_key="00"*32),
         ):
-            bad=copy.deepcopy(self.record); mutate(bad)
+            bad=copy.deepcopy(self.record)
+            mutate(bad)
             with self.assertRaises(ValueError):
                 c.cloud_stateful_catalogue_entry(bad)
         with self.assertRaises(ValueError):
