@@ -234,6 +234,10 @@ def run_model(
                 log=directory / "server.log",
                 alias=alias,
                 settings=settings,
+                **(
+                    {"benchmark_cache_policy": plan["llama_benchmark_cache_policy"]}
+                    if "llama_benchmark_cache_policy" in plan else {}
+                ),
             )
             save_json(directory / "isolation.json", server.qualify())
             save_json(directory / "startup.json", server.start(timeout=900))
@@ -265,6 +269,12 @@ def run_model(
             row["gpu_fraction"] = overrides["gpu_fraction"]
             row["structured_output_backend"] = plan.get("structured_output_backend", "auto")
         revision = "sha256:" + model["weights_sha256"]
+        if (model["runtime"] == "llama.cpp"
+                and getattr(server, "benchmark_cache_policy", None) is not None):
+            revision += ";benchmark-cache-policy-sha256:" + content_hash(
+                server.benchmark_cache_policy.descriptor()
+            )
+            row["benchmark_cache_policy"] = server.benchmark_cache_policy.descriptor()
         research = workflow_plan(
             catalog,
             corpus,

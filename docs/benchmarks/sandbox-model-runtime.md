@@ -189,3 +189,31 @@ The actual demonstration is the native request, response, GPU allocation and
 shutdown receipt. There is no new graphical interface to capture, and a video
 of this single API request adds no useful evidence. The diagram and recorded
 response explain the applicable behavior.
+
+### Explicit cache-disabled benchmark profile
+
+Request-level `cache_prompt: false` alone does **not** disable llama.cpp's
+server-wide RAM prompt cache or context checkpoints. For a **new** independent
+benchmark plan, set the top-level `llama_benchmark_cache_policy` object:
+
+```json
+{"schema":"potbot.llama-benchmark-cache-disabled/1","binary_sha256":"<64 lowercase hex digits>","help_sha256":"<64 lowercase hex digits>"}
+```
+
+The help pin is SHA-256 of the exact selected binary's model-free `--help`
+stdout, one NUL byte, then stderr, observed under the same explicit sandbox
+environment. Obtain and freeze the pins before inference. The launcher checks
+binary and help pins, actual option declarations, and adds `--cache-ram 0
+--ctx-checkpoints 0 --no-cache-prompt`. Unsupported runtimes or contradictory
+flags block rather than silently falling back. Native startup must explicitly
+report both caches disabled; the owned log is checked before and after every
+generation call for cache or checkpoint growth. The wire explicitly carries
+`cache_prompt: false`; direct callers with the policy must also include it.
+
+This changes the benchmark execution identity: the complete plan, runtime
+receipt, launch arguments and derived benchmark revision bind the new policy.
+Create a fresh plan/directory and qualify the new configuration independently.
+Existing plans lacking the policy keep their original argv and request shape;
+creator-qualified production Home profiles, existing receipts, placement and
+resource floors are unchanged. This profile is not a memory-guard waiver or a
+production qualification. A failed/uncertain native dispatch remains fenced.

@@ -1,0 +1,48 @@
+{
+  "schema": "potbot.bytefables-native-cache-resource-diagnostic/1",
+  "scope": "public synthetic negative/diagnostic evidence only; no production or qualification grant",
+  "qualification": false,
+  "runtime": {"repo": "https://github.com/ggml-org/llama.cpp", "build": "b12977", "revision": "1579b02545274244eb159d204218d8dfab37baf0", "binary_sha256": "fda6b60b616156b6a8c8b1c151de6388121932b241bbd18f47e2fcfdbd9de141"},
+  "qwen9b_complex_recognition_formal_partial": {
+    "model_sha256": "02d45dc1cf451ba2475ac33b301c2dd8f985abe4c182ce04a1f2f5bf0260278d",
+    "manifest_canonical_sha256": "8e4187280f334b39e2a01fc58900b6d9e0ed8b5d55b48edc81818d0a5bb83b45",
+    "source_input_sha256": "949bffd9fb3e3cc5ccb748e510e5ade3e900076c35e2b7ca2a52960709fc55c6",
+    "native_journal_raw_sha256": "d2e14affb325a99e74a4895c916911e4738a1376259799fa7e680c12dd553463",
+    "native_log_sha256": "c9b64f9e4769b45f64349d5240fd6ad411522d057ec874796c94b20f2dee7420",
+    "private_raw_archive_sha256": "ab5c858295f7d05850acc2e23c9efd14ec5894ef2810d91879b90711db33cff2",
+    "author_independent_aggregate_sha256": "ecdb75ce4ec035065cad52065269f571cc6d32e27d50b78a1db3932d70941c81",
+    "reviewer_independent_aggregate_sha256": "0c8af115b31e60b9fe068be4fff1408ee20c239dd677164c6a44ed2366524b7f",
+    "planned_scored": 53, "actual_valid_matched": 28, "actual_uncertain_terminal": 1, "never_dispatched": 24,
+    "independent_reviewers_agreed_correct": 26, "material_quantity_errors": 2,
+    "transport_sentinel_passed": true, "formal_gate_passed": false, "observer_final_positive_signature": false,
+    "request_cache_prompt": false, "actual_default_global_cache_limit_mib": 8192,
+    "actual_final_cached_prompts": 26, "actual_final_global_cache_mib": 4149.938,
+    "actual_created_context_checkpoints": 60, "actual_first_valid_ram_kib": 5740524,
+    "actual_last_valid_ram_kib": 1744488, "actual_failed_ram_kib": 1558424,
+    "unchanged_resident_ram_floor_kib": 1572864, "owner_exit_verified": true,
+    "failure": "Physical RAM guard stopped uncertain case29; independent semantic errors already made formal pass impossible. No replay or threshold tuning."
+  },
+  "gemma4_e4b_cache_disabled_easy_generation": {
+    "model_repo": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF", "model_revision": "bfc15c382204943c3a8fff0c750b94ae2364d7a3", "model_sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
+    "model_bytes": 4977171584, "cache_args": ["--cache-ram", "0", "--ctx-checkpoints", "0", "--no-cache-prompt"], "request_cache_prompt": false,
+    "native_startup_cache_disabled": true, "native_startup_checkpoints_disabled": true, "cache_checkpoint_creation_count": 0,
+    "actual_observed_49_field_settings_canonical_sha256": "7ed9dc76f21bb6b0a344988e83a48b8e39a5f47118f82168308ab668d7fe7432",
+    "dev12": {
+      "plan_canonical_sha256": "f215b351cb2b74f46058dfc5944406d4e2bf4ca7c9e5b295e9c6d5fd6ff436a1", "native_journal_raw_sha256": "35121397bd2f86d5a354b8e2772dc56491e333ca0ed94ce19a85ee0db21bd842", "native_log_sha256": "b1e070d2fed836614a0dcb3785e3b6d0e7a02cf644873d01ae5cb2986dcb25d6", "private_raw_archive_sha256": "8723ec58fda1d5ea8c2686cdbf3bc7a1ce8a988f086541d1f0879c69c81975f6",
+      "native_controller_matched": 12, "literal_unprefixed_prompt_equal": 0, "observed_exact_bos_prefix_only": 12, "resident_ram_kib_min": 6972700, "resident_ram_kib_max": 6991456, "median_elapsed_seconds": 5.933394749999934,
+      "author": {"clear": 11, "material_changed": 1, "unresolved": 0, "aggregate_sha256": "4dfd5bbaf2c93386a6eb0b0ef6ad009f6f291e0117223fa8218f8c8ff0b130f9"},
+      "reviewer": {"clear": 11, "material_changed": 0, "unresolved": 1, "aggregate_sha256": "4caa5d5c458813e9ed569978321a74ddbe9d17810a17f9b4a3e258d9c8d15991"},
+      "strict_dev_pass": false
+    },
+    "fresh_checklist_dev24": {
+      "plan_canonical_sha256": "4cb7f5760a6b82fd286dd5cd686256158b8e2be799b6b7fc22a205b3f65e60ff", "native_journal_raw_sha256": "237d953b91f46defce09f5c24c8d0eee39d6190280f5a7e80c94d1a3c96247ca", "native_log_sha256": "4a730c224bbed0ca819a48e3b5c1b537ffcef2410304372ed87b7b4dd24a0477", "private_raw_archive_sha256": "c6df7dcdedb42cbba956facfacad63c7dfd685f4a7bf7902d42840d1bc497215",
+      "native_controller_matched": 24, "verified_bos_prefixed_prompt_token_vector": 24, "resident_ram_kib_min": 7006776, "resident_ram_kib_max": 7017672, "median_elapsed_seconds": 8.29844869199951,
+      "author": {"clear": 19, "material_changed": 3, "unresolved": 2, "aggregate_sha256": "9f9cf5c9e07b2bdbfac55bbc589f55f569d7e6c2087a109921af3be341021c38"},
+      "reviewer_a": {"clear": 24, "material_changed": 0, "unresolved": 0, "aggregate_sha256": "0254f8abf9872d1b6d22c83a5095ad85ccf20740163c4795546e640fe998d21d"},
+      "reviewer_b": {"clear": 18, "material_changed": 2, "unresolved": 4, "aggregate_sha256": "e6c9437cc96cd8315413b08ea202fbc9bc4757f0bcb86ae8ace335640e200084"},
+      "strict_dev_pass": false, "review_disagreement_preserved": true
+    },
+    "owner_exit_verified_both": true,
+    "interpretation": "The cache-disabled profile had stable physical RAM and exact native receipts; the independent semantic gates failed. Distinct model/context/profile from Qwen, so not a controlled model-quality or memory comparison. No qualification."
+  }
+}

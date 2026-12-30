@@ -146,6 +146,8 @@ def generate_packet(
     }
     if engine == "llama.cpp":
         body["reasoning_effort"] = reasoning_effort
+        if getattr(server, "benchmark_cache_policy", None) is not None:
+            body["cache_prompt"] = False
     if packet.get("response_format") is not None:
         body["response_format"] = packet["response_format"]
     try:
@@ -449,12 +451,20 @@ def campaign(
                     alias=model["name"],
                     settings=settings,
                     adapter=adapter,
+                    **(
+                        {"benchmark_cache_policy": plan["llama_benchmark_cache_policy"]}
+                        if "llama_benchmark_cache_policy" in plan else {}
+                    ),
                 )
                 alias = model["name"]
                 revision = "sha256:" + model["weights_sha256"]
                 if adapter is not None:
                     revision = "specialist-sha256:" + adapter.identity
                     row["specialist"] = adapter.evidence()
+                if getattr(server, "benchmark_cache_policy", None) is not None:
+                    revision += ";benchmark-cache-policy-sha256:" + content_hash(
+                        server.benchmark_cache_policy.descriptor()
+                    )
                 save_json(launch / "isolation.json", server.qualify())
                 save_json(
                     launch / "startup.json",

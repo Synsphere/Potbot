@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError
+from potbot.evaluation.llama_benchmark_cache_policy import BenchmarkCachePolicy, CacheLogGuard
 from potbot.evaluation.specialist_lora import SpecialistLora
 from potbot.tools.isolation import _seccomp_fd
 from potbot.tools.sandbox_environment import launcher_environment
@@ -84,6 +85,7 @@ class SandboxLlamaServer:
         alias: str,
         settings: LlamaSandboxSettings,
         adapter: SpecialistLora | None = None,
+        benchmark_cache_policy: object = None,
     ) -> None:
         if os.name != "posix" or not Path("/dev/dxg").is_char_device():
             raise CapabilityUnavailableError("This benchmark requires the WSL CUDA device")
@@ -105,6 +107,11 @@ class SandboxLlamaServer:
                 raise InvalidInputError("Writable IPC and specialist adapter must be disjoint")
             adapter.verify_file(model)
         self.adapter = adapter
+        try:
+            self.benchmark_cache_policy = BenchmarkCachePolicy.parse(benchmark_cache_policy)
+        except ValueError as error:
+            raise InvalidInputError(str(error)) from error
+        self._cache_guard: CacheLogGuard | None = None
         ipc.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.runtime, self.executable, self.model = runtime, executable, model
         self.ipc, self.log, self.alias, self.settings = ipc, log, alias, settings
@@ -312,11 +319,45 @@ print(json.dumps(result))
             command.extend(("--load-mode", settings.load_mode))
         if self.adapter is not None:
             command.extend(("--lora-scaled", f"/models/adapter.gguf:{self.adapter.scale}"))
-        return command
+        policy = getattr(self, "benchmark_cache_policy", None)
+        return policy.command(command) if policy is not None else command
+
+    def _cache_capability(self) -> dict[str, Any]:
+        policy = self.benchmark_cache_policy
+        assert policy is not None
+        policy.verify_binary(self.executable)
+        command = ["/runtime/" + str(self.executable.relative_to(self.runtime)), "--help"]
+        args, descriptor = self._launch(command)
+        try:
+            probe = subprocess.run(
+                args, pass_fds=(descriptor,), capture_output=True, timeout=15,
+                check=False, env=launcher_environment(),
+            )
+        finally:
+            os.close(descriptor)
+        policy.verify_binary(self.executable)
+        return policy.verify_help(probe.stdout, probe.stderr, probe.returncode)
+
+    def _require_cache_proof(self) -> dict[str, Any]:
+        try:
+            if self._cache_guard is None:
+                raise ValueError("Native cache-disabled owner has no startup proof")
+            return self._cache_guard.check()
+        except (OSError, ValueError) as error:
+            self.close()
+            raise CapabilityUnavailableError(str(error)) from error
 
     def start(self, *, timeout: float = 600) -> dict[str, Any]:
+        cache_capability = None
+        if getattr(self, "benchmark_cache_policy", None) is not None:
+            try:
+                cache_capability = self._cache_capability()
+            except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+                raise CapabilityUnavailableError(str(error)) from error
         args, descriptor = self._launch(self._command())
         self._log_stream = self.log.open("xb")
+        if cache_capability is not None:
+            self._cache_guard = CacheLogGuard(self.log)
         started = time.monotonic()
         try:
             self.process = subprocess.Popen(
@@ -343,11 +384,19 @@ print(json.dumps(result))
                         raise CapabilityUnavailableError(
                             "Installed weights have no native chat template"
                         )
+                    cache_proof = (
+                        self._require_cache_proof() if cache_capability is not None else None
+                    )
                     return {
                         "pid": self.process.pid,
                         "ready_seconds": round(time.monotonic() - started, 3),
                         "argv": args,
                         "properties": properties,
+                        **(
+                            {"benchmark_cache_policy": cache_capability,
+                             "cache_startup_proof": cache_proof}
+                            if cache_capability is not None else {}
+                        ),
                         **({"specialist": self.verify_loaded_adapter()} if self.adapter else {}),
                     }
             except (OSError, TimeoutError):
@@ -382,6 +431,19 @@ print(json.dumps(result))
         return document
 
     def _request_json(self, method: str, path: str, payload: Any, *, timeout: float) -> Any:
+        policy = getattr(self, "benchmark_cache_policy", None)
+        endpoint = path.partition("?")[0].rstrip("/")
+        generations = {"/v1/chat/completions", "/v1/completions", "/completion", "/completions"}
+        cache_checked = policy is not None and endpoint in generations
+        if (policy is not None and method.upper() == "POST" and not cache_checked
+                and endpoint not in {"/apply-template", "/tokenize", "/detokenize"}):
+            raise InvalidInputError("Unreviewed POST endpoint for cache-disabled benchmark")
+        if cache_checked:
+            try:
+                policy.verify_wire(payload)
+            except ValueError as error:
+                raise InvalidInputError(str(error)) from error
+            self._require_cache_proof()
         connection = _UnixConnection(self.socket_path, timeout)
         encoded = None if payload is None else json.dumps(payload, allow_nan=False).encode()
         try:
@@ -400,6 +462,8 @@ print(json.dumps(result))
             return json.loads(raw)
         finally:
             connection.close()
+            if cache_checked:
+                self._require_cache_proof()
 
     def close(self) -> dict[str, Any]:
         process = self.process
@@ -418,10 +482,19 @@ print(json.dumps(result))
             raise CapabilityUnavailableError("Sandbox server shutdown is unconfirmed")
         if self.socket_path.exists():
             self.socket_path.unlink()
+        final_cache_proof = None
+        if getattr(self, "benchmark_cache_policy", None) is not None:
+            try:
+                if self._cache_guard is None:
+                    raise ValueError("Native cache-disabled owner has no startup proof")
+                final_cache_proof = self._cache_guard.check()
+            except (OSError, ValueError) as error:
+                raise CapabilityUnavailableError(str(error)) from error
         return {
             "started": True,
             "pid": process.pid,
             "exit_code": process.returncode,
             "exit_verified": True,
             "socket_removed": not self.socket_path.exists(),
+            **({"cache_final_proof": final_cache_proof} if final_cache_proof is not None else {}),
         }
