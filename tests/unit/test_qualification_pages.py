@@ -345,6 +345,77 @@ class QualificationPagesTests(unittest.TestCase):
         self.assertFalse(cell["qualifications"])
         self.assertIn("FineCat v2-L original standard paired R3 DEV9/12", render_html(payload))
 
+    def test_finecat_v2xl_formal_negative_exact_archive_and_scoped_signature(self):
+        from cryptography.hazmat.primitives.serialization import load_pem_public_key
+        from potbot.evaluation.qualification_scope_catalogue import DEVELOPMENT_EVIDENCE
+
+        def digest(raw):
+            return hashlib.sha256(raw).hexdigest()
+
+        advisory = DEVELOPMENT_EVIDENCE["semantic_paraphrase_recognition", "standard"]
+        self.assertEqual((advisory["correct"], advisory["scored"]), (9, 12))
+        path = CATALOGUE.parents[3] / advisory["related_finecat_v2xl_formal_evidence_path"]
+        raw = path.read_bytes()
+        self.assertEqual(digest(raw), advisory["related_finecat_v2xl_formal_evidence_sha256"])
+        evidence = json.loads(raw)
+        self.assertFalse(evidence["qualification"])
+        self.assertFalse(evidence["qualification_granted"])
+        self.assertFalse(evidence["model_or_live_admission_grant"])
+        archive = evidence["actual_archive"]
+        self.assertEqual(archive["bytes"], 638501)
+        self.assertEqual(archive["sha256"], "f3bacce87a8ff81ee43bdac5ca5c7f9b1d97765e97b0e73d5a8384bce55b547b")
+        self.assertFalse(archive["committed_in_repository"])
+        for key in ("manifest", "independent_grade", "observer", "predispatch_plan"):
+            self.assertEqual(digest((path.parent / evidence[key]["file"]).read_bytes()), evidence[key]["sha256"])
+        manifest = json.loads((path.parent / evidence["manifest"]["file"]).read_bytes())
+        self.assertEqual(evidence["manifest"]["sha256"], "9d933647b2b175c811942eeeb30aff85fcf1a4735b80295003128672451da15b")
+        self.assertEqual(len(manifest["all_files"]), 10)
+        self.assertEqual(sum(m["path"].startswith("native/") for m in manifest["all_files"]), 6)
+        members = {m["path"]: m["sha256"] for m in manifest["all_files"]}
+        self.assertEqual(members["grade/independent-grade.json"], evidence["independent_grade"]["sha256"])
+        self.assertEqual(members["observer/observer-final-negative.json"], evidence["observer"]["sha256"])
+        self.assertEqual(members["campaign/campaign.jsonl"], evidence["provenance"]["campaign_sha256"])
+        self.assertTrue(manifest["no_reference_or_private_key_contents"])
+        grade = json.loads((path.parent / evidence["independent_grade"]["file"]).read_bytes())
+        for key, value in evidence["result"].items():
+            self.assertEqual(grade[key], value)
+        self.assertEqual((grade["matched"], grade["groups_sealed"], grade["families"]), (880, 11, 110))
+        self.assertEqual((grade["correct"], grade["wrong"], grade["abstained"]), (58, 0, 52))
+        self.assertEqual((grade["no_mutual_choice"], grade["ambiguous"], grade["false_mutual_distractors"], grade["gold_mutual"]), (39, 13, 14, 71))
+        self.assertAlmostEqual(grade["wilson95_lower"], 0.4346369434623868)
+        self.assertFalse(grade["gate_pass"])
+        self.assertEqual(evidence["independent_grade"]["sha256"], manifest["grade_sha256"])
+        envelope = json.loads((path.parent / evidence["observer"]["file"]).read_bytes())
+        self.assertEqual(evidence["observer"]["sha256"], manifest["final_observer_envelope_sha256"])
+        self.assertEqual(evidence["observer"]["sha256"], "eb4c556dad1e3213a7ac94f01ecdc0be58c1c7916cf4baf96dc7fd2991e7937c")
+        statement = envelope["payload"]
+        for key in ("correct", "wrong", "abstained", "false_mutual_distractors",
+                    "matched", "groups_sealed", "gate_pass", "wilson95_lower"):
+            self.assertEqual(statement[key], grade[key])
+        self.assertEqual(statement["grade_sha256"], manifest["grade_sha256"])
+        self.assertEqual(statement["qualification_state"], "failed_negative_benchmark_evidence_only")
+        self.assertEqual(statement["scope_limit"], "artifact readback only; no independent live PID witness")
+        self.assertTrue(statement["postrun_owner_and_campaign_locks_free"])
+        self.assertTrue(statement["postrun_model_and_runtime_exact"])
+        statement_bytes = (json.dumps(statement, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n").encode()
+        self.assertEqual(digest(statement_bytes), manifest["final_signed_payload_sha256"])
+        public_key = (path.parent / evidence["observer"]["public_key_file"]).read_bytes()
+        self.assertEqual(digest(public_key), evidence["observer"]["public_key_sha256"])
+        load_pem_public_key(public_key).verify(bytes.fromhex(envelope["signature_hex"]), statement_bytes)
+        plan_raw = (path.parent / evidence["predispatch_plan"]["file"]).read_bytes()
+        self.assertEqual(digest(plan_raw), evidence["provenance"]["plan_sha256"])
+        plan = json.loads(plan_raw)
+        self.assertEqual((plan["cold_KiB"], plan["resident_KiB"], plan["threshold"]), (9000000, 4194304, .70))
+        self.assertEqual((plan["cases"], plan["required_directions"], plan["groups"]), (110, 880, 11))
+        self.assertFalse(evidence["provenance"]["sealed_reference_contents_included"])
+        self.assertFalse(evidence["provenance"]["private_key_contents_included"])
+        payload = public_matrix(CATALOGUE, self.revision)
+        self.assertEqual(payload["qualified_configurations"], len(load_catalogue(CATALOGUE)))
+        cell = next(c for c in payload["cells"]
+                    if c["role"] == "semantic_paraphrase_recognition" and c["difficulty"] == "standard")
+        self.assertFalse(cell["qualifications"])
+        self.assertIn("distinct R1 formal 58/110", render_html(payload))
+
     def test_home_horizons_track_actual_source_constants_without_runtime_import(self):
         from potbot.evaluation.qualification_scope_catalogue import HOME_HORIZONS, HOME_TARGETS
 

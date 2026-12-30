@@ -496,3 +496,60 @@ Compact evidence index benchmarks/evidence/2026-12-30-bytefables-finecat-v2l-sta
 (SHA-256 15863232d3bb3270c5e2f411de0c8ffec6c963e61f68b9c47e3d673b77beb83d). Earlier S/DeBERTa and lower-fit zero-dispatch
 evidence remain intact, as do the primary development advisory score and all
 qualification counts.
+
+
+### FineCat v2-XL standard paired R1 formal110 (not qualified)
+
+The exact retained official FineCat v2-XL CPU FP32 eager, two-thread,
+one-interop profile first passed a 12-case development screen (12/12;
+all 96 native directions). On the fresh independent 110-family R1 standard
+closed-choice recognition holdout, the unchanged rule yielded **58/110**
+correct unique choices, **52 abstentions** (39 no mutual choice, 13 multiple
+mutual choices), zero uniquely wrong committed choices, and **14 materially
+incorrect distractors with mutual support**. The gold choice had mutual
+support in 71/110 families. The Wilson 95% lower bound was **0.4346369435**.
+Zero uniquely wrong commitments does not imply zero false semantic support.
+Independent formal evidence failed the frozen 110/110, zero false acceptance,
+zero abstention and Wilson lower-bound ≥0.95 gate. No qualification.
+
+All four options in both directions were actually evaluated for every family:
+880/880 matched native directions, 11/11 sealed groups, no fallback,
+repair, threshold tuning or replay. A direction requires unique entailment
+argmax and probability ≥0.70; the family accepts the sole mutually supported
+option or abstains. All original actual native receipts, immutable group
+seals and exact chronology were independently checked. The benchmark-only
+retrospective observer signed the aggregate negative result; artifact
+readback is not independent live process witnessing or production admission.
+Post-run model/runtime identity and clean owner/lock release were verified.
+
+Exact model revision `2fa6ea9166b91e1d0a1a6f6c5844857dd9533c9a`, weight
+SHA-256 `49e3d15bc7082f7872d932fe1027e8459eccce6c97b26b0445f435f6ec2d7021`,
+4,125,094,892 bytes, 1,031,269,123 parameters; 9,000,000 KiB cold and
+4 GiB resident guards, disk >4 GiB, 300s per group. Minimum observed cold
+9,155,132 KiB; resident 9,072,804 KiB; median native direction 1.443s.
+This was a separate exact configuration, not a regrade of a prior failed
+recognition campaign or an eligibility claim for binary equivalence,
+arbitrary generation, memorability or other tiers.
+
+The separately retained unchanged 638,501-byte public-safe archive
+`Potbot-FineCat-XL-formal110-R1-final-negative-evidence.zip` (SHA-256
+`f3bacce87a8ff81ee43bdac5ca5c7f9b1d97765e97b0e73d5a8384bce55b547b`)
+contains the original source-only predispatch materials, native receipt groups,
+campaign, independent aggregate and signed retrospective negative envelope.
+Its manifest hash is
+`9d933647b2b175c811942eeeb30aff85fcf1a4735b80295003128672451da15b`;
+independent aggregate
+`a89e1621ccc6d4c64fb3e85492712f601195730c8cd5978c701175483ffb1af9`
+and observer envelope
+`eb4c556dad1e3213a7ac94f01ecdc0be58c1c7916cf4baf96dc7fd2991e7937c`.
+No sealed answer values or private signing key are included. To avoid duplicating
+the immutable archive, the repository preserves its exact compact manifest,
+independent grade, final public envelope, public key and predispatch plan.
+The original ZIP is identified by its byte length and SHA-256 above. Public index
+`benchmarks/evidence/2026-12-30-bytefables-finecat-v2xl-standard-formal110-r1-negative/index.json`
+(SHA-256 `ef5398cee08b1c9f0c765d4c165c57bb4bcbacf3889d09ab2cc4570847a14d8f`).
+
+Existing development advisory scores, qualified configuration counts and
+routing permissions remain unchanged. Keep R1 as failed formal evidence,
+not development tuning material; any changed candidate requires a new
+prospective freeze and fresh independently reviewed source.
