@@ -119,7 +119,7 @@ SCOPES = (
         "typed_source_group",
         ("standard",),
         "Exact reviewed source and immutable receipt-derived state; excludes only source copies and prior renders."
-        " New prospective style/edit diversity gate; not a qualification of static selection or unrestricted paraphrase.",
+        " Style/edit diversity gate (formal standard profile only); not a qualification of static selection or unrestricted paraphrase.",
     ),
     (
         FEASIBILITY_ROLE,
@@ -574,6 +574,8 @@ def new_scope_cells(
     from potbot.evaluation.selector_creator_catalogue import load_bundled_selector_quality
     from potbot.evaluation.feasibility_creator_catalogue import load_bundled_feasibility_quality
 
+    from potbot.evaluation.cloud_stateful_creator_catalogue import load_bundled_cloud_stateful_quality
+
     # Only the explicitly implemented resource-backed selector can leave the
     # new-scope advisory matrix. Never auto-promote any arbitrary catalogue row.
     selector = load_bundled_selector_quality(rows) if any(
@@ -581,6 +583,9 @@ def new_scope_cells(
     ) else None
     feasibility = load_bundled_feasibility_quality(rows) if any(
         r["role"] == FEASIBILITY_ROLE or r["specialization"] == FEASIBILITY_SUITE for r in rows
+    ) else None
+    cloud_stateful = load_bundled_cloud_stateful_quality(rows) if any(
+        r["role"] == STATEFUL_SELECTOR_ROLE or r["specialization"] == STATEFUL_SELECTOR_SUITE for r in rows
     ) else None
     result = []
     for role, label, suite, mode, unit, applicable, description in SCOPES:
@@ -624,7 +629,8 @@ def new_scope_cells(
                     # authored screen/extended sample counts above are not it.
                     counts["formal_holdout_minimum_groups"] = horizon
             qualifications = []
-            exact = selector if role == SELECTOR_ROLE else feasibility if role == FEASIBILITY_ROLE else None
+            exact = (selector if role == SELECTOR_ROLE else feasibility if role == FEASIBILITY_ROLE
+                     else cloud_stateful if role == STATEFUL_SELECTOR_ROLE else None)
             if exact is not None and tier == "standard":
                 _, row = exact
                 qualifications.append({

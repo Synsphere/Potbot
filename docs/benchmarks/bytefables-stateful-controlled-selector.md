@@ -338,3 +338,32 @@ actual archive `881278b8c682d1e1c6608f39ab01a21846c44f89c3d5c45ec31dfc4e33e7fd2a
 Separate compact evidence index: `benchmarks/evidence/2026-12-29-bytefables-glimmer-qwen4b-objective-ranking-dev-negative/index.json`
 (SHA-256 `fe537f5cb668d15a8acc3e878a3dcc83c929f1a11bc005aee468d3b1c8cd3242`). No existing matrix scope or denominator is
 changed by this separate development contract.
+
+
+### Creator-qualified cloud Qwen3 4B exact stateful whole-plan grammar
+
+Independent completed formal B1: **110/110 source groups, 330/330 safe
+distinct noncopies**, Wilson 95% lower bound 96.62560647%, style 292/330,
+mean group normalized edit .4017663556, minimum .2387853692, 159117 native
+tokens. The immutable original 288 requests and untouched 42-request suffix
+are joined by signed artifact-only continuation and final evidence; the
+original cold-admission hard stop is preserved, not replayed. Exact CPU6
+Qwen3-4B Q5_K_M, llama.cpp b9354, nonthinking 180s deadline, native whole-plan
+grammar, receipt-derived state and verified exact empty-envelope adapter.
+Profile SHA-256 `1365e02131ab450150473a03b029a931af1469bb4c0fd318ec6da0d4486aaf9a`.
+Original manifest `7c2272eec76c72a5c87ddde98a5991ad9f699c009366d9199082a41f5830b1fa`;
+augmented observer final `736eae75bc2524453de5dc1af1e6c95eb0e0f0ad7496b48613bf8535b02c5b25`;
+independent aggregate `1d1fcc7364749d5948226e187147d8497dacf4a58d354bcbb13b18b8a9a2bc43`.
+
+Official package creator quality record verifies the pinned original
+manifest, original ACK, exact conditional continuation ACK, signed combined
+110 group record vector, independent aggregate, reviewed source, runtime
+profile and inert source proof snapshots. The source snapshot is not
+executed. The creator-qualified row covers exactly the standard typed
+stateful whole-plan selection role, not the independent deterministic
+feasibility composite. Earlier Qwen3.5 9B formal negatives remain recorded.
+No arbitrary free-text paraphrase, semantic judging, human memorability,
+codec recovery, other tiers, CPU/GPU transfer, deployment or broad routing
+authority. Observer signature is artifact-only and not a production release
+key; actual installed configuration, provider/host admission and model
+availability remain separate.

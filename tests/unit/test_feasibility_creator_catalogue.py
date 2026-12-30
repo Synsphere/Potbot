@@ -50,7 +50,7 @@ class FeasibilityCreatorTests(unittest.TestCase):
         self.assertEqual(qualified["status"],"scoped_offline_qualification")
         self.assertFalse(qualified["production_qualified"])
         self.assertEqual(qualified["live_admission"],"separate_required")
-        self.assertFalse(cells["bytefables_stateful_controlled_rewrite_selection","standard"]["qualifications"])
+        self.assertEqual(cells["bytefables_stateful_controlled_rewrite_selection","standard"]["qualifications"][0]["model"], "qwen3:4b-q5_K_M")
         self.assertFalse(cells[c.ROLE,"simple"]["qualifications"])
         self.assertFalse(cells[c.ROLE,"complex"]["qualifications"])
 

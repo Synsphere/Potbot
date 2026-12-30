@@ -149,7 +149,8 @@ class SelectorCatalogueTests(unittest.TestCase):
                 (root/release.EVIDENCE_FILE).write_text(canonical_json(e))
                 self.assertEqual(release.load_bundled_selector_quality(base+[row])[1],row)
                 matrix = coverage(base+[row], expanded=True)
-                self.assertEqual(matrix["new_scope_strict_qualified_cells"],1)
+                self.assertEqual(matrix["new_scope_strict_qualified_cells"],
+                                 coverage(base, expanded=True)["new_scope_strict_qualified_cells"] + 1)
                 cell = next(c for c in matrix["cells"] if c["role"] == release.ROLE and c["difficulty"]=="standard")
                 self.assertEqual(cell["status"],"scoped_offline_qualification")
                 self.assertFalse(cell["production_qualified"])

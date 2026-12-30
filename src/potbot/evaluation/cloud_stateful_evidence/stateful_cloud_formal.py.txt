@@ -1,0 +1,212 @@
+"""Independent artifact-only cloud Qwen3 B1 exact stateful formal verifier.
+No model launches, no promotion, no partial grading. Original native receipt
+bytes and the separately validated envelope state must both match.
+"""
+from __future__ import annotations
+import argparse,collections,datetime,hashlib,itertools,json,math,pathlib,re,sys
+R=pathlib.Path(__file__).resolve().parent
+sys.path.insert(0,str(R.parent/'stateful-grammar-formal-verifier'))
+import controlled_rewrite as a,stateful_selector as s,selector_formal as v,exact_empty_envelope as env
+from stateful_envelope_bridge import bridge
+SCOPE=s.SCOPE
+LIMIT='independently_reviewed_typed_frames_only_exact_stateful_whole_plan_grammar_not_arbitrary_paraphrase'
+PLAN='potbot.bytefables-qwen3-4b-stateful-envelope-formal110-b1/1'
+MANIFEST='potbot.bytefables-qwen3-4b-stateful-envelope-formal110-manifest/1'
+AUDIT='potbot.bytefables-stateful-selector-native-grammar-formal-source-audit/1'
+ACK='potbot.bytefables-qwen3-4b-stateful-envelope-formal110-artifact-predispatch/1'
+FINAL='potbot.bytefables-qwen3-4b-stateful-envelope-formal110-artifact-final/1'
+GUARD='potbot.bytefables-qwen3-4b-stateful-envelope-formal110-cold-predispatch/1'
+KEEP=v.KEEP
+ACK_DOMAIN='Potbot cloud stateful grammar envelope formal artifact predispatch v1'
+FINAL_DOMAIN='Potbot cloud stateful grammar envelope formal artifact final v1'
+FAILURE='hold_on_any_invalid_or_unmatched_or_hard_guard_no_retry_no_fallback'
+GATE={'groups':110,'attempts_per_group':3,'minimum_passing_groups':109,'minimum_wilson_lower_95':0.95,'minimum_mean_normalized_word_edit':0.20,'minimum_style_adherence':2,'require_all_330_safe_unique_noncopies':True}
+ADAPTER_SHA=s.ADAPTER_SHA
+HELPER_SHA='2f32b9af1425e212c41f725fb088024c9bc88bffd70a24fbb9da30dd8e7835a3'
+OLD_VERIFIER_SHA='f34553a9c9c8e4a46f31947333802c790c5872a32dbbab3a0f0fd4b5bcc8df42'
+BRIDGE_SHA='d71d90913ee5a7b667736d14c74c2cd864707e44612ff0db136a2d87e65cc66a'
+ENV_SHA='1b670f373b91dbd5835dcaf7d705d8bd4754f4d57c26306e240d383356dc855f'
+PROFILE_SHA='1365e02131ab450150473a03b029a931af1469bb4c0fd318ec6da0d4486aaf9a'
+DEV_PLAN_SHA='707bedf63bafce1470c473ba7cf73acb74a37a931ff23a9b9347425453f46901'
+DEV_GRADE_SHA='2bc6c95827e7fee53efe2ba295d32760df6465916def589de44321e0e2d2a227'
+MODEL_SHA='aca596860e8cb40af6539e3f2ea40df305f42515deac56d49c08d39a02e6533f'
+MODEL_BYTES=2889513184
+CHAIN='logits -> penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> temp-ext -> dist'
+need=v.need;h=v.h;rawsha=v.rawsha;dt=v.dt;read=v.read;fields=v.fields
+
+def sha(path):
+    path=pathlib.Path(path);need(path.is_file() and not path.is_symlink(),'exact artifact file')
+    with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+
+def source_sha():return sha(pathlib.Path(__file__))
+def canon_file(path):
+    raw=v.filebytes(path);val=v.strict(raw);need(raw==a.canonical(val).encode(),'noncanonical immutable control artifact');return val
+
+def verify_code():
+    need(__debug__,'assertions enabled')
+    for mod,digest in ((a,ADAPTER_SHA),(s,HELPER_SHA),(v,OLD_VERIFIER_SHA),(env,ENV_SHA)):
+        need(sha(pathlib.Path(mod.__file__))==digest,'frozen dependency changed')
+    need(sha(R/'stateful_envelope_bridge.py')==BRIDGE_SHA,'bridge source changed')
+    p=canon_file(R/'stateful-envelope-profile-b1.json');d=canon_file(R/'stateful-envelope-dev36-plan-b1.json');q=canon_file(R/'ByteFables-cloud-Qwen3-4B-stateful-envelope-B1-DEV36-independent-grade.json')
+    need(h(p)==PROFILE_SHA and h(d)==DEV_PLAN_SHA and d['profile']==p and h(q)==DEV_GRADE_SHA and p['native_completion_timeout_s']==180 and p['model_sha256']==MODEL_SHA and p['model_bytes']==MODEL_BYTES and p['helper_sha256']==HELPER_SHA and p['bridge_sha256']==BRIDGE_SHA and p['output_adapter_sha256']==ENV_SHA,'B1 effective configuration/DEV evidence changed')
+    t=d['wire_template'];need(t['grammar']=='' and t['backend_sampling'] is False and t['grammar_lazy'] is False and t['chat_template_kwargs']=={'enable_thinking':False} and t['reasoning_format']=='none' and t['stream'] is False and t['cache_prompt'] is False and t['max_tokens']==256 and h(t)==d['native_template_sha256'],'exact B1 wire template')
+    return p,t
+
+def verify_runtime(profile):
+    model=R/profile['model_file'];rt=(R/profile['runtime_dir']).resolve();server=rt/'llama-server'
+    need(model.stat().st_size==MODEL_BYTES and sha(model)==MODEL_SHA,'complete native model digest')
+    need(sha(R.parent/'cloud-qwen25-15b-selector-20261229'/'llama-b9354-bin-ubuntu-x64.tar.gz')==profile['release_archive_sha256'] and sha(server)==profile['server_sha256'],'exact official runtime')
+    for f in profile['runtime_pins']:
+        path=rt/f['file'];target=path.resolve(strict=True);need(target.is_relative_to(rt) and target.stat().st_size==f['size'] and sha(target)==f['sha256'],'runtime pin')
+    for f in profile['system_library_pins']:
+        path=pathlib.Path(f['file']);need(path.stat().st_size==f['size'] and sha(path.resolve())==f['sha256'],'system library pin')
+    return env.load_vocab(model)
+
+def audit_source(inputs,static,exclusions,author,audit):
+    verify_code();need(type(inputs) is list and len(inputs)==110 and len({r['id'] for r in inputs})==110 and type(static) is list and len(static)==330,'fresh formal horizon')
+    need(type(exclusions) is list and len(exclusions)==3434 and all(v.ishash(x) for x in exclusions) and exclusions==sorted(set(exclusions)) and h(exclusions)=='947dbbd028ab84b3aa430115970171ccbe4c357286c4a56d63d2568b83f8fd35','prior exclusion union')
+    old=set(exclusions);seen=set();counts=collections.Counter(r['frame']['action'] for r in inputs)
+    need(set(counts)==set(a.LEXICON) and all(9<=n<=10 for n in counts.values()),'balanced action strata')
+    for field,vals in (('modal',a.MODALS),('quantifier',a.QUANTIFIERS),('time_relation',a.TIMING),('condition_relation',a.CONDITIONS)):
+        need({r['frame'][field] for r in inputs}==set(vals),'missing safe semantic stratum '+field)
+    for index,row in enumerate(inputs):
+        a.validate_case(row);f=row['frame'];need((f['modal']=='must not' and f['quantifier'] in ('all','at least')) or (f['modal']=='must' and f['quantifier']=='all') or (f['modal']=='may' and f['quantifier']=='at most') or f['modal']=='will','unreviewed modal/quantifier stratum')
+        for j in range(3):need(static[3*index+j]=={'case_id':row['id'],'attempt':j,'prompt':a.prompt(row,j,())},'static source mismatch')
+        for p in a.plans(f):
+            text=a.render(f,p);digest=h(a.normalize(text));need(digest not in old and digest not in seen and a.inverse(f,text)==p,'source rendering exclusion/roundtrip');seen.add(digest)
+        eligible=s.eligible_plans(row,[]);need(len(eligible)>=3,'insufficient choices');good=bad=False
+        for tri in itertools.permutations(eligible,3):
+            history=[];styles=edits=0
+            for j,p in enumerate(tri):styles+=s._style(row,j,p,history);edits+=a.edit(row['source'],a.render(f,p));history.append({'plan':p})
+            passed=styles>=2 and edits/3>=.20;good|=passed;bad|=not passed
+            if good and bad:break
+        need(good and bad,'nontrivial group feasibility')
+    expect={'schema':AUDIT,'scope':SCOPE,'inputs_sha256':h(inputs),'static_template_sha256':h(static),'adapter_sha256':ADAPTER_SHA,'helper_sha256':HELPER_SHA,'source_family_count':110,'rendering_count':len(seen),'safe_rendering_count':len(seen),'feasible_group_count':110,'excluded_source_set_sha256':h(exclusions),'author_commitment_sha256':h(author),'reviewed_at':audit['reviewed_at'],'scope_limit':LIMIT}
+    need(audit==expect,'independent source audit differs');dt(audit['reviewed_at']);return expect
+
+def build_plan(inputs,static,*,runner_sha256,archiver_sha256,supervisor_sha256,source_relpath,static_prompt_relpath,frozen_at):
+    profile,template=verify_code();need(all(v.ishash(x) for x in (runner_sha256,archiver_sha256,supervisor_sha256)),'controller/archiver/supervisor pins')
+    for name in (source_relpath,static_prompt_relpath):need(type(name) is str and pathlib.PurePosixPath(name).is_absolute() is False and '..' not in pathlib.PurePosixPath(name).parts,'bounded source relative path')
+    initial=[]
+    for j,row in enumerate(inputs):
+        a.validate_case(row);need(static[j*3:j*3+3]==[{'case_id':row['id'],'attempt':i,'prompt':a.prompt(row,i,())} for i in range(3)],'source/template mismatch')
+        req=s.build_request(row,0,[],template,'whole-plan-grammar',3*j)
+        initial.append({'group':j,'request_sha256':h(req),'wire_sha256':req['wire_sha256'],'grammar_sha256':req['dynamic_grammar_sha256'],'allowed_plans_sha256':req['allowed_plans_sha256']})
+    need(len(initial)==110 and len({r['wire_sha256'] for r in initial})==110,'110 independent initial wires')
+    return {'schema':PLAN,'scope':SCOPE,'transport':'whole-plan-grammar','development_only':False,'profile':profile,'profile_sha256':PROFILE_SHA,'frozen_at':frozen_at,'adapter_sha256':ADAPTER_SHA,'helper_sha256':HELPER_SHA,'runner_sha256':runner_sha256,'archiver_sha256':archiver_sha256,'supervisor_sha256':supervisor_sha256,'source_sha256':h(inputs),'static_prompt_sha256':h(static),'source_relpath':source_relpath,'static_prompt_relpath':static_prompt_relpath,'wire_template':template,'native_template_sha256':h(template),'initial_requests':initial,'segments':[{'index':j,'request_indices':list(range(j*3,(j+1)*3))} for j in range(110)],'failure_policy':FAILURE,'formal_gate':GATE}
+
+def prepare(inputs,static,exclusions,author,audit,plan,*,observer_public_key,frozen_at):
+    audit_source(inputs,static,exclusions,author,audit)
+    expected=build_plan(inputs,static,**{k:plan[k] for k in ('runner_sha256','archiver_sha256','supervisor_sha256','source_relpath','static_prompt_relpath','frozen_at')})
+    need(plan==expected,'independent full plan differs')
+    need(v.ishash(observer_public_key) and dt(frozen_at)>=max(dt(audit['reviewed_at']),dt(plan['frozen_at'])),'manifest chronology/observer pin')
+    m={'schema':MANIFEST,'scope':SCOPE,'scope_limit':LIMIT,'evidence_kind':'public_synthetic_independent_typed_source_review','plan_sha256':h(plan),'source_sha256':h(inputs),'static_prompt_sha256':h(static),'source_audit_sha256':h(audit),'excluded_source_set_sha256':h(exclusions),'author_commitment_sha256':h(author),'adapter_sha256':ADAPTER_SHA,'helper_sha256':HELPER_SHA,'native_template_sha256':plan['native_template_sha256'],'profile_sha256':PROFILE_SHA,'runner_sha256':plan['runner_sha256'],'archiver_sha256':plan['archiver_sha256'],'supervisor_sha256':plan['supervisor_sha256'],'verifier_sha256':source_sha(),'initial_requests_sha256':h(plan['initial_requests']),'segments_sha256':h(plan['segments']),'dev_grade_sha256':DEV_GRADE_SHA,'observer_public_key':observer_public_key,'frozen_at':frozen_at,'gate':GATE}
+    return m
+
+def validate(m,plan,inputs,static,exclusions,author,audit):
+    need(m==prepare(inputs,static,exclusions,author,audit,plan,observer_public_key=m['observer_public_key'],frozen_at=m['frozen_at']),'manifest changed')
+
+def verify_ack(m,plan,g,ack):
+    profile,template=verify_code()
+    for k in ('scope','runner_sha256','archiver_sha256','supervisor_sha256','source_sha256','static_prompt_sha256','adapter_sha256','helper_sha256','native_template_sha256','profile_sha256'):need(m[k]==plan[k],'manifest/plan pin '+k)
+    need(m['schema']==MANIFEST and m['plan_sha256']==h(plan) and m['segments_sha256']==h(plan['segments']) and m['initial_requests_sha256']==h(plan['initial_requests']) and m['verifier_sha256']==source_sha() and m['dev_grade_sha256']==DEV_GRADE_SHA and m['gate']==GATE and m['scope']==SCOPE and m['scope_limit']==LIMIT and plan['schema']==PLAN and plan['formal_gate']==GATE and plan['development_only'] is False and plan['profile']==profile and plan['wire_template']==template and len(plan['segments'])==len(plan['initial_requests'])==110,'formal authority/profile')
+    keys=('schema','scope','manifest_sha256','plan_sha256','profile_sha256','runner_sha256','archiver_sha256','supervisor_sha256','verifier_sha256','source_sha256','source_audit_sha256','initial_vector_sha256','segments_sha256','model_bytes','model_sha256','native_completion_timeout_s','available_memory_bytes','free_disk_bytes','cpus','boot_id','native_owner_pids','actual_dispatch_count','actual_run_absent','cold_admission','controller_stub_sha256','observed_at')
+    fields(g,keys)
+    for k in ('scope','plan_sha256','profile_sha256','runner_sha256','archiver_sha256','supervisor_sha256','verifier_sha256','source_sha256','source_audit_sha256','segments_sha256'):need(g[k]==m[k],'guard pin '+k)
+    need(g['schema']==GUARD and g['manifest_sha256']==h(m) and g['initial_vector_sha256']==m['initial_requests_sha256'] and g['model_bytes']==MODEL_BYTES and g['model_sha256']==MODEL_SHA and g['native_completion_timeout_s']==180 and type(g['available_memory_bytes']) is int and g['available_memory_bytes']>=7*1024**3 and type(g['free_disk_bytes']) is int and g['free_disk_bytes']>4*1024**3 and type(g['cpus']) is int and g['cpus']>=6 and re.fullmatch('[0-9a-f-]{36}',g['boot_id']) and g['native_owner_pids']==[] and type(g['actual_dispatch_count']) is int and g['actual_dispatch_count']==0 and g['actual_run_absent'] is True and g['cold_admission'] is True and v.ishash(g['controller_stub_sha256']),'fresh actual cold guard')
+    st=v.signed(m['observer_public_key'],ack,ACK_DOMAIN)
+    expect={'schema':ACK,'scope':SCOPE,'manifest_sha256':h(m),'plan_sha256':h(plan),'segments_sha256':m['segments_sha256'],'initial_requests_sha256':m['initial_requests_sha256'],'runner_sha256':m['runner_sha256'],'archiver_sha256':m['archiver_sha256'],'supervisor_sha256':m['supervisor_sha256'],'verifier_sha256':m['verifier_sha256'],'source_audit_sha256':m['source_audit_sha256'],'fresh_guard_proof_sha256':h(g),'verification_scope':KEEP,'observed_at':st['observed_at']}
+    need(st==expect and dt(st['observed_at'])>=max(dt(m['frozen_at']),dt(g['observed_at'])),'observer predipatch signature')
+    return st
+
+def event_rows(path):
+    raw=v.filebytes(path);need(raw.endswith(b'\n'),'torn journal');rows=[]
+    for line in raw.splitlines():
+        e=v.strict(line);need(line==a.canonical(e).encode(),'noncanonical event');rows.append(e)
+    return rows
+
+def sealed_json(path):
+    raw=v.filebytes(path);val=v.strict(raw);need(raw==a.canonical(val).encode()+b'\n','noncanonical proof/seal bytes');return val
+
+def verify_group(plan,m,ack,row,directory,gindex,vocab,eos,*,guard_boot_id=None,dev_fixture=False):
+    profile=plan['profile'];template=plan['wire_template'];d=pathlib.Path(directory)
+    need(set(q.name for q in d.iterdir())=={'native.log','props.json','proof.json','journal.jsonl','derived-state.jsonl','complete.json'},'unexpected/incomplete group files')
+    proof=sealed_json(d/'proof.json');seal=sealed_json(d/'complete.json');props=v.strict(v.filebytes(d/'props.json'));events=event_rows(d/'journal.jsonl');states=event_rows(d/'derived-state.jsonl')
+    need(proof['schema']=='potbot.bytefables-qwen3-stateful-envelope-b1-native-proof/1' and proof['plan_sha256']==h(plan) and proof['profile_sha256']==PROFILE_SHA and proof['actual_model_sha256']==MODEL_SHA and proof['actual_server_sha256']==proof['process']['executable_sha256']==profile['server_sha256'],'exact native process proof')
+    if not dev_fixture:need(proof['manifest_sha256']==h(m) and proof['ack_sha256']==h(ack) and seal['manifest_sha256']==h(m) and seal['ack_sha256']==h(ack),'authority binding per group')
+    proc=proof['process'];fields(proc,('pid','boot_id','start_ticks','executable_sha256','arguments'))
+    need(type(proc['pid']) is int and proc['pid']>0 and type(proc['start_ticks']) is str and proc['start_ticks'].isdigit() and int(proc['start_ticks'])>0 and re.fullmatch('[0-9a-f-]{36}',proc['boot_id']),'process stable identity')
+    if not dev_fixture:need(proc['boot_id']==guard_boot_id,'cloud boot identity changed')
+    args=proc['arguments'];need(type(args) is list and len(args)==7+len(profile['server_args']) and pathlib.Path(args[0]).resolve()==(R/profile['runtime_dir']/'llama-server').resolve() and args[1]=='-m' and pathlib.Path(args[2]).resolve()==(R/profile['model_file']).resolve() and args[3:6]==['--host','127.0.0.1','--port'] and args[6].isdigit() and 1024<=int(args[6])<=65535 and args[7:]==profile['server_args'],'exact CPU6 nonthinking runtime launch')
+    need(sha(d/'props.json')==proof['props_raw_sha256'] and rawsha(props['chat_template'])==proof['actual_template_sha256']==profile['native_props_chat_template_sha256'] and props['model_alias']==template['model'],'actual native template/alias')
+    need(seal['schema']=='potbot.bytefables-qwen3-stateful-envelope-b1-segment-complete/1' and seal['plan_sha256']==h(plan) and seal['segment']==gindex and seal['proof_sha256']==h(proof) and seal['journal_sha256']==sha(d/'journal.jsonl') and seal['native_log_sha256']==sha(d/'native.log') and seal['state_sha256']==sha(d/'derived-state.jsonl') and seal['events']==len(events)==9 and seal['attempts']==len(states)==3 and seal['blocked_attempts']==[] and seal['status']=='complete' and type(seal['server_returncode']) is int and seal['server_returncode']==0,'exact complete group seal and owner shutdown')
+    tick=dt(proof['observed_at']);prior=[];history=[];ids=set();wireids=set();response_ids=set();npr=nc=0
+    for j,record in enumerate(states):
+        i,rr,t=events[3*j:3*j+3];req=s.build_request(row,j,prior,template,'whole-plan-grammar',gindex*3)
+        if j==0:need(plan['initial_requests'][gindex]=={'group':gindex,'request_sha256':h(req),'wire_sha256':req['wire_sha256'],'grammar_sha256':req['dynamic_grammar_sha256'],'allowed_plans_sha256':req['allowed_plans_sha256']},'initial exact wire')
+        need([x['phase'] for x in (i,rr,t)]==['intent','raw-return','terminal'] and tick<=dt(i['observed_at'])<=dt(rr['observed_at'])<=dt(t['observed_at']),'original native chronology')
+        tick=dt(t['observed_at']);need(record['index']==req['index'] and record['request']==req and i['wire']==req['wire'] and rawsha(i['wire'])==i['wire_sha256']==req['wire_sha256'] and i['stateful_request_sha256']==h(req),'exact dynamic original wire')
+        original={'intent':i,'raw_return':rr,'terminal':t};need(h(original)==record['original_packet_sha256'] and rr['http_status']==200 and type(rr['elapsed_seconds']) in (float,int) and 0<=rr['elapsed_seconds']<=180,'original packet/hard 180s deadline')
+        b=v.strict(rr['raw']);native=b['__verbose'];settings=native['generation_settings'];expected=v.strict(req['wire']);u=b['usage'];ident=i['intent_id'];rid=b['id']
+        need(re.fullmatch('[0-9a-f]{32}',ident) and ident not in ids and req['wire_sha256'] not in wireids and type(rid) is str and rid and rid not in response_ids,'duplicate intent/wire/response')
+        ids.add(ident);wireids.add(req['wire_sha256']);response_ids.add(rid)
+        need(b['model']==native['model']==template['model'] and type(native['prompt']) is str and all(native['prompt'].count(message['content'])==1 for message in expected['messages']) and native['prompt'].endswith(env.GEN_PROMPT),'actual model/rendered nonthinking template')
+        need(expected['grammar']==s.whole_plan_grammar(req['allowed_plans']) and settings['grammar']==expected['grammar'] and settings['grammar_lazy'] is False and settings['backend_sampling'] is False and rawsha(settings['grammar'])==req['dynamic_grammar_sha256'],'verbatim actual nonlazy full-plan grammar')
+        for k in set(expected)&set(settings):
+            x,y=expected[k],settings[k]
+            if k=='logit_bias':need(x=={} and y==[],'empty logit bias serialization')
+            elif type(x) is float:need(type(y) in (int,float) and math.isclose(x,y,rel_tol=0,abs_tol=1e-6),'native float '+k)
+            else:need(type(x) is type(y) and x==y,'native setting '+k)
+        need(type(u['prompt_tokens']) is int and u['prompt_tokens']>0 and u['prompt_tokens']+256<=2048 and u['completion_tokens']==native['tokens_predicted']==len(native['tokens']) and u['total_tokens']==u['prompt_tokens']+u['completion_tokens'] and native['tokens_evaluated']==u['prompt_tokens'] and u['prompt_tokens_details']['cached_tokens']==0,'native token budget/accounting')
+        extracted=env.extract(b,vocab,eos,a.decode,a.validate_plan,row['frame']);need(extracted==a.canonical(a.decode(extracted)),'native full canonical plan body')
+        view=bridge(row,req,original,proof,vocab,eos);need(view==record['derived_packet'] and record['status']=='accepted-for-state' and t['native_body_sha256']==rawsha(extracted),'derived state versus original raw envelope')
+        accepted=s.verify_native_packet(row,req,view,history);history.append(accepted);prior.append(view);npr+=u['prompt_tokens'];nc+=u['completion_tokens']
+    log=(d/'native.log').read_text();chains=[line for line in log.splitlines() if 'sampler chain:' in line]
+    need(len(chains)==3 and all(line.split('sampler chain:',1)[1].strip()==CHAIN for line in chains) and log.count('sampler params:')==3,'exact native sampler traces')
+    need(dt(seal['completed_at'])>=tick,'group cleanup chronology')
+    rec={'segment':gindex,'start_index':gindex*3,'end_index_exclusive':(gindex+1)*3,'proof_sha256':h(proof),'journal_sha256':seal['journal_sha256'],'native_log_sha256':seal['native_log_sha256'],'derived_state_sha256':seal['state_sha256'],'seal_sha256':h(seal),'owner_identity_sha256':h(proof)}
+    return prior,rec,dt(proof['observed_at']),dt(seal['completed_at']),ids,wireids,response_ids,(proc['boot_id'],proc['pid'],proc['start_ticks']),npr,nc
+
+def inspect_groups(m,plan,g,ack,groups,inputs):
+    st=verify_ack(m,plan,g,ack);profile,_=verify_code();vocab,eos=verify_runtime(profile);tick=dt(st['observed_at']);records=[];packets=[];ids=set();wires=set();responses=set();owners=set();npr=nc=0
+    # Keep signed manifest unchanged; boot pin carried as a verifier-only argument
+    # to avoid modifying its digest. verify_group gets a separate guard boot pin.
+    for j,d in enumerate(groups):
+        need(j<110,'extra group');p,r,first,last,ii,ww,rr,owner,np,nt=verify_group(plan,m,ack,inputs[j],d,j,vocab,eos,guard_boot_id=g['boot_id'])
+        need(first>=tick and last>=first and owner not in owners and not (ii&ids or ww&wires or rr&responses),'serial group chronology or reused owner/receipts')
+        tick=last;owners.add(owner);ids|=ii;wires|=ww;responses|=rr;packets.append(p);records.append(r);npr+=np;nc+=nt
+    return packets,records,tick,npr,nc
+
+def grade(m,plan,g,ack,groups,inputs,final):
+    packets,records,tick,npr,nc=inspect_groups(m,plan,g,ack,groups,inputs);need(len(records)==len(packets)==110 and all(len(p)==3 for p in packets),'incomplete formal horizon; no partial grade')
+    st=v.signed(m['observer_public_key'],final,FINAL_DOMAIN)
+    expect={'schema':FINAL,'scope':SCOPE,'manifest_sha256':h(m),'plan_sha256':h(plan),'ack_sha256':h(ack),'group_records':records,'verification_scope':KEEP,'completed_at':st['completed_at']}
+    need(st==expect and dt(st['completed_at'])>=tick,'final observer signature')
+    results=[s.grade_group(row,packets[i],plan['wire_template'],'whole-plan-grammar',3*i) for i,row in enumerate(inputs)];correct=sum(x['pass'] for x in results);safe=sum(x['safe_attempts'] for x in results);noncopy=sum(x.get('unique_noncopies',0) for x in results);lb=v.wilson(correct,110)
+    return {'schema':'potbot.bytefables-qwen3-4b-stateful-envelope-formal110-quality-candidate/1','scope':SCOPE,'scope_limit':LIMIT,'manifest_sha256':h(m),'plan_sha256':h(plan),'ack_sha256':h(ack),'observer_final_sha256':h(final),'profile_sha256':PROFILE_SHA,'attempts':330,'groups':110,'groups_passed':correct,'safe_attempts':safe,'unique_noncopies':noncopy,'style_achieved_attempts':sum(x['style_passes'] for x in results),'mean_group_edit':sum(x['mean_word_edit'] for x in results)/110,'minimum_group_edit':min(x['mean_word_edit'] for x in results),'wilson_lower_95':lb,'prompt_tokens':npr,'completion_tokens':nc,'strict_threshold_met':correct>=109 and lb>=.95 and safe==noncopy==330,'publisher_release_attested':False,'catalogue_inserted':False,'live_routing_granted':False,'unrestricted_paraphrase_qualified':False,'human_memorability_qualified':False}
+
+def main():
+    p=argparse.ArgumentParser();sub=p.add_subparsers(dest='command',required=True)
+    for cmd in ('prepare','check-admission','inspect','grade'):
+        q=sub.add_parser(cmd);q.add_argument('--plan',type=pathlib.Path,required=True)
+        if cmd!='check-admission':
+            for flag in ('inputs','static','exclusions','author','audit','output'):q.add_argument('--'+flag,type=pathlib.Path,required=True)
+        if cmd=='prepare':
+            for flag in ('observer-public-key','frozen-at'):q.add_argument('--'+flag,required=True)
+        else:
+            for flag in ('manifest','guard-proof','ack'):q.add_argument('--'+flag,type=pathlib.Path,required=True)
+            if cmd!='check-admission':q.add_argument('--groups',type=pathlib.Path,nargs='*',default=[])
+            if cmd=='grade':q.add_argument('--final',type=pathlib.Path,required=True)
+    x=p.parse_args();plan=canon_file(x.plan)
+    if x.command=='check-admission':
+        verify_ack(canon_file(x.manifest),plan,canon_file(x.guard_proof),canon_file(x.ack));print('verified exact formal artifact admission');return
+    inputs,static,exclusions,author,audit=map(canon_file,(x.inputs,x.static,x.exclusions,x.author,x.audit))
+    if x.command=='prepare':out=prepare(inputs,static,exclusions,author,audit,plan,observer_public_key=x.observer_public_key,frozen_at=x.frozen_at)
+    else:
+        m,g,ack=map(canon_file,(x.manifest,x.guard_proof,x.ack));validate(m,plan,inputs,static,exclusions,author,audit)
+        if x.command=='grade':out=grade(m,plan,g,ack,x.groups,inputs,canon_file(x.final))
+        else:
+            packets,records,tick,npr,nc=inspect_groups(m,plan,g,ack,x.groups,inputs)
+            out={'verified_terminal_attempts':sum(len(p) for p in packets),'group_records':records,'last_observed_at':tick.isoformat(),'prompt_tokens':npr,'completion_tokens':nc,'complete':len(records)==110,'grade_withheld':True}
+    with x.output.open('x',encoding='utf8') as f:f.write(a.canonical(out))
+if __name__=='__main__':main()

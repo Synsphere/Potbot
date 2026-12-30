@@ -8644,6 +8644,439 @@
         "feasibility_evidence/stateful_feasibility_formal_a2.py.txt": "06fb426f2231e9e867846398ca1f6d2e69d82213cfbd3e99a274fa4d12a6ed10"
       },
       "recorded": "2026-12-29"
+    },
+    {
+      "model": "qwen3:4b-q5_K_M",
+      "artifact": {
+        "kind": "declared_runtime",
+        "sha256": "c8b03f06f543b071f140b79e5fba66929974233fb68182e438bc29f818ce1813",
+        "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b"
+      },
+      "role": "bytefables_stateful_controlled_rewrite_selection",
+      "specialization": "bytefables-stateful-controlled-rewrite-selection/1",
+      "difficulty": "standard",
+      "scope": "Exact reviewed typed frame stateful whole-plan grammar native CPU6 b9354 nonthinking Q5_K_M, receipt-derived state and exact empty envelope",
+      "qualification_status": "offline_qualified",
+      "case_count": 110,
+      "passed": 110,
+      "wilson_lower_95": 0.9662560647018357,
+      "target": 0.95,
+      "suite_sha256": "93e585f1e068dc35dd89385f48cc04eb20e1101d4c4e317817d98f30f2ed25dc",
+      "evidence_sha256": "e7ec10e4638fc9f8b6e54dc38c1ad4aa1ebc4f59063f907033bde81010a0e56e",
+      "runtime": {
+        "target": {
+          "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+          "profile_sha256": "1365e02131ab450150473a03b029a931af1469bb4c0fd318ec6da0d4486aaf9a",
+          "profile": {
+            "archiver_sha256": "28b52084de97da3c7777a88473405be51d091eef566b38388e179302d7352067",
+            "base_plan_sha256": "836d5acb1413e391c226834e23a56b03d6e77822a2abc82d792e2dc31f0f17d3",
+            "base_profile_sha256": "59d479e9503c2ff10eab45985e3750b08f347614bd383445f34c2049c6a36fc8",
+            "bridge_contract": "explicit derived envelope view after exact native body verification; original raw/intent/terminal retained, all original hashes and token/owner proof bound in derived view; unchanged helper consumes derived packet, never described as original native; no fallback/retry",
+            "bridge_sha256": "d71d90913ee5a7b667736d14c74c2cd864707e44612ff0db136a2d87e65cc66a",
+            "deadline_rationale": "Prospectively fixed new 180s HTTP completion deadline after old A1 unmatched timeout: 410-token prompt took approximately 83s then only 5 generated tokens by old 90s deadline; prior profile and receipts remain incomplete, no replay. Model/runtime/sampler/state policy unchanged.",
+            "device": "cpu",
+            "embedded_chat_template_sha256": "57f1fd00f0013a2be96aa79b857391f27e23df5b5f847072b524c897e24d0361",
+            "grammar_builder_sha256": "df6c5daa6555446823f4ce3d8e60e0eeea198dfae5f7b2d77223da02334f59aa",
+            "grammar_contract": "stateful shared helper whole-plan grammar: exact source copy and prior accepted rendered strings excluded, whole canonical plan triples only, no style/edit eligibility or answer selection",
+            "helper_sha256": "2f32b9af1425e212c41f725fb088024c9bc88bffd70a24fbb9da30dd8e7835a3",
+            "license": "apache-2.0",
+            "model_bytes": 2889513184,
+            "model_file": "Qwen3-4B-Q5_K_M.gguf",
+            "model_pins_sha256": "dda8ed5bd074cc09a73dd916e16e0b1811c66feadf86bba7467439ff3028430d",
+            "model_repository": "Qwen/Qwen3-4B-GGUF",
+            "model_sha256": "aca596860e8cb40af6539e3f2ea40df305f42515deac56d49c08d39a02e6533f",
+            "native_completion_timeout_s": 180,
+            "native_evidence_contract": "native __verbose effective sampler+grammar and tokens, explicit non-thinking generation prompt plus trace sampler chain, publisher non-thinking sampler, CPU6",
+            "native_props_chat_template_sha256": "57f1fd00f0013a2be96aa79b857391f27e23df5b5f847072b524c897e24d0361",
+            "nonthinking": "server --reasoning off, --chat-template-kwargs enable_thinking:false and wire chat_template_kwargs false; native template and generated prompt verified",
+            "output_adapter_contract": "exact b9354 API content equals fixed empty template wrapper plus native __verbose.content; exact generation_prompt and nonthinking flags; no auxiliary fields; independently detokenize native token IDs, EOS and accounting; strict unchanged typed decoder/plan; exact native JSON returned unmodified; any failed check invalid output with no substitution/repair/retry. Raw evidence remains unchanged.",
+            "output_adapter_provenance": "https://github.com/ggml-org/llama.cpp/blob/9777256c3130fa3201327bfab44bae187f7caea2/common/chat.cpp#L2566-L2568",
+            "output_adapter_sha256": "1b670f373b91dbd5835dcaf7d705d8bd4754f4d57c26306e240d383356dc855f",
+            "output_adapter_tests_sha256": "9b7224c6193e5fe2cd2dc5673c492968bb0d741aa1f094d2e5019be98daa5829",
+            "predispatch_template_inspection_sha256": "a779c539277f23d1eedc451805bed127f33ef554e3c30bbfc750954e3944c0f9",
+            "prior_timeout_archive_sha256": "b7078e046d4a19b78feaae7c2fea718e902677061d638ad0c2fa82a2564beec4",
+            "prior_timeout_journal_sha256": "14bc48b52468cff745e510d1cb6c4649ebe02b3899c8d7355203b62f13ad4847",
+            "publisher_metadata_sha256": "37270ec4c3778e55fffcf55be9ee2131ac1f9793102ceee4a16fdb8588431b5c",
+            "quantization": "Q5_K_M",
+            "release_archive_sha256": "aa6195414b139b28591a8b207f2db9fcde2bb5791e8c694bdf450cff7ef87d02",
+            "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+            "runtime_commit": "9777256c3",
+            "runtime_dir": "../cloud-qwen25-15b-selector-20261229/runtime/llama-b9354",
+            "runtime_pins": [
+              {
+                "file": "libggml-base.so",
+                "sha256": "fe5ac98e7c250b0a7164c51fb36cf05a185d2bbcb225d83955a3d7e346e72c13",
+                "size": 877392
+              },
+              {
+                "file": "libggml-base.so.0",
+                "sha256": "fe5ac98e7c250b0a7164c51fb36cf05a185d2bbcb225d83955a3d7e346e72c13",
+                "size": 877392
+              },
+              {
+                "file": "libggml-base.so.0.13.0",
+                "sha256": "fe5ac98e7c250b0a7164c51fb36cf05a185d2bbcb225d83955a3d7e346e72c13",
+                "size": 877392
+              },
+              {
+                "file": "libggml-cpu-alderlake.so",
+                "sha256": "64cf34d66a7acbcd0874590e3b2f3c6f0291be08e35dc618166f612890055e2d",
+                "size": 1124248
+              },
+              {
+                "file": "libggml-cpu-cannonlake.so",
+                "sha256": "d80162be7e272f2afc7dc80ea79fd1d455c44b7fff79d375d798bd8b381703b6",
+                "size": 1265136
+              },
+              {
+                "file": "libggml-cpu-cascadelake.so",
+                "sha256": "8f284d82e1c88ab0b9aa67d3e3733d6aa5a2fe0da54923526ad1a1d48f87d307",
+                "size": 1261040
+              },
+              {
+                "file": "libggml-cpu-cooperlake.so",
+                "sha256": "c63cfd1391595b596bc159d260b8d96c6ceaa8b41fef7a1837ec6eeb02f684ee",
+                "size": 1261104
+              },
+              {
+                "file": "libggml-cpu-haswell.so",
+                "sha256": "caa7d5d269e17cc43fbe048d576a21e254c5155ba43dea87e780ffff28ed02de",
+                "size": 1128344
+              },
+              {
+                "file": "libggml-cpu-icelake.so",
+                "sha256": "b0abcc1aa8723a2178f69ff92443d645472bae89c378431a997594a2431d78fc",
+                "size": 1261040
+              },
+              {
+                "file": "libggml-cpu-ivybridge.so",
+                "sha256": "78bf31b675eba73ad3c8f4d4313136903ea0ca66038d89b70a37f9d50966f890",
+                "size": 1073616
+              },
+              {
+                "file": "libggml-cpu-piledriver.so",
+                "sha256": "791ffebdd4c1ba83d01c87db7c2b6955d437b29c67087ca6801799101f3c0015",
+                "size": 1069520
+              },
+              {
+                "file": "libggml-cpu-sandybridge.so",
+                "sha256": "8f5f3d4c47ac0b205cbd10f5c3d7066c3b41e1bc42f7f93872586b9121cb6bea",
+                "size": 1064304
+              },
+              {
+                "file": "libggml-cpu-sapphirerapids.so",
+                "sha256": "89eb9ed40f6a02ead8c840bdf640403682be11f745b5bb3a22025ca60b662b60",
+                "size": 1531568
+              },
+              {
+                "file": "libggml-cpu-skylakex.so",
+                "sha256": "2d17308042de55f2452cf33c02a99f27117f643ade21e41cb7dfcaa29931d8a8",
+                "size": 1265136
+              },
+              {
+                "file": "libggml-cpu-sse42.so",
+                "sha256": "67ecae4105a834b8630e09ba05fc9388f7b43d670c82c826ab4f68252c1863dd",
+                "size": 861016
+              },
+              {
+                "file": "libggml-cpu-x64.so",
+                "sha256": "d6179712ae25890a4b050fb7bb725f4b36896d0ed7a2fb1fa5ba1378295909db",
+                "size": 857088
+              },
+              {
+                "file": "libggml-cpu-zen4.so",
+                "sha256": "e8ee7deaab0a60d8c9a60c266e9253748077b95c32802129f22181965bdd4057",
+                "size": 1261104
+              },
+              {
+                "file": "libggml-rpc.so",
+                "sha256": "634f0d43a19c33cb7c7a71a184067b11205105a2db9899cd0b3ad8a6feffd0ef",
+                "size": 158640
+              },
+              {
+                "file": "libggml.so",
+                "sha256": "18f9bc407572a54d8a2d53b9d0d47795ee680c5543bd59b6b161ee3044b08a75",
+                "size": 54936
+              },
+              {
+                "file": "libggml.so.0",
+                "sha256": "18f9bc407572a54d8a2d53b9d0d47795ee680c5543bd59b6b161ee3044b08a75",
+                "size": 54936
+              },
+              {
+                "file": "libggml.so.0.13.0",
+                "sha256": "18f9bc407572a54d8a2d53b9d0d47795ee680c5543bd59b6b161ee3044b08a75",
+                "size": 54936
+              },
+              {
+                "file": "libllama-batched-bench-impl.so",
+                "sha256": "233b4a838b3c94e942d7e364a7be4d005f3fa6a00ddaf1e4bea5c48be877da8b",
+                "size": 44864
+              },
+              {
+                "file": "libllama-bench-impl.so",
+                "sha256": "caaaecaf80b9aaf2828d7d8fdf7f96fa68496e71f5f22877f5320464e6d2853d",
+                "size": 454216
+              },
+              {
+                "file": "libllama-cli-impl.so",
+                "sha256": "37a7b669aab22ae03439e27eb829870de35dbb376837cd1a94dccfae3311d2cc",
+                "size": 1681456
+              },
+              {
+                "file": "libllama-common.so",
+                "sha256": "a45c13ae7ed6cf7840cc13a9e25cbf1c9d893988f204fd47bab346af51682cdb",
+                "size": 5768480
+              },
+              {
+                "file": "libllama-common.so.0",
+                "sha256": "a45c13ae7ed6cf7840cc13a9e25cbf1c9d893988f204fd47bab346af51682cdb",
+                "size": 5768480
+              },
+              {
+                "file": "libllama-common.so.0.0.9354",
+                "sha256": "a45c13ae7ed6cf7840cc13a9e25cbf1c9d893988f204fd47bab346af51682cdb",
+                "size": 5768480
+              },
+              {
+                "file": "libllama-completion-impl.so",
+                "sha256": "90ce0cff03a7e402e137f1709ba126b2979900fdf6477c194d908badb2e710cb",
+                "size": 114576
+              },
+              {
+                "file": "libllama-fit-params-impl.so",
+                "sha256": "838238133bd1e09a7e53f75993cd7ea935e5e2d856f5ff63f4e3a866e98d4cd2",
+                "size": 39840
+              },
+              {
+                "file": "libllama-perplexity-impl.so",
+                "sha256": "b6035028c90cdb12d7a40e321415844c5d01441ee1b3649a892a8343eed897f0",
+                "size": 171632
+              },
+              {
+                "file": "libllama-quantize-impl.so",
+                "sha256": "0497cac0b39e1fce148dbf5df6a3ea0acc00237e89c34120715f050664293fba",
+                "size": 96336
+              },
+              {
+                "file": "libllama-server-impl.so",
+                "sha256": "fae79cf84bbc0fe6ebd12b14cc32205e3f19e3053e9451ff847f2b17cea75a5f",
+                "size": 9454120
+              },
+              {
+                "file": "libllama.so",
+                "sha256": "164a7773e901be1ff0aa90f8d5e3647dd0473f8ac641e505fcb991cb0920e260",
+                "size": 3508912
+              },
+              {
+                "file": "libllama.so.0",
+                "sha256": "164a7773e901be1ff0aa90f8d5e3647dd0473f8ac641e505fcb991cb0920e260",
+                "size": 3508912
+              },
+              {
+                "file": "libllama.so.0.0.9354",
+                "sha256": "164a7773e901be1ff0aa90f8d5e3647dd0473f8ac641e505fcb991cb0920e260",
+                "size": 3508912
+              },
+              {
+                "file": "libmtmd.so",
+                "sha256": "bf817c0178dfb866a806d37579cb552aed734eac432c0770d4a1f9756ed30a3a",
+                "size": 1226744
+              },
+              {
+                "file": "libmtmd.so.0",
+                "sha256": "bf817c0178dfb866a806d37579cb552aed734eac432c0770d4a1f9756ed30a3a",
+                "size": 1226744
+              },
+              {
+                "file": "libmtmd.so.0.0.9354",
+                "sha256": "bf817c0178dfb866a806d37579cb552aed734eac432c0770d4a1f9756ed30a3a",
+                "size": 1226744
+              },
+              {
+                "file": "llama-server",
+                "sha256": "92afe4e1a0ebb56c55651fee5706761aaa2e745ac1032bb8cdec36debf4fb956",
+                "size": 17896
+              }
+            ],
+            "runtime_release": "b9354",
+            "sampler_source": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/blob/bc640142c66e1fdd12af0bd68f40445458f3869b/README.md",
+            "schema": "potbot.bytefables-qwen3-4b-stateful-envelope-b1-profile/1",
+            "server_args": [
+              "--alias",
+              "qwen3:4b-q5_K_M",
+              "--n-gpu-layers",
+              "0",
+              "--threads",
+              "6",
+              "--threads-batch",
+              "6",
+              "--ctx-size",
+              "2048",
+              "--parallel",
+              "1",
+              "--batch-size",
+              "512",
+              "--ubatch-size",
+              "128",
+              "--flash-attn",
+              "off",
+              "--cache-ram",
+              "0",
+              "--no-context-shift",
+              "--no-warmup",
+              "--no-ui",
+              "--no-ui-mcp-proxy",
+              "--no-slots",
+              "--no-cache-prompt",
+              "--jinja",
+              "--reasoning-format",
+              "none",
+              "--log-verbosity",
+              "10",
+              "--reasoning",
+              "off",
+              "--chat-template-kwargs",
+              "{\"enable_thinking\":false}"
+            ],
+            "server_sha256": "92afe4e1a0ebb56c55651fee5706761aaa2e745ac1032bb8cdec36debf4fb956",
+            "system_library_pins": [
+              {
+                "file": "/lib/x86_64-linux-gnu/libc.so.6",
+                "sha256": "c66a84daaeb6dc9e981282f22685037ba36914860f749c45dff6ab4273f4ffde",
+                "size": 1995216
+              },
+              {
+                "file": "/lib/x86_64-linux-gnu/libcrypto.so.3",
+                "sha256": "95b6c56e628dbd98abd9b4a3c1b1e9784352d9209a05d29eb31e11aeb20178ab",
+                "size": 6529600
+              },
+              {
+                "file": "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+                "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+                "size": 182856
+              },
+              {
+                "file": "/lib/x86_64-linux-gnu/libgomp.so.1",
+                "sha256": "6456b504ac347bd50c419667440b691f6966ad8aff5309d2f06c977fe2f9debe",
+                "size": 348056
+              },
+              {
+                "file": "/lib/x86_64-linux-gnu/libm.so.6",
+                "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+                "size": 977112
+              },
+              {
+                "file": "/lib/x86_64-linux-gnu/libssl.so.3",
+                "sha256": "3a1d053113aa86882196c6d649222261e2e12cb5bc279a434952124cc4fcff20",
+                "size": 1109952
+              },
+              {
+                "file": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+                "sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00",
+                "size": 2497768
+              },
+              {
+                "file": "/lib/x86_64-linux-gnu/libz.so.1",
+                "sha256": "6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd",
+                "size": 125376
+              },
+              {
+                "file": "/lib/x86_64-linux-gnu/libzstd.so.1",
+                "sha256": "2b6086dc619ad12d716a5a6a6cec162b7ff9a71bd772b1d07b51751c503afefd",
+                "size": 825336
+              },
+              {
+                "file": "/lib64/ld-linux-x86-64.so.2",
+                "sha256": "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+                "size": 225672
+              }
+            ],
+            "template_identity_rule": "identical",
+            "threads": 6
+          },
+          "wire_template": {
+            "adaptive_decay": 0.9,
+            "adaptive_target": -1.0,
+            "backend_sampling": false,
+            "cache_prompt": false,
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            },
+            "dry_allowed_length": 2,
+            "dry_base": 1.75,
+            "dry_multiplier": 0.0,
+            "dry_penalty_last_n": 64,
+            "dry_sequence_breakers": [
+              "\n",
+              ":",
+              "\"",
+              "*"
+            ],
+            "dynatemp_exponent": 1.0,
+            "dynatemp_range": 0.0,
+            "frequency_penalty": 0.0,
+            "grammar": "",
+            "grammar_lazy": false,
+            "ignore_eos": false,
+            "logit_bias": {},
+            "max_tokens": 256,
+            "min_keep": 0,
+            "min_p": 0.0,
+            "mirostat": 0,
+            "mirostat_eta": 0.1,
+            "mirostat_tau": 5.0,
+            "model": "qwen3:4b-q5_K_M",
+            "n_discard": 0,
+            "n_keep": 0,
+            "n_probs": 0,
+            "presence_penalty": 1.5,
+            "reasoning_format": "none",
+            "repeat_last_n": 64,
+            "repeat_penalty": 1.0,
+            "return_tokens": true,
+            "samplers": [
+              "penalties",
+              "dry",
+              "top_n_sigma",
+              "top_k",
+              "typ_p",
+              "top_p",
+              "min_p",
+              "xtc",
+              "temperature"
+            ],
+            "stop": [],
+            "stream": false,
+            "temperature": 0.7,
+            "top_k": 20,
+            "top_n_sigma": -1.0,
+            "top_p": 0.8,
+            "typical_p": 1.0,
+            "verbose": true,
+            "xtc_probability": 0.0,
+            "xtc_threshold": 0.1
+          },
+          "scope": "bytefables-stateful-controlled-rewrite-selection/1",
+          "scope_limit": "independently_reviewed_typed_frames_only_exact_stateful_whole_plan_grammar_not_arbitrary_paraphrase",
+          "presentation": "causal receipt-state whole-plan grammar with exact native empty envelope"
+        },
+        "model_scope": "bytefables-stateful-controlled-rewrite-selection/1"
+      },
+      "limitations": [
+        "Creator-reviewed exact Qwen3 4B Q5_K_M CPU6 b9354 nonthinking profile; independently reviewed typed frames only",
+        "All 330 strictly safe distinct noncopies from 110 groups; no replay of original 288 attempts",
+        "Whole-plan grammar excludes source and prior exact copies only; no general prose, free paraphrase, human memorability or codec recovery",
+        "Observer verifies immutable artifacts only, not independent live PID; no CPU/GPU transfer, local availability or live admission"
+      ],
+      "source_sha256": {
+        "selector_evidence/controlled_rewrite_v1.py.txt": "2a83816294002b19e5dc01a04c349c6d27308c6fc4baf79cc39924d99b54abf7",
+        "cloud_stateful_evidence/stateful_selector.py.txt": "2f32b9af1425e212c41f725fb088024c9bc88bffd70a24fbb9da30dd8e7835a3",
+        "cloud_stateful_evidence/stateful_cloud_formal.py.txt": "0e88d2555cd33172b55c14edae7961dbd8c4160e529789dcdd3a06bc67a50cab",
+        "cloud_stateful_evidence/stateful_envelope_bridge.py.txt": "d71d90913ee5a7b667736d14c74c2cd864707e44612ff0db136a2d87e65cc66a",
+        "cloud_stateful_evidence/exact_empty_envelope.py.txt": "1b670f373b91dbd5835dcaf7d705d8bd4754f4d57c26306e240d383356dc855f"
+      },
+      "recorded": "2026-12-30"
     }
   ]
 }

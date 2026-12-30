@@ -1,0 +1,31 @@
+"""Explicit derived state view of immutable original Qwen3 native receipts.
+Never a native receipt; separate original hashes are bound into every view.
+The shared stateful helper is unchanged; it consumes only this declared view.
+"""
+import copy,json,hashlib
+import exact_empty_envelope as e
+import controlled_rewrite as a
+from stateful_selector import digest, rawsha
+def need(ok,m):
+ if not ok:raise ValueError(m)
+def bridge(row,req,original,owner,vocab,eos):
+ need(set(original)=={'intent','raw_return','terminal'},'original packet shape')
+ i,r,t=(original[k] for k in ('intent','raw_return','terminal'))
+ need([i['phase'],r['phase'],t['phase']]==['intent','raw-return','terminal'],'original journal order')
+ for x in (i,r,t):need(x['intent_id']==i['intent_id'] and x['index']==req['index'],'original intent identity')
+ need(i['case_id']==t['case_id']==row['id'] and i['strategy']==t['strategy']==str(req['attempt']) and i['seed']==t['seed']==req['seed'],'original request identity')
+ need(i['wire_sha256']==t['wire_sha256']==req['wire_sha256'] and i['stateful_request_sha256']==digest(req),'original wire identity')
+ need(i['prior_state_sha256']==req['prior_state_sha256'] and i['allowed_plans_sha256']==req['allowed_plans_sha256'] and i['dynamic_grammar_sha256']==req['dynamic_grammar_sha256'],'original dynamic identity')
+ need(i['owner_identity_sha256']==digest(owner),'native owner differs')
+ need(rawsha(r['raw'])==r['raw_sha256']==t['raw_sha256'] and r['http_status']==200 and r['intent_sha256']==digest(i) and t['raw_event_sha256']==digest(r),'original raw chain differs')
+ body=json.loads(r['raw']);native=body['__verbose']
+ extracted=e.extract(body,vocab,eos,a.decode,a.validate_plan,row['frame'])
+ need(t['adapter_status']=='exact_envelope_verified' and t['native_body_sha256']==rawsha(extracted) and t['answer']==body['choices'][0]['message']['content'] and t['finish']==body['choices'][0]['finish_reason']=='stop','original terminal differs')
+ token=digest({'settings':native['generation_settings'],'tokens':native['tokens'],'usage':body['usage']})
+ need(t['token_proof_sha256']==token,'native token evidence differs')
+ view=copy.deepcopy(body);view['choices'][0]['message']['content']=extracted
+ derived=a.canonical(view);derivedsha=rawsha(derived)
+ # A helper-compatible DERIVED view, explicitly marked and tied to all original
+ # events and owner/token proof. Original raw is retained unchanged separately.
+ tag={'schema':'potbot.bytefables-derived-envelope-state-view/1','original_packet_sha256':digest(original),'original_intent_sha256':digest(i),'original_raw_event_sha256':digest(r),'original_terminal_sha256':digest(t),'original_raw_sha256':r['raw_sha256'],'native_body_sha256':rawsha(extracted),'owner_identity_sha256':digest(owner),'token_proof_sha256':token}
+ return {'intent':{**i,'derived_view':tag},'raw_return':{**r,'raw':derived,'raw_sha256':derivedsha,'derived_view':tag},'terminal':{**t,'answer':extracted,'raw_sha256':derivedsha,'derived_view':tag}}

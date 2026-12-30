@@ -612,7 +612,7 @@ class OfflineQualificationsTests(unittest.TestCase):
     def test_expanded_coverage_is_audit_only_and_counts_vision_cells_once(self):
         matrix = coverage(self.records, expanded=True)
         selector = matrix["new_scope_strict_qualified_cells"]
-        self.assertIn(selector, (1, 2))
+        self.assertIn(selector, (2, 3))
         self.assertEqual(matrix["cell_count"], 138)
         self.assertEqual(matrix["eligible_cell_count"], 120)
         self.assertEqual(matrix["excluded_cell_count"], 18)

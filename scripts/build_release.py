@@ -79,6 +79,14 @@ def main() -> None:
         verify_feasibility_sources,
     )
 
+    from potbot.evaluation.cloud_stateful_creator_catalogue import (
+        load_bundled_cloud_stateful_quality,
+        release_resource_names as cloud_stateful_resource_names,
+        release_smoke_code as cloud_stateful_smoke_code,
+        verify_cloud_stateful_sources,
+    )
+    verify_cloud_stateful_sources()
+    cloud_stateful = load_bundled_cloud_stateful_quality()
     verify_feasibility_sources()
     feasibility = load_bundled_feasibility_quality()
     verify_source_resources()
@@ -97,6 +105,9 @@ def main() -> None:
         rel = "potbot/evaluation/" + name
         creator_files[rel] = (ROOT / "src" / rel).read_bytes()
     for name in feasibility_resource_names(qualified=bool(feasibility)):
+        rel = "potbot/evaluation/" + name
+        creator_files[rel] = (ROOT / "src" / rel).read_bytes()
+    for name in cloud_stateful_resource_names(qualified=bool(cloud_stateful)):
         rel = "potbot/evaluation/" + name
         creator_files[rel] = (ROOT / "src" / rel).read_bytes()
     run("uv", "build", "--sdist", "--wheel", "--out-dir", str(output))
@@ -247,7 +258,8 @@ def main() -> None:
             )
             + ("; " if creator else "")
             + release_smoke_code(qualified=bool(selector))
-            + "; " + feasibility_smoke_code(qualified=bool(feasibility)),
+            + "; " + feasibility_smoke_code(qualified=bool(feasibility))
+            + "; " + cloud_stateful_smoke_code(qualified=bool(cloud_stateful)),
             cwd=Path(temporary),
         )
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()

@@ -1,0 +1,63 @@
+"""Exact Qwen3 b9354 non-thinking framing contract, no general sanitization.
+The native body is returned unchanged only after API/prompt/token identity checks.
+Failures are invalid outputs, not retried or repaired.
+"""
+import struct,pathlib
+WRAPPER='<think>\n\n</think>\n\n'
+GEN_PROMPT='<|im_start|>assistant\n'+WRAPPER
+MODEL_SHA='aca596860e8cb40af6539e3f2ea40df305f42515deac56d49c08d39a02e6533f'
+class EnvelopeError(ValueError):pass
+def need(condition,message):
+ if not condition:raise EnvelopeError(message)
+def load_vocab(model:pathlib.Path):
+ """Read the GGUF GPT2 byte vocabulary and exact EOS ID; no inference."""
+ with model.open('rb') as f:
+  def u(fmt):return struct.unpack('<'+fmt,f.read(struct.calcsize('<'+fmt)))[0]
+  def st():return f.read(u('Q'))
+  sizes={0:1,1:1,2:2,3:2,4:4,5:4,6:4,7:1,10:8,11:8,12:8}
+  def val(t,read=False):
+   if t==8:
+    if read:return st()
+    f.seek(u('Q'),1)
+   elif t==9:
+    sub=u('I');n=u('Q')
+    if read:
+     need(sub==8,'unexpected GGUF vocabulary type')
+     return [st().decode('utf-8') for _ in range(n)]
+    if sub in sizes:f.seek(n*sizes[sub],1)
+    else:
+     for _ in range(n):val(sub)
+   elif read and t==4:return u('I')
+   elif t in sizes:f.seek(sizes[t],1)
+   else:raise EnvelopeError('unexpected GGUF field')
+  need(f.read(4)==b'GGUF' and u('I')==3,'invalid GGUF header');u('Q');n=u('Q');v={}
+  keys=('tokenizer.ggml.tokens','tokenizer.ggml.eos_token_id','tokenizer.ggml.model','tokenizer.ggml.pre')
+  for _ in range(n):
+   k=st().decode();t=u('I');x=val(t,k in keys)
+   if x is not None:v[k]=x
+ need(v['tokenizer.ggml.model']==b'gpt2' and v['tokenizer.ggml.pre']==b'qwen2','wrong byte tokenizer')
+ need(len(v['tokenizer.ggml.tokens'])==151936 and v['tokenizer.ggml.eos_token_id']==151645,'wrong vocabulary identity')
+ return tuple(v['tokenizer.ggml.tokens']),v['tokenizer.ggml.eos_token_id']
+def byte_decoder():
+ bs=list(range(33,127))+list(range(161,173))+list(range(174,256));cs=bs[:];n=0
+ for i in range(256):
+  if i not in bs:bs.append(i);cs.append(256+n);n+=1
+ return {chr(c):b for b,c in zip(bs,cs)}
+def extract(body,vocab,eos,strict_decode,validate_plan,frame):
+ """Return exact generated JSON body. Never infer or edit its contents."""
+ try:
+  need(type(body) is dict and type(body.get('choices')) is list and len(body['choices'])==1,'single choice required')
+  choice=body['choices'][0];m=choice['message'];native=body['__verbose'];g=native['generation_settings'];raw=native['content'];ids=native['tokens'];u=body['usage']
+  need(type(m) is dict and set(m)=={'content','role'} and m['role']=='assistant','unexpected API reasoning or tooling')
+  need(g['generation_prompt']==GEN_PROMPT and g['reasoning_format']=='none' and g['reasoning_in_content'] is False and g['chat_format']=='peg-native','unexpected effective framing')
+  need(type(raw) is str and m['content']==WRAPPER+raw and '<think>' not in raw and '</think>' not in raw,'envelope or native body differs')
+  need(choice['finish_reason']=='stop' and native['stop'] is True and native['truncated'] is False and native['stop_type']=='eos','incomplete native output')
+  need(type(ids) is list and len(ids)>1 and all(type(i) is int and 0<=i<len(vocab) for i in ids),'invalid token vector')
+  need(ids[-1]==eos and eos not in ids[:-1] and native['tokens_predicted']==len(ids)==u['completion_tokens'],'invalid EOS or completion count')
+  need(native['tokens_evaluated']==u['prompt_tokens'] and u['prompt_tokens_details']['cached_tokens']==0,'unexpected prompt accounting')
+  dec=byte_decoder(); reconstructed=bytes(dec[c] for i in ids[:-1] for c in vocab[i]).decode('utf-8')
+  need(reconstructed==raw,'native text does not match generated tokens')
+  validate_plan(frame,strict_decode(raw))
+  return raw
+ except (KeyError,IndexError,TypeError,ValueError,UnicodeError) as e:
+  raise EnvelopeError(str(e)) from e

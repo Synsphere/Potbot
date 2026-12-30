@@ -47,7 +47,7 @@ class QualificationPagesTests(unittest.TestCase):
             self.assertEqual(html.count('class="qualification"'), len(load_catalogue(CATALOGUE)))
             self.assertEqual(html.count("No qualifying configuration recorded"), payload["gaps"])
             selector = payload["new_scope_strict_qualified_cells"]
-            self.assertIn(selector, (1, 2))
+            self.assertIn(selector, (2, 3))
             self.assertEqual(payload["gaps"], 30 - selector)
             self.assertEqual(payload["legacy_expanded_coverage"], {"covered": 90, "total": 90})
             self.assertEqual(payload["eligible_cell_count"], 120)
@@ -90,16 +90,17 @@ class QualificationPagesTests(unittest.TestCase):
         self.assertEqual(feasibility["formal_status"], "creator_reviewed_exact_composite_operational")
         self.assertEqual(feasibility["qualifications"][0]["passed"],110)
         self.assertEqual(feasibility["planned_cases"]["formal_attempts"],330)
-        qualified = int(bool(selector["qualifications"])) + 1
+        stateful = rows["bytefables_stateful_controlled_rewrite_selection", "standard"]
+        qualified = int(bool(selector["qualifications"])) + 2
         self.assertTrue(all(not c["production_qualified"] for c in new))
-        self.assertTrue(all(not c["qualifications"] for c in new if c is not selector and c is not feasibility))
+        self.assertTrue(all(not c["qualifications"] for c in new if c is not selector and c is not feasibility and c is not stateful))
         self.assertEqual(payload["new_scope_strict_qualified_cells"], qualified)
         self.assertEqual(payload["new_scope_unqualified_cells"], 30-qualified)
         self.assertEqual(payload["new_scope_without_advisory_cells"], 1)
         self.assertEqual(selector["planned_cases"]["formal_attempts"], 330)
         stateful = rows["bytefables_stateful_controlled_rewrite_selection", "standard"]
-        self.assertFalse(stateful["qualifications"])
-        self.assertEqual(stateful["formal_status"], "exact_profile_formal_negative")
+        self.assertEqual(stateful["qualifications"][0]["model"], "qwen3:4b-q5_K_M")
+        self.assertEqual(stateful["formal_status"], "creator_reviewed_exact_profile")
         self.assertEqual(stateful["planned_cases"]["development_attempts"], 36)
         self.assertFalse(selector["development_evidence"]["qualification"])
         self.assertEqual(selector["development_evidence"]["correct"], 92)
