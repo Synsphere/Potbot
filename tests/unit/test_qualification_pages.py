@@ -202,6 +202,32 @@ class QualificationPagesTests(unittest.TestCase):
         self.assertFalse(result["human_recall_or_coherence_qualified"])
         self.assertFalse(result["qualification_granted"])
 
+    def test_paired_mutual_selection_is_unqualified_posthoc_diagnostic(self):
+        from potbot.evaluation.qualification_scope_catalogue import DEVELOPMENT_EVIDENCE
+
+        advisory = DEVELOPMENT_EVIDENCE["semantic_paraphrase_recognition", "standard"]
+        self.assertEqual((advisory["correct"], advisory["scored"]), (9, 12))
+        raw = (CATALOGUE.parents[3] / advisory["related_paired_selection_evidence_path"]).read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), advisory["related_paired_selection_evidence_sha256"])
+        evidence = json.loads(raw)
+        self.assertFalse(evidence["qualification"])
+        for name in ("finecat_v2_s", "deberta_small"):
+            result = evidence[name]["result"]
+            self.assertEqual((result["correct_unique"], result["abstained"]), (8, 4))
+            self.assertFalse(result["gate_met"])
+            self.assertEqual(result["matched_native_directions"], 96)
+        diagnostic = evidence["paired_posthoc_diagnostic"]
+        self.assertEqual((diagnostic["correct_unique"], diagnostic["both_abstained"]), (10, 2))
+        self.assertFalse(diagnostic["prospective_independent_holdout"])
+        self.assertFalse(diagnostic["qualification_granted"])
+        hold = evidence["finecat_v2_l_fit_zero_dispatch_hold"]
+        self.assertEqual(hold["dispatch_count"], 0)
+        self.assertFalse(hold["model_loaded"])
+        self.assertIsNone(hold["quality_grade"])
+        payload = public_matrix(CATALOGUE, self.revision)
+        self.assertEqual(payload["qualified_configurations"], len(load_catalogue(CATALOGUE)))
+        self.assertFalse(next(c for c in payload["cells"] if c["role"] == "semantic_paraphrase_recognition" and c["difficulty"] == "standard")["qualifications"])
+
     def test_home_horizons_track_actual_source_constants_without_runtime_import(self):
         from potbot.evaluation.qualification_scope_catalogue import HOME_HORIZONS, HOME_TARGETS
 

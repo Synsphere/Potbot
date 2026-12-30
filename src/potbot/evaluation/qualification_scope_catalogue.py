@@ -467,7 +467,9 @@ DEVELOPMENT_EVIDENCE: dict[tuple[str, str], dict[str, Any]] = {
     ("semantic_paraphrase_recognition", "standard"): {
         "correct": 9,
         "false_equivalent": 3,
-        "method": "Fresh harder contextual checklist; exact native transport all12, Qwen2B semantic9/12, Qwen9B 11/12 matched correct but one unmatched; earlier simple 6/6 is advisory only",
+        "method": "Fresh harder contextual checklist; exact native transport all12, Qwen2B semantic9/12, Qwen9B 11/12 matched correct but one unmatched; earlier simple 6/6 advisory. Paired independent R3 mutual-choice FineCat S and DeBERTa-small each 8/12; post-hoc union 10/12 diagnostic only (no qualification)",
+        "related_paired_selection_evidence_path": "benchmarks/evidence/2026-12-30-bytefables-paired-mutual-selection-r3-negative/index.json",
+        "related_paired_selection_evidence_sha256": "cf189e94978ce6fb327feb2907122a7872a8dac43c7a4eb31ea8f3f71c5885f8",
         "model": "Qwen3.5 2B",
         "planned": 12,
         "qualification": False,

@@ -367,3 +367,45 @@ codec recovery, other tiers, CPU/GPU transfer, deployment or broad routing
 authority. Observer signature is artifact-only and not a production release
 key; actual installed configuration, provider/host admission and model
 availability remain separate.
+
+
+### Paired mutual-entailment contextual choice R3 (not qualified)
+
+Fresh source-disjoint, frozen 12 recognition cases with four options each:
+each option receives two native directional NLI evaluations (48 pairs/96
+directions per model). The deterministic composite selects only a unique
+mutually supported option, otherwise abstains. This is neither raw binary
+entailment/equivalence qualification nor general semantic classification.
+
+- FineCat v2-S: all96 native directional receipts matched; **8/12** correct
+  unique choices, four abstentions (two no mutual, two multiple mutual),
+  zero wrong committed choices, two materially incorrect distractors
+  mutually supported. Independent grade
+  `d034cef7a0b423a3b71593426c006a0131a0fa432ebec61a0e0199f4bd8275c9`;
+  actual archive `3c81f357006159ee2a3177f9941dee81e4d05f5af3469fa8ed67a19a4c98a772`.
+- DeBERTa-small: 48 native pairs/96 matched directions; **8/12** correct
+  unique choices, four abstentions (one no mutual, three multiple mutual),
+  zero wrong committed choices, five materially incorrect distractors
+  mutually supported. Home remained offline and unchanged, cleanup verified
+  (approximately 114 MB model cleanup). Independent grade
+  `4ea1a90189cf8d6af90b62636c6e9fb0df6a9e5c61a1943d4751df292edf0b16`;
+  actual archive `dc623eba4347722f16de9e50bdcf9929583b672406381ee615e23090cebae442`.
+
+Both prospective exact DEV12 gates failed. Zero wrong committed choices
+must not be described as perfect recognition: abstentions count as
+unsuccessful, and false mutual support of distractors remains material.
+An exploratory, post-hoc union of unique choices on the same frozen 12
+cases had **10/12** correct, zero wrong committed, two mutual abstentions,
+six same unique, two S-only and two DeBERTa-only unique; zero conflicts.
+No tuned thresholds, no newly independent holdout, and no qualification for
+that paired composite. A future prospective paired rule requires fresh
+independent full evidence.
+
+FineCat v2-L fit was held at the second ordinary cold admission after
+imports, before model load: zero dispatches, no semantic grade, no further
+guard lowering; separate immutable observational evidence SHA-256
+`f8c898bd4aa7d7bf94035a1c93347f45080bd52f557daf8f24c6e623de6f9c1d`.
+Do not score this hold as a model failure. The existing recognition matrix
+score remains unchanged; paired selection development is a related
+diagnostic, not a replacement benchmark or a grant. Compact index
+`benchmarks/evidence/2026-12-30-bytefables-paired-mutual-selection-r3-negative/index.json` (SHA-256 `cf189e94978ce6fb327feb2907122a7872a8dac43c7a4eb31ea8f3f71c5885f8`).
