@@ -1,0 +1,121 @@
+{
+  "actual_archive_sha256": "81fa58f491fa36db126531f21b8d9dd699647512be6803f0272fc18b470a780a",
+  "choices_sha256": "d98f77154b21e2235172a465f410f19f313485cb9cd3e68ef58ce793d8f83400",
+  "exact_model_configuration": {
+    "choice_rule": "all four options both directions; return sole mutual support or abstain; no ranking/tie-break/repair",
+    "cold_memory_kib": 8388608,
+    "device": "cpu",
+    "disk_min_bytes_exclusive": 4294967296,
+    "dtype": "float32",
+    "interop_threads": 1,
+    "max_tokens": 512,
+    "model_files_sha256": "c279571cabfe9048cb862e800072b15a8c5b14a9270c119719a30596271b8de9",
+    "model_repo": "dleemiller/finecat-nli-v2-l",
+    "prior_native_profile_sha256": "f4e916645cd40328c53ef7a4998037e77bb2280d8d2f91bc35c518a0c7fca348",
+    "resident_memory_kib": 4194304,
+    "revision": "1353d39415e238ceb01b55c3630a35a0f6879f33",
+    "rule": "both-direction-unique-entailment-argmax-probability-ge-0.70",
+    "runtime_sha256": "282838dacdb4e737371f68d62bf8b85b20499f02e5ab4ed4fab736d89c69c555",
+    "threads": 2,
+    "tokenizer_sha256": "2cfefe444546c701c407d23fd6854b43dca1278dbeac29d04736d6aaf32a5631",
+    "weights_sha256": "4e5feaf0c8887c64c43a60584ed6ca8188dba82ccf695e149c37f0b64655d93a"
+  },
+  "future_work": "Any paired rule requires a separately frozen prospective configuration and fresh independent full evidence. No grant or replay from these diagnostics.",
+  "gate": {
+    "maximum_abstentions": 0,
+    "maximum_wrong_committed": 0,
+    "qualification_granted_even_if_dev_passed": false,
+    "required_correct_unique": 12,
+    "required_matched_native_directions": 96,
+    "scheduled_cases": 12
+  },
+  "independent_grade_file": "independent-grade.json",
+  "independent_grade_sha256": "a38995a4b818bc522b76d3cd631873847e89e4931b350cdeab31f6680172a5aa",
+  "journal_sha256": "e208bec8791a439b99e5629c3067613907a2d51367c1cd1d294824d541f13a0f",
+  "model_or_live_admission_grant": false,
+  "native_evidence": {
+    "cleanup": {
+      "file": "native-cleanup.json",
+      "sha256": "e8ebe38820b3d2cbb889516cd966bc97e030adea2d34a2ca41f382a72f2428cf"
+    },
+    "completion": {
+      "file": "native-complete.json",
+      "sha256": "7424ed7648765735d0b4b1179c054a96509c5108664425a8c55351fe51f7cc0c"
+    },
+    "proof": {
+      "file": "native-proof.json",
+      "sha256": "6ff9d4d9069480f18d1cee2b623e2bc464dd3bfa285a10a4a8e7adc6240d1c7e"
+    }
+  },
+  "paired_posthoc_constraints": {
+    "no_formal_transfer": true,
+    "no_replay_or_tuning_on_failed_formal_recognition_set": true,
+    "not_prospective": true,
+    "qualification_granted": false,
+    "same_exposed_dev12_only": true,
+    "thresholds_tuned": false
+  },
+  "paired_posthoc_diagnostics": {
+    "DeBERTa_small": {
+      "archive_sha256": "dc623eba4347722f16de9e50bdcf9929583b672406381ee615e23090cebae442",
+      "grade_sha256": "4ea1a90189cf8d6af90b62636c6e9fb0df6a9e5c61a1943d4751df292edf0b16",
+      "paired_counts": {
+        "both_abstain": 1,
+        "both_same_unique": 6,
+        "conflicting_unique": 0,
+        "first_only_unique": 3,
+        "posthoc_union_abstain": 1,
+        "posthoc_union_unique_correct": 11,
+        "posthoc_union_unique_false": 0,
+        "second_only_unique": 2
+      }
+    },
+    "FineCat_v2S": {
+      "archive_sha256": "3c81f357006159ee2a3177f9941dee81e4d05f5af3469fa8ed67a19a4c98a772",
+      "grade_sha256": "d034cef7a0b423a3b71593426c006a0131a0fa432ebec61a0e0199f4bd8275c9",
+      "paired_counts": {
+        "both_abstain": 1,
+        "both_same_unique": 6,
+        "conflicting_unique": 0,
+        "first_only_unique": 3,
+        "posthoc_union_abstain": 1,
+        "posthoc_union_unique_correct": 11,
+        "posthoc_union_unique_false": 0,
+        "second_only_unique": 2
+      }
+    },
+    "scope": "Same exposed development 12 cases only; no prospective selection/routing qualification, no threshold tuning, no formal transfer. First=FineCat-v2-L, second=prior candidate."
+  },
+  "plan_sha256": "5a6f2ecf52545df4696094f3ad2608d8349ff42fb2050573bd7842fbec544023",
+  "prior_fit_profile": {
+    "not_executed_in_this_run": true,
+    "observation_sha256": "f8c898bd4aa7d7bf94035a1c93347f45080bd52f557daf8f24c6e623de6f9c1d",
+    "separate_zero_dispatch_admission_hold": true
+  },
+  "profile_sha256": "1e483c99f808e86cc46fd6b817beaa40296b660238597259b0bf39f1f7611de4",
+  "qualification": false,
+  "qualification_granted": false,
+  "result": {
+    "abstain_multiple_mutual": 2,
+    "abstain_no_mutual": 1,
+    "abstained": 3,
+    "correct_unique": 9,
+    "false_committed_unique_preferences": 0,
+    "gate_met": false,
+    "incorrect_unique": 0,
+    "matched_native_directions": 96,
+    "material_distractors_mutually_supported": 2,
+    "minimum_terminal_available_memory_kib": 8364028,
+    "owner_cleanup_verified": true,
+    "qualification_granted": false,
+    "scheduled_cases": 12
+  },
+  "runner_sha256": "0b6ae5f66071a4e35603c3926680d8e76f727c0323da6ebe1e5a15002aeccd7d",
+  "schema": "potbot.bytefables-finecat-v2l-standard-paired-dev12-negative-evidence/1",
+  "scope": "fresh R3 closed-choice contextual recognition via paired mutual entailment, development only; not binary equivalence or unrestricted recognition",
+  "source_audit_sha256": "5a38b4f3805343f88c944b5119e1740e8952d380914df24e0ffadc433b20842c",
+  "source_sha256": "304d71829c4e51eedf074a6d3b02147c399f73e8abbf53dc76b331cbc6ef01c5",
+  "status": "development_gate_failed_advisory_only",
+  "tier": "standard",
+  "wire_sha256": "2f9d5ab7b6942c97f4819209fe6b100382230a6725cf6d402ffde336069a94c7"
+}

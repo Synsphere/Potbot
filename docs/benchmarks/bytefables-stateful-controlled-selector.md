@@ -409,3 +409,90 @@ Do not score this hold as a model failure. The existing recognition matrix
 score remains unchanged; paired selection development is a related
 diagnostic, not a replacement benchmark or a grant. Compact index
 `benchmarks/evidence/2026-12-30-bytefables-paired-mutual-selection-r3-negative/index.json` (SHA-256 `cf189e94978ce6fb327feb2907122a7872a8dac43c7a4eb31ea8f3f71c5885f8`).
+
+
+### Direct Qwen3-4B contextual recognition R2 formal110 (not qualified)
+
+The fresh, source-disjoint direct recognition DEV12 screen passed **12/12**,
+but the independent, context-rich standard formal110 set did not pass:
+**103/110** correct, seven materially false committed choices, 110/110
+matched native requests, zero invalid or unmatched, Wilson 95% lower bound
+**0.8744425381**. The forced-choice contract requires zero material false
+commitments, so its unchanged gate requires all 110 correct (minimum
+109/110 and Wilson lower bound 0.95 are additional criteria). Complete
+transport is not semantic correctness.
+
+Comparative, conditional-unknown and temporal each scored 9/11; modality
+10/11; contrast, only-if/unless, polarity, quantity, reference and scope
+each 11/11. These are aggregate diagnostics, not per-case answers and not
+permission to tune on or replay this formal holdout.
+
+Exact retained official Qwen/Qwen3-4B-GGUF Q5_K_M, CPU6, llama.cpp b9354
+commit 9777256c3, nonthinking template and seed839, 180s timeout; the native
+syntax-only A/B/C/D grammar constrains output shape, never meaning. Original
+configuration profile da8bf27c71b21a5c858eb1f2166af1bb67a7dbba9fde453a3f24a397e674e79f.
+Three cold-admission boundary holds after 12, 36 and 45 matched requests
+were preserved with original stops, scoped conditional acknowledgements,
+stable guard readbacks and immutable continuation receipts. Only untouched
+groups ran after each hold. Final all37 sealed groups, 110 intent/raw/terminal
+matches and 22,678 native tokens (22,017 prompt, 661 completion); model
+ownership cleaned up. No native request retry/replay, threshold change or fallback.
+
+The public-safe compact independent grade SHA-256
+279b248671cb5b5eabdb05b2b88dc486885253469ace73d6e47c976354804266 and scoped artifact-only observer signature
+398f33bce0e889ee1343f74565e5fd913ce8b74c2cb07af268a33e742d2e790b bind the complete actual archive
+5d1ed89de4e4271bb86a8887bef1c01e7237e862edb2f4b31461965c3d5fea33 and all three continuation lineages.
+The sealed answer reference is retained separately; neither the expected
+choices nor per-case labels are published here. Evidence index
+benchmarks/evidence/2026-12-30-bytefables-cloud-qwen3-contextual-recognition-formal110-r2-negative/index.json
+(SHA-256 5b20656801440379dacb4b53ff43182db483b79fd73bb4f05de2f990480602b4) includes these exact aggregate grade and public
+signature bytes.
+
+The existing development advisory score and qualified configuration catalogue
+remain unchanged. No qualification, deployment, model registration, unrestricted
+paraphrasing, generation, binary equivalence, subjective memory, other tier,
+provider or routing permission. Changed configurations require new prospective
+evidence on a different independent source.
+
+
+### FineCat v2-L original standard paired R3 DEV12 (not qualified)
+
+This is a distinct candidate on the same frozen, previously exposed
+12-case R3 development comparison, not the failed direct Qwen formal R2
+set. Exact retained FineCat v2-L float32, CPU2, all four options evaluated
+both directions, unique mutually entailed option only. Both directions
+require entailment argmax with probability at least 0.70; none or multiple
+mutually supported options means abstain. No threshold/ranking/tie-break
+tuning or repair.
+
+All 96 native intent/terminal direction pairs matched and all 12 group
+choices were derived from those exact logits. The independent grade was
+**9/12** correct unique choices, three abstentions (two multiple mutual,
+one no mutual), zero incorrect committed unique choices, but two materially
+incorrect distractors received mutual support. The unchanged DEV12 gate
+requires 12/12 correct unique, no abstentions and zero wrong committed.
+This is a failure, not qualification or binary equivalence transfer.
+
+Original **8 GiB cold / 4 GiB resident** standard profile was used, not the
+separately prepared lower-fit profile whose earlier run stopped before
+loading and dispatched zero requests. The standard loaded model used the
+exact CPU runtime, all guards passed (minimum terminal available memory
+8,364,028 KiB), all receipts sealed, process exited successfully and lane
+released. Native proof, completion and cleanup are recorded as exact
+public-safe aggregate bytes; original profile 1e483c99f808e86cc46fd6b817beaa40296b660238597259b0bf39f1f7611de4,
+actual archive 81fa58f491fa36db126531f21b8d9dd699647512be6803f0272fc18b470a780a, independent compact grade
+a38995a4b818bc522b76d3cd631873847e89e4931b350cdeab31f6680172a5aa.
+
+On this same exposed development set only, an exploratory post-hoc rule
+combining L+S or L+DeBERTa-small each gave **11/12** correct, one both-abstain,
+six same unique, three L-only unique, two other-only unique and zero conflict
+or wrong commitment. Both are diagnostics of candidate complementarity,
+not prospective selection/routing results. No qualification, no threshold
+tuning, no production grant and no formal transfer. A future prospective
+paired rule must be frozen and tested on fresh independently reviewed cases,
+not tuned or repeated against the separate failed formal R2 evidence.
+
+Compact evidence index benchmarks/evidence/2026-12-30-bytefables-finecat-v2l-standard-paired-r3-dev-negative/index.json
+(SHA-256 15863232d3bb3270c5e2f411de0c8ffec6c963e61f68b9c47e3d673b77beb83d). Earlier S/DeBERTa and lower-fit zero-dispatch
+evidence remain intact, as do the primary development advisory score and all
+qualification counts.

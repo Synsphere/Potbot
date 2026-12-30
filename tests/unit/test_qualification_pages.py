@@ -228,6 +228,123 @@ class QualificationPagesTests(unittest.TestCase):
         self.assertEqual(payload["qualified_configurations"], len(load_catalogue(CATALOGUE)))
         self.assertFalse(next(c for c in payload["cells"] if c["role"] == "semantic_paraphrase_recognition" and c["difficulty"] == "standard")["qualifications"])
 
+    def test_direct_qwen3_formal_recognition_failed_without_qualification(self):
+        from potbot.evaluation.qualification_scope_catalogue import DEVELOPMENT_EVIDENCE
+
+        advisory = DEVELOPMENT_EVIDENCE["semantic_paraphrase_recognition", "standard"]
+        self.assertEqual((advisory["correct"], advisory["scored"]), (9, 12))
+        path = CATALOGUE.parents[3] / advisory["related_formal_recognition_evidence_path"]
+        raw = path.read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), advisory["related_formal_recognition_evidence_sha256"])
+        evidence = json.loads(raw)
+        grade_raw = (path.parent / evidence["independent_grade_file"]).read_bytes()
+        observer_raw = (path.parent / evidence["final_observer_file"]).read_bytes()
+        self.assertEqual(hashlib.sha256(grade_raw).hexdigest(), evidence["independent_grade_sha256"])
+        self.assertEqual(hashlib.sha256(grade_raw).hexdigest(),
+                         "279b248671cb5b5eabdb05b2b88dc486885253469ace73d6e47c976354804266")
+        self.assertEqual(hashlib.sha256(observer_raw).hexdigest(), evidence["final_observer_sha256"])
+        self.assertEqual(hashlib.sha256(observer_raw).hexdigest(),
+                         "398f33bce0e889ee1343f74565e5fd913ce8b74c2cb07af268a33e742d2e790b")
+        grade = json.loads(grade_raw)
+        observer = json.loads(observer_raw)["statement"]
+        result = evidence["result"]
+        for key, value in result.items():
+            self.assertEqual(value, grade[key])
+        self.assertEqual((grade["correct"], grade["material_false_committed"]), (103, 7))
+        self.assertEqual((grade["matched_native_attempts"], grade["invalid_or_unmatched"]), (110, 0))
+        self.assertAlmostEqual(grade["wilson_lower_95"], 0.874442538117898)
+        self.assertLess(grade["correct"], grade["gate"]["minimum_correct"])
+        self.assertGreater(grade["material_false_committed"], grade["gate"]["maximum_material_false"])
+        self.assertLess(grade["wilson_lower_95"], grade["gate"]["minimum_wilson_lower_95"])
+        self.assertTrue(grade["gate"]["forced_choice_requires_110_correct"])
+        self.assertFalse(grade["passed"])
+        categories = grade["per_material_category"]
+        self.assertEqual({name: row["material_false"] for name, row in categories.items() if row["material_false"]},
+                         {"comparative": 2, "conditional-unknown": 2, "modality": 1, "temporal": 2})
+        self.assertEqual(sum(row["correct"] for row in categories.values()), 103)
+        self.assertEqual(sum(row["total"] for row in categories.values()), 110)
+        self.assertEqual(evidence["profile_sha256"], grade["model_configuration_profile_sha256"])
+        self.assertEqual(observer["verification_scope"], "artifact_verification_only_no_independent_live_pid")
+        self.assertEqual(observer["aggregate_archive_sha256"], grade["aggregate_archive_sha256"])
+        self.assertEqual(observer["final_checkpoint_journal_sha256"], grade["checkpoint_journal_sha256"])
+        self.assertEqual(len(observer["group_records"]), 37)
+        history = observer["continuation_history"]
+        self.assertEqual(history, evidence["completion"]["continuation_history"])
+        self.assertEqual([entry["prefix_attempts"] for entry in history], [12, 36, 45])
+        self.assertEqual([entry["start_group"] for entry in history], [4, 12, 15])
+        self.assertEqual(evidence["completion"]["matched_native_attempts"], 110)
+        self.assertTrue(evidence["completion"]["no_replay_or_repair"])
+        self.assertFalse(evidence["qualification"])
+        self.assertFalse(evidence["qualification_granted"])
+        self.assertFalse(evidence["model_or_live_admission_grant"])
+        payload = public_matrix(CATALOGUE, self.revision)
+        self.assertEqual(payload["qualified_configurations"], len(load_catalogue(CATALOGUE)))
+        cell = next(c for c in payload["cells"]
+                    if c["role"] == "semantic_paraphrase_recognition" and c["difficulty"] == "standard")
+        self.assertFalse(cell["qualifications"])
+        self.assertIn("distinct R2 formal 103/110", render_html(payload))
+
+    def test_finecat_v2l_standard_paired_dev_is_negative_and_posthoc_only(self):
+        from potbot.evaluation.qualification_scope_catalogue import DEVELOPMENT_EVIDENCE
+
+        advisory = DEVELOPMENT_EVIDENCE["semantic_paraphrase_recognition", "standard"]
+        self.assertEqual((advisory["correct"], advisory["scored"]), (9, 12))
+        path = CATALOGUE.parents[3] / advisory["related_finecat_v2l_standard_evidence_path"]
+        raw = path.read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), advisory["related_finecat_v2l_standard_evidence_sha256"])
+        evidence = json.loads(raw)
+        grade_raw = (path.parent / evidence["independent_grade_file"]).read_bytes()
+        self.assertEqual(hashlib.sha256(grade_raw).hexdigest(), evidence["independent_grade_sha256"])
+        self.assertEqual(hashlib.sha256(grade_raw).hexdigest(),
+                         "a38995a4b818bc522b76d3cd631873847e89e4931b350cdeab31f6680172a5aa")
+        grade = json.loads(grade_raw)
+        result = evidence["result"]
+        for key, value in result.items():
+            self.assertEqual(value, grade[key])
+        self.assertEqual((grade["matched_native_directions"], grade["correct_unique"], grade["abstained"]), (96, 9, 3))
+        self.assertEqual((grade["abstain_multiple_mutual"], grade["abstain_no_mutual"]), (2, 1))
+        self.assertEqual((grade["false_committed_unique_preferences"], grade["material_distractors_mutually_supported"]), (0, 2))
+        self.assertFalse(grade["gate_met"])
+        self.assertFalse(grade["qualification_granted"])
+        self.assertFalse(evidence["qualification"])
+        self.assertFalse(evidence["qualification_granted"])
+        self.assertFalse(evidence["model_or_live_admission_grant"])
+        self.assertEqual(evidence["profile_sha256"], grade["profile_sha256"])
+        config = evidence["exact_model_configuration"]
+        self.assertEqual((config["cold_memory_kib"], config["resident_memory_kib"]), (8388608, 4194304))
+        self.assertEqual(config["rule"], "both-direction-unique-entailment-argmax-probability-ge-0.70")
+        self.assertTrue(evidence["prior_fit_profile"]["separate_zero_dispatch_admission_hold"])
+        self.assertTrue(evidence["prior_fit_profile"]["not_executed_in_this_run"])
+        artifacts = evidence["native_evidence"]
+        for name, key in (("proof", "proof_sha256"), ("completion", "seal_sha256"), ("cleanup", "cleanup_sha256")):
+            artifact = artifacts[name]
+            actual = (path.parent / artifact["file"]).read_bytes()
+            self.assertEqual(hashlib.sha256(actual).hexdigest(), artifact["sha256"])
+            self.assertEqual(artifact["sha256"], grade[key])
+        complete = json.loads((path.parent / artifacts["completion"]["file"]).read_bytes())
+        cleanup = json.loads((path.parent / artifacts["cleanup"]["file"]).read_bytes())
+        self.assertEqual((complete["directions"], complete["groups"]), (96, 12))
+        self.assertIsNone(complete["grade"])
+        self.assertTrue(cleanup["lane_lock_free"])
+        self.assertTrue(cleanup["visible_native_owner_absent"])
+        self.assertTrue(cleanup["v2l_fit_run_absent"])
+        diagnostics = evidence["paired_posthoc_diagnostics"]
+        self.assertEqual(diagnostics, grade["paired_posthoc_diagnostic"])
+        for name in ("FineCat_v2S", "DeBERTa_small"):
+            counts = diagnostics[name]["paired_counts"]
+            self.assertEqual((counts["posthoc_union_unique_correct"], counts["both_abstain"]), (11, 1))
+            self.assertEqual((counts["both_same_unique"], counts["first_only_unique"], counts["second_only_unique"]), (6, 3, 2))
+            self.assertEqual((counts["posthoc_union_unique_false"], counts["conflicting_unique"]), (0, 0))
+        self.assertTrue(evidence["paired_posthoc_constraints"]["not_prospective"])
+        self.assertFalse(evidence["paired_posthoc_constraints"]["thresholds_tuned"])
+        self.assertFalse(evidence["paired_posthoc_constraints"]["qualification_granted"])
+        payload = public_matrix(CATALOGUE, self.revision)
+        self.assertEqual(payload["qualified_configurations"], len(load_catalogue(CATALOGUE)))
+        cell = next(c for c in payload["cells"]
+                    if c["role"] == "semantic_paraphrase_recognition" and c["difficulty"] == "standard")
+        self.assertFalse(cell["qualifications"])
+        self.assertIn("FineCat v2-L original standard paired R3 DEV9/12", render_html(payload))
+
     def test_home_horizons_track_actual_source_constants_without_runtime_import(self):
         from potbot.evaluation.qualification_scope_catalogue import HOME_HORIZONS, HOME_TARGETS
 

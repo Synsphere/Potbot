@@ -1,0 +1,182 @@
+{
+  "actual_evidence": {
+    "aggregate_archive_sha256": "5d1ed89de4e4271bb86a8887bef1c01e7237e862edb2f4b31461965c3d5fea33",
+    "aggregate_index_sha256": "46c8ca594301fd8c7e2fc8afff6fedff3971d60d26cf6137e803017448ba9e14",
+    "checkpoint_journal_sha256": "5cc0250f23927aa524b24347ba5f7cc5bdc48149167ba16323524eebf56b0fae",
+    "completion_seal_sha256": "4ef4db04752b54174dedfc31b7ca0704df2341126548e3c6409df8cd8eafe189",
+    "continuation_history_sha256": "6835703b61db901acfa2c37241a3731f67f4d5ee13b708a64424725cf73bd472",
+    "observer_records_sha256": "6548e9c276ccd041aa4e9886b130024ddf1063f7bc8485c4ce7c898f5483d8b1"
+  },
+  "completion": {
+    "continuation_history": [
+      {
+        "conditional_observer_ack_sha256": "98f11b9e3ca505e22d258c388702aac88d63310f760db97bcae7fe6b279b0341",
+        "continuation_manifest_sha256": "36ddd17ffa526f28436f957efe5d215048bfd1991547c9b067984a866952d0df",
+        "continuation_plan_sha256": "50a31f937457c5f89d67e149dc45cfb5a009e04cfc7c4f8db88e6490e85427bd",
+        "old_stop_raw_sha256": "b694c31527cf4f822b6197e52ca841ee5c0db4d5ab87c6e67a7bcba84baac07b",
+        "prefix_attempts": 12,
+        "prefix_checkpoint_raw_sha256": "d9b35955fc1c36a1f8063f7185242fcab4db3f88f73a6b853c9573e56851162e",
+        "prefix_group_records_sha256": "fef536a9820a74ac36a5147d4ec063740da56d7284697e8b47357a5f98bbc73a",
+        "prefix_observer_records_sha256": "bcbf1d1bdbe30fe925a0a4024a72794189d4023beb5800e64f58250668cb26ad",
+        "start_group": 4,
+        "transition_sha256": "14a93e12fdef18ed7c7f1cae9b13a9261d6b963d2a7dd5df78c19397a51eae9c"
+      },
+      {
+        "conditional_observer_ack_sha256": "487ada79f0d4a5899086a1aeeee4e3bd656e4690942b7730fc858bf38208ece9",
+        "continuation_manifest_sha256": "387449870f3b1ef71d7d97b6bb9f70c44d230f9f5b01d460d12ef284736a9e05",
+        "continuation_plan_sha256": "a219f96f736d8978a4adcd7536dc1d4f65ba9d8991d7a3ac51abf010d7650cc3",
+        "old_stop_raw_sha256": "327c16f728df1ce4ccb455ccc36d40792bdeaace91b56412a8c3ae56b38a6d62",
+        "prefix_attempts": 36,
+        "prefix_checkpoint_raw_sha256": "2be2c265aee3bbc576d9e0a8056b0cc9350e9228e51b50e40c8a1e84e3457ab2",
+        "prefix_group_records_sha256": "321c84f14ad877479e5245ad225855a8f9c226c3eecba28fe5756be700e43e16",
+        "prefix_observer_records_sha256": "c773aeced7d12c3aec35c01d1f8b8d0374968470c59aca6cf649bbce60ec9d94",
+        "start_group": 12,
+        "transition_sha256": "63f25e0d96c5d27a01035aa6cf57e20a79717f8c4aa5c1303d7f1c30fbdd4a74"
+      },
+      {
+        "conditional_observer_ack_sha256": "f7a3eaba9874afc5bf9a1660bf5d6aa4b74c42c5fdc10a3356679a9abb47eefc",
+        "continuation_manifest_sha256": "0f31db98c75840d3d0c8b3d1e7261e4399b82361744981f65f4525e1177efaf4",
+        "continuation_plan_sha256": "dd3e781e040c91b5e9a35993380c544d2c27626a1ff497e910068d23993d1f6d",
+        "old_stop_raw_sha256": "8a7e0d830a7c0dae2fab5183d9386cda97779b1f92d138376d65abf5ebd7c889",
+        "prefix_attempts": 45,
+        "prefix_checkpoint_raw_sha256": "cdf4b01a4eb499b2986fcb7a76ef4732ff26ad65bc9df5c3233523061642c196",
+        "prefix_group_records_sha256": "9cea331f2952f1e9b79f0d25c288f91c09c389af39f20ecee1956e455307564e",
+        "prefix_observer_records_sha256": "661b9bf42b7dab0d67f1bae0ef69f73ab5919bf6ee0343159c591ba5c8ab7842",
+        "start_group": 15,
+        "transition_sha256": "7a51501e6d6ef6d45abec86be65d3c12def5f7e810725f8b30f1a2d5fe86300c"
+      }
+    ],
+    "invalid_or_unmatched": 0,
+    "matched_native_attempts": 110,
+    "no_replay_or_repair": true,
+    "owner_cleanup_verified": true,
+    "sealed_groups": 37,
+    "three_clean_cold_admission_stops_preserved": true
+  },
+  "development_context": {
+    "correct": 12,
+    "dev_plan_sha256": "55ace96e6bac0072eb9655468722e508c30e4f09aa74b0dc04be60b45f56b861",
+    "formal_set_distinct": true,
+    "independent_dev_grade_sha256": "083a5a4e53bec8ac0452433712de9ed228219d2b58d97c284fb495f79ab140cb",
+    "matched_native_attempts": 12,
+    "qualification_granted": false
+  },
+  "effective_recognition": {
+    "cold_memory_gib": 7,
+    "disk_bytes_exclusive": 4294967296,
+    "min_cpu_count": 6,
+    "native_completion_timeout_s": 180,
+    "output_rule": "same nonthinking envelope exact native body/detokenization/EOS then exact one choice A/B/C/D; syntax-only no repair",
+    "resident_memory_gib": 4,
+    "seed": 839
+  },
+  "final_observer_file": "observer-final-public.json",
+  "final_observer_sha256": "398f33bce0e889ee1343f74565e5fd913ce8b74c2cb07af268a33e742d2e790b",
+  "future_work": "No replay or prompt/threshold tuning on this formal set; any changed configuration requires fresh independent prospective evidence.",
+  "independent_grade_file": "independent-grade.json",
+  "independent_grade_sha256": "279b248671cb5b5eabdb05b2b88dc486885253469ace73d6e47c976354804266",
+  "model_configuration": {
+    "device": "cpu",
+    "model_bytes": 2889513184,
+    "model_repository": "Qwen/Qwen3-4B-GGUF",
+    "model_sha256": "aca596860e8cb40af6539e3f2ea40df305f42515deac56d49c08d39a02e6533f",
+    "nonthinking": "server --reasoning off, --chat-template-kwargs enable_thinking:false and wire chat_template_kwargs false; native template and generated prompt verified",
+    "quantization": "Q5_K_M",
+    "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b",
+    "runtime_commit": "9777256c3",
+    "runtime_release": "b9354",
+    "server_sha256": "92afe4e1a0ebb56c55651fee5706761aaa2e745ac1032bb8cdec36debf4fb956",
+    "threads": 6
+  },
+  "model_or_live_admission_grant": false,
+  "observer_public_key": "2241e248f23099695b24227487fe6644619eabaa27f862b8144c3daf0793fdef",
+  "observer_verification_scope": "artifact_verification_only_no_independent_live_pid",
+  "original_ack_sha256": "8eea8cf09a05c5db218faf929b4e40edef537eb9903f9029d10999ee6cabd0f5",
+  "original_manifest_sha256": "054656f5e29fd7adb84af9149fc213690277f8ed55ffa4dadd258db4184373a1",
+  "original_plan_sha256": "2f15084640b95db5046dc33e211d7cf46f7fa20b52c6063618eaa8104a849762",
+  "profile_sha256": "da8bf27c71b21a5c858eb1f2166af1bb67a7dbba9fde453a3f24a397e674e79f",
+  "qualification": false,
+  "qualification_granted": false,
+  "result": {
+    "cases": 110,
+    "correct": 103,
+    "gate": {
+      "all_native_matched": true,
+      "cases": 110,
+      "forced_choice_requires_110_correct": true,
+      "maximum_material_false": 0,
+      "minimum_correct": 109,
+      "minimum_wilson_lower_95": 0.95
+    },
+    "grade_method": "Exact sealed source-only label comparison to one matched native A/B/C/D choice per original case; no abstention declared, no repairs, retries, aliases, fallback or partial grading",
+    "invalid_or_unmatched": 0,
+    "matched_native_attempts": 110,
+    "material_false_committed": 7,
+    "native_tokens": {
+      "completion": 661,
+      "prompt": 22017,
+      "total": 22678
+    },
+    "passed": false,
+    "per_material_category": {
+      "comparative": {
+        "correct": 9,
+        "material_false": 2,
+        "total": 11
+      },
+      "conditional-unknown": {
+        "correct": 9,
+        "material_false": 2,
+        "total": 11
+      },
+      "contrast": {
+        "correct": 11,
+        "material_false": 0,
+        "total": 11
+      },
+      "modality": {
+        "correct": 10,
+        "material_false": 1,
+        "total": 11
+      },
+      "only-if-unless": {
+        "correct": 11,
+        "material_false": 0,
+        "total": 11
+      },
+      "polarity": {
+        "correct": 11,
+        "material_false": 0,
+        "total": 11
+      },
+      "quantity": {
+        "correct": 11,
+        "material_false": 0,
+        "total": 11
+      },
+      "reference": {
+        "correct": 11,
+        "material_false": 0,
+        "total": 11
+      },
+      "scope": {
+        "correct": 11,
+        "material_false": 0,
+        "total": 11
+      },
+      "temporal": {
+        "correct": 9,
+        "material_false": 2,
+        "total": 11
+      }
+    },
+    "wilson_lower_95": 0.874442538117898
+  },
+  "schema": "potbot.bytefables-qwen3-contextual-recognition-formal110-negative-evidence/1",
+  "scope": "bytefables-contextual-paraphrase-recognition/1",
+  "scope_limit": "Closed-choice contextual recognition only; not unrestricted paraphrase, generation, binary equivalence, subjective recall, human-memory performance, provider transfer, new routing or deployment. No production grant.",
+  "source_audit_sha256": "7a5322b0b0259a047600271b21aad12743d9ff4a4005310ae7725e8f598f24fc",
+  "source_sha256": "7eb4dff7b17c1fabe98dafbcfb2cbe534e5ff8c5b760fb1b1ac001e724f1cbce",
+  "status": "formal_gate_failed_advisory_only",
+  "tier": "standard"
+}
