@@ -7,6 +7,7 @@ from datetime import timedelta
 
 import pytest
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
 from potbot.domain.errors import InvalidInputError
 from potbot.evaluation import home_structured_formal_plan as f
 from potbot.evaluation import home_structured_signing as s

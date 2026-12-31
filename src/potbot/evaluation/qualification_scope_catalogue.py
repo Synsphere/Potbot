@@ -579,10 +579,11 @@ def _counts(suite: str, mode: str, tier: str) -> dict[str, Any]:
 def new_scope_cells(
     policy: dict[str, tuple[int, float]], rows: Sequence[dict[str, Any]] = ()
 ) -> list[dict[str, Any]]:
-    from potbot.evaluation.selector_creator_catalogue import load_bundled_selector_quality
+    from potbot.evaluation.cloud_stateful_creator_catalogue import (
+        load_bundled_cloud_stateful_quality,
+    )
     from potbot.evaluation.feasibility_creator_catalogue import load_bundled_feasibility_quality
-
-    from potbot.evaluation.cloud_stateful_creator_catalogue import load_bundled_cloud_stateful_quality
+    from potbot.evaluation.selector_creator_catalogue import load_bundled_selector_quality
 
     # Only the explicitly implemented resource-backed selector can leave the
     # new-scope advisory matrix. Never auto-promote any arbitrary catalogue row.

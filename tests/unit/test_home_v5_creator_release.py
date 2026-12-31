@@ -5,6 +5,7 @@ from copy import deepcopy
 from pathlib import Path
 
 import pytest
+
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import content_hash
 from potbot.evaluation import publisher_release_catalogue as release

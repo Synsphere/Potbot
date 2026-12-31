@@ -2,6 +2,7 @@ from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
 import pytest
+
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import content_hash
 from potbot.evaluation.publisher_resident_guard import (

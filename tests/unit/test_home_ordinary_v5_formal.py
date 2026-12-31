@@ -7,6 +7,7 @@ import socket
 import struct
 
 import pytest
+
 from potbot.controller.home_ordinary_answer import SOURCE, V5_MODEL_SCOPE
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import canonical_json, content_hash
@@ -352,6 +353,7 @@ def test_v5_collector_full_synthetic_native_receipt_dataflow(tmp_path, monkeypat
         monkeypatch.setattr(module, "_verify", lambda *args: None)
     if publisher_run:
         from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
         from potbot.evaluation import home_ordinary_v5_publisher as publisher
 
         trust, attestation, owner = publisher.freeze_session(
@@ -732,6 +734,7 @@ def test_unknown_is_never_formal_model_case():
 
 def test_publisher_session_ephemeral_freeze_is_not_operator_or_release(tmp_path):
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
     from potbot.evaluation import home_ordinary_v5_publisher as publisher
 
     profile, proofs, baseline = publisher_profile_and_proofs(tmp_path)

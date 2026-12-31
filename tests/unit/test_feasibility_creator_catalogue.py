@@ -1,6 +1,7 @@
 """Tests for the actual independently qualified scoped composite, not model inference."""
 import copy
 import unittest
+
 from potbot.evaluation import feasibility_creator_catalogue as c
 from potbot.evaluation.offline_model_qualifications import coverage, load_catalogue
 
@@ -24,7 +25,8 @@ class FeasibilityCreatorTests(unittest.TestCase):
         self.assertIsNone(c.exact_feasibility_quality(target,scope="bytefables-stateful-controlled-rewrite-selection/1",difficulty="standard"))
         self.assertIsNone(c.exact_feasibility_quality(target,scope=c.SCOPE,difficulty="complex"))
         for field in ("native_profile","effective_profile","presentation","revision"):
-            bad=copy.deepcopy(target);bad[field]="changed"
+            bad=copy.deepcopy(target)
+            bad[field]="changed"
             self.assertIsNone(c.exact_feasibility_quality(bad,scope=c.SCOPE,difficulty="standard"))
 
     def test_tampered_evidence_and_catalogue_fail_closed(self):
@@ -36,12 +38,17 @@ class FeasibilityCreatorTests(unittest.TestCase):
             lambda x:x["manifests"][2]["untouched_suffix_lineage"].update(first_untouched_index=150),
             lambda x:x["acks"][1]["statement"].update(plan_sha256="0"*64),
         ):
-            bad=copy.deepcopy(self.record);changed(bad)
-            with self.assertRaises(ValueError):c.feasibility_catalogue_entry(bad)
-        with self.assertRaises(ValueError):c.load_bundled_feasibility_quality([])
-        rows=load_catalogue();bad=copy.deepcopy(rows)
+            bad=copy.deepcopy(self.record)
+            changed(bad)
+            with self.assertRaises(ValueError):
+                c.feasibility_catalogue_entry(bad)
+        with self.assertRaises(ValueError):
+            c.load_bundled_feasibility_quality([])
+        rows=load_catalogue()
+        bad=copy.deepcopy(rows)
         next(r for r in bad if r["role"]==c.ROLE)["scope"]="unrestricted paraphrase"
-        with self.assertRaises(ValueError):c.load_bundled_feasibility_quality(bad)
+        with self.assertRaises(ValueError):
+            c.load_bundled_feasibility_quality(bad)
 
     def test_exact_scoped_matrix_not_other_roles(self):
         cells={(x["role"],x["difficulty"]):x for x in coverage(load_catalogue(),expanded=True)["cells"]}
@@ -59,7 +66,9 @@ class FeasibilityCreatorTests(unittest.TestCase):
         self.assertIn(c.EVIDENCE_FILE,c.release_resource_names(qualified=True))
         self.assertNotIn(c.EVIDENCE_FILE,c.release_resource_names(qualified=False))
         exec(c.release_smoke_code(qualified=True))
-        with self.assertRaises(AssertionError):exec(c.release_smoke_code(qualified=False))
+        with self.assertRaises(AssertionError):
+            exec(c.release_smoke_code(qualified=False))
 
 
-if __name__=="__main__":unittest.main()
+if __name__=="__main__":
+    unittest.main()

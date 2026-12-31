@@ -121,6 +121,10 @@ select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
 # Python annotation rewrites would corrupt the published wire interface.
 [tool.ruff.lint.per-file-ignores]
 "src/potbot/syn_release/secret_service_proxy.py" = ["F722", "F821", "UP037"]
+# The installed Home V5 creator qualification verifies these exact source bytes.
+# Keep signed source identities unchanged; I001 only, not an application-wide exemption.
+"src/potbot/evaluation/home_ordinary_v5_publisher.py" = ["I001"]
+"src/potbot/evaluation/home_structured_signing.py" = ["I001"]
 
 [tool.mypy]
 python_version = "3.12"

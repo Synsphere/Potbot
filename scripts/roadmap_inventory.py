@@ -337,9 +337,12 @@ def validate_review(root: Path, inventory: dict[str, Any], review: dict[str, Any
         for field in ("code", "tests"):
             for evidence in family[field]:
                 raw = safe_source(root, evidence["path"]).read_bytes()
+                actual_sha256 = hashlib.sha256(raw).hexdigest()
                 require(
-                    hashlib.sha256(raw).hexdigest() == evidence["sha256"],
-                    "Stale code/test evidence",
+                    actual_sha256 == evidence["sha256"],
+                    f"Stale code/test evidence: {evidence['path']}:{evidence['symbol']} "
+                    f"(reviewed {evidence['sha256']}, current {actual_sha256}); "
+                    "independent source review required",
                 )
                 tree = ast.parse(raw, filename=evidence["path"])
                 names = {

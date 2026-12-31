@@ -9,6 +9,7 @@ import struct
 from datetime import timedelta
 
 import pytest
+
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation import home_direct_qualification as native
@@ -16,8 +17,8 @@ from potbot.evaluation import home_structured_formal_plan as f
 from potbot.evaluation import home_structured_native_receipts as r
 from potbot.evaluation import home_structured_state_review as review
 from potbot.evaluation.routing_resources import ProbeDeferred
-from test_home_structured_formal_plan import NOW, fixtures, plan, release_packets
 from tests.unit.test_home_direct_qualification import native_observation, pure_observation
+from tests.unit.test_home_structured_formal_plan import NOW, fixtures, plan, release_packets
 
 
 def proof(statement):

@@ -4,13 +4,14 @@ from dataclasses import replace
 from uuid import uuid4
 
 import pytest
+
 from potbot.controller.home_ordinary_answer import V5_MODEL_SCOPE, SuppliedFieldBinding
 from potbot.controller.reasoning_investigation import ReasoningInvestigator
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import content_hash
-from test_home_ordinary_answer import actor as actor
-from test_home_ordinary_answer import request, slot
+from tests.unit.test_home_ordinary_answer import actor as actor
+from tests.unit.test_home_ordinary_answer import request, slot
 
 
 def bound(actor, req, op, field, label, record=None):

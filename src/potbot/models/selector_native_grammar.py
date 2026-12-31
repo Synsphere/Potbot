@@ -15,10 +15,27 @@ from typing import Literal
 
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.models.controlled_selector import (
-    ReviewedRewriteSource, RewritePlan, Selection, SelectorGroup, SelectorProfile,
-    SelectionError, SelectorRequest, SelectorState, VerifiedSelectorReceipt, _accept, _digest,
-    _need, _raw_sha, _request, _strict_json, _normal, _style, _word_edit,
-    legal_plans, render, STYLES,
+    STYLES,
+    ReviewedRewriteSource,
+    RewritePlan,
+    Selection,
+    SelectionError,
+    SelectorGroup,
+    SelectorProfile,
+    SelectorRequest,
+    SelectorState,
+    VerifiedSelectorReceipt,
+    _accept,
+    _digest,
+    _need,
+    _normal,
+    _raw_sha,
+    _request,
+    _strict_json,
+    _style,
+    _word_edit,
+    legal_plans,
+    render,
 )
 
 GRAMMAR_SCOPE = "bytefables-stateful-controlled-rewrite-selection/whole-plan-grammar/1"

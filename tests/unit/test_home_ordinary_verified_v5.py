@@ -4,6 +4,7 @@ import hashlib
 from unittest.mock import Mock
 
 import pytest
+
 from potbot.controller.home_ordinary_answer import (
     EXTENDED_MODEL_SCOPE,
     V5_MODEL_SCOPE,
@@ -13,8 +14,8 @@ from potbot.controller.home_ordinary_answer import (
 from potbot.controller.ordinary_verified_projection_v5 import project_source
 from potbot.controller.reasoning_investigation import ReasoningInvestigator
 from potbot.domain.errors import InvalidInputError
-from test_home_ordinary_answer import actor as actor
-from test_home_ordinary_answer import request, slot
+from tests.unit.test_home_ordinary_answer import actor as actor
+from tests.unit.test_home_ordinary_answer import request, slot
 
 
 @pytest.mark.parametrize(

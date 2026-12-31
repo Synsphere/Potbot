@@ -8,6 +8,7 @@ import json
 from datetime import UTC, datetime, timedelta
 
 import pytest
+
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import content_hash
 from potbot.evaluation import home_structured_formal_plan as f

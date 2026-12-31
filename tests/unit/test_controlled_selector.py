@@ -95,7 +95,8 @@ class ControlledSelectorTests(unittest.TestCase):
         changed=source(replace(s.frame,actor="the conservator"))
         with self.assertRaises(SelectionError):
             build_request(changed,p,state)
-        template=json.loads(p.template_json);template["grammar"]="root ::= \"x\""
+        template=json.loads(p.template_json)
+        template["grammar"]="root ::= \"x\""
         with self.assertRaises(SelectionError):
             SelectorProfile(canonical_json(template),content_hash(template))
 

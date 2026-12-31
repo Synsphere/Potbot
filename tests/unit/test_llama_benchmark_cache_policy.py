@@ -8,9 +8,11 @@ from pathlib import Path
 from unittest.mock import patch
 
 from potbot.evaluation.llama_benchmark_cache_policy import (
-    ARGS, SCHEMA, BenchmarkCachePolicy, CacheLogGuard,
+    ARGS,
+    BenchmarkCachePolicy,
+    CacheLogGuard,
 )
-from potbot.evaluation.sandbox_llama_runtime import SandboxLlamaServer, LlamaSandboxSettings
+from potbot.evaluation.sandbox_llama_runtime import LlamaSandboxSettings, SandboxLlamaServer
 
 HELP = b"-cram, --cache-ram N  cache size\n-ctxcp, --ctx-checkpoints N\n--cache-prompt, --no-cache-prompt  cache switch\n"
 DISABLED = b"I srv load_model: prompt cache is disabled - use --cache-ram N\nI srv load_model: context checkpoints disabled\n"

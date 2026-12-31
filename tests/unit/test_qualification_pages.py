@@ -347,6 +347,7 @@ class QualificationPagesTests(unittest.TestCase):
 
     def test_finecat_v2xl_formal_negative_exact_archive_and_scoped_signature(self):
         from cryptography.hazmat.primitives.serialization import load_pem_public_key
+
         from potbot.evaluation.qualification_scope_catalogue import DEVELOPMENT_EVIDENCE
 
         def digest(raw):

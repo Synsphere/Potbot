@@ -7,12 +7,12 @@ from dataclasses import replace
 from uuid import uuid4
 
 import pytest
-from test_native_desktop_guard import FRONT, OWN, cold, resident, resolver
 
 from potbot.domain.errors import InvalidInputError
 from potbot.evaluation import publisher_resident_guard as g
 from potbot.evaluation.publisher_release_catalogue import load_bundled_creator_quality
 from potbot.models import native_desktop_guard as d
+from tests.unit.test_native_desktop_guard import FRONT, OWN, cold, resident, resolver
 
 
 @pytest.fixture

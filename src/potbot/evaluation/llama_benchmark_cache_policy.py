@@ -8,7 +8,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-
 SCHEMA = "potbot.llama-benchmark-cache-disabled/1"
 ARGS = ("--cache-ram", "0", "--ctx-checkpoints", "0", "--no-cache-prompt")
 _FLAGS = {"--cache-ram", "-cram", "--ctx-checkpoints", "-ctxcp", "--swa-checkpoints",

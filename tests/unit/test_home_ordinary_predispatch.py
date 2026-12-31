@@ -3,11 +3,12 @@
 from unittest.mock import Mock
 
 import pytest
+
 from potbot.controller.reasoning_investigation import ReasoningInvestigator
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import content_hash
-from test_home_ordinary_answer import actor as actor
-from test_home_ordinary_answer import request, slot
+from tests.unit.test_home_ordinary_answer import actor as actor
+from tests.unit.test_home_ordinary_answer import request, slot
 
 
 @pytest.mark.parametrize(

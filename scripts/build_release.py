@@ -58,32 +58,37 @@ def main() -> None:
         moved = probe.with_name("renamed")
         probe.replace(moved)
         moved.unlink()
+    from potbot.evaluation.cloud_stateful_creator_catalogue import (
+        load_bundled_cloud_stateful_quality,
+        verify_cloud_stateful_sources,
+    )
+    from potbot.evaluation.cloud_stateful_creator_catalogue import (
+        release_resource_names as cloud_stateful_resource_names,
+    )
+    from potbot.evaluation.cloud_stateful_creator_catalogue import (
+        release_smoke_code as cloud_stateful_smoke_code,
+    )
+    from potbot.evaluation.feasibility_creator_catalogue import (
+        load_bundled_feasibility_quality,
+        verify_feasibility_sources,
+    )
+    from potbot.evaluation.feasibility_creator_catalogue import (
+        release_resource_names as feasibility_resource_names,
+    )
+    from potbot.evaluation.feasibility_creator_catalogue import (
+        release_smoke_code as feasibility_smoke_code,
+    )
     from potbot.evaluation.offline_model_qualifications import load_catalogue
     from potbot.evaluation.publisher_release_catalogue import (
         EVIDENCE_FILE,
         SPECIALIZATION,
         load_bundled_creator_quality,
     )
-
     from potbot.evaluation.selector_creator_catalogue import (
         load_bundled_selector_quality,
         release_resource_names,
         release_smoke_code,
         verify_source_resources,
-    )
-
-    from potbot.evaluation.feasibility_creator_catalogue import (
-        load_bundled_feasibility_quality,
-        release_resource_names as feasibility_resource_names,
-        release_smoke_code as feasibility_smoke_code,
-        verify_feasibility_sources,
-    )
-
-    from potbot.evaluation.cloud_stateful_creator_catalogue import (
-        load_bundled_cloud_stateful_quality,
-        release_resource_names as cloud_stateful_resource_names,
-        release_smoke_code as cloud_stateful_smoke_code,
-        verify_cloud_stateful_sources,
     )
     verify_cloud_stateful_sources()
     cloud_stateful = load_bundled_cloud_stateful_quality()

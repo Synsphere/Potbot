@@ -16,6 +16,7 @@ from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
+
 from potbot.core_runtime import UI_BROWSER_ORIGINS
 from potbot.tools.x11_workspace_server import (
     WorkspaceXServer,

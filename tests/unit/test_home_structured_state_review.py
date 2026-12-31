@@ -4,6 +4,7 @@ import json
 from dataclasses import replace
 
 import pytest
+
 from potbot.domain.errors import InvalidInputError
 from potbot.evaluation import home_structured_state_review as review
 

@@ -9,6 +9,7 @@ import struct
 from contextlib import contextmanager
 
 import pytest
+
 from potbot.domain.errors import InvalidInputError
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation import home_direct_qualification as native

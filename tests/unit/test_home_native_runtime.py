@@ -7,15 +7,15 @@ from datetime import UTC, datetime
 from types import SimpleNamespace
 
 import pytest
-from test_home_creator_route import body, make_client
-from test_home_structured_native_receipts import descriptor, tcp_table
 
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.evaluation import home_direct_qualification as native
 from potbot.evaluation import home_structured_native_receipts as receipts
 from potbot.models import home_native_completion as completion
 from potbot.models import home_native_runtime as runtime
+from tests.unit.test_home_creator_route import body, make_client
 from tests.unit.test_home_direct_qualification import native_observation, pure_observation
+from tests.unit.test_home_structured_native_receipts import descriptor, tcp_table
 
 
 class FakeSession:

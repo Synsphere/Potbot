@@ -8,6 +8,7 @@ from dataclasses import replace
 from uuid import UUID, uuid4
 
 import pytest
+
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.serialization import canonical_json, content_hash
 from potbot.models.action_receipt_projection import (

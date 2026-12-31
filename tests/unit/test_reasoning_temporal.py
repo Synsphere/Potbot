@@ -6,6 +6,7 @@ import hashlib
 from pathlib import Path
 
 import pytest
+
 from potbot.controller.reasoning_tree import ReasoningTree
 from potbot.controller.steering_triage import split_steering
 from potbot.domain.errors import InvalidInputError
@@ -161,6 +162,7 @@ def test_http_interrupt_has_explicit_error_code(stream: bool) -> None:
     from uuid import uuid4
 
     from fastapi.testclient import TestClient
+
     from potbot.api.server import ServerSettings, create_app
     from potbot.api.tasks import DevelopmentBearerAuth
     from potbot.controller.reasoning_runtime import ReasoningDispatchInterrupted

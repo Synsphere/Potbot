@@ -384,3 +384,33 @@ def test_planned_graph_work_cannot_be_promoted_without_implementation_evidence(r
     row["status"] = "qualified_subset"
     with pytest.raises(ValueError, match="Stage has no implementation evidence"):
         audit.validate_review(audit.ROOT, inventory, review)
+
+
+def test_stale_code_evidence_names_exact_source_and_digests(tmp_path: Path) -> None:
+    raw = b"def checked():\n    return True\n"
+    (tmp_path / "checked.py").write_bytes(raw)
+    actual = hashlib.sha256(raw).hexdigest()
+    review = {
+        "schema": "potbot.roadmap-review/1",
+        "reviewed_base": "synthetic",
+        "runtime_qualified": False,
+        "decision": "audit_complete",
+        "families": [
+            {
+                "id": "synthetic",
+                "status": "partial",
+                "assessment": "Synthetic regression",
+                "next_action": "Review changed source",
+                "owners": ["U00"],
+                "remaining": ["Review"],
+                "support_scope": "Synthetic only",
+                "code": [{"path": "checked.py", "symbol": "checked", "sha256": "0" * 64}],
+                "tests": [],
+            }
+        ],
+    }
+    with pytest.raises(ValueError, match="Stale code/test evidence: checked.py:checked") as error:
+        audit.validate_review(tmp_path, {"reviewed_base": "synthetic"}, review)
+    assert actual in str(error.value)
+    assert "0" * 64 in str(error.value)
+    assert "independent source review required" in str(error.value)

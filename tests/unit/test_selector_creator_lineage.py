@@ -9,11 +9,12 @@ from unittest.mock import patch
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
-from potbot.domain.serialization import canonical_json, content_hash as h
+from potbot.domain.serialization import canonical_json
+from potbot.domain.serialization import content_hash as h
 from potbot.evaluation import selector_creator_catalogue as base
 from potbot.evaluation import selector_creator_lineage as lineage
 from potbot.evaluation.offline_model_qualifications import coverage, load_catalogue
-from test_selector_creator_catalogue import fixture
+from tests.unit.test_selector_creator_catalogue import fixture
 
 
 def synthetic_lineage():
@@ -90,14 +91,18 @@ class SelectorContinuationTests(unittest.TestCase):
         e,pins,_=synthetic_lineage()
         with self.assertRaises(ValueError):
             base.creator_catalogue_entry(e)
-        result=coverage(load_catalogue(),expanded=True)
-        self.assertIn(result["new_scope_strict_qualified_cells"],(0,1))
+        catalogue_before = load_catalogue()
+        result = coverage(catalogue_before, expanded=True)
+        selector_cells = [cell for cell in result["cells"] if cell["role"] == base.ROLE]
+        self.assertEqual(len(selector_cells), 3)
+        self.assertTrue(all(not cell["qualifications"] for cell in selector_cells))
         with patch.object(lineage,"A1_PINS",pins):
             row=base.creator_catalogue_entry(e)
             self.assertEqual(row["passed"],109)
             self.assertEqual(row["case_count"],110)
             self.assertEqual(row["role"],base.ROLE)
             self.assertIn("original hard resource stop preserved",row["limitations"][1])
+        self.assertEqual(load_catalogue(), catalogue_before)
 
     def test_original_stop_and_cleanup_cannot_be_stripped(self):
         e,pins,_=synthetic_lineage()
@@ -115,10 +120,14 @@ class SelectorContinuationTests(unittest.TestCase):
                 altered=copy.deepcopy(e)
                 statement=altered["continuation_final"]["statement"]
                 suffix=statement["suffix_records"]
-                if mutation=="wrong start":suffix[0]["start_index"]=163
-                if mutation=="duplicate owner":suffix[0]["owner_identity_sha256"]=statement["original_prefix_records"][0]["owner_identity_sha256"]
-                if mutation=="duplicate journal":suffix[1]["journal_sha256"]=suffix[0]["journal_sha256"]
-                if mutation=="short suffix":suffix.pop()
+                if mutation=="wrong start":
+                    suffix[0]["start_index"]=163
+                if mutation=="duplicate owner":
+                    suffix[0]["owner_identity_sha256"]=statement["original_prefix_records"][0]["owner_identity_sha256"]
+                if mutation=="duplicate journal":
+                    suffix[1]["journal_sha256"]=suffix[0]["journal_sha256"]
+                if mutation=="short suffix":
+                    suffix.pop()
                 altered["continuation_final"]=sign(statement,"Potbot controlled selector continuation artifact final v1")
                 altered["aggregate"]["observer_statement_sha256"]=h(statement)
                 altered["aggregate_sha256"]=h(altered["aggregate"])
