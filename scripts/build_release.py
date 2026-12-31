@@ -90,6 +90,7 @@ def main() -> None:
         release_smoke_code,
         verify_source_resources,
     )
+
     verify_cloud_stateful_sources()
     cloud_stateful = load_bundled_cloud_stateful_quality()
     verify_feasibility_sources()
@@ -263,8 +264,10 @@ def main() -> None:
             )
             + ("; " if creator else "")
             + release_smoke_code(qualified=bool(selector))
-            + "; " + feasibility_smoke_code(qualified=bool(feasibility))
-            + "; " + cloud_stateful_smoke_code(qualified=bool(cloud_stateful)),
+            + "; "
+            + feasibility_smoke_code(qualified=bool(feasibility))
+            + "; "
+            + cloud_stateful_smoke_code(qualified=bool(cloud_stateful)),
             cwd=Path(temporary),
         )
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()

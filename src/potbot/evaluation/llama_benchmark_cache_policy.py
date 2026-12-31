@@ -1,4 +1,5 @@
 """Explicit cache-disabled llama.cpp BENCHMARK profile, never a production migration."""
+
 from __future__ import annotations
 
 import hashlib
@@ -10,8 +11,15 @@ from typing import Any
 
 SCHEMA = "potbot.llama-benchmark-cache-disabled/1"
 ARGS = ("--cache-ram", "0", "--ctx-checkpoints", "0", "--no-cache-prompt")
-_FLAGS = {"--cache-ram", "-cram", "--ctx-checkpoints", "-ctxcp", "--swa-checkpoints",
-          "--cache-prompt", "--no-cache-prompt"}
+_FLAGS = {
+    "--cache-ram",
+    "-cram",
+    "--ctx-checkpoints",
+    "-ctxcp",
+    "--swa-checkpoints",
+    "--cache-prompt",
+    "--no-cache-prompt",
+}
 _HASH = re.compile(r"[0-9a-f]{64}\Z")
 _GROWTH = re.compile(
     r"prompt cache is enabled|context checkpoints enabled|created context checkpoint|"
@@ -37,16 +45,24 @@ class BenchmarkCachePolicy:
     def parse(cls, raw: object) -> BenchmarkCachePolicy | None:
         if raw is None:
             return None
-        if (not isinstance(raw, dict) or set(raw) != {"schema", "binary_sha256", "help_sha256"}
-                or raw["schema"] != SCHEMA
-                or any(type(raw[k]) is not str or not _HASH.fullmatch(raw[k])
-                       for k in ("binary_sha256", "help_sha256"))):
+        if (
+            not isinstance(raw, dict)
+            or set(raw) != {"schema", "binary_sha256", "help_sha256"}
+            or raw["schema"] != SCHEMA
+            or any(
+                type(raw[k]) is not str or not _HASH.fullmatch(raw[k])
+                for k in ("binary_sha256", "help_sha256")
+            )
+        ):
             raise ValueError("Invalid exact benchmark cache policy")
         return cls(raw["binary_sha256"], raw["help_sha256"])
 
     def descriptor(self) -> dict[str, str]:
-        return {"schema": SCHEMA, "binary_sha256": self.binary_sha256,
-                "help_sha256": self.help_sha256}
+        return {
+            "schema": SCHEMA,
+            "binary_sha256": self.binary_sha256,
+            "help_sha256": self.help_sha256,
+        }
 
     def verify_binary(self, path: Path) -> None:
         with path.open("rb") as stream:
@@ -61,17 +77,28 @@ class BenchmarkCachePolicy:
             raise ValueError("Native cache capability help changed")
         text = (stdout + b"\n" + stderr).decode("utf-8", errors="strict")
         # Match option declarations, not a prose mention or unrelated option prefix.
-        declarations = [re.split(r"\s{2,}", line.strip(), maxsplit=1)[0]
-                        for line in text.splitlines() if line.lstrip().startswith("-")]
+        declarations = [
+            re.split(r"\s{2,}", line.strip(), maxsplit=1)[0]
+            for line in text.splitlines()
+            if line.lstrip().startswith("-")
+        ]
+
         def option(flag: str) -> bool:
             return any(
                 re.search(r"(?<![\w-])" + re.escape(flag) + r"(?=[\s,]|$)", line)
                 for line in declarations
             )
-        if not all(option(flag) for flag in ("--cache-ram", "--ctx-checkpoints", "--no-cache-prompt")):
+
+        if not all(
+            option(flag) for flag in ("--cache-ram", "--ctx-checkpoints", "--no-cache-prompt")
+        ):
             raise ValueError("Runtime does not declare every exact cache-disable option")
-        return {"policy": self.descriptor(), "actual_help_sha256": digest,
-                "supported_options": list(ARGS[::2]), "actual_returncode": returncode}
+        return {
+            "policy": self.descriptor(),
+            "actual_help_sha256": digest,
+            "supported_options": list(ARGS[::2]),
+            "actual_returncode": returncode,
+        }
 
     def command(self, argv: list[str]) -> list[str]:
         if any(arg.split("=", 1)[0] in _FLAGS for arg in argv):
@@ -129,5 +156,9 @@ class CacheLogGuard:
             self.checkpoints_off |= _CHECKPOINTS_OFF in text
         if require_startup and not (self.cache_off and self.checkpoints_off):
             raise ValueError("Native cache/checkpoint disabled startup proof missing")
-        return {"prompt_cache_disabled": self.cache_off, "context_checkpoints_disabled": self.checkpoints_off,
-                "observed_log_bytes": self.offset, "growth_observed": False}
+        return {
+            "prompt_cache_disabled": self.cache_off,
+            "context_checkpoints_disabled": self.checkpoints_off,
+            "observed_log_bytes": self.offset,
+            "growth_observed": False,
+        }

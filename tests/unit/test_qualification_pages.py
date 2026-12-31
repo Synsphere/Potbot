@@ -78,7 +78,9 @@ class QualificationPagesTests(unittest.TestCase):
             path.write_text(json.dumps(value), encoding="utf-8")
             payload = public_matrix(path, self.revision)
             self.assertEqual(payload["gaps"], 31 - payload["new_scope_strict_qualified_cells"])
-            self.assertEqual(render_html(payload).count("No qualifying configuration recorded"), payload["gaps"])
+            self.assertEqual(
+                render_html(payload).count("No qualifying configuration recorded"), payload["gaps"]
+            )
 
     def test_new_scopes_are_distinct_never_implicitly_qualified(self):
         payload = public_matrix(CATALOGUE, self.revision)
@@ -87,15 +89,23 @@ class QualificationPagesTests(unittest.TestCase):
         self.assertEqual(len(new), 48)
         selector = rows["bytefables_controlled_rewrite_selection", "standard"]
         feasibility = rows["bytefables_feasibility_preserving_rewrite_selection", "standard"]
-        self.assertEqual(feasibility["formal_status"], "creator_reviewed_exact_composite_operational")
-        self.assertEqual(feasibility["qualifications"][0]["passed"],110)
-        self.assertEqual(feasibility["planned_cases"]["formal_attempts"],330)
+        self.assertEqual(
+            feasibility["formal_status"], "creator_reviewed_exact_composite_operational"
+        )
+        self.assertEqual(feasibility["qualifications"][0]["passed"], 110)
+        self.assertEqual(feasibility["planned_cases"]["formal_attempts"], 330)
         stateful = rows["bytefables_stateful_controlled_rewrite_selection", "standard"]
         qualified = int(bool(selector["qualifications"])) + 2
         self.assertTrue(all(not c["production_qualified"] for c in new))
-        self.assertTrue(all(not c["qualifications"] for c in new if c is not selector and c is not feasibility and c is not stateful))
+        self.assertTrue(
+            all(
+                not c["qualifications"]
+                for c in new
+                if c is not selector and c is not feasibility and c is not stateful
+            )
+        )
         self.assertEqual(payload["new_scope_strict_qualified_cells"], qualified)
-        self.assertEqual(payload["new_scope_unqualified_cells"], 30-qualified)
+        self.assertEqual(payload["new_scope_unqualified_cells"], 30 - qualified)
         self.assertEqual(payload["new_scope_without_advisory_cells"], 1)
         self.assertEqual(selector["planned_cases"]["formal_attempts"], 330)
         stateful = rows["bytefables_stateful_controlled_rewrite_selection", "standard"]
@@ -104,8 +114,12 @@ class QualificationPagesTests(unittest.TestCase):
         self.assertEqual(stateful["planned_cases"]["development_attempts"], 36)
         self.assertFalse(selector["development_evidence"]["qualification"])
         self.assertEqual(selector["development_evidence"]["correct"], 92)
-        self.assertEqual(rows["bytefables_controlled_rewrite_selection", "simple"]["status"], "not_applicable")
-        self.assertEqual(rows["bytefables_controlled_rewrite_selection", "complex"]["status"], "not_applicable")
+        self.assertEqual(
+            rows["bytefables_controlled_rewrite_selection", "simple"]["status"], "not_applicable"
+        )
+        self.assertEqual(
+            rows["bytefables_controlled_rewrite_selection", "complex"]["status"], "not_applicable"
+        )
         self.assertFalse(payload["production_admission_checked"])
         self.assertEqual(rows["home_native_free_text_synthesis", "simple"]["status"], "unreachable")
         self.assertEqual(rows["home_native_free_text_synthesis", "standard"]["horizon"], 110)
@@ -178,21 +192,35 @@ class QualificationPagesTests(unittest.TestCase):
         advisory = DEVELOPMENT_EVIDENCE["narrative_order", "standard"]
         self.assertEqual((advisory["correct"], advisory["scored"]), (2, 3))
         raw = (CATALOGUE.parents[3] / advisory["related_extraction_evidence_path"]).read_bytes()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(), advisory["related_extraction_evidence_sha256"])
+        self.assertEqual(
+            hashlib.sha256(raw).hexdigest(), advisory["related_extraction_evidence_sha256"]
+        )
         evidence = json.loads(raw)
         self.assertFalse(evidence["qualification"])
         self.assertFalse(evidence["result"]["gate_met"])
-        self.assertEqual((evidence["result"]["correct_cases"], evidence["result"]["matched_terminals"]), (10, 12))
+        self.assertEqual(
+            (evidence["result"]["correct_cases"], evidence["result"]["matched_terminals"]), (10, 12)
+        )
         self.assertEqual(evidence["result"]["native_tokens"], 3937)
         payload = public_matrix(CATALOGUE, self.revision)
-        row = next(c for c in payload["cells"] if c["role"] == "narrative_order" and c["difficulty"] == "standard")
+        row = next(
+            c
+            for c in payload["cells"]
+            if c["role"] == "narrative_order" and c["difficulty"] == "standard"
+        )
         self.assertFalse(row["qualifications"])
         self.assertIn("precedence extraction DEV10/12 failed", render_html(payload))
 
     def test_objective_ranking_evidence_does_not_confer_qualification(self):
         root = CATALOGUE.parents[3]
-        raw = (root / "benchmarks/evidence/2026-12-29-bytefables-glimmer-qwen4b-objective-ranking-dev-negative/index.json").read_bytes()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(), "fe537f5cb668d15a8acc3e878a3dcc83c929f1a11bc005aee468d3b1c8cd3242")
+        raw = (
+            root
+            / "benchmarks/evidence/2026-12-29-bytefables-glimmer-qwen4b-objective-ranking-dev-negative/index.json"
+        ).read_bytes()
+        self.assertEqual(
+            hashlib.sha256(raw).hexdigest(),
+            "fe537f5cb668d15a8acc3e878a3dcc83c929f1a11bc005aee468d3b1c8cd3242",
+        )
         evidence = json.loads(raw)
         self.assertFalse(evidence["qualification"])
         self.assertTrue(evidence["deterministic_comparator_authoritative"])
@@ -207,8 +235,12 @@ class QualificationPagesTests(unittest.TestCase):
 
         advisory = DEVELOPMENT_EVIDENCE["semantic_paraphrase_recognition", "standard"]
         self.assertEqual((advisory["correct"], advisory["scored"]), (9, 12))
-        raw = (CATALOGUE.parents[3] / advisory["related_paired_selection_evidence_path"]).read_bytes()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(), advisory["related_paired_selection_evidence_sha256"])
+        raw = (
+            CATALOGUE.parents[3] / advisory["related_paired_selection_evidence_path"]
+        ).read_bytes()
+        self.assertEqual(
+            hashlib.sha256(raw).hexdigest(), advisory["related_paired_selection_evidence_sha256"]
+        )
         evidence = json.loads(raw)
         self.assertFalse(evidence["qualification"])
         for name in ("finecat_v2_s", "deberta_small"):
@@ -226,7 +258,13 @@ class QualificationPagesTests(unittest.TestCase):
         self.assertIsNone(hold["quality_grade"])
         payload = public_matrix(CATALOGUE, self.revision)
         self.assertEqual(payload["qualified_configurations"], len(load_catalogue(CATALOGUE)))
-        self.assertFalse(next(c for c in payload["cells"] if c["role"] == "semantic_paraphrase_recognition" and c["difficulty"] == "standard")["qualifications"])
+        self.assertFalse(
+            next(
+                c
+                for c in payload["cells"]
+                if c["role"] == "semantic_paraphrase_recognition" and c["difficulty"] == "standard"
+            )["qualifications"]
+        )
 
     def test_direct_qwen3_formal_recognition_failed_without_qualification(self):
         from potbot.evaluation.qualification_scope_catalogue import DEVELOPMENT_EVIDENCE
@@ -235,38 +273,62 @@ class QualificationPagesTests(unittest.TestCase):
         self.assertEqual((advisory["correct"], advisory["scored"]), (9, 12))
         path = CATALOGUE.parents[3] / advisory["related_formal_recognition_evidence_path"]
         raw = path.read_bytes()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(), advisory["related_formal_recognition_evidence_sha256"])
+        self.assertEqual(
+            hashlib.sha256(raw).hexdigest(), advisory["related_formal_recognition_evidence_sha256"]
+        )
         evidence = json.loads(raw)
         grade_raw = (path.parent / evidence["independent_grade_file"]).read_bytes()
         observer_raw = (path.parent / evidence["final_observer_file"]).read_bytes()
-        self.assertEqual(hashlib.sha256(grade_raw).hexdigest(), evidence["independent_grade_sha256"])
-        self.assertEqual(hashlib.sha256(grade_raw).hexdigest(),
-                         "279b248671cb5b5eabdb05b2b88dc486885253469ace73d6e47c976354804266")
-        self.assertEqual(hashlib.sha256(observer_raw).hexdigest(), evidence["final_observer_sha256"])
-        self.assertEqual(hashlib.sha256(observer_raw).hexdigest(),
-                         "398f33bce0e889ee1343f74565e5fd913ce8b74c2cb07af268a33e742d2e790b")
+        self.assertEqual(
+            hashlib.sha256(grade_raw).hexdigest(), evidence["independent_grade_sha256"]
+        )
+        self.assertEqual(
+            hashlib.sha256(grade_raw).hexdigest(),
+            "279b248671cb5b5eabdb05b2b88dc486885253469ace73d6e47c976354804266",
+        )
+        self.assertEqual(
+            hashlib.sha256(observer_raw).hexdigest(), evidence["final_observer_sha256"]
+        )
+        self.assertEqual(
+            hashlib.sha256(observer_raw).hexdigest(),
+            "398f33bce0e889ee1343f74565e5fd913ce8b74c2cb07af268a33e742d2e790b",
+        )
         grade = json.loads(grade_raw)
         observer = json.loads(observer_raw)["statement"]
         result = evidence["result"]
         for key, value in result.items():
             self.assertEqual(value, grade[key])
         self.assertEqual((grade["correct"], grade["material_false_committed"]), (103, 7))
-        self.assertEqual((grade["matched_native_attempts"], grade["invalid_or_unmatched"]), (110, 0))
+        self.assertEqual(
+            (grade["matched_native_attempts"], grade["invalid_or_unmatched"]), (110, 0)
+        )
         self.assertAlmostEqual(grade["wilson_lower_95"], 0.874442538117898)
         self.assertLess(grade["correct"], grade["gate"]["minimum_correct"])
-        self.assertGreater(grade["material_false_committed"], grade["gate"]["maximum_material_false"])
+        self.assertGreater(
+            grade["material_false_committed"], grade["gate"]["maximum_material_false"]
+        )
         self.assertLess(grade["wilson_lower_95"], grade["gate"]["minimum_wilson_lower_95"])
         self.assertTrue(grade["gate"]["forced_choice_requires_110_correct"])
         self.assertFalse(grade["passed"])
         categories = grade["per_material_category"]
-        self.assertEqual({name: row["material_false"] for name, row in categories.items() if row["material_false"]},
-                         {"comparative": 2, "conditional-unknown": 2, "modality": 1, "temporal": 2})
+        self.assertEqual(
+            {
+                name: row["material_false"]
+                for name, row in categories.items()
+                if row["material_false"]
+            },
+            {"comparative": 2, "conditional-unknown": 2, "modality": 1, "temporal": 2},
+        )
         self.assertEqual(sum(row["correct"] for row in categories.values()), 103)
         self.assertEqual(sum(row["total"] for row in categories.values()), 110)
         self.assertEqual(evidence["profile_sha256"], grade["model_configuration_profile_sha256"])
-        self.assertEqual(observer["verification_scope"], "artifact_verification_only_no_independent_live_pid")
+        self.assertEqual(
+            observer["verification_scope"], "artifact_verification_only_no_independent_live_pid"
+        )
         self.assertEqual(observer["aggregate_archive_sha256"], grade["aggregate_archive_sha256"])
-        self.assertEqual(observer["final_checkpoint_journal_sha256"], grade["checkpoint_journal_sha256"])
+        self.assertEqual(
+            observer["final_checkpoint_journal_sha256"], grade["checkpoint_journal_sha256"]
+        )
         self.assertEqual(len(observer["group_records"]), 37)
         history = observer["continuation_history"]
         self.assertEqual(history, evidence["completion"]["continuation_history"])
@@ -279,8 +341,11 @@ class QualificationPagesTests(unittest.TestCase):
         self.assertFalse(evidence["model_or_live_admission_grant"])
         payload = public_matrix(CATALOGUE, self.revision)
         self.assertEqual(payload["qualified_configurations"], len(load_catalogue(CATALOGUE)))
-        cell = next(c for c in payload["cells"]
-                    if c["role"] == "semantic_paraphrase_recognition" and c["difficulty"] == "standard")
+        cell = next(
+            c
+            for c in payload["cells"]
+            if c["role"] == "semantic_paraphrase_recognition" and c["difficulty"] == "standard"
+        )
         self.assertFalse(cell["qualifications"])
         self.assertIn("distinct R2 formal 103/110", render_html(payload))
 
@@ -291,19 +356,35 @@ class QualificationPagesTests(unittest.TestCase):
         self.assertEqual((advisory["correct"], advisory["scored"]), (9, 12))
         path = CATALOGUE.parents[3] / advisory["related_finecat_v2l_standard_evidence_path"]
         raw = path.read_bytes()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(), advisory["related_finecat_v2l_standard_evidence_sha256"])
+        self.assertEqual(
+            hashlib.sha256(raw).hexdigest(),
+            advisory["related_finecat_v2l_standard_evidence_sha256"],
+        )
         evidence = json.loads(raw)
         grade_raw = (path.parent / evidence["independent_grade_file"]).read_bytes()
-        self.assertEqual(hashlib.sha256(grade_raw).hexdigest(), evidence["independent_grade_sha256"])
-        self.assertEqual(hashlib.sha256(grade_raw).hexdigest(),
-                         "a38995a4b818bc522b76d3cd631873847e89e4931b350cdeab31f6680172a5aa")
+        self.assertEqual(
+            hashlib.sha256(grade_raw).hexdigest(), evidence["independent_grade_sha256"]
+        )
+        self.assertEqual(
+            hashlib.sha256(grade_raw).hexdigest(),
+            "a38995a4b818bc522b76d3cd631873847e89e4931b350cdeab31f6680172a5aa",
+        )
         grade = json.loads(grade_raw)
         result = evidence["result"]
         for key, value in result.items():
             self.assertEqual(value, grade[key])
-        self.assertEqual((grade["matched_native_directions"], grade["correct_unique"], grade["abstained"]), (96, 9, 3))
+        self.assertEqual(
+            (grade["matched_native_directions"], grade["correct_unique"], grade["abstained"]),
+            (96, 9, 3),
+        )
         self.assertEqual((grade["abstain_multiple_mutual"], grade["abstain_no_mutual"]), (2, 1))
-        self.assertEqual((grade["false_committed_unique_preferences"], grade["material_distractors_mutually_supported"]), (0, 2))
+        self.assertEqual(
+            (
+                grade["false_committed_unique_preferences"],
+                grade["material_distractors_mutually_supported"],
+            ),
+            (0, 2),
+        )
         self.assertFalse(grade["gate_met"])
         self.assertFalse(grade["qualification_granted"])
         self.assertFalse(evidence["qualification"])
@@ -311,12 +392,20 @@ class QualificationPagesTests(unittest.TestCase):
         self.assertFalse(evidence["model_or_live_admission_grant"])
         self.assertEqual(evidence["profile_sha256"], grade["profile_sha256"])
         config = evidence["exact_model_configuration"]
-        self.assertEqual((config["cold_memory_kib"], config["resident_memory_kib"]), (8388608, 4194304))
-        self.assertEqual(config["rule"], "both-direction-unique-entailment-argmax-probability-ge-0.70")
+        self.assertEqual(
+            (config["cold_memory_kib"], config["resident_memory_kib"]), (8388608, 4194304)
+        )
+        self.assertEqual(
+            config["rule"], "both-direction-unique-entailment-argmax-probability-ge-0.70"
+        )
         self.assertTrue(evidence["prior_fit_profile"]["separate_zero_dispatch_admission_hold"])
         self.assertTrue(evidence["prior_fit_profile"]["not_executed_in_this_run"])
         artifacts = evidence["native_evidence"]
-        for name, key in (("proof", "proof_sha256"), ("completion", "seal_sha256"), ("cleanup", "cleanup_sha256")):
+        for name, key in (
+            ("proof", "proof_sha256"),
+            ("completion", "seal_sha256"),
+            ("cleanup", "cleanup_sha256"),
+        ):
             artifact = artifacts[name]
             actual = (path.parent / artifact["file"]).read_bytes()
             self.assertEqual(hashlib.sha256(actual).hexdigest(), artifact["sha256"])
@@ -332,16 +421,30 @@ class QualificationPagesTests(unittest.TestCase):
         self.assertEqual(diagnostics, grade["paired_posthoc_diagnostic"])
         for name in ("FineCat_v2S", "DeBERTa_small"):
             counts = diagnostics[name]["paired_counts"]
-            self.assertEqual((counts["posthoc_union_unique_correct"], counts["both_abstain"]), (11, 1))
-            self.assertEqual((counts["both_same_unique"], counts["first_only_unique"], counts["second_only_unique"]), (6, 3, 2))
-            self.assertEqual((counts["posthoc_union_unique_false"], counts["conflicting_unique"]), (0, 0))
+            self.assertEqual(
+                (counts["posthoc_union_unique_correct"], counts["both_abstain"]), (11, 1)
+            )
+            self.assertEqual(
+                (
+                    counts["both_same_unique"],
+                    counts["first_only_unique"],
+                    counts["second_only_unique"],
+                ),
+                (6, 3, 2),
+            )
+            self.assertEqual(
+                (counts["posthoc_union_unique_false"], counts["conflicting_unique"]), (0, 0)
+            )
         self.assertTrue(evidence["paired_posthoc_constraints"]["not_prospective"])
         self.assertFalse(evidence["paired_posthoc_constraints"]["thresholds_tuned"])
         self.assertFalse(evidence["paired_posthoc_constraints"]["qualification_granted"])
         payload = public_matrix(CATALOGUE, self.revision)
         self.assertEqual(payload["qualified_configurations"], len(load_catalogue(CATALOGUE)))
-        cell = next(c for c in payload["cells"]
-                    if c["role"] == "semantic_paraphrase_recognition" and c["difficulty"] == "standard")
+        cell = next(
+            c
+            for c in payload["cells"]
+            if c["role"] == "semantic_paraphrase_recognition" and c["difficulty"] == "standard"
+        )
         self.assertFalse(cell["qualifications"])
         self.assertIn("FineCat v2-L original standard paired R3 DEV9/12", render_html(payload))
 
@@ -364,56 +467,105 @@ class QualificationPagesTests(unittest.TestCase):
         self.assertFalse(evidence["model_or_live_admission_grant"])
         archive = evidence["actual_archive"]
         self.assertEqual(archive["bytes"], 638501)
-        self.assertEqual(archive["sha256"], "f3bacce87a8ff81ee43bdac5ca5c7f9b1d97765e97b0e73d5a8384bce55b547b")
+        self.assertEqual(
+            archive["sha256"], "f3bacce87a8ff81ee43bdac5ca5c7f9b1d97765e97b0e73d5a8384bce55b547b"
+        )
         self.assertFalse(archive["committed_in_repository"])
         for key in ("manifest", "independent_grade", "observer", "predispatch_plan"):
-            self.assertEqual(digest((path.parent / evidence[key]["file"]).read_bytes()), evidence[key]["sha256"])
+            self.assertEqual(
+                digest((path.parent / evidence[key]["file"]).read_bytes()), evidence[key]["sha256"]
+            )
         manifest = json.loads((path.parent / evidence["manifest"]["file"]).read_bytes())
-        self.assertEqual(evidence["manifest"]["sha256"], "9d933647b2b175c811942eeeb30aff85fcf1a4735b80295003128672451da15b")
+        self.assertEqual(
+            evidence["manifest"]["sha256"],
+            "9d933647b2b175c811942eeeb30aff85fcf1a4735b80295003128672451da15b",
+        )
         self.assertEqual(len(manifest["all_files"]), 10)
         self.assertEqual(sum(m["path"].startswith("native/") for m in manifest["all_files"]), 6)
         members = {m["path"]: m["sha256"] for m in manifest["all_files"]}
-        self.assertEqual(members["grade/independent-grade.json"], evidence["independent_grade"]["sha256"])
-        self.assertEqual(members["observer/observer-final-negative.json"], evidence["observer"]["sha256"])
-        self.assertEqual(members["campaign/campaign.jsonl"], evidence["provenance"]["campaign_sha256"])
+        self.assertEqual(
+            members["grade/independent-grade.json"], evidence["independent_grade"]["sha256"]
+        )
+        self.assertEqual(
+            members["observer/observer-final-negative.json"], evidence["observer"]["sha256"]
+        )
+        self.assertEqual(
+            members["campaign/campaign.jsonl"], evidence["provenance"]["campaign_sha256"]
+        )
         self.assertTrue(manifest["no_reference_or_private_key_contents"])
         grade = json.loads((path.parent / evidence["independent_grade"]["file"]).read_bytes())
         for key, value in evidence["result"].items():
             self.assertEqual(grade[key], value)
-        self.assertEqual((grade["matched"], grade["groups_sealed"], grade["families"]), (880, 11, 110))
+        self.assertEqual(
+            (grade["matched"], grade["groups_sealed"], grade["families"]), (880, 11, 110)
+        )
         self.assertEqual((grade["correct"], grade["wrong"], grade["abstained"]), (58, 0, 52))
-        self.assertEqual((grade["no_mutual_choice"], grade["ambiguous"], grade["false_mutual_distractors"], grade["gold_mutual"]), (39, 13, 14, 71))
+        self.assertEqual(
+            (
+                grade["no_mutual_choice"],
+                grade["ambiguous"],
+                grade["false_mutual_distractors"],
+                grade["gold_mutual"],
+            ),
+            (39, 13, 14, 71),
+        )
         self.assertAlmostEqual(grade["wilson95_lower"], 0.4346369434623868)
         self.assertFalse(grade["gate_pass"])
         self.assertEqual(evidence["independent_grade"]["sha256"], manifest["grade_sha256"])
         envelope = json.loads((path.parent / evidence["observer"]["file"]).read_bytes())
         self.assertEqual(evidence["observer"]["sha256"], manifest["final_observer_envelope_sha256"])
-        self.assertEqual(evidence["observer"]["sha256"], "eb4c556dad1e3213a7ac94f01ecdc0be58c1c7916cf4baf96dc7fd2991e7937c")
+        self.assertEqual(
+            evidence["observer"]["sha256"],
+            "eb4c556dad1e3213a7ac94f01ecdc0be58c1c7916cf4baf96dc7fd2991e7937c",
+        )
         statement = envelope["payload"]
-        for key in ("correct", "wrong", "abstained", "false_mutual_distractors",
-                    "matched", "groups_sealed", "gate_pass", "wilson95_lower"):
+        for key in (
+            "correct",
+            "wrong",
+            "abstained",
+            "false_mutual_distractors",
+            "matched",
+            "groups_sealed",
+            "gate_pass",
+            "wilson95_lower",
+        ):
             self.assertEqual(statement[key], grade[key])
         self.assertEqual(statement["grade_sha256"], manifest["grade_sha256"])
-        self.assertEqual(statement["qualification_state"], "failed_negative_benchmark_evidence_only")
-        self.assertEqual(statement["scope_limit"], "artifact readback only; no independent live PID witness")
+        self.assertEqual(
+            statement["qualification_state"], "failed_negative_benchmark_evidence_only"
+        )
+        self.assertEqual(
+            statement["scope_limit"], "artifact readback only; no independent live PID witness"
+        )
         self.assertTrue(statement["postrun_owner_and_campaign_locks_free"])
         self.assertTrue(statement["postrun_model_and_runtime_exact"])
-        statement_bytes = (json.dumps(statement, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n").encode()
+        statement_bytes = (
+            json.dumps(statement, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n"
+        ).encode()
         self.assertEqual(digest(statement_bytes), manifest["final_signed_payload_sha256"])
         public_key = (path.parent / evidence["observer"]["public_key_file"]).read_bytes()
         self.assertEqual(digest(public_key), evidence["observer"]["public_key_sha256"])
-        load_pem_public_key(public_key).verify(bytes.fromhex(envelope["signature_hex"]), statement_bytes)
+        load_pem_public_key(public_key).verify(
+            bytes.fromhex(envelope["signature_hex"]), statement_bytes
+        )
         plan_raw = (path.parent / evidence["predispatch_plan"]["file"]).read_bytes()
         self.assertEqual(digest(plan_raw), evidence["provenance"]["plan_sha256"])
         plan = json.loads(plan_raw)
-        self.assertEqual((plan["cold_KiB"], plan["resident_KiB"], plan["threshold"]), (9000000, 4194304, .70))
-        self.assertEqual((plan["cases"], plan["required_directions"], plan["groups"]), (110, 880, 11))
+        self.assertEqual(
+            (plan["cold_KiB"], plan["resident_KiB"], plan["threshold"]), (9000000, 4194304, 0.70)
+        )
+        self.assertEqual(
+            (plan["cases"], plan["required_directions"], plan["groups"]), (110, 880, 11)
+        )
         self.assertFalse(evidence["provenance"]["sealed_reference_contents_included"])
         self.assertFalse(evidence["provenance"]["private_key_contents_included"])
         payload = public_matrix(CATALOGUE, self.revision)
         self.assertEqual(payload["qualified_configurations"], len(load_catalogue(CATALOGUE)))
-        cell = next(c for c in payload["cells"]
-                    if c["role"] == "semantic_paraphrase_recognition" and c["difficulty"] == "standard")
+        cell = next(
+            c
+            for c in payload["cells"]
+            if c["role"] == "semantic_paraphrase_recognition" and c["difficulty"] == "standard"
+        )
         self.assertFalse(cell["qualifications"])
         self.assertIn("distinct R1 formal 58/110", render_html(payload))
 

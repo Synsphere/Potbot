@@ -201,7 +201,6 @@ DEVELOPMENT_EVIDENCE: dict[tuple[str, str], dict[str, Any]] = {
         "source_path": "benchmarks/evidence/2026-12-29-qwen9b-controlled-selector-a1-negative/index.json",
         "source_sha256": "02ce1c30c4936740d318aa311ab1fb0e43c4a8135d7710f5d4d93b42260ef575",
     },
-
     (STATEFUL_SELECTOR_ROLE, "standard"): {
         "correct": 104,
         "method": "Two independent exact native formal profiles each failed 104/110; all330 safe distinct noncopies in each, not transferred to feasibility composite",
@@ -212,7 +211,6 @@ DEVELOPMENT_EVIDENCE: dict[tuple[str, str], dict[str, Any]] = {
         "source_path": "benchmarks/evidence/2026-12-29-qwen9b-stateful-native-grammar-negative/index.json",
         "source_sha256": "74bd57e8580005fb2c5ebb389307a13843041cb6340eab12eaf3d85d248b249f",
     },
-
     ("home_native_free_text_synthesis", "standard"): {
         "correct": 5,
         "invalid_evidence_answers": 3,
@@ -521,13 +519,24 @@ DEVELOPMENT_EVIDENCE: dict[tuple[str, str], dict[str, Any]] = {
 
 def _counts(suite: str, mode: str, tier: str) -> dict[str, Any]:
     if suite in (STATEFUL_SELECTOR_SUITE, FEASIBILITY_SUITE):
-        return {"development_source_groups": 12, "development_attempts": 36, "attempts_per_source": 3,
-                "formal_holdout_minimum_groups":110,"formal_attempts":330,
-                "independent_attempts": False, "new_exact_profile_formal_receipt_required": True}
+        return {
+            "development_source_groups": 12,
+            "development_attempts": 36,
+            "attempts_per_source": 3,
+            "formal_holdout_minimum_groups": 110,
+            "formal_attempts": 330,
+            "independent_attempts": False,
+            "new_exact_profile_formal_receipt_required": True,
+        }
     if suite == SELECTOR_SUITE:
-        return {"development_source_groups": 12, "development_attempts": 36,
-                "formal_holdout_minimum_groups": 110, "formal_attempts": 330,
-                "attempts_per_source": 3, "independent_attempts": False}
+        return {
+            "development_source_groups": 12,
+            "development_attempts": 36,
+            "formal_holdout_minimum_groups": 110,
+            "formal_attempts": 330,
+            "attempts_per_source": 3,
+            "independent_attempts": False,
+        }
     if suite == HOME_SUITE:
         return {
             "development": 12,
@@ -587,15 +596,26 @@ def new_scope_cells(
 
     # Only the explicitly implemented resource-backed selector can leave the
     # new-scope advisory matrix. Never auto-promote any arbitrary catalogue row.
-    selector = load_bundled_selector_quality(rows) if any(
-        r["role"] == SELECTOR_ROLE or r["specialization"] == SELECTOR_SUITE for r in rows
-    ) else None
-    feasibility = load_bundled_feasibility_quality(rows) if any(
-        r["role"] == FEASIBILITY_ROLE or r["specialization"] == FEASIBILITY_SUITE for r in rows
-    ) else None
-    cloud_stateful = load_bundled_cloud_stateful_quality(rows) if any(
-        r["role"] == STATEFUL_SELECTOR_ROLE or r["specialization"] == STATEFUL_SELECTOR_SUITE for r in rows
-    ) else None
+    selector = (
+        load_bundled_selector_quality(rows)
+        if any(r["role"] == SELECTOR_ROLE or r["specialization"] == SELECTOR_SUITE for r in rows)
+        else None
+    )
+    feasibility = (
+        load_bundled_feasibility_quality(rows)
+        if any(
+            r["role"] == FEASIBILITY_ROLE or r["specialization"] == FEASIBILITY_SUITE for r in rows
+        )
+        else None
+    )
+    cloud_stateful = (
+        load_bundled_cloud_stateful_quality(rows)
+        if any(
+            r["role"] == STATEFUL_SELECTOR_ROLE or r["specialization"] == STATEFUL_SELECTOR_SUITE
+            for r in rows
+        )
+        else None
+    )
     result = []
     for role, label, suite, mode, unit, applicable, description in SCOPES:
         for tier, (horizon, target) in policy.items():
@@ -625,7 +645,11 @@ def new_scope_cells(
                     horizon = HOME_HORIZONS[tier]
                     target = HOME_TARGETS[tier]
                 elif suite == SELECTOR_SUITE:
-                    formal = "exact_profile_formal_negative" if measured else "independently_reviewed_exact_profile_pending"
+                    formal = (
+                        "exact_profile_formal_negative"
+                        if measured
+                        else "independently_reviewed_exact_profile_pending"
+                    )
                 elif suite == STATEFUL_SELECTOR_SUITE:
                     formal = "exact_profile_formal_negative"
                 elif suite == FEASIBILITY_SUITE:
@@ -638,19 +662,35 @@ def new_scope_cells(
                     # authored screen/extended sample counts above are not it.
                     counts["formal_holdout_minimum_groups"] = horizon
             qualifications = []
-            exact = (selector if role == SELECTOR_ROLE else feasibility if role == FEASIBILITY_ROLE
-                     else cloud_stateful if role == STATEFUL_SELECTOR_ROLE else None)
+            exact = (
+                selector
+                if role == SELECTOR_ROLE
+                else feasibility
+                if role == FEASIBILITY_ROLE
+                else cloud_stateful
+                if role == STATEFUL_SELECTOR_ROLE
+                else None
+            )
             if exact is not None and tier == "standard":
                 _, row = exact
-                qualifications.append({
-                    "model": row["model"], "artifact": row["artifact"],
-                    "specialization": row["specialization"], "scope": row["scope"],
-                    "passed": row["passed"], "case_count": row["case_count"],
-                    "lower_95": row["wilson_lower_95"], "evidence_sha256": row["evidence_sha256"],
-                })
+                qualifications.append(
+                    {
+                        "model": row["model"],
+                        "artifact": row["artifact"],
+                        "specialization": row["specialization"],
+                        "scope": row["scope"],
+                        "passed": row["passed"],
+                        "case_count": row["case_count"],
+                        "lower_95": row["wilson_lower_95"],
+                        "evidence_sha256": row["evidence_sha256"],
+                    }
+                )
                 status = "scoped_offline_qualification"
-                formal = ("creator_reviewed_exact_composite_operational" if role == FEASIBILITY_ROLE
-                          else "creator_reviewed_exact_profile")
+                formal = (
+                    "creator_reviewed_exact_composite_operational"
+                    if role == FEASIBILITY_ROLE
+                    else "creator_reviewed_exact_profile"
+                )
             result.append(
                 {
                     "role": role,

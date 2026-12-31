@@ -1,4 +1,5 @@
 """Model-free native cache policy regression tests."""
+
 from __future__ import annotations
 
 import hashlib
@@ -26,16 +27,21 @@ class TestCachePolicy(unittest.TestCase):
     def test_explicit_schema_and_legacy(self):
         self.assertIsNone(BenchmarkCachePolicy.parse(None))
         self.assertEqual(BenchmarkCachePolicy.parse(policy().descriptor()), policy())
-        for bad in ({}, {**policy().descriptor(), "extra": True},
-                    {**policy().descriptor(), "schema": "legacy"},
-                    {**policy().descriptor(), "binary_sha256": "A" * 64}):
+        for bad in (
+            {},
+            {**policy().descriptor(), "extra": True},
+            {**policy().descriptor(), "schema": "legacy"},
+            {**policy().descriptor(), "binary_sha256": "A" * 64},
+        ):
             with self.assertRaises(ValueError):
                 BenchmarkCachePolicy.parse(bad)
 
     def test_exact_help_required(self):
         self.assertEqual(policy().verify_help(HELP, b"", 0)["supported_options"], list(ARGS[::2]))
-        for bad in (HELP.replace(b"--ctx-checkpoints", b"--ctx-checkpoints-extra"),
-                    HELP.replace(b"-ctxcp, --ctx-checkpoints N", b"mention --ctx-checkpoints")):
+        for bad in (
+            HELP.replace(b"--ctx-checkpoints", b"--ctx-checkpoints-extra"),
+            HELP.replace(b"-ctxcp, --ctx-checkpoints N", b"mention --ctx-checkpoints"),
+        ):
             with self.assertRaises(ValueError):
                 policy(bad).verify_help(bad, b"", 0)
         with self.assertRaises(ValueError):
@@ -44,8 +50,16 @@ class TestCachePolicy(unittest.TestCase):
             policy().verify_help(HELP, b"", 1)
 
     def test_flags_and_wire_exact(self):
-        self.assertEqual(policy().command(["llama-server", "--offline"]), ["llama-server", "--offline", *ARGS])
-        for conflicting in ("--cache-ram=4", "-cram", "--cache-prompt", "--no-cache-prompt", "--swa-checkpoints"):
+        self.assertEqual(
+            policy().command(["llama-server", "--offline"]), ["llama-server", "--offline", *ARGS]
+        )
+        for conflicting in (
+            "--cache-ram=4",
+            "-cram",
+            "--cache-prompt",
+            "--no-cache-prompt",
+            "--swa-checkpoints",
+        ):
             with self.assertRaises(ValueError):
                 policy().command(["llama-server", conflicting])
         policy().verify_wire({"cache_prompt": False})
@@ -75,8 +89,11 @@ class TestCachePolicy(unittest.TestCase):
     def test_missing_positive_or_growth_or_replaced_log(self):
         with tempfile.TemporaryDirectory() as root:
             path = Path(root) / "native.log"
-            for data in (b"ready\n", DISABLED + b"cache state: 2 prompts, 160.000 MiB\n",
-                         DISABLED + b"saving prompt with length 100\n"):
+            for data in (
+                b"ready\n",
+                DISABLED + b"cache state: 2 prompts, 160.000 MiB\n",
+                DISABLED + b"saving prompt with length 100\n",
+            ):
                 path.write_bytes(data)
                 with self.assertRaises(ValueError):
                     CacheLogGuard(path).check()
@@ -103,8 +120,10 @@ class TestCachePolicy(unittest.TestCase):
     def test_capability_failure_never_launches_model(self):
         server = SandboxLlamaServer.__new__(SandboxLlamaServer)
         server.benchmark_cache_policy = policy()
-        with patch.object(server, "_cache_capability", side_effect=ValueError("unsupported")), \
-                patch.object(server, "_launch") as launch:
+        with (
+            patch.object(server, "_cache_capability", side_effect=ValueError("unsupported")),
+            patch.object(server, "_launch") as launch,
+        ):
             with self.assertRaisesRegex(Exception, "unsupported"):
                 server.start()
             launch.assert_not_called()
@@ -131,8 +150,10 @@ class TestCachePolicy(unittest.TestCase):
         generate_packet(selected, "test", "llama.cpp", packet)
         self.assertNotIn("cache_prompt", legacy.calls[-1][1])
         self.assertIs(selected.calls[-1][1]["cache_prompt"], False)
-        self.assertEqual({k: v for k, v in selected.calls[-1][1].items() if k != "cache_prompt"},
-                         legacy.calls[-1][1])
+        self.assertEqual(
+            {k: v for k, v in selected.calls[-1][1].items() if k != "cache_prompt"},
+            legacy.calls[-1][1],
+        )
 
     def test_explicit_wire_preflight_no_socket(self):
         server = SandboxLlamaServer.__new__(SandboxLlamaServer)

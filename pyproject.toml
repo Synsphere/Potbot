@@ -114,6 +114,10 @@ extend-exclude = [
     "src/potbot/evaluation/home_free_text_dev.py",
 ]
 
+# Exact installed creator Home source is receipt-bound; formatting would invalidate it.
+[tool.ruff.format]
+exclude = ["src/potbot/evaluation/home_direct_qualification.py"]
+
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
 

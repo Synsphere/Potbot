@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+import traceback
 from urllib.parse import urlsplit
 from uuid import uuid4
 
@@ -64,8 +65,13 @@ def test_operator_setup_to_home_graph_retains_cog_receipts(app_env, tmp_path, mo
         )
     )
 
+    responses = []
+
     def send(url, **kw):
-        return xpra.post(urlsplit(url).path, json=kw["json"], headers=kw["headers"])
+        path = urlsplit(url).path
+        response = xpra.post(path, json=kw["json"], headers=kw["headers"])
+        responses.append((path, response.status_code))
+        return response
 
     monkeypatch.setattr(httpx, "post", send)
     registry = BoundCogRegistry.browser()
@@ -104,7 +110,22 @@ def test_operator_setup_to_home_graph_retains_cog_receipts(app_env, tmp_path, mo
     with pytest.raises(ScopeDeniedError):
         client.post("/v1/ui/home-browser/prepare", json=command, headers=headers)
     headers["X-Potbot-Setup-Token"] = setup_token
-    response = client.post("/v1/ui/home-browser/prepare", json=command, headers=headers)
+    try:
+        response = client.post("/v1/ui/home-browser/prepare", json=command, headers=headers)
+    except Exception as error:
+        # The public boundary deliberately suppresses underlying detail. Reveal
+        # only exception type and source location in this synthetic test, not
+        # messages, response bodies, tokens, or any production authorization.
+        chain = []
+        seen = set()
+        current = error
+        while current is not None and id(current) not in seen:
+            seen.add(id(current))
+            frames = traceback.extract_tb(current.__traceback__)
+            location = f"{frames[-1].name}:{frames[-1].lineno}" if frames else "unknown"
+            chain.append((type(current).__name__, location))
+            current = current.__cause__ or current.__context__
+        pytest.fail(f"Synthetic browser setup chain={chain}; HTTP statuses={responses}")
     assert response.status_code == 200
     prepared = response.json()
     assert set(prepared) == {"status", "grant_id", "expires_unix", "navigation_receipt_sha256"}

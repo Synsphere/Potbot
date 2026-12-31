@@ -108,20 +108,27 @@ before `run_grid`, even when there are zero cases dispatched. For example:
 # It includes full manifest/plan, journal prefix, predecessor digest, owner/boot.
 publish_verified("frozen_plan", manifest, cells, directory)
 
+
 def generate_after_intent(packet):
     publish_verified("intent", manifest, cells, directory)
     require_same_owner_and_admission()  # no transport until both checks pass
     return actual_generate_once(packet)
 
+
 def progress_after_terminal(_count):
     publish_verified("terminal", manifest, cells, directory)
 
+
 try:
-    result = run_grid(directory=directory, manifest=manifest, cells=cells,
-                      served_alias=exact_served_alias,
-                      generate=generate_after_intent,
-                      should_stop=stop_before_next_intent,
-                      progress=progress_after_terminal)
+    result = run_grid(
+        directory=directory,
+        manifest=manifest,
+        cells=cells,
+        served_alias=exact_served_alias,
+        generate=generate_after_intent,
+        should_stop=stop_before_next_intent,
+        progress=progress_after_terminal,
+    )
 except Exception:
     # Existing runner retains a hold when generate raises. Even if the worker
     # disappears here, the prior durable intent fences the possible dispatch.

@@ -330,8 +330,12 @@ print(json.dumps(result))
         args, descriptor = self._launch(command)
         try:
             probe = subprocess.run(
-                args, pass_fds=(descriptor,), capture_output=True, timeout=15,
-                check=False, env=launcher_environment(),
+                args,
+                pass_fds=(descriptor,),
+                capture_output=True,
+                timeout=15,
+                check=False,
+                env=launcher_environment(),
             )
         finally:
             os.close(descriptor)
@@ -393,9 +397,12 @@ print(json.dumps(result))
                         "argv": args,
                         "properties": properties,
                         **(
-                            {"benchmark_cache_policy": cache_capability,
-                             "cache_startup_proof": cache_proof}
-                            if cache_capability is not None else {}
+                            {
+                                "benchmark_cache_policy": cache_capability,
+                                "cache_startup_proof": cache_proof,
+                            }
+                            if cache_capability is not None
+                            else {}
                         ),
                         **({"specialist": self.verify_loaded_adapter()} if self.adapter else {}),
                     }
@@ -435,8 +442,12 @@ print(json.dumps(result))
         endpoint = path.partition("?")[0].rstrip("/")
         generations = {"/v1/chat/completions", "/v1/completions", "/completion", "/completions"}
         cache_checked = policy is not None and endpoint in generations
-        if (policy is not None and method.upper() == "POST" and not cache_checked
-                and endpoint not in {"/apply-template", "/tokenize", "/detokenize"}):
+        if (
+            policy is not None
+            and method.upper() == "POST"
+            and not cache_checked
+            and endpoint not in {"/apply-template", "/tokenize", "/detokenize"}
+        ):
             raise InvalidInputError("Unreviewed POST endpoint for cache-disabled benchmark")
         if cache_checked:
             try:

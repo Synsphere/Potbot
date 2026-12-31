@@ -453,7 +453,8 @@ def campaign(
                     adapter=adapter,
                     **(
                         {"benchmark_cache_policy": plan["llama_benchmark_cache_policy"]}
-                        if "llama_benchmark_cache_policy" in plan else {}
+                        if "llama_benchmark_cache_policy" in plan
+                        else {}
                     ),
                 )
                 alias = model["name"]

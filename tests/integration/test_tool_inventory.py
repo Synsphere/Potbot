@@ -57,13 +57,16 @@ def test_committed_inventory_cog_durable_stats_and_workspace_api(app_env, tmp_pa
         source,
         environment(app_env),
         committed_ref="HEAD",
-        # This Cog inventories source. Documentation and demonstration media
-        # are not source inputs; retain that exclusion in the immutable profile.
-        # The committed executable/configuration inputs remain under 32 MiB.
-        profile=SnapshotProfile(excluded_paths=("docs",)),
+        # This Cog inventories maintained application source, not documentation
+        # or benchmark artifacts. Keep both explicit immutable exclusions;
+        # the real committed source/configuration must still fit the 32 MiB cap.
+        profile=SnapshotProfile(excluded_paths=("docs", "benchmarks")),
     )
-    assert state["manifest"]["profile"]["excluded_paths"] == ["docs"]
-    assert all(not entry["path"].startswith("docs/") for entry in state["manifest"]["files"])
+    assert set(state["manifest"]["profile"]["excluded_paths"]) == {"docs", "benchmarks"}
+    assert all(
+        not entry["path"].startswith(("docs/", "benchmarks/"))
+        for entry in state["manifest"]["files"]
+    )
     sealed = SynService(app_env.db, artifacts).import_snapshot(
         app_env.context, app_env.repository_id, "installed-tool-inventory-v1", registry.snapshot
     )
