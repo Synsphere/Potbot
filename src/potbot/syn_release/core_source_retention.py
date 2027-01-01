@@ -23,6 +23,8 @@ GIB = 2**30
 ESTIMATE_FLOOR = 2 * GIB
 RESERVE = GIB
 MAX_MATERIALIZATIONS = 3
+LEGACY_LEDGER = ".retained-legacy-environments.json"
+LEGACY_SCHEMA = "potbot.wsl-retained-legacy/1"
 _SHA = re.compile(r"[a-f0-9]{64}\Z")
 _MAX_SCAN_FILES = 250_000
 _MAX_PROC_BYTES = 8 * 1024 * 1024
@@ -194,6 +196,65 @@ def active_source_refs(root: Path, *, proc: Path = Path("/proc")) -> set[str]:
     return refs
 
 
+def _legacy_identity(root: Path, sha: str, uid: int) -> dict[str, Any]:
+    """Seal a retained directory identity without trusting or traversing its contents."""
+    _need(bool(_SHA.fullmatch(sha)), "Invalid legacy environment identity")
+    source = root / sha
+    source_info = _directory(source, uid)
+    venv_info = _directory(source / ".venv", uid)
+    try:
+        marker = (source / ".potbot-source-sha256").lstat()
+    except FileNotFoundError:
+        marker = None
+    if marker is not None:
+        _need(
+            stat.S_ISREG(marker.st_mode) and marker.st_uid == uid and not marker.st_mode & 0o022,
+            "Untrusted legacy marker",
+        )
+    return {
+        "source_stamp": _stamp(source_info),
+        "venv_stamp": _stamp(venv_info),
+        "marker_stamp": _stamp(marker) if marker is not None else None,
+    }
+
+
+def _legacy_ledger(root: Path, uid: int) -> dict[str, Any]:
+    """Read only a protected one-time reviewed ledger; malformed ledgers fail closed."""
+    path = root / LEGACY_LEDGER
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return {}
+    _need(
+        stat.S_ISREG(info.st_mode)
+        and info.st_uid == uid
+        and not info.st_mode & 0o077
+        and 0 < info.st_size <= 1024 * 1024
+        and not path.is_symlink(),
+        "Untrusted retained legacy ledger",
+    )
+    try:
+        ledger = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, UnicodeError):
+        raise RetentionHeld("Invalid retained legacy ledger") from None
+    _need(
+        isinstance(ledger, dict)
+        and set(ledger) == {"schema", "entries"}
+        and ledger["schema"] == LEGACY_SCHEMA
+        and isinstance(ledger["entries"], dict)
+        and len(ledger["entries"]) <= 10000
+        and all(
+            isinstance(k, str)
+            and _SHA.fullmatch(k)
+            and isinstance(v, dict)
+            and set(v) == {"source_stamp", "venv_stamp", "marker_stamp"}
+            for k, v in ledger["entries"].items()
+        ),
+        "Invalid retained legacy ledger",
+    )
+    return ledger["entries"]
+
+
 def plan_retention(
     root: Path,
     current: str,
@@ -266,6 +327,22 @@ def plan_retention(
         "candidates": candidates,
     }
     count = len(known) + len(unknown)
+    # A reviewed legacy ledger retains old unverified directories without
+    # adopting, deleting or using them. Only stable, inactive, non-current
+    # identities are excluded from the *new-generation* slot count. Their
+    # allocated bytes remain included in measured host/guest disk headroom.
+    legacy = _legacy_ledger(root, uid)
+    retained = []
+    if active_verified:
+        for sha in unknown:
+            if sha not in legacy or sha in protected:
+                continue
+            try:
+                if _legacy_identity(root, sha, uid) == legacy[sha]:
+                    retained.append(sha)
+            except (RetentionHeld, OSError):
+                pass
+    charged_count = count - len(retained)
     current_size = known.get(current, {}).get("allocated_bytes", 0)
     expected_size = max([ESTIMATE_FLOOR, *(x["allocated_bytes"] for x in known.values())])
     projected_peak = max(0, expected_size - current_size) + RESERVE
@@ -273,11 +350,13 @@ def plan_retention(
     # generation; allow same-source repair if sufficient headroom.
     new_copy = current not in known and current not in unknown
     capacity_ok = min(guest_free, host_free) >= projected_peak
-    slots_ok = not new_copy or count < MAX_MATERIALIZATIONS
+    slots_ok = not new_copy or charged_count < MAX_MATERIALIZATIONS
     return {
         **selection,
         "plan_sha256": _digest(selection),
         "materializations": count,
+        "charged_materializations": charged_count,
+        "retained_legacy": retained,
         "current_allocated_bytes": current_size,
         "projected_peak_bytes": projected_peak,
         "guest_free_bytes": guest_free,
@@ -470,12 +549,57 @@ def apply_reviewed(
         return removed
 
 
+def retain_reviewed_legacy(
+    root: Path, current: str, gid: int, host_free: int, expected_plan: str
+) -> list[str]:
+    """One-time explicit maintenance: retain old unknowns in place, never delete/adopt."""
+    from importlib import import_module
+
+    fcntl = import_module("fcntl")
+    _directory(root, 0)
+    nofollow = getattr(os, "O_NOFOLLOW", 0)
+    _need(os.name == "posix" and bool(nofollow), "Safe legacy ledger creation unavailable")
+    fd = os.open(root / ".retention.lock", os.O_CREAT | os.O_WRONLY | nofollow, 0o600)
+    with os.fdopen(fd, "wb") as lock:
+        _need(os.fstat(lock.fileno()).st_uid == 0, "Untrusted bootstrap lock")
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        plan = observe_plan(root, current, gid, host_free)
+        _need(
+            plan["active_verified"] and plan["plan_sha256"] == expected_plan,
+            "Reviewed legacy plan changed",
+        )
+        _need(not (root / LEGACY_LEDGER).exists(), "Legacy ledger already exists")
+        protected = {current, *plan["active"], plan["rollback"]}
+        entries = {}
+        for sha in plan["unknown"]:
+            if sha in protected:
+                continue
+            try:
+                entries[sha] = _legacy_identity(root, sha, 0)
+            except (RetentionHeld, OSError):
+                continue
+        _need(bool(entries), "No stable unknown legacy directories to retain")
+        _need(
+            not set(entries).intersection(active_source_refs(root)),
+            "Legacy environment became active",
+        )
+        payload = _canonical({"schema": LEGACY_SCHEMA, "entries": entries})
+        path = root / LEGACY_LEDGER
+        output = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | nofollow, 0o600)
+        with os.fdopen(output, "wb") as handle:
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        return sorted(entries)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--current", required=True)
     parser.add_argument("--service-gid", required=True, type=int)
     parser.add_argument("--host-free-bytes", required=True, type=int)
     parser.add_argument("--approve-plan-sha256")
+    parser.add_argument("--retain-legacy-plan-sha256")
     parser.add_argument("--reviewed-plan-file", type=Path)
     parser.add_argument("--delete", action="append", default=[])
     args = parser.parse_args()
@@ -484,6 +608,20 @@ def main() -> int:
             getattr(os, "geteuid", lambda: -1)() == 0,
             "Generated core retention requires guest root",
         )
+        if args.retain_legacy_plan_sha256:
+            _need(
+                not (args.approve_plan_sha256 or args.delete or args.reviewed_plan_file),
+                "Legacy retention and deletion are separate actions",
+            )
+            retained = retain_reviewed_legacy(
+                CORE_ROOT,
+                args.current,
+                args.service_gid,
+                args.host_free_bytes,
+                args.retain_legacy_plan_sha256,
+            )
+            print(json.dumps({"retained_legacy_environments": retained}))
+            return 0
         if args.approve_plan_sha256 or args.delete or args.reviewed_plan_file:
             removed = apply_reviewed(
                 CORE_ROOT,
