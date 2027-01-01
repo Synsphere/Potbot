@@ -68,6 +68,11 @@ PROFILE_GUIDANCE = {
         "publisher": "Use Harmony response format and explicit reasoning effort.",
         "experiment": "Require provider-native final-channel parsing, not regex recovery from reasoning.",
     },
+    "gemini-native-chat-v1": {
+        "source": "https://aistudio.google.com/docs/models/gemini-3.6-flash",
+        "publisher": "Use the native Gemini chat endpoint with explicit output constraints.",
+        "experiment": "Gemini 3.6 Flash can return a single JSON fence around a completed answer; normalize only the entire typed answer, preserving all semantic content. Qualify the exact model and profile jointly.",
+    },
     "gemma4-native-chat-v1": {
         "source": "https://huggingface.co/google/gemma-4-E4B-it/blob/main/chat_template.jinja",
         "publisher": "Apply the canonical model chat template.",
@@ -112,6 +117,7 @@ TEXT_ADAPTERS = (
     "lfm-extract-schema-v1",
     "qwen35-native-chat-v1",
     "gpt-oss-harmony-v1",
+    "gemini-native-chat-v1",
     "gemma4-native-chat-v1",
     "nemotron-native-chat-v1",
     "phi4-reasoning-native-v1",
@@ -191,6 +197,8 @@ def compatible(profile: str, model: str) -> bool:
         and ("qwen3.5" in name or "qwen3.6" in name)
         or profile == "gpt-oss-harmony-v1"
         and "gpt-oss" in name
+        or profile == "gemini-native-chat-v1"
+        and name == "gemini-3.6-flash"
         or profile == "gemma4-native-chat-v1"
         and ("gemma-4" in name or "gemma4" in name)
         or profile == "nemotron-native-chat-v1"
