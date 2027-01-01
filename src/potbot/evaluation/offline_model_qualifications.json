@@ -9077,6 +9077,57 @@
         "cloud_stateful_evidence/exact_empty_envelope.py.txt": "1b670f373b91dbd5835dcaf7d705d8bd4754f4d57c26306e240d383356dc855f"
       },
       "recorded": "2026-12-30"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "hosted-policy-v1:408576450237772c7c085186fe69a659996c61c58bcbcdf59f23d66637ad362f",
+        "sha256": "3a31d4ed3da4179301c080ce0914d044f8dc2fd21a0ebb11224ca39e6c81e2e6"
+      },
+      "role": "tool_selection",
+      "specialization": "tool_selection:routing",
+      "difficulty": "complex",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.9324180114234615,
+      "target": 0.9,
+      "suite_sha256": "80d904648f7274a9dc220ba4258ff2e8c6dbc01f4bf4e9fafcaa7fb47536bebd",
+      "evidence_sha256": "473b8fab766c16add2594ad65fd26961178b3c6c830f283c66882dbe728404ff",
+      "runtime": {
+        "target": {
+          "backend": "hosted",
+          "base_url": null,
+          "id": "gemini/gemini-3.1-flash-lite",
+          "max_output_tokens": 384,
+          "model": "gemini-3.1-flash-lite",
+          "provider": "gemini",
+          "revision": "hosted-policy-v1:408576450237772c7c085186fe69a659996c61c58bcbcdf59f23d66637ad362f",
+          "roles": [
+            "tool_selection"
+          ],
+          "tier": "unknown"
+        },
+        "device": "auto",
+        "io_profile": "raw-v1",
+        "fixture": "routing",
+        "execution_pin": "408576450237772c7c085186fe69a659996c61c58bcbcdf59f23d66637ad362f",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "cb11888a3237c48146db7b33a919f34d33528cca2168bd66f3da5d6c12dae51e",
+        "screen/journal.jsonl": "8e7b97a8d8c02729d074efa6d4ca200098409b9ab8d357db4d882ad05f298853",
+        "qualification/manifest.json": "e130ada572fbd31d9084045aaba969726af0198d52fda0ed1a63d03c633b52ff",
+        "qualification/journal.jsonl": "e617cbfd251344aa818a4ff4db47a6dae0eaefcec6b75f2d145dcea635ea11fb"
+      },
+      "recorded": "2027-01-01"
     }
   ]
 }
