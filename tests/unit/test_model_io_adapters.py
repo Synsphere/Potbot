@@ -135,3 +135,38 @@ def test_live_graph_adapter_preserves_contract_and_rejects_repair():
         is None
     )
     assert not graph_profile_supported("lfm-extract-schema-v1", "synthesizer")
+
+
+def test_gemini_native_chat_exact_profile_and_fenced_json():
+    from potbot.models.model_io_adapters import compatible
+
+    profile = "gemini-native-chat-v1"
+    model = "gemini-3.6-flash"
+    contract = AnswerContract("object", (("choice", "string"),))
+    assert compatible(profile, model)
+    for other in ("gemini-flash-latest", "gemini-3.8-flash", "gemini-3.6-flash-preview"):
+        assert not compatible(profile, other)
+        with pytest.raises(InvalidInputError):
+            adapt_input(profile, other, "system", "task", contract)
+
+    task = "Select the meaning-preserving option from a source and four candidates."
+    adapted = adapt_input(profile, model, "original system", task, contract)
+    assert adapted.system == "original system"
+    assert adapted.user.startswith(task + "\n")
+    assert '"choice":{"type":"string"}' in adapted.user
+    assert "additionalProperties" in adapted.user and not adapted.native_json
+
+    fence = '\x60\x60\x60json\n{"choice":"C"}\n\x60\x60\x60'
+    assert adapt_output(profile, fence, contract, finish_reason="stop") == '{"choice":"C"}'
+    assert adapt_output("raw-v1", fence, contract, finish_reason="stop") == fence
+    assert adapt_output(profile, fence, contract, finish_reason="length") is None
+    for invalid in (
+        "Explanation: " + fence,
+        fence + "\nAdditional commentary",
+        fence + "\n" + fence,
+        '{"choice":"A","choice":"C"}',
+        '{"choice":"A","note":"extra"}',
+        '{"choice":3}',
+        '{"wrong_field":"C"}',
+    ):
+        assert adapt_output(profile, invalid, contract, finish_reason="stop") is None
