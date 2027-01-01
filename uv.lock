@@ -609,11 +609,11 @@ wheels = [
 [[package]]
 name = "flowproviders"
 version = "0.2.0"
-source = { url = "https://github.com/kieransimkin/FlowProviders/archive/4f72032ea972b2c42beb7a855e255dba45ac2d11.tar.gz" }
+source = { url = "https://github.com/kieransimkin/FlowProviders/archive/83faab6605cbb8096d5830a7aefefa3a89f49f9c.tar.gz" }
 dependencies = [
     { name = "httpx" },
 ]
-sdist = { hash = "sha256:cfffebd0bf1a29407da645b39708e4cdea67f1b92dded5d179d18a6ac563778b" }
+sdist = { hash = "sha256:37e5b6ab7f542d6344bd6d10b1ed47f8889c0ffd48fecfc30d18bb5e13c0b889" }
 
 [package.metadata]
 requires-dist = [
@@ -1683,7 +1683,7 @@ requires-dist = [
     { name = "danceflow-vibeflow", specifier = "==0.3.4" },
     { name = "debugpy", marker = "extra == 'debugger'", specifier = "==1.8.22" },
     { name = "fastapi", marker = "extra == 'web'", specifier = ">=0.115,<1" },
-    { name = "flowproviders", url = "https://github.com/kieransimkin/FlowProviders/archive/4f72032ea972b2c42beb7a855e255dba45ac2d11.tar.gz" },
+    { name = "flowproviders", url = "https://github.com/kieransimkin/FlowProviders/archive/83faab6605cbb8096d5830a7aefefa3a89f49f9c.tar.gz" },
     { name = "graphql-core", marker = "extra == 'providers'", specifier = "==3.3.2" },
     { name = "grpcio", marker = "extra == 'providers'", specifier = ">=1.75,<2" },
     { name = "httpx", marker = "extra == 'providers'", specifier = ">=0.28,<1" },
