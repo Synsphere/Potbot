@@ -1,0 +1,49 @@
+{
+  "canonical_evidence_zip_sha256": "7d0125764c89ebf834c18ddc3d5962b668e3d504f54433abb103afeb4e1f72e0",
+  "formal": {
+    "held": 0,
+    "planned": 53,
+    "strict": 53,
+    "wilson_lower_95": 0.9324180114234615
+  },
+  "limitation": "Only deterministic synthetic selection of lowest ID matching read-only available registry entry. No actual tools, production grants, arbitrary tool planning, or independent live provider weight identity.",
+  "live_graph_qualified": false,
+  "model": "gemini-3.1-flash-lite",
+  "native_audit": {
+    "all_returned_model_exact": true,
+    "all_stop": true,
+    "all_usage_match": true,
+    "matched": 65,
+    "unique_operation_ids": 65,
+    "unique_provider_ids": 65,
+    "unique_wire_hashes": 65
+  },
+  "native_private_sidecar_sha256": {
+    "native-formal-tranche01.jsonl": "da21dcb0f5224496d868cbe09e995d373b16b25f7610db6f7562d7b46d61a15e",
+    "native-formal-tranche02.jsonl": "c9a817d471db1549584d4bd92c20153afa88b232eb6c7f8616fa6be67d7e2c21",
+    "native-formal-tranche03.jsonl": "3058bd0ebe7094def2a61a57dc8ebd1db7d8d5a68ea6da560d7d52ea0d5b33c2",
+    "native-formal-tranche04.jsonl": "6ae36432dd1677ca3638dd64de3b3dcda80a8ba7395c618a24f3f7e8a9959e25",
+    "native-formal-tranche05.jsonl": "893fea763158c675520d6efabccce45e424a48f1c3dfb5e69efc2e15fe3205f5",
+    "native-screen.jsonl": "9c39a6605dbe8bb190597de7d26c419a1ed85d24d8690e6f6659c2e6af77ad5c"
+  },
+  "owner_confirmed_billing_disabled": true,
+  "policy_sha256": "408576450237772c7c085186fe69a659996c61c58bcbcdf59f23d66637ad362f",
+  "protocol": "gemini",
+  "provider": "gemini",
+  "receipt_sha256": "2765cd579773fcc24dc7ff0597c617cac32397514eee60db90fad452f1850776",
+  "scope": "model-io-adapter-probes-v1 complex tool_selection:routing raw-v1",
+  "screen": {
+    "planned": 12,
+    "strict": 12
+  },
+  "source_commit": "89db80fc43e6adbb6f6aa45f389f1f36317a4b3d",
+  "usage": {
+    "cached_input_tokens": 0,
+    "input_tokens": 12937,
+    "origin": "provider_reported",
+    "output_tokens": 390,
+    "reasoning_tokens": 0,
+    "total_tokens": 13327
+  },
+  "zero_cost_policy": true
+}

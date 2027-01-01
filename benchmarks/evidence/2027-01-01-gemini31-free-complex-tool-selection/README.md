@@ -1,0 +1,3 @@
+# Gemini 3.1 Flash-Lite: free complex tool-selection probe qualification
+
+Canonical source 89db80fc. Official queue screen 12/12, formal 53/53 exact; Wilson lower 95% 0.9324180114 exceeds 0.90. This is scoped offline synthetic qualification only, not a live routing grant. The ZIP contains byte-exact original canonical manifests/journals and official generated receipt. Provider-native sidecar digests are in summary.json; those raw provider request IDs are retained privately. Every native model/finish/usage/response was matched to the official journal. The user confirmed project billing disabled; the benchmark policy permits only zero-cost rates and ceiling, not a guarantee of future free availability. No external tools, private prompts, or active router changes.
