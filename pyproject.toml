@@ -9,7 +9,7 @@ description = "Foundation for an evidence-driven, multi-model coding agent"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "FlowProviders @ https://github.com/kieransimkin/FlowProviders/archive/4f72032ea972b2c42beb7a855e255dba45ac2d11.tar.gz#sha256=cfffebd0bf1a29407da645b39708e4cdea67f1b92dded5d179d18a6ac563778b",
+    "FlowProviders @ https://github.com/kieransimkin/FlowProviders/archive/83faab6605cbb8096d5830a7aefefa3a89f49f9c.tar.gz#sha256=37e5b6ab7f542d6344bd6d10b1ed47f8889c0ffd48fecfc30d18bb5e13c0b889",
     "danceflow-vibeflow==0.3.4",
 ]
 
