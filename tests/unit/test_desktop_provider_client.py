@@ -285,3 +285,29 @@ def test_native_client_drops_private_transport_errors_and_blocks_unsupported_mod
     with pytest.raises(NativeSettingsError):
         client.discover(provider)
     assert len(fixture.calls) == count
+
+
+
+@pytest.mark.parametrize("stale_write", [False, True])
+def test_native_save_never_acknowledges_missing_or_stale_provider_configuration(stale_write):
+    fixture = ProviderFixture()
+    client = NativeProviderClient(fixture.client(), fixture.scope["principalId"])
+    provider = client.read()["providers"][0]
+    original = fixture.transport
+
+    def transport(method, url, headers, body):
+        status, raw = original(method, url, headers, body)
+        if method == "PUT":
+            row = fixture.catalog["providers"][0]
+            row.update(configured=False, status="missing", source=None, credentialConfigured=False)
+            row["configuration"].clear()
+            fixture.secrets.clear()
+            if stale_write:
+                raw = json.dumps(row).encode()
+        return status, raw
+
+    client.client.transport = transport
+    with pytest.raises(NativeSettingsError, match="No success has been confirmed"):
+        client.save(provider, {"api_key": "private-token", "account_id": "account"})
+    assert sum(method == "PUT" for method, *_ in fixture.calls) == 1
+    assert not client.read()["providers"][0]["configured"]

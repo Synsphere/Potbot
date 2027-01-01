@@ -226,7 +226,7 @@ def configuration_values(provider: dict[str, Any], draft: dict[str, str]) -> dic
             continue
         _text(value, 4096, True)
         if field["secret"] and not re.fullmatch(r"[!-~]{1,4096}", value):
-            raise ValueError("A credential must contain 1–4096 visible ASCII characters.")
+            raise ValueError("A credential must contain 1â€“4096 visible ASCII characters.")
         if not field["secret"] and field["required"] and not value:
             raise ValueError(field["name"].replace("_", " ").capitalize() + " is required.")
         if field["kind"] == "choice" and value not in field["choices"]:
@@ -319,7 +319,32 @@ class NativeProviderClient:
                 "replace": provider["source"] == "native_vault",
             },
         )
-        return self._mutation_result(provider, raw)
+        result = self._mutation_result(provider, raw)
+        fields = {field["name"]: field for field in provider["configurationSchema"]}
+        expected_public = {
+            name: value or fields[name].get("default")
+            for name, value in values.items()
+            if not fields[name]["secret"]
+        }
+        if (
+            not result["configured"]
+            or ("api_key" in values and not result["credentialConfigured"])
+            or any(result["configuration"].get(name) != value for name, value in expected_public.items())
+        ):
+            raise NativeSettingsError("unavailable")
+        # A success banner must reflect a fresh, scoped read after the write,
+        # not merely a same-provider HTTP 200. This never retries the PUT or
+        # reads the actual credential back into UI memory.
+        fresh = next(
+            (row for row in self.read()["providers"] if row["id"] == result["id"]),
+            None,
+        )
+        if fresh is None or any(
+            fresh[key] != result[key]
+            for key in ("configured", "credentialConfigured", "source", "status", "configuration")
+        ):
+            raise NativeSettingsError("unavailable")
+        return fresh
 
     def remove(self, provider: dict[str, Any]) -> dict[str, Any]:
         raw = self._request("DELETE", provider["id"], {"confirm": True})

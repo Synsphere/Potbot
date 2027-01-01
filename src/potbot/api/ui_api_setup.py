@@ -269,7 +269,23 @@ class ApiSetupCredentials:
             if secret_value is not None:
                 self.credentials.store.set("providers." + name, secret_value)
                 self._changed(name)
-            return self._state(name)
+            confirmed = self._state(name)
+            # The OS vault writes each slot with readback. Reconcile the full
+            # intended state too; a stale/missing final projection cannot
+            # acknowledge a saved configuration. Public-only repair remains
+            # valid even when no required token is configured yet.
+            if public and confirmed["configuration"] != options:
+                raise CapabilityUnavailableError("Provider configuration persistence was not confirmed")
+            if secret_value is not None:
+                persisted = self.credentials.store.get("providers." + name)
+                if (
+                    not confirmed["credentialConfigured"]
+                    or confirmed["source"] != "native_vault"
+                    or not isinstance(persisted, str)
+                    or not hmac.compare_digest(secret_value, persisted)
+                ):
+                    raise CapabilityUnavailableError("Provider credential persistence was not confirmed")
+            return confirmed
 
     def delete(self, provider: str, *, confirm: bool) -> dict[str, Any]:
         name = self.provider(provider)
