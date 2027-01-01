@@ -26,9 +26,12 @@ can use an exact-model, timestamped `PriceBook` rate card. Missing prices remain
 unknown. The directory exposes catalogue pricing separately from conservative
 operator rate ceilings; discovery never modifies the billing or disclosure policy.
 The GitHub preview pins `FlowProviders` 0.2.0 to the reviewed
-[merged source revision](https://github.com/kieransimkin/FlowProviders/tree/2590b7b6a71e90684e52629e5edafb5b00a70d5c).
+[merged source revision](https://github.com/kieransimkin/FlowProviders/tree/4f72032ea972b2c42beb7a855e255dba45ac2d11).
 The wheel requirement includes the archive SHA-256 so installing outside the
 checkout resolves the same source. The normal launcher uses `uv.lock`.
+Hosted qualification accepts canonical Cloudflare Workers AI `@cf/author/model`
+identifiers unchanged, through an explicitly configured compatible service and
+exact model policy. This does not grant access, paid usage or live routing.
 For development, run `uv sync --locked --extra providers --extra security --dev`.
 Before enabling Potbot publication to PyPI, verify a matching indexed
 FlowProviders release, switch to its exact version, remove the direct
@@ -144,7 +147,7 @@ stays fixed. Gradio models belong in the configured API’s native `data` array.
 For an official MCP call,
 use `tool_call` with `inputs.name` and `inputs.arguments`. Requests accept up to
 64 MiB of JSON, a 16 MiB native response and a timeout of up to 300 seconds.
-See the [native request guide](https://github.com/kieransimkin/FlowProviders/blob/2590b7b6a71e90684e52629e5edafb5b00a70d5c/docs/universal-providers.md).
+See the [native request guide](https://github.com/kieransimkin/FlowProviders/blob/4f72032ea972b2c42beb7a855e255dba45ac2d11/docs/universal-providers.md).
 
 Keep results private. They can contain prompt material, embedded media or signed
 links. For a pending job, pipe the entire saved result into `poll`, `wait` or

@@ -112,6 +112,21 @@ _JSON_EXACT_GRADER = "json_exact"
 _ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:/@-]*\Z")
 
 
+def _valid_model_identity(model: str, backend: str) -> bool:
+    if _ID_RE.fullmatch(model):
+        return True
+    if backend == "hosted" and model.startswith("@"):
+        # The hosted transport owns exact namespaced provider ID validation.
+        # Do not rewrite a canonical model ID or loosen local/runtime IDs.
+        from potbot.models.providers.contracts import model_name
+
+        try:
+            return model_name(model) == model
+        except InvalidInputError:
+            return False
+    return False
+
+
 @dataclass(frozen=True, slots=True)
 class ModelTarget:
     id: str
@@ -131,7 +146,7 @@ class ModelTarget:
             or not _ID_RE.fullmatch(self.id)
             or not self.model
             or len(self.model) > 256
-            or not _ID_RE.fullmatch(self.model)
+            or not _valid_model_identity(self.model, self.backend)
             or not self.revision
             or len(self.revision) > 160
             or not self.roles
