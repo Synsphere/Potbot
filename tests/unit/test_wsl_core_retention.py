@@ -141,3 +141,49 @@ def test_bootstrap_keeps_existing_copy_policy_and_readonly_preflight():
     assert "flock -n 9" in script
     assert "requires explicit reconciliation" in script
     assert 'rm -rf "$UV_PROJECT_ENVIRONMENT"' not in script
+
+
+def test_reviewed_legacy_retains_unknown_without_counting_as_new_slot(monkeypatch, tmp_path):
+    a, d, e = (ch * 64 for ch in "ade")
+    root = fake_inventory(monkeypatch, tmp_path, [a, d])
+    monkeypatch.setattr(r, "MAX_MATERIALIZATIONS", 2)
+    original = r._legacy_ledger(root, 0)
+    assert not original
+    args = dict(active=set(), guest_free=9 * r.GIB, host_free=9 * r.GIB)
+    prior = r.plan_retention(root, e, 1000, **args)
+    assert not prior["eligible_for_copy"] and prior["materializations"] == 2
+    identity = {"source_stamp": [1], "venv_stamp": [2], "marker_stamp": None}
+    monkeypatch.setattr(r, "_legacy_ledger", lambda root, uid: {d: identity})
+    monkeypatch.setattr(r, "_legacy_identity", lambda root, sha, uid: identity)
+    reviewed = r.plan_retention(root, e, 1000, **args)
+    assert reviewed["eligible_for_copy"] and reviewed["charged_materializations"] == 1
+    assert reviewed["unknown"] == [d] and reviewed["retained_legacy"] == [d]
+    assert (root / d / ".venv").is_dir()
+    assert not r.plan_retention(root, e, 1000, **{**args, "host_free": 1})["eligible_for_copy"]
+    assert not r.plan_retention(root, e, 1000, **{**args, "active": {d}})["eligible_for_copy"]
+    monkeypatch.setattr(
+        r, "_legacy_identity", lambda root, sha, uid: {**identity, "venv_stamp": [3]}
+    )
+    changed = r.plan_retention(root, e, 1000, **args)
+    assert not changed["eligible_for_copy"] and not changed["retained_legacy"]
+
+
+@pytest.mark.skipif(os.name != "posix", reason="actual guest filesystem identity test")
+def test_retained_legacy_identity_seals_directory_and_optional_marker(tmp_path):
+    root = tmp_path.resolve()
+    sha = "d" * 64
+    source = root / sha
+    source.mkdir(mode=0o750)
+    venv = source / ".venv"
+    venv.mkdir(mode=0o750)
+    identity = r._legacy_identity(root, sha, os.getuid())
+    assert identity["marker_stamp"] is None
+    marker = source / ".potbot-source-sha256"
+    marker.write_text("legacy-mismatch")
+    marker.chmod(0o400)
+    new = r._legacy_identity(root, sha, os.getuid())
+    assert new != identity and new["marker_stamp"] is not None
+    marker.unlink()
+    marker.symlink_to("/tmp")
+    with pytest.raises(ValueError, match="Untrusted legacy marker"):
+        r._legacy_identity(root, sha, os.getuid())
