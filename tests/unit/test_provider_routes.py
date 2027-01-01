@@ -303,3 +303,36 @@ def test_non_metadata_routes_are_never_probed_or_promoted(setup):
             "verified": False,
             "status": "unsupported",
         }
+
+
+
+def test_complete_configure_cannot_report_success_after_vault_slot_disappears():
+    class VanishingVault(Vault):
+        def __init__(self):
+            super().__init__()
+            self.written_secret = None
+            self.reads_since_write = 0
+
+        def set_password(self, service, account, value):
+            super().set_password(service, account, value)
+            if account.endswith("providers.cloudflare"):
+                self.written_secret = (service, account)
+                self.reads_since_write = 0
+
+        def get_password(self, service, account):
+            if (service, account) == self.written_secret:
+                self.reads_since_write += 1
+                if self.reads_since_write > 1:
+                    self.values.pop((service, account), None)
+            return super().get_password(service, account)
+
+    credentials = ServiceCredentials(environment={}, store=CredentialStore(backend=VanishingVault()))
+    service = ApiSetupCredentials(credentials)
+    with pytest.raises(CapabilityUnavailableError, match="persistence was not confirmed"):
+        service.configure("cloudflare", {"api_key": "secret", "account_id": "account"},
+                          confirm=True, replace=False)
+    assert not service._state("cloudflare")["configured"]
+    # A partial, non-secret repair may still be acknowledged on its own terms.
+    repaired = service.configure("cloudflare", {"account_id": "repaired"}, confirm=True, replace=False)
+    assert repaired["configuration"] == {"account_id": "repaired"}
+    assert repaired["status"] == "missing"
