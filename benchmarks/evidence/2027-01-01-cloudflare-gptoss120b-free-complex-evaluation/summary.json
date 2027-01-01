@@ -1,0 +1,48 @@
+{
+  "canonical_evidence_zip_sha256": "602605536432da7eee3c78f68c37a8b1049863a736445496631bf0cb9d103804",
+  "execution_pin": "185ad96c9bf57115b78f099225cf4143809b85e7580fc46651405df125697377",
+  "formal": {
+    "held": 0,
+    "planned": 53,
+    "strict": 53,
+    "wilson_lower_95": 0.9324180114234615
+  },
+  "live_graph_qualified": false,
+  "model": "@cf/openai/gpt-oss-120b",
+  "native_audit": {
+    "all_http_200": true,
+    "all_prompt_and_response_hashes_match": true,
+    "all_returned_model_exact": true,
+    "all_stop": true,
+    "all_usage_match": true,
+    "matched": 65,
+    "provider_request_ids": "not exposed by benchmark Generation interface"
+  },
+  "native_private_sidecar_sha256": {
+    "native-formal.jsonl": "f7016d62d936e412dcb353c4911eaa174c8a694b53dd2233284b9d94b0fed54f",
+    "native-screen.jsonl": "7556aef4e303dcfbd8e1398c0fb125042ea87ca4a4878795677882061f095081"
+  },
+  "owner_confirmed_workers_free_plan": true,
+  "policy_sha256": "0d26fd6542c1c3a0d783eed4eeddea1f2f29eef7eb967f49937e3511c5c490dc",
+  "pricing_source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+  "protocol": "chat_completions",
+  "provider": "compatible-cloudflare",
+  "receipt_sha256": "53b54ea23d62c224da64e1c3667494751ac71baa9da90dd807418301eb93f45a",
+  "scope": "model-io-adapter-probes-v1 complex evaluation:routing raw-v1",
+  "scope_limit": "Synthetic independent fixed-horizon evaluation probes, not a general semantic judge or live production routing grant.",
+  "screen": {
+    "held": 0,
+    "planned": 12,
+    "strict": 12
+  },
+  "source_commits": {
+    "flowproviders_merged_timeout": "83faab6605cbb8096d5830a7aefefa3a89f49f9c",
+    "potbot_model_identity": "beb0d953e863d0e60cd2fbb933ca5a57d4201c30"
+  },
+  "usage": {
+    "input_tokens": 14560,
+    "origin": "provider_reported",
+    "output_tokens": 6750
+  },
+  "zero_cost_policy": true
+}

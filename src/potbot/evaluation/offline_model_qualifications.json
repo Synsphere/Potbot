@@ -9128,6 +9128,57 @@
         "qualification/journal.jsonl": "e617cbfd251344aa818a4ff4db47a6dae0eaefcec6b75f2d145dcea635ea11fb"
       },
       "recorded": "2027-01-01"
+    },
+    {
+      "model": "@cf/openai/gpt-oss-120b",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "hosted-policy-v1:0d26fd6542c1c3a0d783eed4eeddea1f2f29eef7eb967f49937e3511c5c490dc",
+        "sha256": "82fae33b9619b4e770da48cfcc0c47bc0bb6315358b4e90d5dde7176ebbcab02"
+      },
+      "role": "evaluation",
+      "specialization": "evaluation:routing",
+      "difficulty": "complex",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.9324180114234615,
+      "target": 0.9,
+      "suite_sha256": "126ba8f73264092dc3a5ee2d1e0a8ac33791c71edb2af647d8781eac73d1295b",
+      "evidence_sha256": "42303900ff74a1454bdddbc35f0f807ef3473955224b6a9147e6a6f14abb1e2c",
+      "runtime": {
+        "target": {
+          "backend": "hosted",
+          "base_url": null,
+          "id": "cloudflare-gptoss120b-evaluation",
+          "max_output_tokens": 2048,
+          "model": "@cf/openai/gpt-oss-120b",
+          "provider": "compatible-cloudflare",
+          "revision": "hosted-policy-v1:0d26fd6542c1c3a0d783eed4eeddea1f2f29eef7eb967f49937e3511c5c490dc",
+          "roles": [
+            "judge"
+          ],
+          "tier": "large"
+        },
+        "device": "auto",
+        "io_profile": "raw-v1",
+        "fixture": "routing",
+        "execution_pin": "185ad96c9bf57115b78f099225cf4143809b85e7580fc46651405df125697377",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "1c936add388d4b9cb6134ca062338fedde5a0c9eeba80cedad801370cf6d3f66",
+        "screen/journal.jsonl": "ec8100150e9bbe7217f19f0a2feb549b44a84ea2dc93efad616df9e49afc073b",
+        "qualification/manifest.json": "f20375209059e67cc7a7a1ec4876ba2edbc2e0a627c98967f6633a3c52281b61",
+        "qualification/journal.jsonl": "86e33d3425c98ca7eb630d3e16e66e76ab30d13c43e89d9d3348e9401d01366b"
+      },
+      "recorded": "2027-01-01"
     }
   ]
 }
