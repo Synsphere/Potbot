@@ -411,7 +411,11 @@ class OfflineQualificationsTests(unittest.TestCase):
 
     def test_gemma_difficult_reasoning_requires_exact_adapter(self):
         rows = [
-            r for r in self.records if r["role"] == "reasoning" and r["difficulty"] == "complex"
+            r
+            for r in self.records
+            if r["model"] == "gemma4:e4b-text-offload"
+            and r["role"] == "reasoning"
+            and r["difficulty"] == "complex"
         ]
         self.assertEqual(len(rows), 1)
         row = rows[0]
