@@ -12,7 +12,7 @@ from potbot.api.automatic_routing import AutomaticRouting
 from potbot.api.observability import EventLogger
 from potbot.api.openai_compat import FinalAnswer, OpenAICompatibility
 from potbot.controller.public_home_test_routes import ScopedPublicHomeRoutes
-from potbot.controller.public_home_test_scope import PublicHomeTestScope
+from potbot.controller.public_home_test_scope import RESEARCH_PURPOSE, PublicHomeTestScope
 from potbot.controller.reasoning_investigation import EvidenceGateway, ReasoningInvestigator
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import CapabilityUnavailableError, ScopeDeniedError
@@ -61,19 +61,30 @@ class ScopedPublicHomeDispatcher:
         log: EventLogger,
         *,
         client_factory: Callable[..., Any] = HostedProviderClient,
+        research_gateway_factory: Callable[[WorkspaceContext, str, str], EvidenceGateway]
+        | None = None,
     ) -> None:
-        if investigator.gateway_factory is None:
-            raise ScopeDeniedError("Prepared native browser evidence loader is required")
+        if investigator.gateway_factory is None and research_gateway_factory is None:
+            raise ScopeDeniedError("Prepared native public evidence loader is required")
         self.automatic, self.investigator, self.log = automatic, investigator, log
         self.client_factory = client_factory
+        self.research_gateway_factory = research_gateway_factory
 
     def _prepared(
         self, context: WorkspaceContext, options: dict[str, Any], run_id: str
     ) -> tuple[EvidenceGateway, PublicHomeTestScope]:
         factory = self.investigator.gateway_factory
-        if factory is None or not self.automatic._current():
+        if not self.automatic._current():
             raise ScopeDeniedError("Current scoped Home service is unavailable")
-        gateway = factory(context, run_id, options["prompt"])
+        gateway = EvidenceGateway()
+        if self.research_gateway_factory is not None:
+            candidate = self.research_gateway_factory(context, run_id, options["prompt"])
+            if candidate.public_test_scope is not None and str(
+                candidate.public_test_scope.grant_id
+            ) == options.get("potbot_public_test_grant"):
+                gateway = candidate
+        if gateway.public_test_scope is None and factory is not None:
+            gateway = factory(context, run_id, options["prompt"])
         scope = gateway.public_test_scope
         if scope is None or not gateway.public_test_current():
             raise ScopeDeniedError("Prepared native public Home test grant is unavailable")
@@ -125,6 +136,7 @@ class ScopedPublicHomeDispatcher:
             directory.credentials,
             log=self.log,
             client_factory=lambda *a, **k: ExactScopedClient(self.client_factory(*a, **k)),
+            defer_interactive_publication=scope.purpose == RESEARCH_PURPOSE,
         )
         graph = copy(self.investigator)
         graph.gateway_factory = lambda actor, run_id, task: gateway

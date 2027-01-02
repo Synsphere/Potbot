@@ -10,8 +10,6 @@ from uuid import UUID
 
 from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
-from starlette.concurrency import run_in_threadpool
-
 from potbot.api.ui_discovery import _sha, _uuid
 from potbot.api.ui_operation_workbench import _integer
 from potbot.domain.auth import WorkspaceContext
@@ -19,10 +17,10 @@ from potbot.domain.errors import CapabilityUnavailableError, InvalidInputError, 
 from potbot.domain.research_evidence import citation_spec, claim_specs
 from potbot.domain.serialization import canonical_json
 from potbot.research.contracts import ResearchQuery
+from starlette.concurrency import run_in_threadpool
 
 if TYPE_CHECKING:
     from fastapi import FastAPI
-
     from potbot.persistence.database import Database
 
 MAX_BODY_BYTES = 131_072
@@ -79,6 +77,7 @@ def register_research_routes(
     authorize_setup: Callable[[str | None], None] | None,
     *,
     service: Any = None,
+    home_research_loader: Any = None,
 ) -> None:
     if service is None:
         from potbot.controller.research_workbench import ResearchWorkbench
@@ -291,6 +290,17 @@ def register_research_routes(
         if set(value) != {"confirm"}:
             raise InvalidInputError("Research cancellation has unexpected fields")
         return reply(await run_in_threadpool(service.cancel, scope, _uuid(run_id), key))
+
+    @app.post(base + "/home-grants")
+    async def home_grant(request: Request) -> JSONResponse:
+        scope, value, _key, token = await command(request)
+        if home_research_loader is None or authorize_setup is None or token is None:
+            raise CapabilityUnavailableError("Scoped public Home research is not installed")
+        return reply(
+            await run_in_threadpool(
+                home_research_loader.prepare, scope, value, token, authorize_setup
+            )
+        )
 
     @app.post(base + "/citations")
     async def citation(request: Request) -> JSONResponse:

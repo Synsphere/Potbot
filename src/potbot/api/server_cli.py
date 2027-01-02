@@ -150,16 +150,31 @@ def application(args: argparse.Namespace) -> FastAPI:
         )
 
     public_home_dispatch = None
+    research_home_loader = None
+    research_workbench = None
     if (
-        browser_gateway_factory is not None
-        and investigator is not None
+        investigator is not None
         and automatic.settings.enabled
         and automatic.settings.specialized_routing
+        and args.host in {"localhost", "127.0.0.1", "::1"}
     ):
+        from potbot.controller.public_home_research import PublicResearchGrantLoader
         from potbot.controller.public_home_test_dispatch import ScopedPublicHomeDispatcher
+        from potbot.controller.research_workbench import ResearchWorkbench
 
-        public_home_dispatch = ScopedPublicHomeDispatcher(automatic, investigator, events)
-
+        research_workbench = ResearchWorkbench(database)
+        research_home_loader = PublicResearchGrantLoader(
+            args.reasoning_root.resolve()
+            / "public-research-grants"
+            / str(context.workspace_id)
+            / "grant.json",
+            context,
+            policy,
+            research_workbench,
+        )
+        public_home_dispatch = ScopedPublicHomeDispatcher(
+            automatic, investigator, events, research_gateway_factory=research_home_loader
+        )
     compatibility = OpenAICompatibility(
         directory.catalog,
         policy,
@@ -413,6 +428,8 @@ def application(args: argparse.Namespace) -> FastAPI:
         settings.allowed_origins,
         context.workspace_id,
         setup_authorizer,
+        service=research_workbench,
+        home_research_loader=research_home_loader,
     )
     if automatic.settings.enabled:
         automatic.install(app)

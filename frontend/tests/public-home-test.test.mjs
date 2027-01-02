@@ -93,3 +93,51 @@ test('actual durable Home send admits only fresh scoped turn and settles SSE bef
   assert.equal(ordinary.status,200); assert.ok((await ordinary.text()).includes('[DONE]'));
   assert.deepEqual(calls[1],['/v1/chat/completions',{model:'potbot',messages:[{role:'user',content:text}],stream:true}]);
 });
+
+
+test('durable Home research preserves only completed verified citation output and fences uncertain response', async t=>{
+  const { POST:send }=await import('../src/app/api/ui/sessions/[sessionId]/send/route.ts');
+  const previous=globalThis.fetch, original={...process.env};
+  const vars={POTBOT_UI_PASSWORD:'synthetic-research-operator',POTBOT_UI_COOKIE_SECRET:'r'.repeat(64),
+    POTBOT_UI_PUBLIC_ORIGIN:origin,POTBOT_UI_BACKEND_URL:'http://127.0.0.1:8000',
+    POTBOT_UI_BACKEND_TOKEN:'synthetic-workspace-token',POTBOT_UI_WORKSPACE_ID:ws,POTBOT_UI_MODEL:'potbot'};
+  Object.assign(process.env,vars);
+  t.after(()=>{globalThis.fetch=previous;for(const k of Object.keys(vars)){
+    if(k in original)process.env[k]=original[k];else delete process.env[k];}});
+  const id='123e4567-e89b-12d3-a456-426614174012';
+  const requestId='123e4567-e89b-12d3-a456-426614174013';
+  const turnId='123e4567-e89b-12d3-a456-426614174014';
+  const question='What is the documented sample threshold?';
+  const answer='The threshold is 42. [S1]\n\nSources:\n[S1] https://example.com/guide';
+  const payload={workspaceId:ws,requestId,text:question,publicTestGrant:grant,maxOutputTokens:256};
+  const params={params:Promise.resolve({sessionId:id})};
+  const req=()=>new Request(origin+'/api/ui/sessions/'+id+'/send',{method:'POST',
+    headers:{origin,'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  let fail=false,settled=[];
+  globalThis.fetch=async(input,init)=>{
+    const path=new URL(input).pathname, body=init.body?JSON.parse(init.body):null;
+    if(path==='/v1/ui/sessions/'+id) return Response.json({session:{id,title:'Research',
+      revision:0,updatedAt:'2027-01-02T00:00:00Z'},turns:[]});
+    if(path.endsWith('/turns')) return Response.json({id:turnId,created:true,state:'pending',
+      messages:[{role:'user',content:question}]});
+    if(path.endsWith('/finish')){settled.push(body);return Response.json({ok:true});}
+    if(path==='/v1/chat/completions'){
+      assert.deepEqual(body,{model:'potbot',messages:[{role:'user',content:question}],stream:true,
+        potbot_public_test_grant:grant,max_tokens:256});
+      const s=fail?'event: error\ndata: {"error":"Unapproved citation"}\n\n':
+        'data: '+JSON.stringify({choices:[{delta:{content:answer},finish_reason:null}]})+
+        '\n\ndata: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\ndata: [DONE]\n\n';
+      return new Response(s,{headers:{'content-type':'text/event-stream','x-potbot-run-id':'a'.repeat(32)}});
+    }
+    throw new Error('Unexpected upstream');
+  };
+  const valid=await send(req(),params);
+  assert.equal(valid.status,200);
+  assert.ok((await valid.text()).includes('[DONE]'));
+  assert.deepEqual(settled[0],{status:'completed',assistant:answer,runId:'a'.repeat(32)});
+  fail=true;
+  const invalid=await send(req(),params);
+  const visible=await invalid.text();
+  assert.ok(!visible.includes('[DONE]') && !visible.includes('https://example.com/guide'));
+  assert.deepEqual(settled[1],{status:'indeterminate',assistant:null,runId:'a'.repeat(32)});
+});
