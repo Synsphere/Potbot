@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, Protocol, cast
 from uuid import UUID
 
+from potbot.controller.public_home_test_scope import PublicHomeTestScope
 from potbot.controller.reasoning_budget import ReasoningBudgetJournal
 from potbot.controller.reasoning_evaluation import parse_critiques, rank_branches
 from potbot.controller.reasoning_fork import (
@@ -37,7 +38,7 @@ from potbot.controller.reasoning_runtime import (
 from potbot.controller.reasoning_steering import SteeringInbox
 from potbot.controller.reasoning_temporal import TemporalSteeringController
 from potbot.controller.reasoning_tree import ReasoningTree, fork_slots
-from potbot.domain.errors import InvalidInputError, StateMismatchError
+from potbot.domain.errors import InvalidInputError, ScopeDeniedError, StateMismatchError
 from potbot.domain.serialization import content_hash
 from potbot.models.hosted_policy import HostedPolicy
 from potbot.models.prompt_compiler import ReasoningRole, compile_reasoning_prompt
@@ -108,6 +109,7 @@ class RegisteredEvidenceTool:
     invoke: EvidenceInvoker
     query_hint: str | None = None
     ready: Callable[[], bool] | None = None
+    public_test_projection: bool = False
 
     def __post_init__(self) -> None:
         if (
@@ -134,7 +136,13 @@ class EvidenceGateway:
     """
 
     def __init__(
-        self, tools: tuple[RegisteredEvidenceTool, ...] = (), *, local_only: bool = False
+        self,
+        tools: tuple[RegisteredEvidenceTool, ...] = (),
+        *,
+        local_only: bool = False,
+        public_test_scope: PublicHomeTestScope | None = None,
+        public_test_current: Callable[[], bool] | None = None,
+        public_test_claim: Callable[[], bool] | None = None,
     ) -> None:
         if not isinstance(tools, tuple) or len(tools) > 12:
             raise InvalidInputError("evidence registrations must be bounded")
@@ -145,8 +153,26 @@ class EvidenceGateway:
             raise InvalidInputError("evidence tools must have unique channel identities")
         if type(local_only) is not bool:
             raise InvalidInputError("Evidence disclosure boundary must be explicit")
+        if public_test_scope is not None and (
+            not isinstance(public_test_scope, PublicHomeTestScope)
+            or local_only
+            or not tools
+            or any(
+                t.public_test_projection is not True
+                or t.tool_id != "potbot.browser.observe.v1"
+                or t.channel != "external_tools"
+                or t.query_hint != "verify approved browser display URL"
+                for t in tools
+            )
+            or not callable(public_test_current)
+            or not callable(public_test_claim)
+        ):
+            raise InvalidInputError("Hosted test scope needs explicitly public projected tools")
         self._tools = tools
         self.local_only = local_only
+        self.public_test_scope = public_test_scope
+        self.public_test_current = public_test_current or (lambda: False)
+        self.public_test_claim = public_test_claim or (lambda: False)
 
     def available(self) -> tuple[dict[str, str], ...]:
         return tuple(
@@ -199,6 +225,12 @@ class EvidenceGateway:
             or any(not isinstance(entry, EvidenceFinding) for entry in result)
         ):
             raise InvalidInputError("admitted evidence tool returned invalid records")
+        if self.public_test_scope is not None and any(
+            finding.source_ref != "public-browser-observation" for finding in result
+        ):
+            raise ScopeDeniedError(
+                "Public hosted test must not disclose private artifact references"
+            )
         return result
 
 
@@ -243,7 +275,11 @@ def parse_hypotheses(raw: str) -> tuple[Hypothesis, ...]:
         raise InvalidInputError("expected one to three hypotheses")
     found: list[Hypothesis] = []
     for item in items:
-        if not isinstance(item, dict) or set(item) != {"hypothesis", "assumptions", "questions"}:
+        if not isinstance(item, dict) or set(item) != {
+            "hypothesis",
+            "assumptions",
+            "questions",
+        }:
             raise InvalidInputError("hypothesis record has unsupported fields")
         title = item["hypothesis"]
         if not isinstance(title, str) or not 1 <= len(title.strip()) <= 2000:
@@ -564,6 +600,35 @@ class ReasoningInvestigator:
         )
         if not isinstance(gateway, EvidenceGateway):
             raise InvalidInputError("Host evidence gateway binding is invalid")
+        public_scope = gateway.public_test_scope
+        marker = options.get("potbot_public_test_grant")
+        if marker is not None or public_scope is not None:
+            if public_scope is None or not gateway.public_test_current() or route_node is None:
+                raise ScopeDeniedError("Prepared public hosted Home test scope is unavailable")
+            public_scope.validate_run(context, task, system, options, self.policy)
+            models = [
+                model
+                for model in models
+                if public_scope.permits(model, "hypothesis_generator", self.policy)
+            ]
+            if not models:
+                raise CapabilityUnavailableError(
+                    "No exact qualified hosted public test reasoning route"
+                )
+            if not gateway.public_test_claim():
+                raise ScopeDeniedError("Prepared public hosted Home test was already claimed")
+            # Public-test consent is not consent for forks, local inference, or other routes.
+            route_forks = None
+            source_route = route_node
+
+            def public_route(role: str, payload: dict[str, Any]) -> list[dict[str, Any]]:
+                return [
+                    model
+                    for model in source_route(role, payload)
+                    if public_scope.permits(model, role, self.policy)
+                ]
+
+            route_node = public_route
         if gateway.local_only:
             models = [model for model in models if model.get("provider") == OLLAMA_CPU_PROVIDER]
             # Never send private evidence to external models, including through
@@ -627,6 +692,7 @@ class ReasoningInvestigator:
             if state_store is not None
             and lease_token is not None
             and getattr(self.steering_inbox, "supports_temporal", False)
+            and public_scope is None
             else None
         )
         usage = {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0}
@@ -706,6 +772,20 @@ class ReasoningInvestigator:
                 raise CapabilityUnavailableError(
                     "Browser observation may not leave local inference"
                 )
+            if public_scope is not None:
+                public_scope.validate_run(context, task, system, options, self.policy)
+                if (
+                    not gateway.public_test_current()
+                    or not public_scope.permits(model, role, self.policy)
+                    or invocations >= public_scope.max_invocations
+                ):
+                    raise ScopeDeniedError(
+                        "Prepared public hosted Home test route changed or exhausted"
+                    )
+                if self.steering_inbox.pending(steering_actor(), run_id):
+                    raise ScopeDeniedError(
+                        "New private context is outside the prepared public test"
+                    )
             # A raced context update can rebuild an undispatched prompt. It
             # can never cause a sent or uncertain invocation to be replayed.
             for _recompile in range(4):
@@ -756,7 +836,11 @@ class ReasoningInvestigator:
                     "max_output_tokens": output_limit,
                     "_reasoning_role": role,
                 }
-                if role != "synthesizer" and model["provider"] in {"openai", "gemini", "ollama"}:
+                if role != "synthesizer" and model["provider"] in {
+                    "openai",
+                    "gemini",
+                    "ollama",
+                }:
                     selection_options["response_format"] = "json_object"
                 ticket = None
                 if episode_id is not None:
@@ -794,6 +878,14 @@ class ReasoningInvestigator:
                         assert self.budget_journal is not None and lease_token is not None
                         self.budget_journal.dispatch(context, ticket, lease_token)
                     started_at = time.monotonic()
+                    if public_scope is not None:
+                        public_scope.validate_run(context, task, system, options, self.policy)
+                        if not gateway.public_test_current() or not public_scope.permits(
+                            model, role, self.policy, options=selection_options
+                        ):
+                            raise ScopeDeniedError(
+                                "Prepared public hosted route configuration changed before dispatch"
+                            )
                     invocation_started = True
                     output, measured, finish = invoke(
                         model,
@@ -833,7 +925,11 @@ class ReasoningInvestigator:
                     if dispatch_id is not None:
                         assert state_store is not None and lease_token is not None
                         state_store.finish_dispatch(
-                            context, run_id, lease_token, dispatch_id, outcome="completed"
+                            context,
+                            run_id,
+                            lease_token,
+                            dispatch_id,
+                            outcome="completed",
                         )
                         dispatch_observed = True
                 except Exception as error:
@@ -893,7 +989,9 @@ class ReasoningInvestigator:
                 # A completed but malformed reply still incurred its known
                 # usage. Validate outside the uncertain-dispatch handler, after
                 # original accounting and completion evidence are retained.
-                from potbot.controller.reasoning_result_contracts import validate_reasoning_output
+                from potbot.controller.reasoning_result_contracts import (
+                    validate_reasoning_output,
+                )
 
                 try:
                     if finish != "stop":
@@ -950,12 +1048,19 @@ class ReasoningInvestigator:
                 "response_format": "text",
             }
             member_routes = dict(
-                zip((*fork_slots(len(recipe.branches)), "join"), deployment.routes, strict=True)
+                zip(
+                    (*fork_slots(len(recipe.branches)), "join"),
+                    deployment.routes,
+                    strict=True,
+                )
             )
             measured_by_node: dict[str, dict[str, int]] = {}
             from threading import Lock
 
-            from potbot.models.model_io_adapters import adapt_graph_input, adapt_graph_output
+            from potbot.models.model_io_adapters import (
+                adapt_graph_input,
+                adapt_graph_output,
+            )
 
             measured_lock = Lock()
 
@@ -989,7 +1094,12 @@ class ReasoningInvestigator:
                     # Qualification is for the exact fork recipe. Never silently
                     # downsize a qualified member; refuse before any reservation.
                     if (
-                        output_budget(route, adapted_system, adapted_prompt, call.max_output_tokens)
+                        output_budget(
+                            route,
+                            adapted_system,
+                            adapted_prompt,
+                            call.max_output_tokens,
+                        )
                         < call.max_output_tokens
                     ):
                         raise CandidateNotStarted(
@@ -1066,7 +1176,10 @@ class ReasoningInvestigator:
                             with measured_lock:
                                 measured_by_node[call.node_id] = measured
                             normalized = adapt_graph_output(
-                                call.member.io_profile, role, answer, finish_reason=finish
+                                call.member.io_profile,
+                                role,
+                                answer,
+                                finish_reason=finish,
                             )
                             emit(
                                 "reasoning.fork.adapter_observed",
@@ -1104,7 +1217,9 @@ class ReasoningInvestigator:
                     bound(call, ticket) for call, ticket in zip(calls, tickets, strict=True)
                 )
 
-            from potbot.controller.reasoning_result_contracts import validate_reasoning_output
+            from potbot.controller.reasoning_result_contracts import (
+                validate_reasoning_output,
+            )
 
             def validate(text: str) -> bool:
                 validate_reasoning_output(role, text, payload, strict_steering=False)
@@ -1159,7 +1274,9 @@ class ReasoningInvestigator:
             # Synthesis must never send failed/unreceipted findings as
             # authoritative source material, even when a hypothesis claims success.
             if role == "synthesizer":
-                from potbot.models.synthesis_projection import project_verified_synthesis
+                from potbot.models.synthesis_projection import (
+                    project_verified_synthesis,
+                )
 
                 payload = project_verified_synthesis(payload)
             # Reclassify the current node and its current context. The selector
@@ -1233,6 +1350,12 @@ class ReasoningInvestigator:
 
         def drain_steering() -> bool:
             """Single-owner checkpoint: evaluate and respond to every queued input."""
+            if public_scope is not None:
+                if self.steering_inbox.pending(steering_actor(), run_id):
+                    raise ScopeDeniedError(
+                        "New private context is outside the prepared public test"
+                    )
+                return False
             changed = temporal.background() if temporal else False
             requests = (
                 temporal.eligible()
@@ -1329,7 +1452,11 @@ class ReasoningInvestigator:
                     if claim is None or claim.claim_token is None:
                         raise InvalidInputError("reopened branch cannot be claimed")
                     tree.finish(
-                        branch_id, claim.claim_token, old_result, tokens=0, evidence=old_receipts
+                        branch_id,
+                        claim.claim_token,
+                        old_result,
+                        tokens=0,
+                        evidence=old_receipts,
                     )
                     changed = True
                 decision_record = {
@@ -1449,7 +1576,10 @@ class ReasoningInvestigator:
                             != tree.revision
                         ):
                             records.append(
-                                {"channel": channel, "status": "context_reassessment_required"}
+                                {
+                                    "channel": channel,
+                                    "status": "context_reassessment_required",
+                                }
                             )
                             continue
                     if tool_calls >= self.max_tool_calls:
@@ -1504,7 +1634,10 @@ class ReasoningInvestigator:
                         assert temporal is not None
                         temporal.background()
                         records.append(
-                            {"channel": channel, "status": "context_reassessment_required"}
+                            {
+                                "channel": channel,
+                                "status": "context_reassessment_required",
+                            }
                         )
                         continue
                     except Exception:
@@ -1523,7 +1656,11 @@ class ReasoningInvestigator:
                     if evidence_dispatch is not None:
                         assert state_store is not None and lease_token is not None
                         state_store.finish_dispatch(
-                            context, run_id, lease_token, evidence_dispatch, outcome="completed"
+                            context,
+                            run_id,
+                            lease_token,
+                            evidence_dispatch,
+                            outcome="completed",
                         )
                     per_run_cache[cache_key] = found
                     records.append(
@@ -1695,7 +1832,12 @@ class ReasoningInvestigator:
                     added += 1
             if not added:
                 break
-            emit("reasoning.branches.expanded", run_id=run_id, round=round_number, created=added)
+            emit(
+                "reasoning.branches.expanded",
+                run_id=run_id,
+                round=round_number,
+                created=added,
+            )
             investigate_pending()
             selected = evaluate()
             if drain_steering():
@@ -1783,7 +1925,8 @@ def canonical_cog_search_tool(*, runtime: Any, channel: SearchChannel) -> Regist
             registry.invoke(
                 str(SEARCH.cog_ref),
                 TypedCogValue(
-                    SEARCH.input_type_ref, {"schema_version": 1, "text": query, "limit": limit}
+                    SEARCH.input_type_ref,
+                    {"schema_version": 1, "text": query, "limit": limit},
                 ),
                 scope,
                 controller=runtime,

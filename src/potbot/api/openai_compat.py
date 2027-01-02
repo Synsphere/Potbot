@@ -12,11 +12,14 @@ import json
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Protocol
 from uuid import UUID, uuid4
 
 from potbot.api.observability import EventLogger
-from potbot.controller.home_creator_route import HomeCreatorRoute, supplied_fact_from_home
+from potbot.controller.home_creator_route import (
+    HomeCreatorRoute,
+    supplied_fact_from_home,
+)
 from potbot.controller.reasoning_fork_registry import LiveFork
 from potbot.controller.reasoning_investigation import ReasoningInvestigator
 from potbot.domain.auth import WorkspaceContext
@@ -62,7 +65,12 @@ class CompatibilityError(Exception):
 
 def error_document(error: CompatibilityError) -> dict[str, Any]:
     return {
-        "error": {"message": error.message, "type": error.code, "param": None, "code": error.code}
+        "error": {
+            "message": error.message,
+            "type": error.code,
+            "param": None,
+            "code": error.code,
+        }
     }
 
 
@@ -127,6 +135,7 @@ def parse_chat(value: object) -> dict[str, Any]:
         "stream_options",
         "potbot_task_id",
         "potbot_supplied_fact",
+        "potbot_public_test_grant",
     }
     if set(value) - allowed:
         raise CompatibilityError("Unsupported chat-completion parameters.")
@@ -166,6 +175,26 @@ def parse_chat(value: object) -> dict[str, Any]:
                 raise CompatibilityError("Supplied facts exceed the supported bound.")
         except InvalidInputError:
             raise CompatibilityError("Supplied facts require finite JSON data.") from None
+    public_test = value.get("potbot_public_test_grant")
+    if "potbot_public_test_grant" in value:
+        try:
+            if (
+                not isinstance(public_test, str)
+                or str(UUID(public_test)) != public_test
+                or model != "potbot"
+                or system
+                or task_id is not None
+                or supplied is not None
+                or len(value["messages"]) != 1
+                or not prompt.startswith("USER: ")
+                or value.get("temperature") is not None
+                or value.get("top_p") is not None
+            ):
+                raise ValueError()
+        except (ValueError, TypeError):
+            raise CompatibilityError(
+                "Public hosted Home test requires one exact prepared turn"
+            ) from None
     stream = value.get("stream", False)
     if type(stream) is not bool:
         raise CompatibilityError("stream must be a boolean.")
@@ -192,12 +221,16 @@ def parse_chat(value: object) -> dict[str, Any]:
         "prompt": prompt,
         "stream": stream,
         "max_output_tokens": _positive(
-            value.get("max_completion_tokens", value.get("max_tokens")), "max_tokens", 2048, 8192
+            value.get("max_completion_tokens", value.get("max_tokens")),
+            "max_tokens",
+            2048,
+            8192,
         ),
         "temperature": value.get("temperature"),
         "top_p": value.get("top_p"),
         "include_usage": option.get("include_usage", False),
         "potbot_task_id": task_id,
+        **({"potbot_public_test_grant": public_test} if public_test is not None else {}),
         **({"potbot_supplied_fact": supplied} if supplied is not None else {}),
     }
 
@@ -272,6 +305,18 @@ class FinalAnswer:
     invocations: int
 
 
+class PublicHomeDispatch(Protocol):
+    def preflight(self, context: WorkspaceContext, options: dict[str, Any]) -> None: ...
+    def __call__(
+        self,
+        context: WorkspaceContext,
+        options: dict[str, Any],
+        on_text: Callable[[str], None],
+        operation_id: str,
+        cancelled: Callable[[], bool] | None,
+    ) -> FinalAnswer: ...
+
+
 class OpenAICompatibility:
     """Policy-authenticated backend; provider client factory is injectable for tests."""
 
@@ -285,6 +330,7 @@ class OpenAICompatibility:
         select: Callable[[WorkspaceContext, str, str | None], list[Candidate]] | None = None,
         client_factory: Callable[..., Any] = HostedProviderClient,
         max_potbot_calls: int = 3,
+        public_home_dispatch: PublicHomeDispatch | None = None,
         specialized_routing: bool = False,
         embedding_encoder: Callable[[tuple[str, ...]], Any] | None = None,
         reasoning_investigator: ReasoningInvestigator | None = None,
@@ -304,6 +350,7 @@ class OpenAICompatibility:
         self.log = log or EventLogger()
         self.client_factory = client_factory
         self.max_potbot_calls = max_potbot_calls
+        self.public_home_dispatch = public_home_dispatch
         self.embedding_encoder = embedding_encoder
         self.reasoning_investigator = reasoning_investigator
         self.home_creator_route = home_creator_route
@@ -331,7 +378,12 @@ class OpenAICompatibility:
     def embeddings(self, context: WorkspaceContext, body: object, run_id: str) -> dict[str, Any]:
         # Recheck workspace credentials/membership through the standard catalogue.
         self.catalog(context)
-        if not isinstance(body, dict) or set(body) - {"model", "input", "encoding_format", "user"}:
+        if not isinstance(body, dict) or set(body) - {
+            "model",
+            "input",
+            "encoding_format",
+            "user",
+        }:
             raise CompatibilityError("Unsupported embedding parameters.")
         if body.get("model") != "local/" + QWEN_MODEL:
             raise CompatibilityError(
@@ -353,7 +405,9 @@ class OpenAICompatibility:
             raise CompatibilityError("Embedding inputs must contain 1 to 4 bounded text strings.")
         if self.embedding_encoder is None and not self._embedding_installed():
             raise CompatibilityError(
-                "The pinned embedding model is not installed.", status=503, code="model_unavailable"
+                "The pinned embedding model is not installed.",
+                status=503,
+                code="model_unavailable",
             )
         self.log.emit("embedding.start", run_id=run_id, model=body["model"], count=len(inputs))
         if self.embedding_encoder is not None:
@@ -373,7 +427,10 @@ class OpenAICompatibility:
                 {"object": "embedding", "index": i, "embedding": list(vector)}
                 for i, vector in enumerate(batch.vectors)
             ],
-            "usage": {"prompt_tokens": batch.input_tokens, "total_tokens": batch.input_tokens},
+            "usage": {
+                "prompt_tokens": batch.input_tokens,
+                "total_tokens": batch.input_tokens,
+            },
         }
         self.log.emit(
             "embedding.completed",
@@ -399,11 +456,21 @@ class OpenAICompatibility:
         entries = [{"id": "potbot", "object": "model", "created": 0, "owned_by": "potbot"}]
         if self.select is not None:
             entries.append(
-                {"id": "potbot-coding", "object": "model", "created": 0, "owned_by": "potbot"}
+                {
+                    "id": "potbot-coding",
+                    "object": "model",
+                    "created": 0,
+                    "owned_by": "potbot",
+                }
             )
         if self.specialized_routing:
             entries.extend(
-                {"id": virtual_model(role), "object": "model", "created": 0, "owned_by": "potbot"}
+                {
+                    "id": virtual_model(role),
+                    "object": "model",
+                    "created": 0,
+                    "owned_by": "potbot",
+                }
                 for role in MODEL_ROLES
                 if role not in {"reasoning", "coding"}
             )
@@ -418,9 +485,17 @@ class OpenAICompatibility:
         )
         if self.embedding_encoder is not None or self._embedding_installed():
             entries.append(
-                {"id": "local/" + QWEN_MODEL, "object": "model", "created": 0, "owned_by": "potbot"}
+                {
+                    "id": "local/" + QWEN_MODEL,
+                    "object": "model",
+                    "created": 0,
+                    "owned_by": "potbot",
+                }
             )
-        return {"object": "list", "data": sorted(entries, key=lambda entry: entry["id"])}
+        return {
+            "object": "list",
+            "data": sorted(entries, key=lambda entry: entry["id"]),
+        }
 
     def model(self, context: WorkspaceContext, model_id: str) -> dict[str, Any]:
         for model in self.models(context)["data"]:
@@ -428,7 +503,9 @@ class OpenAICompatibility:
                 selected: dict[str, Any] = model
                 return selected
         raise CompatibilityError(
-            "The requested model is unavailable or disallowed.", status=404, code="model_not_found"
+            "The requested model is unavailable or disallowed.",
+            status=404,
+            code="model_not_found",
         )
 
     def _route(
@@ -463,7 +540,12 @@ class OpenAICompatibility:
                                 candidate.provider,
                                 candidate.name,
                             ):
-                                return [{**item, "_benchmark_connection": candidate.revision}]
+                                return [
+                                    {
+                                        **item,
+                                        "_benchmark_connection": candidate.revision,
+                                    }
+                                ]
                 raise CompatibilityError(
                     f"No benchmark-qualified {role} model for this query. Choose an explicit permitted model or check automatic routing status.",
                     status=503,
@@ -480,7 +562,9 @@ class OpenAICompatibility:
             if f"{record['provider']}/{record['model']}" == model:
                 return [record]
         raise CompatibilityError(
-            "The requested model is unavailable or disallowed.", status=404, code="model_not_found"
+            "The requested model is unavailable or disallowed.",
+            status=404,
+            code="model_not_found",
         )
 
     def _specialist_routes(
@@ -594,7 +678,11 @@ class OpenAICompatibility:
                 )
                 if record is not None:
                     routes.append(
-                        {**record, "roles": [role], "_benchmark_connection": candidate.revision}
+                        {
+                            **record,
+                            "roles": [role],
+                            "_benchmark_connection": candidate.revision,
+                        }
                     )
             if len(routes) >= 8:
                 break
@@ -625,7 +713,13 @@ class OpenAICompatibility:
             # hide a sent invocation and must never cause a blind retry.
             try:
                 text, usage, finish = self._invoke(
-                    route, system, prompt, options, lambda _: None, operation_id, cancelled
+                    route,
+                    system,
+                    prompt,
+                    options,
+                    lambda _: None,
+                    operation_id,
+                    cancelled,
                 )
             except ProviderAPIError as error:
                 # Only the managed participant proves that no user bytes were
@@ -768,7 +862,9 @@ class OpenAICompatibility:
                 or spec.level != requirement["difficulty"]
             ):
                 raise CompatibilityError(
-                    "Managed placement requirement changed.", status=503, code="model_unavailable"
+                    "Managed placement requirement changed.",
+                    status=503,
+                    code="model_unavailable",
                 )
             managed_options = {
                 "managed_participant": self.managed_participant,
@@ -804,7 +900,9 @@ class OpenAICompatibility:
             client.close()
         if finish is None:
             raise CompatibilityError(
-                "The model did not complete its response.", status=502, code="provider_error"
+                "The model did not complete its response.",
+                status=502,
+                code="provider_error",
             )
         self.log.emit(
             "model.response",
@@ -848,11 +946,22 @@ class OpenAICompatibility:
 
     def preflight(self, context: WorkspaceContext, options: dict[str, Any]) -> None:
         """Validate recognized bounded Home facts before streaming; no native call."""
+        if options.get("potbot_public_test_grant") is not None:
+            if self.public_home_dispatch is None:
+                raise CompatibilityError(
+                    "Scoped public hosted Home dispatch service is not installed.",
+                    status=503,
+                    code="model_unavailable",
+                )
+            self.public_home_dispatch.preflight(context, options)
+            return
         if options["model"] == "potbot" and self.home_creator_route is not None:
             try:
                 recognized = supplied_fact_from_home(context, options)
                 if recognized is not None:
-                    from potbot.controller.home_ordinary_answer import plan_supplied_fact
+                    from potbot.controller.home_ordinary_answer import (
+                        plan_supplied_fact,
+                    )
 
                     plan_supplied_fact(context, recognized[1])
                     return
@@ -860,7 +969,9 @@ class OpenAICompatibility:
                 raise CompatibilityError("Invalid bounded supplied-fact request.") from error
         if options.get("potbot_supplied_fact") is not None:
             raise CompatibilityError(
-                "Host supplied-fact route is unavailable.", status=503, code="model_unavailable"
+                "Host supplied-fact route is unavailable.",
+                status=503,
+                code="model_unavailable",
             )
         self._route(context, options["model"])
 
@@ -873,6 +984,14 @@ class OpenAICompatibility:
         cancelled: Callable[[], bool] | None = None,
     ) -> FinalAnswer:
         workflow = options["model"] == "potbot"
+        if options.get("potbot_public_test_grant") is not None:
+            if self.public_home_dispatch is None:
+                raise CompatibilityError(
+                    "Scoped public hosted Home dispatch service is not installed.",
+                    status=503,
+                    code="model_unavailable",
+                )
+            return self.public_home_dispatch(context, options, on_text, operation_id, cancelled)
         if workflow and self.home_creator_route is not None:
             try:
                 recognized = supplied_fact_from_home(context, options)
@@ -917,7 +1036,11 @@ class OpenAICompatibility:
                     )
                     notify_event("reasoning.completed", invocations=fact.invocations)
                     return FinalAnswer(
-                        fact.answer.text, fact.usage, "stop", fact.provider, fact.invocations
+                        fact.answer.text,
+                        fact.usage,
+                        "stop",
+                        fact.provider,
+                        fact.invocations,
                     )
                 except Exception as error:
                     notify_event(
@@ -945,7 +1068,9 @@ class OpenAICompatibility:
                     raise
         if options.get("potbot_supplied_fact") is not None:
             raise CompatibilityError(
-                "Host supplied-fact route is unavailable.", status=503, code="model_unavailable"
+                "Host supplied-fact route is unavailable.",
+                status=503,
+                code="model_unavailable",
             )
         select_forks = self.select_forks
         fork_enabled = bool(

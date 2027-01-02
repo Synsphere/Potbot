@@ -14,10 +14,12 @@ export async function POST(request: Request): Promise<Response> {
   try { raw = await boundedJSON(request, 64_000); } catch { return safeError("Invalid chat request.", 400); }
   const input = validChatInput(raw, config.workspaceId);
   if (!input) return safeError("Invalid workspace or conversation payload.", 400);
+  if (input.publicTest && config.model !== 'potbot') return safeError('Public test requires Home.',400);
   try {
     const response = await upstream(config, "/v1/chat/completions", {
       method: "POST", headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
-      body: JSON.stringify({ model: config.model, messages: input.messages, stream: true }),
+      body: JSON.stringify({ model: config.model, messages: input.messages, stream: true,
+        ...(input.publicTest ? {potbot_public_test_grant:input.publicTest.grant,max_tokens:input.publicTest.maxOutputTokens}: {}) }),
       signal: AbortSignal.any([request.signal, AbortSignal.timeout(300000)]),
     });
     if (!response.ok) return upstreamFailure(response);

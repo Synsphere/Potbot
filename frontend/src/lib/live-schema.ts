@@ -65,7 +65,7 @@ export function summarizeEventPage(raw: unknown, after: number): EventPage | nul
   return { cursor, events, gap, more: record.data.length >= 200 };
 }
 
-export function validChatInput(value: unknown, allowedWorkspace: string): { messages: { role: "user" | "assistant"; content: string }[] } | null {
+export function validChatInput(value: unknown, allowedWorkspace: string): { messages: { role: "user" | "assistant"; content: string }[]; publicTest?: { grant: string; maxOutputTokens: number } } | null {
   const data = asRecord(value);
   if (!data || data.workspaceId !== allowedWorkspace || !Array.isArray(data.messages) ||
       data.messages.length < 1 || data.messages.length > 24) return null;
@@ -79,5 +79,14 @@ export function validChatInput(value: unknown, allowedWorkspace: string): { mess
     messages.push({ role: msg.role, content: msg.content });
   }
   if (messages[messages.length - 1].role !== "user" || bytes > 48000) return null;
+  if (Object.hasOwn(data, 'publicTestGrant') || Object.hasOwn(data, 'maxOutputTokens')) {
+    const grant = data.publicTestGrant;
+    const bound = data.maxOutputTokens;
+    if (Object.keys(data).some(k => !['workspaceId','messages','publicTestGrant','maxOutputTokens'].includes(k)) ||
+        messages.length !== 1 || messages[0].role !== 'user' ||
+        typeof grant !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(grant) ||
+        typeof bound !== 'number' || !Number.isInteger(bound) || bound < 16 || bound > 2048) return null;
+    return {messages, publicTest:{grant,maxOutputTokens:bound}};
+  }
   return { messages };
 }
