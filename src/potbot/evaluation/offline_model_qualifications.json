@@ -9179,6 +9179,57 @@
         "qualification/journal.jsonl": "86e33d3425c98ca7eb630d3e16e66e76ab30d13c43e89d9d3348e9401d01366b"
       },
       "recorded": "2027-01-01"
+    },
+    {
+      "model": "command-a-plus-05-2026",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "hosted-policy-v1:32cc7cf394ac09af81c3e63106622762d0635923a782dafc9cd2cfc5019f98a3",
+        "sha256": "1f698df69d512b3371205dd21ebaaaa7cd3ab6ef00ae440316f89539b74e4b55"
+      },
+      "role": "research",
+      "specialization": "research:routing",
+      "difficulty": "complex",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.9324180114234615,
+      "target": 0.9,
+      "suite_sha256": "9605adda0fe99e72e4377816d056f2f3b9d9f44c0947c9ba19ce6732a37307f8",
+      "evidence_sha256": "bada382fb72caf77bbf493022938f11b1610a4a5f840b9c7c8f27b940dc7c35d",
+      "runtime": {
+        "target": {
+          "backend": "hosted",
+          "base_url": null,
+          "id": "cohere-command-a-plus-research-v1",
+          "max_output_tokens": 2048,
+          "model": "command-a-plus-05-2026",
+          "provider": "compatible-cohere",
+          "revision": "hosted-policy-v1:32cc7cf394ac09af81c3e63106622762d0635923a782dafc9cd2cfc5019f98a3",
+          "roles": [
+            "evidence"
+          ],
+          "tier": "large"
+        },
+        "device": "auto",
+        "io_profile": "raw-v1",
+        "fixture": "routing",
+        "execution_pin": null,
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "138ae239ff7d28c317f7c1d654ca8103509adf7e17626cc0f98edea2fe32f313",
+        "screen/journal.jsonl": "8afc8f04142ee3781e58603e9042638f762e82bf125fa3494f1bf59655c3d136",
+        "qualification/manifest.json": "4869800c3f16e1f2bf2769047640bfc60dedd7d5ca25938ae785cc5908b6aaf4",
+        "qualification/journal.jsonl": "2315ad22c706c7a8a0df367ee3f35460c35b3a4fe22e6fe465eb8050b4d27df7"
+      },
+      "recorded": "2027-01-01"
     }
   ]
 }
