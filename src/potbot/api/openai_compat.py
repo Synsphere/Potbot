@@ -331,6 +331,7 @@ class OpenAICompatibility:
         client_factory: Callable[..., Any] = HostedProviderClient,
         max_potbot_calls: int = 3,
         public_home_dispatch: PublicHomeDispatch | None = None,
+        defer_interactive_publication: bool = False,
         specialized_routing: bool = False,
         embedding_encoder: Callable[[tuple[str, ...]], Any] | None = None,
         reasoning_investigator: ReasoningInvestigator | None = None,
@@ -351,6 +352,7 @@ class OpenAICompatibility:
         self.client_factory = client_factory
         self.max_potbot_calls = max_potbot_calls
         self.public_home_dispatch = public_home_dispatch
+        self.defer_interactive_publication = defer_interactive_publication
         self.embedding_encoder = embedding_encoder
         self.reasoning_investigator = reasoning_investigator
         self.home_creator_route = home_creator_route
@@ -924,6 +926,9 @@ class OpenAICompatibility:
         # Potbot's reasoning route and explicitly reasoning-capable direct
         # routes are Pondles; a coding route is not a reasoning result.
         requested = options.get("model")
+        if self.defer_interactive_publication:
+            # Scoped research synthesis must validate citations before publishing.
+            return result_text, usage, finish
         if finish != "stop":
             notify_event("inference.incomplete")
         elif requested == "potbot" or (

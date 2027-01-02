@@ -16,6 +16,8 @@ from potbot.domain.serialization import content_hash
 from potbot.models.hosted_policy import HostedPolicy
 
 _SCHEMA = "potbot-public-home-test/v1"
+BROWSER_PURPOSE = "browser_public_observation"
+RESEARCH_PURPOSE = "research_public_citations"
 _SHA = re.compile(r"[0-9a-f]{64}\Z")
 _ROLES = {"reasoning", "evaluation", "research", "synthesis"}
 _REQUIRED_BROWSER_ROLES = {"reasoning", "evaluation", "synthesis"}
@@ -50,6 +52,8 @@ class PublicHomeTestScope:
     max_invocations: int
     max_output_tokens: int
     routes: tuple[PublicHomeRoute, ...]
+    purpose: str = BROWSER_PURPOSE
+    citation_grants_sha256: str | None = None
 
     @classmethod
     def parse(
@@ -59,6 +63,8 @@ class PublicHomeTestScope:
         grant_id: UUID,
         task_sha256: str,
         expires_unix: int,
+        *,
+        expected_purpose: str = BROWSER_PURPOSE,
     ) -> PublicHomeTestScope:
         from potbot.models.providers.contracts import (
             allowed_protocols,
@@ -69,19 +75,31 @@ class PublicHomeTestScope:
         try:
             if (
                 not isinstance(raw, dict)
+                or expected_purpose not in {BROWSER_PURPOSE, RESEARCH_PURPOSE}
                 or set(raw)
-                != {
-                    "schema",
-                    "purpose",
-                    "confirm_public_synthetic",
-                    "io_profile",
-                    "policy_sha256",
-                    "max_invocations",
-                    "max_output_tokens",
-                    "routes",
-                }
+                != (
+                    {
+                        "schema",
+                        "purpose",
+                        "confirm_public_synthetic",
+                        "io_profile",
+                        "policy_sha256",
+                        "max_invocations",
+                        "max_output_tokens",
+                        "routes",
+                    }
+                    | (
+                        {"citation_grants_sha256"}
+                        if expected_purpose == RESEARCH_PURPOSE
+                        else set()
+                    )
+                )
                 or raw["schema"] != _SCHEMA
-                or raw["purpose"] != "browser_public_observation"
+                or raw["purpose"] != expected_purpose
+                or (
+                    expected_purpose == RESEARCH_PURPOSE
+                    and not _sha(raw.get("citation_grants_sha256"))
+                )
                 or raw["confirm_public_synthetic"] is not True
                 or raw["io_profile"] != "raw-v1"
                 or not _sha(raw["policy_sha256"])
@@ -142,6 +160,8 @@ class PublicHomeTestScope:
                 raw["max_invocations"],
                 raw["max_output_tokens"],
                 tuple(routes),
+                expected_purpose,
+                raw.get("citation_grants_sha256"),
             )
         except (ValueError, TypeError, KeyError, InvalidInputError, ScopeDeniedError):
             raise ScopeDeniedError("Exact public hosted Home test scope is invalid") from None
@@ -153,7 +173,12 @@ class PublicHomeTestScope:
         return content_hash(
             {
                 "schema": _SCHEMA,
-                "purpose": "browser_public_observation",
+                "purpose": self.purpose,
+                **(
+                    {"citation_grants_sha256": self.citation_grants_sha256}
+                    if self.purpose == RESEARCH_PURPOSE
+                    else {}
+                ),
                 "grant_id": str(self.grant_id),
                 "actor": [str(self.actor.workspace_id), str(self.actor.principal_id)],
                 "task_sha256": self.task_sha256,

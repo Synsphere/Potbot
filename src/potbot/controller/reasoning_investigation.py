@@ -18,7 +18,11 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, Protocol, cast
 from uuid import UUID
 
-from potbot.controller.public_home_test_scope import PublicHomeTestScope
+from potbot.controller.public_home_test_scope import (
+    BROWSER_PURPOSE,
+    RESEARCH_PURPOSE,
+    PublicHomeTestScope,
+)
 from potbot.controller.reasoning_budget import ReasoningBudgetJournal
 from potbot.controller.reasoning_evaluation import parse_critiques, rank_branches
 from potbot.controller.reasoning_fork import (
@@ -143,6 +147,7 @@ class EvidenceGateway:
         public_test_scope: PublicHomeTestScope | None = None,
         public_test_current: Callable[[], bool] | None = None,
         public_test_claim: Callable[[], bool] | None = None,
+        public_test_finalize: Callable[[str], str] | None = None,
     ) -> None:
         if not isinstance(tools, tuple) or len(tools) > 12:
             raise InvalidInputError("evidence registrations must be bounded")
@@ -157,15 +162,30 @@ class EvidenceGateway:
             not isinstance(public_test_scope, PublicHomeTestScope)
             or local_only
             or not tools
+            or public_test_scope.purpose not in {BROWSER_PURPOSE, RESEARCH_PURPOSE}
             or any(
                 t.public_test_projection is not True
-                or t.tool_id != "potbot.browser.observe.v1"
-                or t.channel != "external_tools"
-                or t.query_hint != "verify approved browser display URL"
+                or (t.tool_id, t.channel, t.query_hint)
+                != (
+                    (
+                        "potbot.browser.observe.v1",
+                        "external_tools",
+                        "verify approved browser display URL",
+                    )
+                    if public_test_scope.purpose == BROWSER_PURPOSE
+                    else (
+                        "potbot.research.public-citations.v1",
+                        "external_libraries",
+                        "read approved public research citations",
+                    )
+                )
                 for t in tools
             )
             or not callable(public_test_current)
             or not callable(public_test_claim)
+            or (
+                public_test_scope.purpose == RESEARCH_PURPOSE and not callable(public_test_finalize)
+            )
         ):
             raise InvalidInputError("Hosted test scope needs explicitly public projected tools")
         self._tools = tools
@@ -173,6 +193,7 @@ class EvidenceGateway:
         self.public_test_scope = public_test_scope
         self.public_test_current = public_test_current or (lambda: False)
         self.public_test_claim = public_test_claim or (lambda: False)
+        self.public_test_finalize = public_test_finalize or (lambda text: text)
 
     def available(self) -> tuple[dict[str, str], ...]:
         return tuple(
@@ -226,7 +247,10 @@ class EvidenceGateway:
         ):
             raise InvalidInputError("admitted evidence tool returned invalid records")
         if self.public_test_scope is not None and any(
-            finding.source_ref != "public-browser-observation" for finding in result
+            finding.source_ref != "public-browser-observation"
+            if self.public_test_scope.purpose == BROWSER_PURPOSE
+            else re.fullmatch(r"public-research:S[1-5]", finding.source_ref) is None
+            for finding in result
         ):
             raise ScopeDeniedError(
                 "Public hosted test must not disclose private artifact references"
@@ -997,6 +1021,12 @@ class ReasoningInvestigator:
                     if finish != "stop":
                         raise InvalidInputError("Confirmed truncated reasoning completion")
                     validate_reasoning_output(role, output, payload, strict_steering=False)
+                    if (
+                        public_scope is not None
+                        and public_scope.purpose == RESEARCH_PURPOSE
+                        and role == "synthesizer"
+                    ):
+                        output = gateway.public_test_finalize(output)
                 except (InvalidInputError, StateMismatchError) as exc:
                     if tree.nodes[node.id].state != "completed":
                         raise

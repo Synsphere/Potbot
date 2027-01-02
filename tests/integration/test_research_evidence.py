@@ -18,7 +18,6 @@ import pytest
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from fastapi.testclient import TestClient
-
 from potbot.api.ui_research import register_research_routes
 from potbot.api.wire import OperationSemantics, error_response
 from potbot.controller.information_needs import InformationNeedStore, NeedSpec
@@ -579,3 +578,95 @@ def test_changed_consumer_cannot_retain_positive_historical_comparison(
     assert service.result(app_env.context, UUID(spec["runId"]))["verification"] == "unavailable"
     with pytest.raises(DomainError):
         service.comparison(app_env.context, UUID(report["evidenceId"]))
+
+
+def test_home_research_scope_reuses_audited_native_citation_no_new_fetch(app_env, tmp_path):
+    import time
+
+    from potbot.controller.public_home_research import QUERY, PublicResearchGrantLoader
+    from potbot.domain.errors import StateMismatchError
+    from potbot.domain.serialization import content_hash
+    from potbot.models.hosted_policy import HostedPolicy, RateRule
+
+    _, service, source, transport = _completed(
+        app_env,
+        tmp_path,
+        html=b"<p>The sample threshold is 42.</p><p>NOT APPROVED unrelated text.</p>",
+    )
+    actor = app_env.context
+    spec = _citation_spec(source, "The sample threshold is 42.")
+    cited = service.citation(actor, spec)["citation"]
+    refs = [
+        {
+            "alias": "S1",
+            "spec": spec,
+            "url": cited["resolvedUrl"],
+            "raw_sha256": cited["rawSha256"],
+            "receipt_sha256": cited["receiptSha256"],
+            "citation_sha256": cited["sha256"],
+        }
+    ]
+    roles = ("reasoning", "evaluation", "synthesis")
+    policy = HostedPolicy(
+        False, (RateRule("gemini", "gemini-fixture", 0, 0, roles, "gemini"),), 16384, 256, 90, 0
+    )
+    task = "USER: What is the documented sample threshold?"
+    grant_id = uuid4()
+    grant = {
+        "schema": "potbot-public-home-research-grant/v1",
+        "confirm": True,
+        "grant_id": str(grant_id),
+        "task_sha256": hashlib.sha256(task.encode()).hexdigest(),
+        "expires_unix": int(time.time()) + 120,
+        "workspace_id": str(actor.workspace_id),
+        "principal_id": str(actor.principal_id),
+        "citations": refs,
+        "route_scope": {
+            "schema": "potbot-public-home-test/v1",
+            "purpose": "research_public_citations",
+            "confirm_public_synthetic": True,
+            "io_profile": "raw-v1",
+            "policy_sha256": policy.fingerprint,
+            "max_invocations": 12,
+            "max_output_tokens": 256,
+            "citation_grants_sha256": content_hash(refs),
+            "routes": [
+                {
+                    "provider": "gemini",
+                    "model": "gemini-fixture",
+                    "specialization": role,
+                    "difficulty": "complex",
+                    "profile_sha256": "b" * 64,
+                    "connection_sha256": "c" * 64,
+                    "protocol": "gemini",
+                    "response_format": "text" if role == "synthesis" else "json_object",
+                }
+                for role in roles
+            ],
+        },
+    }
+    loader = PublicResearchGrantLoader(
+        tmp_path / "private-home" / "grant.json", actor, policy, service
+    )
+
+    def authorize(token):
+        if token != TOKEN:
+            raise ScopeDeniedError("operator required")
+
+    seen = len(transport.calls)
+    assert loader.prepare(actor, grant, TOKEN, authorize)["grant_id"] == str(grant_id)
+    run = uuid4().hex
+    gateway = loader(actor, run, task)
+    assert gateway.public_test_claim()
+    projected = gateway.search(channel="external_libraries", query=QUERY, run_id=run)
+    assert len(projected) == 1 and projected[0].source_ref == "public-research:S1"
+    assert "The sample threshold is 42." in projected[0].excerpt
+    assert "NOT APPROVED" not in projected[0].excerpt
+    assert projected[0].receipt_ref == "sha256:" + cited["receiptSha256"]
+    assert gateway.public_test_finalize("The threshold is 42. [S1]").endswith(
+        "[S1] " + cited["resolvedUrl"]
+    )
+    with pytest.raises(StateMismatchError):
+        gateway.public_test_finalize("The threshold is 43. [S2]")
+    assert len(transport.calls) == seen  # existing immutable source, never a second fetch
+    assert not loader(actor, uuid4().hex, task).available()
