@@ -23,7 +23,7 @@ from potbot.evaluation.routing_discovery import connection_id
 from potbot.evaluation.routing_evidence import Score
 from potbot.evaluation.routing_probes import sample_size
 from potbot.models.hosted_policy import HostedPolicy, RateRule
-from test_reasoning_investigation_r4 import _critique_for
+from tests.unit.test_reasoning_investigation_r4 import _critique_for
 
 TASK = "Read the approved public example target and report whether the displayed address matches."
 MODEL = "gemini-3.6-flash"
