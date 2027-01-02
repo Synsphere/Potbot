@@ -1,0 +1,50 @@
+{
+  "canonical_evidence_zip_sha256": "81dc06ef4f2600413044ddf24debdf1a6d9a3fecccf25a08a95db91d376484cc",
+  "execution_pin": "5a6514ff7ca99dbf70d36cb990cea2656402770f1109ec6be9abe2f5f0eafbe2",
+  "formal": {
+    "held": 0,
+    "planned": 53,
+    "strict": 52,
+    "wilson_lower_95": 0.900570879474991
+  },
+  "live_graph_qualified": false,
+  "model": "@cf/openai/gpt-oss-120b",
+  "native_audit": {
+    "all_http_200": true,
+    "all_prompt_and_response_hashes_match": true,
+    "all_returned_model_exact": true,
+    "all_stop": true,
+    "all_usage_match": true,
+    "matched": 65,
+    "provider_request_ids": "not exposed by benchmark Generation interface"
+  },
+  "native_private_sidecar_sha256": {
+    "native-formal.jsonl": "5c8c5711e10d0bbfd0cca4d067eb8f08edc13fc8879e48783388f0af44c78dd2",
+    "native-screen.jsonl": "ad27afc5f4d59c7f47b76af44d17c1faccf5b99e7cfb9dcec8d611e78222c22d"
+  },
+  "owner_confirmed_workers_free_plan": true,
+  "policy_sha256": "198ce9860be96a5a5672d23429d262b8ab678888578e63f1af117563a6d18792",
+  "pricing_source": "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+  "protocol": "chat_completions",
+  "provider": "compatible-cloudflare",
+  "receipt_sha256": "c713c0bb8865f4109efd8710eb526b810646dc1e4d9d47782fe30b77bbc58b98",
+  "scope": "model-io-adapter-probes-v1 complex reasoning:routing raw-v1",
+  "scope_limit": "Synthetic independent fixed-horizon reasoning probes, not broad open-ended reasoning/tool-use or a live production routing grant.",
+  "screen": {
+    "held": 0,
+    "planned": 12,
+    "strict": 12
+  },
+  "source_commits": {
+    "flowproviders_merged_timeout": "83faab6605cbb8096d5830a7aefefa3a89f49f9c",
+    "potbot_base_source": "06d1a4008a96e3dcbda02ec6ac2ad746be2c479c",
+    "potbot_base_source_archive_sha256": "37cd369f7269e33eca153b7689d815c92a4c8ebf4c6e76871992bc7a217d41fe",
+    "potbot_model_identity": "beb0d953e863d0e60cd2fbb933ca5a57d4201c30"
+  },
+  "usage": {
+    "input_tokens": 8004,
+    "origin": "provider_reported",
+    "output_tokens": 12909
+  },
+  "zero_cost_policy": true
+}
