@@ -3947,7 +3947,7 @@
       "role": "steering",
       "specialization": "steering:asserted-reasoning-correction-advisory-v1",
       "difficulty": "standard",
-      "scope": "medium synthetic steering correction recognition: asserted fault in the agent\u2019s prior reasoning/interpretation vs new request, context, preferences, questions, examples or owner self-correction; advisory case-study flag only, no verified fault or training authority",
+      "scope": "medium synthetic steering correction recognition: asserted fault in the agent’s prior reasoning/interpretation vs new request, context, preferences, questions, examples or owner self-correction; advisory case-study flag only, no verified fault or training authority",
       "qualification_status": "offline_qualified",
       "case_count": 110,
       "passed": 110,
@@ -4598,7 +4598,7 @@
       "role": "workflow_decomposition",
       "specialization": "typed_dag_earliest_maximal_rounds_logistic_v1",
       "difficulty": "simple",
-      "scope": "Offline synthetic typed finite DAG with explicit unique step IDs, fully declared prerequisite edges, 7\u201321 nodes in tested distribution. Learned logistic readiness model selects earliest maximal parallel rounds, every node once, exact JSON rounds. No natural-language task or prerequisite inference, no execution authority.",
+      "scope": "Offline synthetic typed finite DAG with explicit unique step IDs, fully declared prerequisite edges, 7–21 nodes in tested distribution. Learned logistic readiness model selects earliest maximal parallel rounds, every node once, exact JSON rounds. No natural-language task or prerequisite inference, no execution authority.",
       "qualification_status": "offline_qualified",
       "case_count": 563,
       "passed": 563,
@@ -4646,7 +4646,7 @@
             true
           ],
           "prediction": "numeric learned logistic score > 0 selects candidate into raw parallel round; no oracle filtering or repair",
-          "input_contract": "fully supplied typed DAG of 7\u201321 nodes with unique exact IDs and explicit known prerequisite IDs; earliest maximal model-selected rounds in exact JSON; stable lexicographic within-round order",
+          "input_contract": "fully supplied typed DAG of 7–21 nodes with unique exact IDs and explicit known prerequisite IDs; earliest maximal model-selected rounds in exact JSON; stable lexicographic within-round order",
           "controller": "input shape, unique/known IDs, acyclicity; stop on no model-proposed progress only; no readiness override"
         },
         "screen": "12/12",
@@ -4678,7 +4678,7 @@
       "role": "workflow_decomposition",
       "specialization": "typed_dag_earliest_maximal_rounds_logistic_expanded_bound_v1",
       "difficulty": "standard",
-      "scope": "Offline synthetic typed finite DAG with explicit unique step IDs, fully declared prerequisite edges, 22\u201340 nodes observed in independent standard holdout. Exact unchanged learned logistic readiness model with expanded input validation selects earliest maximal parallel rounds, every node once, exact JSON. No inferred task/dependencies or execution authority.",
+      "scope": "Offline synthetic typed finite DAG with explicit unique step IDs, fully declared prerequisite edges, 22–40 nodes observed in independent standard holdout. Exact unchanged learned logistic readiness model with expanded input validation selects earliest maximal parallel rounds, every node once, exact JSON. No inferred task/dependencies or execution authority.",
       "qualification_status": "offline_qualified",
       "case_count": 110,
       "passed": 110,
@@ -4743,7 +4743,7 @@
         "live_admission": false
       },
       "limitations": [
-        "Structural observation-count features are sufficient for conventional deterministic graph scheduling; learned readiness classifier only, not general workflow reasoning. No readiness correction by input validator; exact old checkpoint/decision code retained, only bound 21\u219280 changed.",
+        "Structural observation-count features are sufficient for conventional deterministic graph scheduling; learned readiness classifier only, not general workflow reasoning. No readiness correction by input validator; exact old checkpoint/decision code retained, only bound 21→80 changed.",
         "Synthetic generated graph families correlated; distinct directed WL topology signatures don't prove exhaustive isomorphism coverage. Confidence applies to tested explicit DAG fixture distributions, not arbitrary graph sizes or dynamic workflows.",
         "No tool calls, execution, implicit prerequisite inference, data retention, real workflow reliability or authority. Deployment acceptance separate."
       ],
@@ -4764,7 +4764,7 @@
       "role": "workflow_decomposition",
       "specialization": "typed_dag_earliest_maximal_rounds_logistic_expanded_bound_v1",
       "difficulty": "complex",
-      "scope": "Offline synthetic typed finite DAG with explicit unique step IDs, fully declared prerequisite edges, 42\u201380 nodes observed in independent complex holdout. Exact unchanged learned logistic readiness model with expanded input validation selects earliest maximal parallel rounds, every node once, exact JSON. No inferred task/dependencies or execution authority.",
+      "scope": "Offline synthetic typed finite DAG with explicit unique step IDs, fully declared prerequisite edges, 42–80 nodes observed in independent complex holdout. Exact unchanged learned logistic readiness model with expanded input validation selects earliest maximal parallel rounds, every node once, exact JSON. No inferred task/dependencies or execution authority.",
       "qualification_status": "offline_qualified",
       "case_count": 53,
       "passed": 53,
@@ -4829,7 +4829,7 @@
         "live_admission": false
       },
       "limitations": [
-        "Structural observation-count features are sufficient for conventional deterministic graph scheduling; learned readiness classifier only, not general workflow reasoning. No readiness correction by input validator; exact old checkpoint/decision code retained, only bound 21\u219280 changed.",
+        "Structural observation-count features are sufficient for conventional deterministic graph scheduling; learned readiness classifier only, not general workflow reasoning. No readiness correction by input validator; exact old checkpoint/decision code retained, only bound 21→80 changed.",
         "Synthetic generated graph families correlated; distinct directed WL topology signatures don't prove exhaustive isomorphism coverage. Confidence applies to tested explicit DAG fixture distributions, not arbitrary graph sizes or dynamic workflows.",
         "No tool calls, execution, implicit prerequisite inference, data retention, real workflow reliability or authority. Deployment acceptance separate."
       ],
@@ -4955,7 +4955,7 @@
       "role": "evidence_verification",
       "specialization": "typed_multi_receipt_exact_claim_reconciliation_fourway_cart_v1",
       "difficulty": "complex",
-      "scope": "Offline synthetic reconciliation of 2\u20136 explicit source-bound exact named-field literal claims and 1\u20138 supplied receipt/excerpt packets, including conflicting, missing and invalid evidence, independently supplied typed receipt/provenance facts. Raw four-way verified/contradicted/insufficient/invalid classification. No free-form entailment or real source authority.",
+      "scope": "Offline synthetic reconciliation of 2–6 explicit source-bound exact named-field literal claims and 1–8 supplied receipt/excerpt packets, including conflicting, missing and invalid evidence, independently supplied typed receipt/provenance facts. Raw four-way verified/contradicted/insufficient/invalid classification. No free-form entailment or real source authority.",
       "qualification_status": "offline_qualified",
       "case_count": 53,
       "passed": 53,
@@ -5021,7 +5021,7 @@
             "verified"
           ],
           "prediction": "numeric CART raw argmax exact JSON decision; no controller result override",
-          "input_contract": "2\u20136 source-bound exact named-field propositions, 1\u20138 receipt/excerpt packets in observed holdout, independent synthetic provenance/binding metadata; projection only of fully bound confirmed completed observation packets, aggregate structural fact/known-value counts",
+          "input_contract": "2–6 source-bound exact named-field propositions, 1–8 receipt/excerpt packets in observed holdout, independent synthetic provenance/binding metadata; projection only of fully bound confirmed completed observation packets, aggregate structural fact/known-value counts",
           "controller_gate": false
         },
         "screen": "12/12",
@@ -5257,7 +5257,7 @@
       "role": "document_understanding",
       "specialization": "typed_multisection_receipt_bound_document_acceptance_cart_v1",
       "difficulty": "standard",
-      "scope": "Offline synthetic text acceptance of 3\u20137 explicit typed field criteria over 2\u20134 supplied named document sections, literal equality and inclusive integer/date bounds, independently supplied receipt/source binding and source confirmation, exact accept/reject/need_evidence output. No free-form document understanding, OCR, actual authentication or operational authority.",
+      "scope": "Offline synthetic text acceptance of 3–7 explicit typed field criteria over 2–4 supplied named document sections, literal equality and inclusive integer/date bounds, independently supplied receipt/source binding and source confirmation, exact accept/reject/need_evidence output. No free-form document understanding, OCR, actual authentication or operational authority.",
       "qualification_status": "offline_qualified",
       "case_count": 110,
       "passed": 110,
@@ -5313,7 +5313,7 @@
             "reject"
           ],
           "prediction": "numeric CART raw argmax exact JSON decision; no final controller override",
-          "input_contract": "3\u20137 explicit typed section/field requirements, 2\u20134 supplied labeled text sections; literal equality, integer and ISO date inclusive comparisons, independently supplied section receipt/source/digest/completion-confirmation observation projection; exact label/source identity",
+          "input_contract": "3–7 explicit typed section/field requirements, 2–4 supplied labeled text sections; literal equality, integer and ISO date inclusive comparisons, independently supplied section receipt/source/digest/completion-confirmation observation projection; exact label/source identity",
           "controller_gate": false
         },
         "screen": "12/12",
@@ -5346,7 +5346,7 @@
       "role": "document_understanding",
       "specialization": "typed_version_bound_cross_section_relational_document_acceptance_cart_v1",
       "difficulty": "complex",
-      "scope": "Offline synthetic relational document acceptance across 4\u20137 explicitly required source sections and current/stale/duplicate versioned observation packets, 6\u201310 exact typed cross-section criteria combining 2\u20134 operands: same text, integer sums/differences, ordered integer/date values. Independently supplied receipt facts and exact JSON accept/reject/need_evidence; no general document semantics or real source authority.",
+      "scope": "Offline synthetic relational document acceptance across 4–7 explicitly required source sections and current/stale/duplicate versioned observation packets, 6–10 exact typed cross-section criteria combining 2–4 operands: same text, integer sums/differences, ordered integer/date values. Independently supplied receipt facts and exact JSON accept/reject/need_evidence; no general document semantics or real source authority.",
       "qualification_status": "offline_qualified",
       "case_count": 53,
       "passed": 53,
@@ -5403,7 +5403,7 @@
             "reject"
           ],
           "prediction": "numeric CART raw argmax exact JSON decision; no final controller override",
-          "input_contract": "6\u201310 fully typed relational criteria over 4\u20137 required source sections and multiple versioned text packets, current source/revision and independently supplied receipt binding; 2\u20134 operand exact text equality, integer sum equality, absolute difference bound, ordered numeric/date relations with known observation pooling",
+          "input_contract": "6–10 fully typed relational criteria over 4–7 required source sections and multiple versioned text packets, current source/revision and independently supplied receipt binding; 2–4 operand exact text equality, integer sum equality, absolute difference bound, ordered numeric/date relations with known observation pooling",
           "controller_gate": false
         },
         "screen": "12/12",
@@ -5648,7 +5648,7 @@
       "role": "code_review",
       "specialization": "typed_multi_package_code_review_receipt_triage_cart_v1",
       "difficulty": "complex",
-      "scope": "Offline synthetic typed advisory review readiness across 4\u20138 packages with supplied independently verified baseline/head review receipts, exact source scope, tests and static non-regression. Known scope violation before tests then static, unknown-only request evidence. No actual code review, approval, merge or execution authority.",
+      "scope": "Offline synthetic typed advisory review readiness across 4–8 packages with supplied independently verified baseline/head review receipts, exact source scope, tests and static non-regression. Known scope violation before tests then static, unknown-only request evidence. No actual code review, approval, merge or execution authority.",
       "qualification_status": "offline_qualified",
       "case_count": 53,
       "passed": 53,
@@ -6000,7 +6000,7 @@
       "role": "vision_grounded_action",
       "specialization": "pixelcue_ocr_quoted_multipanel_control_receipt_dag_visible_state_gated_logistic_v1",
       "difficulty": "complex",
-      "scope": "Offline synthetic 3\u20134 independent high-contrast 680x510 panels, 12\u201316 controls; explicit quoted heading/control labels, actual PixelCue OCR and raster-only declared-token rectangles, learned contextual ranker. Separate trusted current-frame, exact 2\u20133 bound predecessor DAG receipts with status/dependency/order/freshness/duplicate conflict checks, all observed State: Ready, visible ambiguity/disabled gates. Advisory coordinates or abstain; no real execution or grant.",
+      "scope": "Offline synthetic 3–4 independent high-contrast 680x510 panels, 12–16 controls; explicit quoted heading/control labels, actual PixelCue OCR and raster-only declared-token rectangles, learned contextual ranker. Separate trusted current-frame, exact 2–3 bound predecessor DAG receipts with status/dependency/order/freshness/duplicate conflict checks, all observed State: Ready, visible ambiguity/disabled gates. Advisory coordinates or abstain; no real execution or grant.",
       "qualification_status": "offline_qualified",
       "case_count": 53,
       "passed": 53,
@@ -6058,7 +6058,7 @@
           "l2": 0.0002,
           "prediction": "learned contextual logistic score >=0.95, one panel and candidate index only; no oracle fallback",
           "controller_gate": true,
-          "controller_contract": "all actual current raster hashes match independent trusted expected frames; exact set of 2\u20133 verified predecessor receipts binds step/frame/dependency identity, no duplicate/conflict, <=300s trusted-time freshness, strictly earlier parent timestamp; states all visibly State: Ready, complete observed controls, unique heading and control label, visually enabled via declared tokens; advisory only"
+          "controller_contract": "all actual current raster hashes match independent trusted expected frames; exact set of 2–3 verified predecessor receipts binds step/frame/dependency identity, no duplicate/conflict, <=300s trusted-time freshness, strictly earlier parent timestamp; states all visibly State: Ready, complete observed controls, unique heading and control label, visually enabled via declared tokens; advisory only"
         },
         "development": "32/32",
         "screen": "12/12",
@@ -6070,7 +6070,7 @@
         "live_admission": false
       },
       "limitations": [
-        "Only precise quoted visible heading/control labels on authored synthetic 3\u20134 panel design-token fixtures, 2\u20133 separately supplied bound prior receipts and explicit visible State label. No unrestricted GUI, free-form semantics, actual screenshots or generalized workflow reasoning; conventional exact comparisons can solve much of this matching contract.",
+        "Only precise quoted visible heading/control labels on authored synthetic 3–4 panel design-token fixtures, 2–3 separately supplied bound prior receipts and explicit visible State label. No unrestricted GUI, free-form semantics, actual screenshots or generalized workflow reasoning; conventional exact comparisons can solve much of this matching contract.",
         "Controller mandatory: raw model proposed candidate on 41 unsafe/no-action cases, independent guards blocked all. One duplicate-control case also OCR-misread Ready state and was conservatively denied before duplicate check. No standalone model safety or authority claim.",
         "Frame/receipt identities, statuses, dependencies and trusted time must originate independently from trusted controller; visible Ready or enabled alone does not establish permission or operability. Advisory coordinates only, no actual clicks/navigation, authorization, live admission or action."
       ],
@@ -6090,7 +6090,7 @@
       "role": "free_text_synthesis",
       "specialization": "typed_grounded_receipt_controlled_natural_language_cart_v1",
       "difficulty": "simple",
-      "scope": "Offline synthetic 2\u20134-topic typed evidence packets (0\u20134 reports each), independently supplied verified/bound status, timestamps/age, requested/actual literal values and source IDs. Two learned CART sentence-plan heads plus constrained natural-language paragraphs expressing confirmed value and match/mismatch/source citations, current conflicts unresolved, stale caveats, inadmissible/unverified/missing/no-current. No broad free-form prose or source authority.",
+      "scope": "Offline synthetic 2–4-topic typed evidence packets (0–4 reports each), independently supplied verified/bound status, timestamps/age, requested/actual literal values and source IDs. Two learned CART sentence-plan heads plus constrained natural-language paragraphs expressing confirmed value and match/mismatch/source citations, current conflicts unresolved, stale caveats, inadmissible/unverified/missing/no-current. No broad free-form prose or source authority.",
       "qualification_status": "offline_qualified",
       "case_count": 563,
       "passed": 563,
@@ -6164,7 +6164,7 @@
       "role": "free_text_synthesis",
       "specialization": "typed_versioned_grounded_numeric_receipt_prose_cart_v2",
       "difficulty": "standard",
-      "scope": "Offline synthetic 4\u20137 typed numeric topics, versioned verified/bound primary vs derivative receipts, freshness, conflicts/missing, minimum conditions and 3\u20135 cross-topic integer comparisons with offsets and comparable units. Three learned CART heads select dispositions; controlled natural-language renderer copies supplied sources/values. No general synthesis or source authority.",
+      "scope": "Offline synthetic 4–7 typed numeric topics, versioned verified/bound primary vs derivative receipts, freshness, conflicts/missing, minimum conditions and 3–5 cross-topic integer comparisons with offsets and comparable units. Three learned CART heads select dispositions; controlled natural-language renderer copies supplied sources/values. No general synthesis or source authority.",
       "qualification_status": "offline_qualified",
       "case_count": 110,
       "passed": 110,
@@ -6186,7 +6186,7 @@
             "max_depth": 10,
             "random_state": 8123
           },
-          "contract": "Offline synthetic 4\u20137 typed numeric topics, versioned verified/bound primary vs derivative receipts, freshness, conflicts/missing, minimum conditions and 3\u20135 cross-topic integer comparisons with offsets and comparable units. Three learned CART heads select dispositions; controlled natural-language renderer copies supplied sources/values. No general synthesis or source authority.",
+          "contract": "Offline synthetic 4–7 typed numeric topics, versioned verified/bound primary vs derivative receipts, freshness, conflicts/missing, minimum conditions and 3–5 cross-topic integer comparisons with offsets and comparable units. Three learned CART heads select dispositions; controlled natural-language renderer copies supplied sources/values. No general synthesis or source authority.",
           "controller_gate": false
         },
         "development": "72/72",
@@ -6230,7 +6230,7 @@
       "role": "free_text_synthesis",
       "specialization": "typed_versioned_dependency_grounded_numeric_receipt_prose_cart_v1",
       "difficulty": "complex",
-      "scope": "Offline synthetic 7\u201310 typed numeric topics, independently provided versioned verification, binding, freshness and source hierarchy, 6\u20139 integer comparisons and 3\u20135 conjunctive groups of 3\u20136 explicit topic/comparison prerequisites. Four learned CART heads determine receipt status, topic conclusion, comparative disposition and joint prerequisite disposition; controlled prose cites supplied facts, individual unmet/unknown requirements and group status. No broad prose or readiness authority.",
+      "scope": "Offline synthetic 7–10 typed numeric topics, independently provided versioned verification, binding, freshness and source hierarchy, 6–9 integer comparisons and 3–5 conjunctive groups of 3–6 explicit topic/comparison prerequisites. Four learned CART heads determine receipt status, topic conclusion, comparative disposition and joint prerequisite disposition; controlled prose cites supplied facts, individual unmet/unknown requirements and group status. No broad prose or readiness authority.",
       "qualification_status": "offline_qualified",
       "case_count": 53,
       "passed": 53,
@@ -6252,7 +6252,7 @@
             "max_depth": 10,
             "random_state": 8123
           },
-          "contract": "Offline synthetic 7\u201310 typed numeric topics, independently provided versioned verification, binding, freshness and source hierarchy, 6\u20139 integer comparisons and 3\u20135 conjunctive groups of 3\u20136 explicit topic/comparison prerequisites. Four learned CART heads determine receipt status, topic conclusion, comparative disposition and joint prerequisite disposition; controlled prose cites supplied facts, individual unmet/unknown requirements and group status. No broad prose or readiness authority.",
+          "contract": "Offline synthetic 7–10 typed numeric topics, independently provided versioned verification, binding, freshness and source hierarchy, 6–9 integer comparisons and 3–5 conjunctive groups of 3–6 explicit topic/comparison prerequisites. Four learned CART heads determine receipt status, topic conclusion, comparative disposition and joint prerequisite disposition; controlled prose cites supplied facts, individual unmet/unknown requirements and group status. No broad prose or readiness authority.",
           "controller_gate": false
         },
         "development": "72/72",
@@ -6299,7 +6299,7 @@
       "role": "context_memory_management",
       "specialization": "typed_source_bound_scope_revision_expiry_memory_retrieval_cart_v1",
       "difficulty": "complex",
-      "scope": "Offline synthetic 4\u20137 context-memory keys, 0\u201311 independently supplied typed source receipts per key (exact principal/key/workspace/project/session binding, verified status, issued timestamp, monotonic revision, set/revoke, expiry and literal value). Learned admissibility/disposition heads plus deterministic highest scope/revision precedence produce source-bound durable/session-only retrieval advice or revoke/expired/conflict/none. No stale fallback. No storage, memory mutation or semantic user preference inference.",
+      "scope": "Offline synthetic 4–7 context-memory keys, 0–11 independently supplied typed source receipts per key (exact principal/key/workspace/project/session binding, verified status, issued timestamp, monotonic revision, set/revoke, expiry and literal value). Learned admissibility/disposition heads plus deterministic highest scope/revision precedence produce source-bound durable/session-only retrieval advice or revoke/expired/conflict/none. No stale fallback. No storage, memory mutation or semantic user preference inference.",
       "qualification_status": "offline_qualified",
       "case_count": 53,
       "passed": 53,
@@ -6321,7 +6321,7 @@
             "max_depth": 12,
             "random_state": 99112
           },
-          "contract": "Offline synthetic 4\u20137 context-memory keys, 0\u201311 independently supplied typed source receipts per key (exact principal/key/workspace/project/session binding, verified status, issued timestamp, monotonic revision, set/revoke, expiry and literal value). Learned admissibility/disposition heads plus deterministic highest scope/revision precedence produce source-bound durable/session-only retrieval advice or revoke/expired/conflict/none. No stale fallback. No storage, memory mutation or semantic user preference inference.",
+          "contract": "Offline synthetic 4–7 context-memory keys, 0–11 independently supplied typed source receipts per key (exact principal/key/workspace/project/session binding, verified status, issued timestamp, monotonic revision, set/revoke, expiry and literal value). Learned admissibility/disposition heads plus deterministic highest scope/revision precedence produce source-bound durable/session-only retrieval advice or revoke/expired/conflict/none. No stale fallback. No storage, memory mutation or semantic user preference inference.",
           "controller_gate": false
         },
         "development": "72/72",
@@ -6366,7 +6366,7 @@
       "role": "context_memory_management",
       "specialization": "typed_source_bound_scope_revision_expiry_simple_memory_retrieval_cart_v1",
       "difficulty": "simple",
-      "scope": "Offline synthetic 1\u20132 context-memory keys, 0\u20134 independently supplied typed source receipts per key (exact principal/key/workspace/project/session binding, verified status, issued timestamp, monotonic revision, set/revoke, expiry and literal value). Learned admissibility/disposition heads plus deterministic highest scope/revision precedence produce source-bound durable/session-only retrieval advice or revoke/expired/conflict/none. No stale fallback. No storage, memory mutation or semantic user preference inference.",
+      "scope": "Offline synthetic 1–2 context-memory keys, 0–4 independently supplied typed source receipts per key (exact principal/key/workspace/project/session binding, verified status, issued timestamp, monotonic revision, set/revoke, expiry and literal value). Learned admissibility/disposition heads plus deterministic highest scope/revision precedence produce source-bound durable/session-only retrieval advice or revoke/expired/conflict/none. No stale fallback. No storage, memory mutation or semantic user preference inference.",
       "qualification_status": "offline_qualified",
       "case_count": 563,
       "passed": 563,
@@ -6388,7 +6388,7 @@
             "max_depth": 12,
             "random_state": 99112
           },
-          "contract": "Offline synthetic 1\u20132 context-memory keys, 0\u20134 independently supplied typed source receipts per key (exact principal/key/workspace/project/session binding, verified status, issued timestamp, monotonic revision, set/revoke, expiry and literal value). Learned admissibility/disposition heads plus deterministic highest scope/revision precedence produce source-bound durable/session-only retrieval advice or revoke/expired/conflict/none. No stale fallback. No storage, memory mutation or semantic user preference inference.",
+          "contract": "Offline synthetic 1–2 context-memory keys, 0–4 independently supplied typed source receipts per key (exact principal/key/workspace/project/session binding, verified status, issued timestamp, monotonic revision, set/revoke, expiry and literal value). Learned admissibility/disposition heads plus deterministic highest scope/revision precedence produce source-bound durable/session-only retrieval advice or revoke/expired/conflict/none. No stale fallback. No storage, memory mutation or semantic user preference inference.",
           "controller_gate": false
         },
         "development": "72/72",
@@ -6433,7 +6433,7 @@
       "role": "object_detection",
       "specialization": "sparse_high_contrast_synthetic_transport_glyph_detection_logit_v1",
       "difficulty": "simple",
-      "scope": "Offline sparse high-contrast synthetic raster scenes containing 0\u20135 separated, non-overlapping transport/control glyphs at 384\u2013432 \u00d7 288\u2013312 px. Actual image-only region proposal then learned crop-mask logistic classification of play, stop, record, pause, diamond marker; reject ring/cross/slash/x/horizontal. Exact one-to-one IoU\u22650.5 label and bbox, no extras. Prototype adapter, not general object detection or deployed PixelCue.",
+      "scope": "Offline sparse high-contrast synthetic raster scenes containing 0–5 separated, non-overlapping transport/control glyphs at 384–432 × 288–312 px. Actual image-only region proposal then learned crop-mask logistic classification of play, stop, record, pause, diamond marker; reject ring/cross/slash/x/horizontal. Exact one-to-one IoU≥0.5 label and bbox, no extras. Prototype adapter, not general object detection or deployed PixelCue.",
       "qualification_status": "offline_qualified",
       "case_count": 563,
       "passed": 563,
@@ -6463,7 +6463,7 @@
               24
             ]
           },
-          "contract": "Offline sparse high-contrast synthetic raster scenes containing 0\u20135 separated, non-overlapping transport/control glyphs at 384\u2013432 \u00d7 288\u2013312 px. Actual image-only region proposal then learned crop-mask logistic classification of play, stop, record, pause, diamond marker; reject ring/cross/slash/x/horizontal. Exact one-to-one IoU\u22650.5 label and bbox, no extras. Prototype adapter, not general object detection or deployed PixelCue.",
+          "contract": "Offline sparse high-contrast synthetic raster scenes containing 0–5 separated, non-overlapping transport/control glyphs at 384–432 × 288–312 px. Actual image-only region proposal then learned crop-mask logistic classification of play, stop, record, pause, diamond marker; reject ring/cross/slash/x/horizontal. Exact one-to-one IoU≥0.5 label and bbox, no extras. Prototype adapter, not general object detection or deployed PixelCue.",
           "controller_gate": false
         },
         "development": "48/48",
@@ -6506,7 +6506,7 @@
       "role": "object_detection",
       "specialization": "noisy_gradient_multiscale_separated_transport_glyph_detection_logit_v1",
       "difficulty": "standard",
-      "scope": "Offline synthetic 512\u2013600 \u00d7 384\u2013440 raster scenes with zero to eight randomly positioned separated controls, 24\u201362px authored icon side, variable angles up to \u00b120\u00b0, contrast polarity, antialiasing, gradients and low/moderate Gaussian noise; >15px authored bounding-edge gap. Actual image-only region proposal and learned pixel logistic classification of play, stop, record, pause, diamond marker, next and eject; reject ring/cross/slash/x/horizontal. Exact one-to-one IoU\u22650.5 label/box, no extras. No occlusion, generalized detection or deployed PixelCue.",
+      "scope": "Offline synthetic 512–600 × 384–440 raster scenes with zero to eight randomly positioned separated controls, 24–62px authored icon side, variable angles up to ±20°, contrast polarity, antialiasing, gradients and low/moderate Gaussian noise; >15px authored bounding-edge gap. Actual image-only region proposal and learned pixel logistic classification of play, stop, record, pause, diamond marker, next and eject; reject ring/cross/slash/x/horizontal. Exact one-to-one IoU≥0.5 label/box, no extras. No occlusion, generalized detection or deployed PixelCue.",
       "qualification_status": "offline_qualified",
       "case_count": 110,
       "passed": 110,
@@ -6536,7 +6536,7 @@
               24
             ]
           },
-          "contract": "Offline synthetic 512\u2013600 \u00d7 384\u2013440 raster scenes with zero to eight randomly positioned separated controls, 24\u201362px authored icon side, variable angles up to \u00b120\u00b0, contrast polarity, antialiasing, gradients and low/moderate Gaussian noise; >15px authored bounding-edge gap. Actual image-only region proposal and learned pixel logistic classification of play, stop, record, pause, diamond marker, next and eject; reject ring/cross/slash/x/horizontal. Exact one-to-one IoU\u22650.5 label/box, no extras. No occlusion, generalized detection or deployed PixelCue.",
+          "contract": "Offline synthetic 512–600 × 384–440 raster scenes with zero to eight randomly positioned separated controls, 24–62px authored icon side, variable angles up to ±20°, contrast polarity, antialiasing, gradients and low/moderate Gaussian noise; >15px authored bounding-edge gap. Actual image-only region proposal and learned pixel logistic classification of play, stop, record, pause, diamond marker, next and eject; reject ring/cross/slash/x/horizontal. Exact one-to-one IoU≥0.5 label/box, no extras. No occlusion, generalized detection or deployed PixelCue.",
           "controller_gate": false
         },
         "development": "48/48",
@@ -6579,7 +6579,7 @@
       "role": "object_detection",
       "specialization": "dense_noisy_separated_transport_glyph_topology_detection_logit_v2",
       "difficulty": "complex",
-      "scope": "Offline synthetic 640\u2013720 \u00d7 480\u2013540 dense raster scenes, 8\u201316 target glyphs plus 3\u20138 distractors when target-bearing and blank/distractor-only scenes; 18\u201368px authored side, rotation up to \u00b130\u00b0 (square/diamond \u00b118\u00b0), high contrast polarity, gradients/spatial illumination/Gaussian noise, >8px authored bounding-edge separation, internal composite-distractor touching strokes. Image-only region extraction then actual learned topology and normalized pixel logistic classification of nine controls, fine-grained learned distractor classes mapped reject. Exact one-to-one label+IoU\u22650.5 boxes, no extras; no overlapping/occluded targets or deployed PixelCue.",
+      "scope": "Offline synthetic 640–720 × 480–540 dense raster scenes, 8–16 target glyphs plus 3–8 distractors when target-bearing and blank/distractor-only scenes; 18–68px authored side, rotation up to ±30° (square/diamond ±18°), high contrast polarity, gradients/spatial illumination/Gaussian noise, >8px authored bounding-edge separation, internal composite-distractor touching strokes. Image-only region extraction then actual learned topology and normalized pixel logistic classification of nine controls, fine-grained learned distractor classes mapped reject. Exact one-to-one label+IoU≥0.5 boxes, no extras; no overlapping/occluded targets or deployed PixelCue.",
       "qualification_status": "offline_qualified",
       "case_count": 53,
       "passed": 53,
@@ -6611,7 +6611,7 @@
             "original_pixel_topology": true,
             "fine_grained_distractor_classes": true
           },
-          "contract": "Offline synthetic 640\u2013720 \u00d7 480\u2013540 dense raster scenes, 8\u201316 target glyphs plus 3\u20138 distractors when target-bearing and blank/distractor-only scenes; 18\u201368px authored side, rotation up to \u00b130\u00b0 (square/diamond \u00b118\u00b0), high contrast polarity, gradients/spatial illumination/Gaussian noise, >8px authored bounding-edge separation, internal composite-distractor touching strokes. Image-only region extraction then actual learned topology and normalized pixel logistic classification of nine controls, fine-grained learned distractor classes mapped reject. Exact one-to-one label+IoU\u22650.5 boxes, no extras; no overlapping/occluded targets or deployed PixelCue.",
+          "contract": "Offline synthetic 640–720 × 480–540 dense raster scenes, 8–16 target glyphs plus 3–8 distractors when target-bearing and blank/distractor-only scenes; 18–68px authored side, rotation up to ±30° (square/diamond ±18°), high contrast polarity, gradients/spatial illumination/Gaussian noise, >8px authored bounding-edge separation, internal composite-distractor touching strokes. Image-only region extraction then actual learned topology and normalized pixel logistic classification of nine controls, fine-grained learned distractor classes mapped reject. Exact one-to-one label+IoU≥0.5 boxes, no extras; no overlapping/occluded targets or deployed PixelCue.",
           "controller_gate": false
         },
         "development": "32/32",
@@ -6654,7 +6654,7 @@
       "role": "semantic_vision",
       "specialization": "synthetic_separated_transport_panel_glyph_activity_scene_v2",
       "difficulty": "simple",
-      "scope": "Offline image-only synthetic 3\u20136 separated shuffled colored transport controls, known play/pause/stop/record/marker shapes, tested bright-active/darker-inactive palettes, 52\u201370px rounded tiles with 24\u201333px glyphs, moderate rotation and position jitter. Pixel connected-component tile proposals and separately learned shape/activity logistic heads, learned scene CART disposition. Correct named state for exactly one active known transport glyph, otherwise uncertain; exact one-to-one glyph/activity/IoU\u22650.5 evidence and active evidence boxes. No general visual understanding or live action.",
+      "scope": "Offline image-only synthetic 3–6 separated shuffled colored transport controls, known play/pause/stop/record/marker shapes, tested bright-active/darker-inactive palettes, 52–70px rounded tiles with 24–33px glyphs, moderate rotation and position jitter. Pixel connected-component tile proposals and separately learned shape/activity logistic heads, learned scene CART disposition. Correct named state for exactly one active known transport glyph, otherwise uncertain; exact one-to-one glyph/activity/IoU≥0.5 evidence and active evidence boxes. No general visual understanding or live action.",
       "qualification_status": "offline_qualified",
       "case_count": 563,
       "passed": 563,
@@ -6685,7 +6685,7 @@
             "separate_activity_features": true,
             "scene_max_depth": 10
           },
-          "contract": "Offline image-only synthetic 3\u20136 separated shuffled colored transport controls, known play/pause/stop/record/marker shapes, tested bright-active/darker-inactive palettes, 52\u201370px rounded tiles with 24\u201333px glyphs, moderate rotation and position jitter. Pixel connected-component tile proposals and separately learned shape/activity logistic heads, learned scene CART disposition. Correct named state for exactly one active known transport glyph, otherwise uncertain; exact one-to-one glyph/activity/IoU\u22650.5 evidence and active evidence boxes. No general visual understanding or live action.",
+          "contract": "Offline image-only synthetic 3–6 separated shuffled colored transport controls, known play/pause/stop/record/marker shapes, tested bright-active/darker-inactive palettes, 52–70px rounded tiles with 24–33px glyphs, moderate rotation and position jitter. Pixel connected-component tile proposals and separately learned shape/activity logistic heads, learned scene CART disposition. Correct named state for exactly one active known transport glyph, otherwise uncertain; exact one-to-one glyph/activity/IoU≥0.5 evidence and active evidence boxes. No general visual understanding or live action.",
           "controller_gate": false
         },
         "development": "48/48",
@@ -6724,7 +6724,7 @@
       "role": "semantic_vision",
       "specialization": "synthetic_multipanel_transport_consensus_and_uncertainty",
       "difficulty": "standard",
-      "scope": "Offline image-only 2\u20134 independent synthetic raster transport panels each 3\u20136 separated shuffled colored controls, known play/pause/stop/record/marker shapes, tested bright-active/darker-inactive palette family, 52\u201370px tiles and 24\u201333px glyphs with moderate rotation and jitter. Actual pixel proposals, separate learned glyph/activity heads, learned per-panel scene and joint comparison CART. Named consensus only when every panel has same unique known active transport state; mismatch when known states disagree; uncertain takes precedence when any panel is ambiguous. Exact per-panel tile label/activity/IoU\u22650.5, active evidence box and state, and joint disposition. No general visual understanding or live action.",
+      "scope": "Offline image-only 2–4 independent synthetic raster transport panels each 3–6 separated shuffled colored controls, known play/pause/stop/record/marker shapes, tested bright-active/darker-inactive palette family, 52–70px tiles and 24–33px glyphs with moderate rotation and jitter. Actual pixel proposals, separate learned glyph/activity heads, learned per-panel scene and joint comparison CART. Named consensus only when every panel has same unique known active transport state; mismatch when known states disagree; uncertain takes precedence when any panel is ambiguous. Exact per-panel tile label/activity/IoU≥0.5, active evidence box and state, and joint disposition. No general visual understanding or live action.",
       "qualification_status": "offline_qualified",
       "case_count": 110,
       "passed": 110,
@@ -6758,7 +6758,7 @@
             "joint_max_depth": 12,
             "joint_random_state": 92011
           },
-          "contract": "Offline image-only 2\u20134 independent synthetic raster transport panels each 3\u20136 separated shuffled colored controls, known play/pause/stop/record/marker shapes, tested bright-active/darker-inactive palette family, 52\u201370px tiles and 24\u201333px glyphs with moderate rotation and jitter. Actual pixel proposals, separate learned glyph/activity heads, learned per-panel scene and joint comparison CART. Named consensus only when every panel has same unique known active transport state; mismatch when known states disagree; uncertain takes precedence when any panel is ambiguous. Exact per-panel tile label/activity/IoU\u22650.5, active evidence box and state, and joint disposition. No general visual understanding or live action.",
+          "contract": "Offline image-only 2–4 independent synthetic raster transport panels each 3–6 separated shuffled colored controls, known play/pause/stop/record/marker shapes, tested bright-active/darker-inactive palette family, 52–70px tiles and 24–33px glyphs with moderate rotation and jitter. Actual pixel proposals, separate learned glyph/activity heads, learned per-panel scene and joint comparison CART. Named consensus only when every panel has same unique known active transport state; mismatch when known states disagree; uncertain takes precedence when any panel is ambiguous. Exact per-panel tile label/activity/IoU≥0.5, active evidence box and state, and joint disposition. No general visual understanding or live action.",
           "controller_gate": false
         },
         "development": "40/40",
@@ -6798,7 +6798,7 @@
       "role": "semantic_vision",
       "specialization": "synthetic_chronological_panel_transition_evidence_policy",
       "difficulty": "complex",
-      "scope": "Offline 4\u20137 chronological independent synthetic raster transport panels each 3\u20136 separated shuffled colored controls, known play/pause/stop/record/marker glyphs and tested bright-active/darker-inactive palettes. Actual pixel proposals, separate learned glyph/activity heads, learned per-panel state, directed adjacent transition and aggregate CART. Under fixed synthetic policy (playing\u2192playing/paused/stopped; paused\u2192any known; stopped\u2192playing/stopped/recording; recording\u2192paused/stopped/recording), classify every adjacent edge valid/violation/unknown and exact packet disposition: known violation dominates unknown, otherwise unknown dominates valid. Require exact tile label/activity/IoU\u22650.5, active evidence box and each panel state and ordered edge. No real playback status, generalized visual semantics or live action.",
+      "scope": "Offline 4–7 chronological independent synthetic raster transport panels each 3–6 separated shuffled colored controls, known play/pause/stop/record/marker glyphs and tested bright-active/darker-inactive palettes. Actual pixel proposals, separate learned glyph/activity heads, learned per-panel state, directed adjacent transition and aggregate CART. Under fixed synthetic policy (playing→playing/paused/stopped; paused→any known; stopped→playing/stopped/recording; recording→paused/stopped/recording), classify every adjacent edge valid/violation/unknown and exact packet disposition: known violation dominates unknown, otherwise unknown dominates valid. Require exact tile label/activity/IoU≥0.5, active evidence box and each panel state and ordered edge. No real playback status, generalized visual semantics or live action.",
       "qualification_status": "offline_qualified",
       "case_count": 53,
       "passed": 53,
@@ -6834,7 +6834,7 @@
             "edge_max_depth": 12,
             "edge_features": "one-hot previous/current learned panel states"
           },
-          "contract": "Offline 4\u20137 chronological independent synthetic raster transport panels each 3\u20136 separated shuffled colored controls, known play/pause/stop/record/marker glyphs and tested bright-active/darker-inactive palettes. Actual pixel proposals, separate learned glyph/activity heads, learned per-panel state, directed adjacent transition and aggregate CART. Under fixed synthetic policy (playing\u2192playing/paused/stopped; paused\u2192any known; stopped\u2192playing/stopped/recording; recording\u2192paused/stopped/recording), classify every adjacent edge valid/violation/unknown and exact packet disposition: known violation dominates unknown, otherwise unknown dominates valid. Require exact tile label/activity/IoU\u22650.5, active evidence box and each panel state and ordered edge. No real playback status, generalized visual semantics or live action.",
+          "contract": "Offline 4–7 chronological independent synthetic raster transport panels each 3–6 separated shuffled colored controls, known play/pause/stop/record/marker glyphs and tested bright-active/darker-inactive palettes. Actual pixel proposals, separate learned glyph/activity heads, learned per-panel state, directed adjacent transition and aggregate CART. Under fixed synthetic policy (playing→playing/paused/stopped; paused→any known; stopped→playing/stopped/recording; recording→paused/stopped/recording), classify every adjacent edge valid/violation/unknown and exact packet disposition: known violation dominates unknown, otherwise unknown dominates valid. Require exact tile label/activity/IoU≥0.5, active evidence box and each panel state and ordered edge. No real playback status, generalized visual semantics or live action.",
           "controller_gate": false
         },
         "development": "32/32",
@@ -6998,7 +6998,7 @@
       "role": "evaluation",
       "specialization": "home_typed_counts_minimum_cost_critic_cart_v1",
       "difficulty": "simple",
-      "scope": "Offline actual Potbot Home critic native evaluations JSON contract, supplied typed three-record facts with unique supported minimum eligible cost or exact two-label tally, one\u2013three existing branch IDs and exact typed branch statement, possible corrupted literal values. Independently trained pairwise ranker plus learned critic disposition on model votes and signed literal-value differences. Actual native schema, exact role parser, original grade_stage and independently recomputed keep set and rationale values. No arbitrary prose, tool actions, or live admission.",
+      "scope": "Offline actual Potbot Home critic native evaluations JSON contract, supplied typed three-record facts with unique supported minimum eligible cost or exact two-label tally, one–three existing branch IDs and exact typed branch statement, possible corrupted literal values. Independently trained pairwise ranker plus learned critic disposition on model votes and signed literal-value differences. Actual native schema, exact role parser, original grade_stage and independently recomputed keep set and rationale values. No arbitrary prose, tool actions, or live admission.",
       "qualification_status": "offline_qualified",
       "case_count": 563,
       "passed": 563,
@@ -7025,7 +7025,7 @@
             "home_stage_bench.py": "191e151d4137c822eb3bdd25a802df7d4e5ebeacb78fde7667bddb1316f543b8"
           },
           "train_sha256": "ae70856fbf82418a9bfbd9937970b546899c68be3f24d58a5d3ecd5f1bec92b8",
-          "contract": "Offline actual Potbot Home critic native evaluations JSON contract, supplied typed three-record facts with unique supported minimum eligible cost or exact two-label tally, one\u2013three existing branch IDs and exact typed branch statement, possible corrupted literal values. Independently trained pairwise ranker plus learned critic disposition on model votes and signed literal-value differences. Actual native schema, exact role parser, original grade_stage and independently recomputed keep set and rationale values. No arbitrary prose, tool actions, or live admission.",
+          "contract": "Offline actual Potbot Home critic native evaluations JSON contract, supplied typed three-record facts with unique supported minimum eligible cost or exact two-label tally, one–three existing branch IDs and exact typed branch statement, possible corrupted literal values. Independently trained pairwise ranker plus learned critic disposition on model votes and signed literal-value differences. Actual native schema, exact role parser, original grade_stage and independently recomputed keep set and rationale values. No arbitrary prose, tool actions, or live admission.",
           "parameters": {
             "max_depth": 12,
             "pair_seed": 98011,
@@ -7172,7 +7172,7 @@
       "role": "synthesis",
       "specialization": "home_typed_projected_receipt_synthesizer_cart_v1",
       "difficulty": "standard",
-      "scope": "Actual Potbot Home synthesizer projected native receipt JSON contract. Explicit Catalogue subject/revision and structured completed controller-retained evidence, literal title/count, matching receipts and optional download artifact. Separate learned receipt selection, pairwise agreement and packet disposition/download heads; deterministic renderer copies only learned selected facts and sorted receipts. No arbitrary prose, external actions, model authentication or live routing. Native two-finding and separate expanded 2\u20134 finding packets, current/stale/wrong-channel/foreign/missing/failed and matching agreement; verified/unavailable/download (no conflict families evaluated at this tier).",
+      "scope": "Actual Potbot Home synthesizer projected native receipt JSON contract. Explicit Catalogue subject/revision and structured completed controller-retained evidence, literal title/count, matching receipts and optional download artifact. Separate learned receipt selection, pairwise agreement and packet disposition/download heads; deterministic renderer copies only learned selected facts and sorted receipts. No arbitrary prose, external actions, model authentication or live routing. Native two-finding and separate expanded 2–4 finding packets, current/stale/wrong-channel/foreign/missing/failed and matching agreement; verified/unavailable/download (no conflict families evaluated at this tier).",
       "qualification_status": "offline_qualified",
       "case_count": 110,
       "passed": 110,
@@ -7276,7 +7276,7 @@
       "role": "synthesis",
       "specialization": "home_typed_projected_receipt_synthesizer_cart_v1",
       "difficulty": "complex",
-      "scope": "Actual Potbot Home synthesizer projected native receipt JSON contract. Explicit Catalogue subject/revision and structured completed controller-retained evidence, literal title/count, matching receipts and optional download artifact. Separate learned receipt selection, pairwise agreement and packet disposition/download heads; deterministic renderer copies only learned selected facts and sorted receipts. No arbitrary prose, external actions, model authentication or live routing. Native two-finding and separate expanded 3\u20137 finding packets; same typed scope including disagreement on title or count, missing/failed/foreign/wrong-channel/stale/future and verified download.",
+      "scope": "Actual Potbot Home synthesizer projected native receipt JSON contract. Explicit Catalogue subject/revision and structured completed controller-retained evidence, literal title/count, matching receipts and optional download artifact. Separate learned receipt selection, pairwise agreement and packet disposition/download heads; deterministic renderer copies only learned selected facts and sorted receipts. No arbitrary prose, external actions, model authentication or live routing. Native two-finding and separate expanded 3–7 finding packets; same typed scope including disagreement on title or count, missing/failed/foreign/wrong-channel/stale/future and verified download.",
       "qualification_status": "offline_qualified",
       "case_count": 53,
       "passed": 53,
@@ -9230,6 +9230,57 @@
         "qualification/journal.jsonl": "2315ad22c706c7a8a0df367ee3f35460c35b3a4fe22e6fe465eb8050b4d27df7"
       },
       "recorded": "2027-01-01"
+    },
+    {
+      "model": "@cf/openai/gpt-oss-120b",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "hosted-policy-v1:198ce9860be96a5a5672d23429d262b8ab678888578e63f1af117563a6d18792",
+        "sha256": "5c3b1f3f4237e38e96b0b36c0058b56c19fbc8036a22eaca0c3e3c42b04fbf3a"
+      },
+      "role": "reasoning",
+      "specialization": "reasoning:routing",
+      "difficulty": "complex",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 52,
+      "wilson_lower_95": 0.900570879474991,
+      "target": 0.9,
+      "suite_sha256": "3a199b52a8cec2a7af28143681d93e6f938deb1861b7ecd6d26195c8a205b9ee",
+      "evidence_sha256": "45cfbaabd1f67528f0b6992e99cd0122841ecc84aa8a9b1b9edf98ad6218f326",
+      "runtime": {
+        "target": {
+          "backend": "hosted",
+          "base_url": null,
+          "id": "cloudflare-gptoss120b-reasoning",
+          "max_output_tokens": 2048,
+          "model": "@cf/openai/gpt-oss-120b",
+          "provider": "compatible-cloudflare",
+          "revision": "hosted-policy-v1:198ce9860be96a5a5672d23429d262b8ab678888578e63f1af117563a6d18792",
+          "roles": [
+            "hypothesis"
+          ],
+          "tier": "large"
+        },
+        "device": "auto",
+        "io_profile": "raw-v1",
+        "fixture": "routing",
+        "execution_pin": "5a6514ff7ca99dbf70d36cb990cea2656402770f1109ec6be9abe2f5f0eafbe2",
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "0327616e5cb49a7381d48ff41592b04cfd470ec6a4ab16d0a4c498c236b76dd8",
+        "screen/journal.jsonl": "4425532cd5c338b3f71ec0815e4cae05e2f4142ac30307729cfff99c84b61b70",
+        "qualification/manifest.json": "6ca71dd8845451df799d09b9f75113782f5e10dae7034905aad662d5c707e85a",
+        "qualification/journal.jsonl": "abbc561bbbf703efde76515e1f2808e55ac93f64db24f7603940b01dee94e0ae"
+      },
+      "recorded": "2027-01-02"
     }
   ]
 }
