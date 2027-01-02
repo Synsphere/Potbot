@@ -106,6 +106,9 @@ def application(args: argparse.Namespace) -> FastAPI:
             artifacts=ArtifactStore(database, LocalArtifactBackend(artifact_root)),
             reasoning_root=args.reasoning_root,
             service_token=os.environ.pop("POTBOT_HOME_XPRA_TOKEN", ""),
+            public_test_policy=policy
+            if automatic.settings.enabled and automatic.settings.specialized_routing
+            else None,
         )
     investigator = (
         ReasoningInvestigator(
@@ -146,6 +149,17 @@ def application(args: argparse.Namespace) -> FastAPI:
             allow_qwen_dragon_memory_pressure=allow_memory_pressure,
         )
 
+    public_home_dispatch = None
+    if (
+        browser_gateway_factory is not None
+        and investigator is not None
+        and automatic.settings.enabled
+        and automatic.settings.specialized_routing
+    ):
+        from potbot.controller.public_home_test_dispatch import ScopedPublicHomeDispatcher
+
+        public_home_dispatch = ScopedPublicHomeDispatcher(automatic, investigator, events)
+
     compatibility = OpenAICompatibility(
         directory.catalog,
         policy,
@@ -156,6 +170,7 @@ def application(args: argparse.Namespace) -> FastAPI:
         select=select,
         specialized_routing=automatic.settings.specialized_routing,
         select_forks=automatic.select_forks if automatic.forks else None,
+        public_home_dispatch=public_home_dispatch,
     )
     events.emit(
         "server.ready",

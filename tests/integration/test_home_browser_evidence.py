@@ -23,7 +23,6 @@ if sys.platform != "linux":
     )
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-
 from potbot.api.ui_home_browser import register_home_browser_setup
 from potbot.cogs.registry import BoundCogRegistry
 from potbot.controller.home_browser_evidence import QUERY, HomeBrowserGrantLoader
@@ -31,6 +30,8 @@ from potbot.controller.reasoning_investigation import ReasoningInvestigator
 from potbot.controller.reasoning_runtime import PostgresReasoningStore, PostgresSteeringInbox
 from potbot.controller.reasoning_tree import ReasoningTree
 from potbot.domain.errors import ScopeDeniedError
+from potbot.domain.model_specialization import NODE_SPECIALIZATION
+from potbot.models.hosted_policy import HostedPolicy, RateRule
 from potbot.models.providers.contracts import OLLAMA_CPU_PROVIDER
 from potbot.semantics.service import SynService
 from potbot.tools.browser_session_leases import BrowserSessionCoordinator
@@ -42,7 +43,8 @@ from tests.unit.test_reasoning_investigation_r4 import _critique_for
 pytestmark = pytest.mark.postgres
 
 
-def test_operator_setup_to_home_graph_retains_cog_receipts(app_env, tmp_path, monkeypatch):
+@pytest.mark.parametrize("hosted", [False, True])
+def test_operator_setup_to_home_graph_retains_cog_receipts(app_env, tmp_path, monkeypatch, hosted):
     _, artifacts, _, _, state, _ = setup(app_env, tmp_path)
     host, app, agent, _, _, _, touches = fixture(tmp_path)
     actor = app_env.context
@@ -79,6 +81,11 @@ def test_operator_setup_to_home_graph_retains_cog_receipts(app_env, tmp_path, mo
         actor, app_env.repository_id, "home-browser-test", registry.snapshot
     )
     task = "Verify the approved page title"
+    model_name = "gemini-fixture"
+    roles = ("reasoning", "research", "evaluation", "synthesis")
+    policy = HostedPolicy(
+        False, (RateRule("gemini", model_name, 0, 0, roles, "gemini"),), 16384, 256, 90, 0
+    )
     loader = HomeBrowserGrantLoader(
         path=tmp_path / "private" / "grant.json",
         actor=actor,
@@ -86,6 +93,7 @@ def test_operator_setup_to_home_graph_retains_cog_receipts(app_env, tmp_path, mo
         artifacts=artifacts,
         reasoning_root=tmp_path,
         service_token=TOKEN,
+        public_test_policy=policy if hosted else None,
     )
     assert loader(actor, uuid4().hex, task).available() == ()
     api = FastAPI()
@@ -102,6 +110,29 @@ def test_operator_setup_to_home_graph_retains_cog_receipts(app_env, tmp_path, mo
         "expected_display_url": URL,
         "expected_title": TITLE,
     }
+    if hosted:
+        command["public_test_scope"] = {
+            "schema": "potbot-public-home-test/v1",
+            "purpose": "browser_public_observation",
+            "confirm_public_synthetic": True,
+            "io_profile": "raw-v1",
+            "policy_sha256": policy.fingerprint,
+            "max_invocations": 12,
+            "max_output_tokens": 256,
+            "routes": [
+                {
+                    "provider": "gemini",
+                    "model": model_name,
+                    "specialization": role,
+                    "difficulty": "complex",
+                    "profile_sha256": "b" * 64,
+                    "connection_sha256": "c" * 64,
+                    "protocol": "gemini",
+                    "response_format": "text" if role == "synthesis" else "json_object",
+                }
+                for role in roles
+            ],
+        }
     headers = {
         "Origin": "http://localhost:3100",
         "Authorization": "Bearer " + TOKEN,
@@ -137,11 +168,15 @@ def test_operator_setup_to_home_graph_retains_cog_receipts(app_env, tmp_path, mo
         state_store=store,
         steering_inbox=PostgresSteeringInbox(app_env.db),
         gateway_factory=loader,
+        policy=policy if hosted else None,
     )
     selected = []
 
     def model(model, system, prompt, options, on_text, run_id, cancelled):
         selected.append(model["provider"])
+        if hosted:
+            assert model["model"] == model_name and "PRIVATE account data" not in prompt
+            assert "artifact:" not in prompt
         if "'hypotheses'" in system:
             output = json.dumps(
                 {
@@ -163,24 +198,48 @@ def test_operator_setup_to_home_graph_retains_cog_receipts(app_env, tmp_path, mo
         on_text(output)
         return output, {"prompt_tokens": 10, "completion_tokens": 10, "total_tokens": 20}, "stop"
 
+    def hosted_route(role, _payload):
+        specialization = NODE_SPECIALIZATION[role]
+        return [
+            {
+                "provider": "gemini",
+                "model": model_name,
+                "protocol": "gemini",
+                "roles": [specialization],
+                "_benchmark_connection": "c" * 64,
+                "_qualified_hosted_route": {
+                    "specialization": specialization,
+                    "difficulty": "complex",
+                    "profile_sha256": "b" * 64,
+                },
+            }
+        ]
+
     run_id = uuid4().hex
     result = engine.run(
         context=actor,
         run_id=run_id,
         task=task,
-        system="Observe only",
-        models=[
+        system="" if hosted else "Observe only",
+        models=hosted_route("hypothesis_generator", {})
+        if hosted
+        else [
             {"provider": OLLAMA_CPU_PROVIDER, "model": "fixture"},
             {"provider": "openai", "model": "denied"},
         ],
-        options={"max_output_tokens": 256},
+        options={
+            "max_output_tokens": 256,
+            **({"potbot_public_test_grant": command["grant_id"]} if hosted else {}),
+        },
+        route_node=hosted_route if hosted else None,
         invoke=model,
         on_text=lambda _: None,
         emit=lambda *a, **k: None,
     )
     assert result.text == TITLE and result.evidence_status == "executed"
     assert touches == [{"op": "navigate", "url": URL}, {"op": "state"}]
-    assert set(selected) == {OLLAMA_CPU_PROVIDER}
+    assert set(selected) == ({"gemini"} if hosted else {OLLAMA_CPU_PROVIDER})
+    assert not policy.allow_prompt_disclosure
     tree = ReasoningTree.load(result.tree_path)
     assert any(node.evidence for node in tree.nodes.values())
     assert loader(actor, uuid4().hex, task).available() == ()

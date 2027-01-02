@@ -8,11 +8,10 @@ from typing import TYPE_CHECKING, Any
 
 from fastapi import Request
 from fastapi.responses import JSONResponse
-from starlette.concurrency import run_in_threadpool
-
 from potbot.controller.home_browser_evidence import HomeBrowserGrantLoader
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError
+from starlette.concurrency import run_in_threadpool
 
 if TYPE_CHECKING:
     from fastapi import FastAPI
@@ -54,7 +53,7 @@ def register_home_browser_setup(
         content = bytearray()
         async for chunk in request.stream():
             content.extend(chunk)
-            if len(content) > 4096:
+            if len(content) > (16384 if loader.public_test_policy is not None else 4096):
                 raise InvalidInputError("Home browser setup request is unbounded")
 
         def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -67,7 +66,9 @@ def register_home_browser_setup(
 
         try:
             command = json.loads(content, object_pairs_hook=unique)
-            if not isinstance(command, dict):
+            if not isinstance(command, dict) or (
+                "public_test_scope" not in command and len(content) > 4096
+            ):
                 raise ValueError()
         except (ValueError, TypeError):
             raise InvalidInputError("Home browser setup request is invalid") from None

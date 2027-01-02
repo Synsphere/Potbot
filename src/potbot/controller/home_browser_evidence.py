@@ -26,6 +26,7 @@ from potbot.cogs.contracts import CogRunContext, CogSignature, TypedCogValue
 from potbot.cogs.registry import BoundCogRegistry
 from potbot.controller.browser_cogs import BrowserControlService
 from potbot.controller.execution_cogs import ExecutionCogRuntime
+from potbot.controller.public_home_test_scope import PublicHomeTestScope
 from potbot.controller.reasoning_investigation import (
     EvidenceFinding,
     EvidenceGateway,
@@ -35,8 +36,13 @@ from potbot.controller.reasoning_runtime import PostgresReasoningStore
 from potbot.domain.auth import WorkspaceContext
 from potbot.domain.errors import InvalidInputError, ScopeDeniedError, StateMismatchError
 from potbot.domain.serialization import content_hash
+from potbot.models.hosted_policy import HostedPolicy
 from potbot.tools.execution_contracts import ExecutionPolicy, digest, identifier
-from potbot.tools.home_browser_bridge import HomeBrowserTransport, public_title, public_url
+from potbot.tools.home_browser_bridge import (
+    HomeBrowserTransport,
+    public_title,
+    public_url,
+)
 from potbot.tools.repository import RepositoryStateStore
 
 QUERY = "verify approved browser display URL"
@@ -57,6 +63,7 @@ class HomeBrowserGrant:
     expires_unix: int
     expected_title: str | None = None
     navigation_receipt_sha256: str | None = None
+    public_test_scope: PublicHomeTestScope | None = None
 
     @classmethod
     def parse(cls, text: str, actor: WorkspaceContext) -> HomeBrowserGrant:
@@ -69,30 +76,44 @@ class HomeBrowserGrant:
             return result
 
         try:
-            if len(text.encode()) > 4096:
+            if len(text.encode()) > 16384:
                 raise ValueError()
             obj = json.loads(text, object_pairs_hook=pairs)
             if (
+                isinstance(obj, dict)
+                and obj.get("schema") == "potbot-home-browser-grant/v1"
+                and len(text.encode()) > 4096
+            ):
+                raise ValueError()
+            if (
                 not isinstance(obj, dict)
                 or set(obj)
-                != {
-                    "schema",
-                    "grant_id",
-                    "workspace_id",
-                    "principal_id",
-                    "agent_id",
-                    "session_id",
-                    "lease_token",
-                    "snapshot_id",
-                    "repository_state_id",
-                    "task_revision_id",
-                    "task_sha256",
-                    "expected_display_url",
-                    "expires_unix",
-                    "expected_title",
-                    "navigation_receipt_sha256",
-                }
-                or obj["schema"] != "potbot-home-browser-grant/v1"
+                != (
+                    {
+                        "schema",
+                        "grant_id",
+                        "workspace_id",
+                        "principal_id",
+                        "agent_id",
+                        "session_id",
+                        "lease_token",
+                        "snapshot_id",
+                        "repository_state_id",
+                        "task_revision_id",
+                        "task_sha256",
+                        "expected_display_url",
+                        "expires_unix",
+                        "expected_title",
+                        "navigation_receipt_sha256",
+                    }
+                    | (
+                        {"public_test_scope"}
+                        if obj.get("schema") == "potbot-home-browser-grant/v2"
+                        else set()
+                    )
+                )
+                or obj["schema"]
+                not in {"potbot-home-browser-grant/v1", "potbot-home-browser-grant/v2"}
             ):
                 raise ValueError()
             if (
@@ -128,6 +149,15 @@ class HomeBrowserGrant:
                 digest(obj["navigation_receipt_sha256"])
                 if obj["navigation_receipt_sha256"] is not None
                 else None,
+                PublicHomeTestScope.parse(
+                    obj["public_test_scope"],
+                    actor,
+                    identifier(obj["grant_id"]),
+                    digest(obj["task_sha256"]),
+                    obj["expires_unix"],
+                )
+                if obj["schema"] == "potbot-home-browser-grant/v2"
+                else None,
             )
         except (ValueError, TypeError, KeyError, InvalidInputError, ScopeDeniedError):
             raise ScopeDeniedError("Home browser grant configuration is invalid") from None
@@ -155,7 +185,12 @@ class HomeBrowserEvidence:
             or transport.expected_title != grant.expected_title
         ):
             raise ScopeDeniedError("browser transport differs from operator grant")
-        self.grant, self.db, self.artifacts, self.transport = grant, database, artifacts, transport
+        self.grant, self.db, self.artifacts, self.transport = (
+            grant,
+            database,
+            artifacts,
+            transport,
+        )
         self.claim = (
             Path(reasoning_root)
             / str(grant.actor.workspace_id)
@@ -177,12 +212,18 @@ class HomeBrowserEvidence:
             return EvidenceGateway()
 
         if not self.transport.available():
+            if grant.public_test_scope is not None:
+                raise ScopeDeniedError("Prepared public test browser is unavailable")
             return EvidenceGateway(local_only=True)
 
         registry = BoundCogRegistry.browser()
         source = TypedCogValue(
             OBSERVE.input_type_ref,
-            {"schema_version": 1, "session_id": grant.session_id, "command": {"op": "state"}},
+            {
+                "schema_version": 1,
+                "session_id": grant.session_id,
+                "command": {"op": "state"},
+            },
         )
         authorization = content_hash(
             {
@@ -196,6 +237,11 @@ class HomeBrowserEvidence:
                 "agent_id": str(grant.agent_id),
                 "expires_unix": grant.expires_unix,
                 "cog_binding": OBSERVE.binding_hash,
+                **(
+                    {"public_test_scope_sha256": grant.public_test_scope.fingerprint}
+                    if grant.public_test_scope
+                    else {}
+                ),
             }
         )
         state = RepositoryStateStore(self.db, self.artifacts).get(actor, grant.repository_state_id)
@@ -320,7 +366,10 @@ class HomeBrowserEvidence:
                     manifest.get("invocation_id") != str(invocation)
                     or manifest.get("policy_sha256") != policy.fingerprint
                     or manifest.get("observation")
-                    != {"id": str(observation_id), "sha256": receipt["observation_sha256"]}
+                    != {
+                        "id": str(observation_id),
+                        "sha256": receipt["observation_sha256"],
+                    }
                     or not isinstance(observation, dict)
                     or set(observation) != {"display_url_matches", "verified_title"}
                     or (
@@ -340,12 +389,17 @@ class HomeBrowserEvidence:
                     pass
                 raise
             match = observation["display_url_matches"]
-            # Only exact operator-approved literal can be disclosed and the
-            # entire graph is restricted to qualified local loopback inference.
+            # The host retains private receipts. A specifically prepared hosted test
+            # gets only the sanitized observation, an opaque public source alias,
+            # and real observation/receipt digests, never workspace artifact IDs.
             return (
                 EvidenceFinding(
-                    "artifact:" + str(manifest_id),
-                    receipt["manifest_sha256"],
+                    "public-browser-observation"
+                    if grant.public_test_scope
+                    else "artifact:" + str(manifest_id),
+                    receipt["observation_sha256"]
+                    if grant.public_test_scope
+                    else receipt["manifest_sha256"],
                     (
                         "The browser's sanitized display URL matched the operator-approved public target."
                         if match
@@ -361,6 +415,30 @@ class HomeBrowserEvidence:
                 ),
             )
 
+        hosted_claim = self.claim.with_suffix(".hosted-used")
+
+        def claim_public_test() -> bool:
+            if grant.public_test_scope is None or not self.still_granted():
+                return False
+            hosted_claim.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            try:
+                fd = os.open(hosted_claim, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            except FileExistsError:
+                return False
+            with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                stream.write(run_id + "\n")
+                stream.flush()
+                os.fsync(stream.fileno())
+            if os.name == "posix":
+                directory = os.open(
+                    hosted_claim.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+                )
+                try:
+                    os.fsync(directory)
+                finally:
+                    os.close(directory)
+            return True
+
         return EvidenceGateway(
             (
                 RegisteredEvidenceTool(
@@ -369,6 +447,7 @@ class HomeBrowserEvidence:
                     OBSERVE.cog_type_ref,
                     invoke,
                     query_hint=QUERY,
+                    public_test_projection=grant.public_test_scope is not None,
                     ready=lambda: (
                         not used
                         and not self.claim.exists()
@@ -378,7 +457,10 @@ class HomeBrowserEvidence:
                     ),
                 ),
             ),
-            local_only=True,
+            local_only=grant.public_test_scope is None,
+            public_test_scope=grant.public_test_scope,
+            public_test_current=self.still_granted,
+            public_test_claim=claim_public_test,
         )
 
 
@@ -394,12 +476,19 @@ class HomeBrowserGrantLoader:
         artifacts: Any,
         reasoning_root: Path,
         service_token: str,
+        public_test_policy: HostedPolicy | None = None,
     ) -> None:
         if not path.is_absolute() or not isinstance(service_token, str) or len(service_token) < 32:
             raise ScopeDeniedError("Home browser grant source must be private and explicit")
-        self.path, self.actor, self.db, self.artifacts = path, actor, database, artifacts
+        self.path, self.actor, self.db, self.artifacts = (
+            path,
+            actor,
+            database,
+            artifacts,
+        )
         self.root, self._token = reasoning_root, service_token
         self._setup_lock = threading.RLock()
+        self.public_test_policy = public_test_policy
 
     def _read(self) -> HomeBrowserGrant | None:
         try:
@@ -425,10 +514,15 @@ class HomeBrowserGrantLoader:
                 opened = os.fstat(stream.fileno())
                 if (opened.st_dev, opened.st_ino) != (before.st_dev, before.st_ino):
                     return None
-                raw = stream.read(4097)
-            if len(raw) > 4096:
+                raw = stream.read(16385 if self.public_test_policy is not None else 4097)
+            if len(raw) > (16384 if self.public_test_policy is not None else 4096):
                 return None
-            return HomeBrowserGrant.parse(raw.decode("utf-8"), self.actor)
+            grant = HomeBrowserGrant.parse(raw.decode("utf-8"), self.actor)
+            if grant.public_test_scope is not None:
+                if self.public_test_policy is None:
+                    return None
+                grant.public_test_scope.confined_policy(self.public_test_policy)
+            return grant
         except (OSError, UnicodeError, ScopeDeniedError):
             return None
 
@@ -466,7 +560,6 @@ class HomeBrowserGrantLoader:
     ) -> dict[str, Any]:
         """One explicit local operator action: allocate, typed ACT, publish private grant."""
         import httpx
-
         from potbot.core_runtime import XPRA_PORT
         from potbot.domain.errors import IndeterminateExecutionError
         from potbot.domain.syn import SynSnapshot
@@ -476,17 +569,20 @@ class HomeBrowserGrantLoader:
         if (
             actor != self.actor
             or set(command)
-            != {
-                "confirm",
-                "grant_id",
-                "agent_id",
-                "snapshot_id",
-                "repository_state_id",
-                "task_revision_id",
-                "task_sha256",
-                "expected_display_url",
-                "expected_title",
-            }
+            != (
+                {
+                    "confirm",
+                    "grant_id",
+                    "agent_id",
+                    "snapshot_id",
+                    "repository_state_id",
+                    "task_revision_id",
+                    "task_sha256",
+                    "expected_display_url",
+                    "expected_title",
+                }
+                | ({"public_test_scope"} if "public_test_scope" in command else set())
+            )
             or command["confirm"] is not True
         ):
             raise ScopeDeniedError("Exact confirmed Home browser setup required")
@@ -496,6 +592,15 @@ class HomeBrowserGrantLoader:
             for k in ("snapshot_id", "repository_state_id", "task_revision_id")
         )
         task_hash = digest(command["task_sha256"])
+        if "public_test_scope" in command:
+            if self.public_test_policy is None:
+                raise ScopeDeniedError(
+                    "Scoped public hosted Home dispatch service is not installed"
+                )
+            prepared = PublicHomeTestScope.parse(
+                command["public_test_scope"], actor, gid, task_hash, int(time.time()) + 300
+            )
+            prepared.confined_policy(self.public_test_policy)
         expected, title = (
             public_url(command["expected_display_url"]),
             public_title(command["expected_title"]),
@@ -618,7 +723,9 @@ class HomeBrowserGrantLoader:
                 scope = CogRunContext(registry.snapshot.fingerprint, task, repo, uuid4())
 
                 def admit(
-                    signature: CogSignature, value: TypedCogValue, selected: CogRunContext
+                    signature: CogSignature,
+                    value: TypedCogValue,
+                    selected: CogRunContext,
                 ) -> None:
                     authorize(setup_token)
                     if (
@@ -672,7 +779,14 @@ class HomeBrowserGrantLoader:
                     raise StateMismatchError("Setup navigation destination not confirmed")
                 authorize(setup_token)
                 doc = {
-                    "schema": "potbot-home-browser-grant/v1",
+                    "schema": "potbot-home-browser-grant/v2"
+                    if "public_test_scope" in command
+                    else "potbot-home-browser-grant/v1",
+                    **(
+                        {"public_test_scope": command["public_test_scope"]}
+                        if "public_test_scope" in command
+                        else {}
+                    ),
                     "grant_id": str(gid),
                     "workspace_id": str(actor.workspace_id),
                     "principal_id": str(actor.principal_id),
@@ -698,7 +812,10 @@ class HomeBrowserGrantLoader:
                         os.fsync(stream.fileno())
                     os.replace(temporary, self.path)
                     if os.name == "posix":
-                        fd = os.open(self.path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+                        fd = os.open(
+                            self.path.parent,
+                            os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW,
+                        )
                         try:
                             os.fsync(fd)
                         finally:
