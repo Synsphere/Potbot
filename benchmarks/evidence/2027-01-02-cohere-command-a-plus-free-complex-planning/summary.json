@@ -1,0 +1,46 @@
+{
+  "billing_basis": "Cohere declares Command A+ free for both trial and production keys until rate limits. This is not an account invoice or proof of other models being free.",
+  "billing_source": "https://docs.cohere.com/docs/command-a-plus",
+  "canonical_evidence_zip_sha256": "4e965ef0dcf91f96f240ea905fbe3a30ccbbe71c5c916aadc917585cc8226055",
+  "formal": {
+    "held": 0,
+    "planned": 53,
+    "strict": 53,
+    "wilson_lower_95": 0.9324180114234615
+  },
+  "limitation": "Scoped deterministic synthetic planning routing probe qualification for exact declared compatible provider runtime. No web tools, external planning, production grants, independent live provider weight identity, or broad planning competence is inferred.",
+  "live_graph_qualified": false,
+  "model": "command-a-plus-05-2026",
+  "native_audit": {
+    "all_returned_model_exact": true,
+    "all_stop": true,
+    "all_usage_match": true,
+    "matched": 65,
+    "unique_operation_ids": 65,
+    "unique_provider_ids": 65,
+    "unique_wire_hashes": 65
+  },
+  "native_private_sidecar_sha256": {
+    "native-qualification.jsonl": "4fe82e04727900d929f680407ddd1e26f7fa194f5561b48354cb663b4220cec1",
+    "native-screen.jsonl": "05e942dcaa091a621754b8c66b75eb68198bf27c73a7d3340a3f3a3395467ddc"
+  },
+  "policy_sha256": "ac5ba3948965939efd0ee50d7278468c0de90f83f89cae5cc3dbbdf4b615da1b",
+  "protocol": "chat_completions",
+  "provider": "compatible-cohere",
+  "receipt_sha256": "049e368bf33108ce6b4a2548a84394f20797ba7f344f4bc4bf679c7cb42f2a80",
+  "scope": "model-io-adapter-probes-v1 complex planning:routing raw-v1",
+  "screen": {
+    "planned": 12,
+    "strict": 12
+  },
+  "source_commit": "06d1a4008a96e3dcbda02ec6ac2ad746be2c479c",
+  "usage": {
+    "cached_input_tokens": 912,
+    "input_tokens": 11180,
+    "origin": "provider_reported",
+    "output_tokens": 23318,
+    "reasoning_tokens": 22927,
+    "total_tokens": 34498
+  },
+  "zero_cost_policy": true
+}
