@@ -1,0 +1,49 @@
+{
+  "billing_basis": "Cohere declares Command A+ free for both trial and production keys until rate limits. This is not an account invoice or proof of other models being free.",
+  "billing_source": "https://docs.cohere.com/docs/command-a-plus",
+  "canonical_evidence_zip_sha256": "fa2a325c2cee18b1191c2463cbfe0ee9ee8d44201efbfd09b24dbd885bc8024d",
+  "formal": {
+    "held": 0,
+    "planned": 53,
+    "strict": 53,
+    "wilson_lower_95": 0.9324180114234615
+  },
+  "limitation": "Scoped deterministic synthetic synthesis routing probe qualification for exact declared compatible provider runtime. No web tools, external research, production grants, independent live provider weight identity, or broad synthesis competence is inferred.",
+  "live_graph_qualified": false,
+  "model": "command-a-plus-05-2026",
+  "native_audit": {
+    "all_returned_model_exact": true,
+    "all_stop": true,
+    "all_usage_match": true,
+    "matched": 65,
+    "source_split_case_ids_disjoint": true,
+    "source_split_input_hashes_disjoint": true,
+    "unique_operation_ids": 65,
+    "unique_provider_ids": 65,
+    "unique_wire_hashes": 65
+  },
+  "native_private_sidecar_sha256": {
+    "native-qualification.jsonl": "d4178722e7adb41b79969c80d56020dd5e488eb7f52002be0d39fdbcc48caf4e",
+    "native-screen.jsonl": "7c6173db8e0f83ac89b5992ca38305f37c9fb9d0dfaf2483561b5d3b1b427d3f"
+  },
+  "policy_sha256": "fc24adb73b4b66a579240d94f66a31df1a0302d7de842e87e09a52ebdbafa67d",
+  "protocol": "chat_completions",
+  "provider": "compatible-cohere",
+  "receipt_sha256": "aadbae4bc922ce102e4afd186d12ed7d865fe3fa097c6d686b35d5511b5376e1",
+  "scope": "model-io-adapter-probes-v1 complex synthesis:routing raw-v1",
+  "screen": {
+    "planned": 12,
+    "strict": 12
+  },
+  "source_commit": "06d1a4008a96e3dcbda02ec6ac2ad746be2c479c",
+  "usage": {
+    "cache_creation_input_tokens": 0,
+    "cached_input_tokens": 1024,
+    "input_tokens": 27903,
+    "origin": "provider_reported",
+    "output_tokens": 58577,
+    "reasoning_tokens": 56688,
+    "total_tokens": 86480
+  },
+  "zero_cost_policy": true
+}

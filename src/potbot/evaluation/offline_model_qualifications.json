@@ -9332,6 +9332,108 @@
         "qualification/journal.jsonl": "1c6de9b3a9829c114d389c0699b4defc158da2765dbc9bf011568974f8db98ec"
       },
       "recorded": "2027-01-02"
+    },
+    {
+      "model": "command-a-plus-05-2026",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "hosted-policy-v1:a1f22b4625d6063354b67f4ad1f171859d3f175c8e2c1d2f3fbd9697d7ff8677",
+        "sha256": "4573a18aa89590af26253225e5a0bd2c0862e5a0bd03d6ec287cd0c3df79ddc7"
+      },
+      "role": "reasoning",
+      "specialization": "reasoning:routing",
+      "difficulty": "complex",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 52,
+      "wilson_lower_95": 0.900570879474991,
+      "target": 0.9,
+      "suite_sha256": "3a199b52a8cec2a7af28143681d93e6f938deb1861b7ecd6d26195c8a205b9ee",
+      "evidence_sha256": "b3d9373c66155df4da1b8303db71e934ede76b20306863c6a4c1c4ff41d0e46a",
+      "runtime": {
+        "target": {
+          "backend": "hosted",
+          "base_url": null,
+          "id": "cohere-command-a-plus-reasoning-v1",
+          "max_output_tokens": 2048,
+          "model": "command-a-plus-05-2026",
+          "provider": "compatible-cohere",
+          "revision": "hosted-policy-v1:a1f22b4625d6063354b67f4ad1f171859d3f175c8e2c1d2f3fbd9697d7ff8677",
+          "roles": [
+            "hypothesis"
+          ],
+          "tier": "large"
+        },
+        "device": "auto",
+        "io_profile": "raw-v1",
+        "fixture": "routing",
+        "execution_pin": null,
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "465831446ea3076f6a21fa96c9855f417a110c79ea1a178024e4d69f6ec32e61",
+        "screen/journal.jsonl": "59c5ee0f5a1ef7c63a9eedcb35598962099f35138ae4443e6ba9dee0cc0c4369",
+        "qualification/manifest.json": "edd49be610c7d17f2246d0fe74b45df0218c7124d4bc4b93ad5ec42a324db93c",
+        "qualification/journal.jsonl": "d20dc7f1a2e1c4d16b772e6fdf05bd29d9171047b8f5115d93419805e96c3343"
+      },
+      "recorded": "2027-01-02"
+    },
+    {
+      "model": "command-a-plus-05-2026",
+      "artifact": {
+        "kind": "declared_runtime",
+        "revision": "hosted-policy-v1:fc24adb73b4b66a579240d94f66a31df1a0302d7de842e87e09a52ebdbafa67d",
+        "sha256": "d8d554cfb4e2a1dd6634ca372201576b8fb6a0f075c76399bf62ace144cfc137"
+      },
+      "role": "synthesis",
+      "specialization": "synthesis:routing",
+      "difficulty": "complex",
+      "scope": "independent synthetic probe qualification for the exact recorded contract",
+      "qualification_status": "offline_qualified",
+      "case_count": 53,
+      "passed": 53,
+      "wilson_lower_95": 0.9324180114234615,
+      "target": 0.9,
+      "suite_sha256": "6cb408ff8e97688c178b823881dbd43a0249079ff3606cb70c28d27aa420525f",
+      "evidence_sha256": "de53adbb70193479441fdc52c5ac0090b4bc9dfbabf4d3546d7f7639925b1bd5",
+      "runtime": {
+        "target": {
+          "backend": "hosted",
+          "base_url": null,
+          "id": "cohere-command-a-plus-synthesis-v1",
+          "max_output_tokens": 2048,
+          "model": "command-a-plus-05-2026",
+          "provider": "compatible-cohere",
+          "revision": "hosted-policy-v1:fc24adb73b4b66a579240d94f66a31df1a0302d7de842e87e09a52ebdbafa67d",
+          "roles": [
+            "synthesis"
+          ],
+          "tier": "large"
+        },
+        "device": "auto",
+        "io_profile": "raw-v1",
+        "fixture": "routing",
+        "execution_pin": null,
+        "width": null,
+        "join_profile": null
+      },
+      "limitations": [
+        "Qualification is scoped to this frozen benchmark contract, not broad production competence.",
+        "Live deployment identity, current grants, safety and resource admission remain separate."
+      ],
+      "source_sha256": {
+        "screen/manifest.json": "d39232cd677560220e0fe924c67a11a0b5c7a6b85850d01b1c0778ccbac9baf4",
+        "screen/journal.jsonl": "0ec7dedd7d2ad77eb5765d1fbb26e50e1fd20043b1f07772c18c2bc014f407a4",
+        "qualification/manifest.json": "8c273cc874141c7701af8a9fca3cb071c00da1d7762f7bf1fd638742d12eb814",
+        "qualification/journal.jsonl": "ac2332091971aa0f23eb846401206624e69d28b3511652aca8462fe3fbc86b38"
+      },
+      "recorded": "2027-01-02"
     }
   ]
 }
