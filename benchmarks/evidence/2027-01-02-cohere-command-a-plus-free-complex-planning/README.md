@@ -1,0 +1,3 @@
+# Cohere Command A+: free complex planning probe qualification
+
+Exact native source 06d1a400. Official queue screen 12/12, independent formal 53/53 strict; Wilson lower 95% 0.9324180114234615 meets 0.90. Scoped offline synthetic qualification, not a live routing grant. The ZIP holds byte-exact original canonical manifests, journals and official generated receipt. Provider-native sidecar digests are recorded in summary.json; raw request IDs remain private. Every native model, finish, usage, wire and response hash matched the canonical journal. Cohere declares this exact model free for both trial and production keys until limits; the zero-rate policy is not an account invoice or future availability guarantee. No external tools, private prompts or active router changes.
